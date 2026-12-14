@@ -839,6 +839,9 @@ The map:
 
 ---
 
+
+**Attribution on the map (owner decision 2026-12-14, Task 4 license policy):** IGN Spain's CC-BY 4.0 terms require the attribution to be visible with the data, at the foot of the map. Kartverket requires its name in every context. The map therefore shows a compact attribution line, generated from `provenance.json` `attributions`, with a link to the full credits. Test: the line lists every attribution that requires display on the map.
+
 ### Task 12: Country selection, info panel, game placeholder and credits
 
 **Files:**
@@ -912,6 +915,7 @@ Layout:
 - [ ] **Step 3:** Run `tools/data/screenshots.ts` (Playwright, deviceScaleFactor 2) and `npm run report:data`.
 - [ ] **Step 4:** Run the full gate: `npm run lint && npm run typecheck && npm test && npm run check:licenses && npm run validate:data && npm run build && npm run e2e`. Expected: all pass.
 - [ ] **Step 5:** Commit: `Add Stage 1 end-to-end test and review package`. Push only with the owner's explicit approval (D16).
+- [ ] **Step 5a: Release gate.** No license entry in any `provenance.json` may be `verified: false`. Unverified OHM sources, e.g. Slovenia GURS, Newberry, or unsourced CC BY ways, must be verified or their geometry replaced before anything is published. List any that remain in the CP-C package.
 - [ ] **Step 5b:** The final review also checks D9 (no scripted or date-triggered history) and D15 (baseline labelled as historical; nothing simulated labelled as history).
 - [ ] **Step 6: STOP (CP-C).** Send the owner the report, the screenshots and the list of flagged items. Stage 1 is done only after their review.
 
