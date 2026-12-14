@@ -10,9 +10,14 @@ beforeAll(() => {
   eslint = new ESLint({ cwd: ROOT });
 }, HOOK_TIMEOUT);
 
-async function ruleIds(code: string, filePath: string): Promise<string[]> {
-  const [result] = await eslint.lintText(code, { filePath: `${ROOT}/${filePath}` });
-  return (result?.messages ?? []).map((m) => m.ruleId ?? 'parse-error');
+/** Lints `code` as `filePath`. Fails loudly if the file was ignored or unmatched, so checks cannot pass vacuously. */
+export async function ruleIds(code: string, filePath: string): Promise<string[]> {
+  const results = await eslint.lintText(code, { filePath: `${ROOT}/${filePath}` });
+  expect(results, `expected exactly one lint result for ${filePath}`).toHaveLength(1);
+  const messages = results[0]?.messages ?? [];
+  const ignored = messages.find((m) => /ignored/i.test(m.message));
+  expect(ignored?.message, `${filePath} was not linted`).toBeUndefined();
+  return messages.map((m) => m.ruleId ?? 'parse-error');
 }
 
 // Planted samples are assembled at runtime so this file never matches its own scanners.
@@ -68,5 +73,15 @@ describe('ESLint engine purity (AST, authoritative)', () => {
 
   it('accepts pure engine code', async () => {
     expect(await ruleIds('export const f = (a: number) => Math.floor(a) + 1;', 'src/engine/sample.ts')).toEqual([]);
+  }, LINT_TIMEOUT);
+});
+
+describe('ruleIds helper', () => {
+  it('fails for an ignored path', async () => {
+    await expect(ruleIds('const a = 1;', 'dist/sample.ts')).rejects.toThrow();
+  }, LINT_TIMEOUT);
+
+  it('fails for a path no config block matches', async () => {
+    await expect(ruleIds('const a = 1;', 'docs/sample.xyz')).rejects.toThrow();
   }, LINT_TIMEOUT);
 });
