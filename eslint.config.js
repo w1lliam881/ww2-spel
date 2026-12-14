@@ -68,7 +68,8 @@ export default tseslint.config(
         { selector: 'ImportExpression', message: 'Dynamic import is not allowed in the engine.' },
       ],
     },
-  },  {
+  },
+  {
     // Test integrity (AST backup for the regex scanner in tests/guardrails/test-integrity.ts).
     files: ['tests/**/*.{js,jsx,mjs,cjs,ts,tsx}'],
     rules: {
