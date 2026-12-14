@@ -1,0 +1,239 @@
+{
+  "description": "License policy for OpenHistoricalMap elements carrying a license=* tag (tools/map-pipeline/ohm/license.ts). Elements without a license tag are CC0 per the OHM copyright page. A tag value is normalised (trim, lower-case, runs of whitespace/hyphens/underscores become one space) and matched against the rules in order; the first match wins. sourceContains matches the source and source:url tags, attributionContains the attribution tag (both case-insensitive); noSource requires that source, source:url and attribution are all absent. A value no rule matches is excluded. verified=false rules are accepted but listed in provenance and block a release (Task 13).",
+  "rules": [
+    {
+      "id": "cc0-pd",
+      "match": {
+        "license": [
+          "cc0",
+          "cc0 1.0",
+          "pd",
+          "public domain"
+        ]
+      },
+      "decision": {
+        "licenseId": "CC0-1.0",
+        "commercialUse": true,
+        "attributionText": null,
+        "displayOnMap": false,
+        "verified": true,
+        "evidence": {
+          "url": "https://www.openhistoricalmap.org/copyright",
+          "checkedOn": "2026-12-14",
+          "quote": "Except where otherwise noted, OpenHistoricalMap data is dedicated to the public domain under a Creative Commons CC0 dedication. … The OpenHistoricalMap database incorporates some individual map features under copyright. These features are available under an open license, such as Creative Commons Attribution (CC BY) or Creative Commons Attribution-ShareAlike (CC BY-SA), as noted in license=* tags on individual elements."
+        }
+      }
+    },
+    {
+      "id": "cc-by-4.0-ign-es",
+      "match": {
+        "license": [
+          "cc by 4.0",
+          "cc by 4.0 international",
+          "cc by 4.0 international license",
+          "creative commons by 4.0",
+          "creative commons by 4.0 international",
+          "creative commons attribution 4.0",
+          "creative commons attribution 4.0 international",
+          "creative commons attribution 4.0 international license"
+        ],
+        "sourceContains": "cnig.es"
+      },
+      "decision": {
+        "licenseId": "CC-BY-4.0",
+        "commercialUse": true,
+        "attributionText": "Obra derivada de Líneas límite municipales (LILIM) CC-BY 4.0 ign.es",
+        "displayOnMap": true,
+        "verified": true,
+        "evidence": {
+          "url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+          "checkedOn": "2026-12-14",
+          "quote": "el uso de los productos y servicios de información geográfica del IGN definidos en el ámbito de la Orden FOM/2807/2015 conlleva la aceptación por el usuario de una licencia CC-BY 4.0 … Cuando el usuario licenciado genere una obra derivada de uno o varios de los productos y servicios de datos del IGN, se añadirá «Obra derivada de» delante de la expresión general, con lo que quedará «Obra derivada de <identificador del producto> <fecha> CC- BY 4.0 <atribución de productores>»",
+          "note": "Ways come from Líneas límite municipales (LILIM), CNIG download centre. The licence asks for the attribution to be visible with the data (map footer)."
+        }
+      }
+    },
+    {
+      "id": "cc-by-4.0-kartverket",
+      "match": {
+        "license": [
+          "cc by 4.0",
+          "cc by 4.0 international",
+          "cc by 4.0 international license",
+          "creative commons by 4.0",
+          "creative commons by 4.0 international",
+          "creative commons attribution 4.0",
+          "creative commons attribution 4.0 international",
+          "creative commons attribution 4.0 international license"
+        ],
+        "sourceContains": "kartverket"
+      },
+      "decision": {
+        "licenseId": "CC-BY-4.0",
+        "commercialUse": true,
+        "attributionText": "© Kartverket (Norwegian Mapping Authority), CC BY 4.0",
+        "displayOnMap": true,
+        "verified": true,
+        "evidence": {
+          "url": "https://www.kartverket.no/en/api-and-data/terms-of-use",
+          "checkedOn": "2026-12-14",
+          "quote": "The Norwegian Mapping Authority’s free products are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). This means the name of the Norwegian Mapping Authority will appear in all contexts, where the products or extracts of these are used, be it applications, web solutions, printed products, illustrations or others in the following way: ©Kartverket.",
+          "note": "Page last updated 2025-11-04; it describes products \"released for free use for both commercial and non-commercial purposes\"."
+        }
+      }
+    },
+    {
+      "id": "cc-by-4.0-gurs-attribution",
+      "match": {
+        "license": [
+          "cc by 4.0",
+          "cc by 4.0 international",
+          "cc by 4.0 international license",
+          "creative commons by 4.0",
+          "creative commons by 4.0 international",
+          "creative commons attribution 4.0",
+          "creative commons attribution 4.0 international",
+          "creative commons attribution 4.0 international license"
+        ],
+        "attributionContains": "surveying and mapping authority of the republic of slovenia"
+      },
+      "decision": {
+        "licenseId": "CC-BY-4.0",
+        "commercialUse": null,
+        "attributionText": "Surveying and Mapping Authority of the Republic of Slovenia (GURS), CC BY 4.0",
+        "displayOnMap": false,
+        "verified": false,
+        "evidence": {
+          "url": "https://ipi.eprostor.gov.si/jgp/data",
+          "checkedOn": "2026-12-14",
+          "quote": null,
+          "note": "Not verified: ipi.eprostor.gov.si answered HTTP 407 through the session proxy, and the e-prostor terms page shows no license. Release-blocked until verified."
+        }
+      }
+    },
+    {
+      "id": "cc-by-4.0-gurs-source",
+      "match": {
+        "license": [
+          "cc by 4.0",
+          "cc by 4.0 international",
+          "cc by 4.0 international license",
+          "creative commons by 4.0",
+          "creative commons by 4.0 international",
+          "creative commons attribution 4.0",
+          "creative commons attribution 4.0 international",
+          "creative commons attribution 4.0 international license"
+        ],
+        "sourceContains": "eprostor"
+      },
+      "decision": {
+        "licenseId": "CC-BY-4.0",
+        "commercialUse": null,
+        "attributionText": "Surveying and Mapping Authority of the Republic of Slovenia (GURS), CC BY 4.0",
+        "displayOnMap": false,
+        "verified": false,
+        "evidence": {
+          "url": "https://ipi.eprostor.gov.si/jgp/data",
+          "checkedOn": "2026-12-14",
+          "quote": null,
+          "note": "Not verified: ipi.eprostor.gov.si answered HTTP 407 through the session proxy, and the e-prostor terms page shows no license. Release-blocked until verified."
+        }
+      }
+    },
+    {
+      "id": "cc-by-4.0-no-source",
+      "match": {
+        "license": [
+          "cc by 4.0",
+          "cc by 4.0 international",
+          "cc by 4.0 international license",
+          "creative commons by 4.0",
+          "creative commons by 4.0 international",
+          "creative commons attribution 4.0",
+          "creative commons attribution 4.0 international",
+          "creative commons attribution 4.0 international license"
+        ],
+        "noSource": true
+      },
+      "decision": {
+        "licenseId": "CC-BY-4.0",
+        "commercialUse": null,
+        "attributionText": "OpenHistoricalMap contributors (tagged CC BY 4.0; licensor not identified)",
+        "displayOnMap": false,
+        "verified": false,
+        "evidence": {
+          "url": "https://www.openhistoricalmap.org/copyright",
+          "checkedOn": "2026-12-14",
+          "quote": null,
+          "note": "Not verified: the ways carry no source or attribution tag, so the licensor cannot be identified. Release-blocked until verified."
+        }
+      }
+    },
+    {
+      "id": "cco-4.0-hdx-cod-ab-zaf",
+      "match": {
+        "license": [
+          "cco 4.0"
+        ],
+        "sourceContains": "cod-ab-zaf"
+      },
+      "decision": {
+        "licenseId": "CC-BY-IGO-3.0",
+        "commercialUse": true,
+        "attributionText": "South African Municipal Demarcation Board / OCHA (HDX cod-ab-zaf), CC BY-IGO 3.0, modified",
+        "displayOnMap": false,
+        "verified": true,
+        "evidence": {
+          "url": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-zaf",
+          "checkedOn": "2026-12-14",
+          "quote": "\"license_title\": \"Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)\", \"license_url\": \"http://creativecommons.org/licenses/by/3.0/igo/legalcode\", \"dataset_source\": \"South African Municipal Demarcation Board\", organization \"OCHA Field Information Services Section (FISS)\"",
+          "note": "The OHM tag value \"CCO 4.0\" is a mistagging: the source dataset is CC BY-IGO 3.0, not CC0. Licence terms (https://creativecommons.org/licenses/by/3.0/igo/, checked 2026-12-14): \"for any purpose, even commercially … You must give appropriate credit, provide a link to the license, and indicate if changes were made.\""
+        }
+      }
+    },
+    {
+      "id": "cco-4.0-no-source",
+      "match": {
+        "license": [
+          "cco 4.0"
+        ],
+        "noSource": true
+      },
+      "decision": {
+        "licenseId": "unknown",
+        "commercialUse": null,
+        "attributionText": "OpenHistoricalMap contributors (tagged \"CCO 4.0\"; license not identified)",
+        "displayOnMap": false,
+        "verified": false,
+        "evidence": {
+          "url": "https://www.openhistoricalmap.org/copyright",
+          "checkedOn": "2026-12-14",
+          "quote": null,
+          "note": "Not verified: \"CCO 4.0\" names no real license (there is no CC0 4.0) and the ways carry no source. Release-blocked until verified."
+        }
+      }
+    },
+    {
+      "id": "cc0-public-domain-newberry",
+      "match": {
+        "license": [
+          "cc0 / public domain"
+        ],
+        "sourceContains": "newberry"
+      },
+      "decision": {
+        "licenseId": "CC0-1.0",
+        "commercialUse": null,
+        "attributionText": "Atlas of Historical County Boundaries, The Newberry Library",
+        "displayOnMap": false,
+        "verified": false,
+        "evidence": {
+          "url": "https://publications.newberry.org/ahcbp/downloads/united_states.html",
+          "checkedOn": "2026-12-14",
+          "quote": null,
+          "note": "Not verified: digital.newberry.org/ahcb/about answered 403 (bot wall) and publications.newberry.org could not be reached through the session proxy. Release-blocked until verified."
+        }
+      }
+    }
+  ]
+}

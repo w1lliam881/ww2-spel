@@ -59,7 +59,6 @@ describe('simplifyToTopoJSON', () => {
   });
 
   it('states the exact command', () => {
-    expect(SIMPLIFY_COMMAND).toMatch(/-simplify .*interval=100/);
-    expect(SIMPLIFY_COMMAND).toMatch(/precision=0\.0001/);
+    expect(SIMPLIFY_COMMAND).toBe('-i ohm.json name=ohm -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001');
   });
 });

@@ -10,8 +10,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { FeatureCollection } from 'geojson';
-import { EARTH_RADIUS_KM, filterAdmin1, filterLakes } from '../naturalearth';
-import { digest, PROVENANCE_FILE } from '../provenance';
+import { assertFetchEnvironment, fetchWithRetry } from '../http';
+import { dropReservoirs, EARTH_RADIUS_KM, filterAdmin1, filterLakes } from '../naturalearth';
+import { digest, gzDigest, PROVENANCE_FILE, type GzFileDigest } from '../provenance';
 import { gzipStable, stableStringify } from '../stable';
 
 /** HEAD of github.com/nvkelso/natural-earth-vector on 2026-12-14 (`git ls-remote … HEAD`). */
@@ -25,67 +26,60 @@ const ADMIN1_COUNTRIES = ['CHN', 'MNG', 'TWN'] as const;
 const ROOT = resolve(import.meta.dirname, '../../..');
 const OUT_DIR = join(ROOT, 'data', 'raw', 'naturalearth');
 const urlOf = (name: string): string => `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${NE_COMMIT}/geojson/${name}.geojson`;
-const log = (msg: string): void => console.log(`fetch-naturalearth: ${msg}`);
+const TAG = 'fetch-naturalearth';
+const log = (msg: string): void => console.log(`${TAG}: ${msg}`);
 
-type Layer = { name: string; output: string; filter: string; transform: (raw: Buffer) => Buffer; count: (out: Buffer) => string };
+type Layer = { name: string; output: string; filter: string; transform: (raw: Buffer) => { out: Buffer; dropped?: string[] }; count: (out: Buffer) => string };
 
 const featureCount = (buf: Buffer): number => (JSON.parse(buf.toString('utf8')) as FeatureCollection).features.length;
-const filtered = (raw: Buffer, f: (fc: FeatureCollection) => FeatureCollection): Buffer =>
-  Buffer.from(stableStringify(f(JSON.parse(raw.toString('utf8')) as FeatureCollection)), 'utf8');
+const serialise = (fc: FeatureCollection): Buffer => Buffer.from(stableStringify(fc), 'utf8');
+const parse = (raw: Buffer): FeatureCollection => JSON.parse(raw.toString('utf8')) as FeatureCollection;
 
 const LAYERS: Layer[] = [
   {
     name: 'ne_10m_land',
     output: 'ne_10m_land.geojson.gz',
     filter: 'none: the downloaded bytes, gzipped unchanged',
-    transform: (raw) => raw,
+    transform: (raw) => ({ out: raw }),
     count: (out) => `${featureCount(out)} features`,
   },
   {
     name: 'ne_50m_lakes',
     output: 'ne_50m_lakes_min5000km2.geojson.gz',
-    filter: `features with spherical area >= ${LAKE_MIN_KM2} km² (d3-geo geoArea × ${EARTH_RADIUS_KM}² km², winding-independent: min(a, 4π − a)); re-serialised with sorted keys`,
-    transform: (raw) => filtered(raw, (fc) => filterLakes(fc, LAKE_MIN_KM2)),
+    filter: `features with spherical area >= ${LAKE_MIN_KM2} km² (d3-geo geoArea × ${EARTH_RADIUS_KM}² km², winding-independent: min(a, 4π − a)), then every featurecla=Reservoir dropped (mostly created after 1936; Natural Earth has no fill date); re-serialised with sorted keys`,
+    transform: (raw) => {
+      const { kept, dropped } = dropReservoirs(filterLakes(parse(raw), LAKE_MIN_KM2));
+      return { out: serialise(kept), dropped };
+    },
     count: (out) => `${featureCount(out)} features`,
   },
   {
     name: 'ne_10m_admin_1_states_provinces',
     output: 'ne_10m_admin_1_chn_mng_twn.geojson.gz',
     filter: `features with adm0_a3 in {${ADMIN1_COUNTRIES.join(', ')}}; re-serialised with sorted keys`,
-    transform: (raw) => filtered(raw, (fc) => filterAdmin1(fc, ADMIN1_COUNTRIES)),
+    transform: (raw) => ({ out: serialise(filterAdmin1(parse(raw), ADMIN1_COUNTRIES)) }),
     count: (out) => `${featureCount(out)} features`,
   },
 ];
 
 async function download(url: string): Promise<Buffer> {
-  let lastError: unknown;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    if (attempt > 0) await new Promise((r) => setTimeout(r, 5000 * 3 ** (attempt - 1)));
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(300_000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return Buffer.from(await res.arrayBuffer());
-    } catch (e) {
-      lastError = e;
-      log(`download attempt ${attempt + 1} failed: ${e instanceof Error ? e.message : String(e)}`);
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+  return fetchWithRetry(url, {}, async (res) => Buffer.from(await res.arrayBuffer()), { timeoutMs: 300_000, backoffMs: 5_000, log });
 }
 
 async function main(): Promise<void> {
+  assertFetchEnvironment(TAG);
   mkdirSync(OUT_DIR, { recursive: true });
-  const files: Record<string, { sha256: string; bytes: number }> = {};
-  const downloads: Record<string, { url: string; sha256: string; bytes: number; output: string; filter: string; kept: string }> = {};
+  const files: Record<string, GzFileDigest> = {};
+  const downloads: Record<string, { url: string; sha256: string; bytes: number; output: string; filter: string; kept: string; dropped?: string[] }> = {};
   for (const layer of LAYERS) {
     const url = urlOf(layer.name);
     const raw = await download(url);
-    const out = layer.transform(raw);
+    const { out, dropped } = layer.transform(raw);
     const gz = gzipStable(out);
     writeFileSync(join(OUT_DIR, layer.output), gz);
-    files[layer.output] = digest(gz);
+    files[layer.output] = gzDigest(gz, out);
     const kept = layer.count(out);
-    downloads[layer.name] = { url, ...digest(raw), output: layer.output, filter: layer.filter, kept };
+    downloads[layer.name] = { url, ...digest(raw), output: layer.output, filter: layer.filter, kept, ...(dropped ? { dropped } : {}) };
     log(`${layer.name}: ${raw.length} bytes downloaded → ${layer.output} ${gz.length} bytes (${kept})`);
   }
   const provenance = {

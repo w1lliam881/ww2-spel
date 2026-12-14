@@ -4,7 +4,11 @@ import { gzipSync } from 'node:zlib';
 /** OS byte written into every gzip header (255 = "unknown"), so output does not depend on the platform. */
 export const GZIP_OS_BYTE = 255;
 
-/** JSON with object keys sorted recursively (arrays keep their order). */
+/**
+ * JSON with object keys sorted recursively (arrays keep their order). The output is deterministic,
+ * but note that JavaScript always enumerates integer-like keys ("2", "10") first and in numeric
+ * order, so those keys are not sorted lexically.
+ */
 export function stableStringify(value: unknown, indent?: number): string {
   return JSON.stringify(value, (_key, v: unknown) => {
     if (typeof v !== 'object' || v === null || Array.isArray(v)) return v;

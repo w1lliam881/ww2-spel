@@ -3,14 +3,23 @@
  *
  * Each relation is converted on its own with osmtogeojson, so one broken relation cannot affect
  * another and shared border ways are simply duplicated per relation. A relation is reported in
- * `failed` (and produces no feature) when it has no `outer` way members, when a member way has no
- * geometry, when osmtogeojson builds no polygon, or when any assembled ring is not closed.
+ * `failed` (and produces no feature) when:
+ * - it has no `outer` way members, or a member way has no complete geometry;
+ * - an endpoint of its outer/inner ways is used an odd number of times (a dangling way end);
+ * - osmtogeojson builds no polygon, or reports it tainted;
+ * - any assembled ring is not closed;
+ * - an outer/inner member way does not appear in any output ring. osmtogeojson silently drops rings
+ *   with fewer than four points and inner rings outside every outer ring, so this check catches them.
+ * Members that assembly ignores (ways with roles other than outer/inner/empty, relation members) are
+ * reported in `warnings`; label and admin_centre nodes are expected and not reported.
+ * Like osmtogeojson, a way with an empty role is treated as outer.
  */
 import type { Feature, MultiPolygon, Polygon, Position } from 'geojson';
 import osmtogeojson from 'osmtogeojson';
 import { isValidOn } from './dates';
 
 export type AssemblyFailure = { id: number; name: string; reason: string };
+export type AssemblyWarning = { id: number; name: string; message: string };
 
 export type OhmFeatureProperties = {
   ohmRelation: number;
@@ -21,7 +30,8 @@ export type OhmFeatureProperties = {
   ambiguousDate: boolean;
 };
 
-type Member = { type: string; ref: number; role?: string; geometry?: unknown[] };
+type Point = { lat: number; lon: number };
+type Member = { type: string; ref: number; role?: string; geometry?: (Point | null)[] };
 type Relation = { type: 'relation'; id: number; tags?: Record<string, string>; members?: Member[] };
 
 function relationsOf(overpassJson: unknown): Relation[] {
@@ -39,6 +49,14 @@ const isClosed = (ring: Position[]): boolean => {
   const last = ring[ring.length - 1];
   return ring.length >= 4 && first !== undefined && last !== undefined && first[0] === last[0] && first[1] === last[1];
 };
+
+const ringRole = (m: Member): boolean => m.type === 'way' && (m.role === 'outer' || m.role === 'inner' || m.role === undefined || m.role === '');
+const pointKey = (lon: number, lat: number): string => `${lon},${lat}`;
+
+/** Members assembly does not use: non-ring way roles and relation members. Nodes are ignored. */
+function ignoredMembers(members: Member[]): Member[] {
+  return members.filter((m) => (m.type === 'way' && !ringRole(m)) || m.type === 'relation');
+}
 
 function roleSummary(members: Member[]): string {
   const counts = new Map<string, number>();
@@ -60,6 +78,19 @@ function assembleOne(rel: Relation): { reason: string } | { geometry: Polygon | 
   if (!ways.some((m) => m.role === 'outer')) return { reason: `no outer-role way members (members: ${roleSummary(members)})` };
   const bare = ways.filter((m) => !Array.isArray(m.geometry) || m.geometry.length === 0 || m.geometry.some((p) => p === null));
   if (bare.length > 0) return { reason: `member way(s) without complete geometry: ${bare.map((m) => m.ref).join(', ')}` };
+  // Geometry completeness was checked above, so every point is non-null here.
+  const ringWays = ways.filter(ringRole).map((m) => ({ ref: m.ref, geometry: (m.geometry ?? []).filter((p): p is Point => p !== null) }));
+
+  // Every way end must meet an even number of way ends, or some ring cannot close.
+  const degree = new Map<string, number>();
+  for (const w of ringWays) {
+    for (const p of [w.geometry[0]!, w.geometry[w.geometry.length - 1]!]) {
+      const k = pointKey(p.lon, p.lat);
+      degree.set(k, (degree.get(k) ?? 0) + 1);
+    }
+  }
+  const dangling = [...degree.values()].filter((n) => n % 2 === 1).length;
+  if (dangling > 0) return { reason: `unclosed ring(s): ${dangling} dangling way end(s) among the outer/inner ways` };
 
   // osmtogeojson rewrites member refs in place, so give it a private copy.
   const fc = osmtogeojson({ elements: [structuredClone(rel)] }, { flatProperties: false });
@@ -72,6 +103,15 @@ function assembleOne(rel: Relation): { reason: string } | { geometry: Polygon | 
   const rings = geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat();
   const open = rings.filter((r) => !isClosed(r)).length;
   if (open > 0) return { reason: `unclosed ring(s): ${open} of ${rings.length} rings do not close` };
+
+  // Every outer/inner way must survive into some ring (osmtogeojson drops short and orphan rings).
+  const output = new Set<string>();
+  for (const ring of rings) for (const [lon, lat] of ring) output.add(pointKey(lon!, lat!));
+  const unused = ringWays.filter((w) => !w.geometry.every((p) => output.has(pointKey(p.lon, p.lat))));
+  if (unused.length > 0) {
+    const ids = [...new Set(unused.map((w) => w.ref))].sort((a, b) => a - b);
+    return { reason: `${ids.length} member way(s) not used in any ring: ${ids.join(', ')}` };
+  }
   return { geometry };
 }
 
@@ -82,11 +122,14 @@ function assembleOne(rel: Relation): { reason: string } | { geometry: Polygon | 
 export function assembleRelations(
   overpassJson: unknown,
   opts: { isoDay?: string } = {},
-): { features: Feature<Polygon | MultiPolygon, OhmFeatureProperties>[]; failed: AssemblyFailure[] } {
+): { features: Feature<Polygon | MultiPolygon, OhmFeatureProperties>[]; failed: AssemblyFailure[]; warnings: AssemblyWarning[] } {
   const features: Feature<Polygon | MultiPolygon, OhmFeatureProperties>[] = [];
   const failed: AssemblyFailure[] = [];
+  const warnings: AssemblyWarning[] = [];
   for (const rel of relationsOf(overpassJson)) {
     const tags = rel.tags ?? {};
+    const ignored = ignoredMembers(rel.members ?? []);
+    if (ignored.length > 0) warnings.push({ id: rel.id, name: tags['name'] ?? '', message: `members ignored by assembly: ${roleSummary(ignored)}` });
     const result = assembleOne(rel);
     if ('reason' in result) {
       failed.push({ id: rel.id, name: tags['name'] ?? '', reason: result.reason });
@@ -105,5 +148,5 @@ export function assembleRelations(
       geometry: result.geometry,
     });
   }
-  return { features, failed };
+  return { features, failed, warnings };
 }

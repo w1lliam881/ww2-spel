@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type { Feature, FeatureCollection, Polygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { filterAdmin1, filterLakes, sphericalAreaKm2 } from '../../tools/map-pipeline/naturalearth';
+import { dropReservoirs, filterAdmin1, filterLakes, sphericalAreaKm2 } from '../../tools/map-pipeline/naturalearth';
 
 const square = (lon: number, lat: number, size: number, clockwise = false): Polygon => {
   const ring: [number, number][] = [
@@ -40,5 +40,22 @@ describe('filterAdmin1', () => {
       features: ['CHN', 'MNG', 'TWN', 'HKG', 'JPN'].map((a3) => feature(square(0, 0, 1), { adm0_a3: a3 })),
     };
     expect(filterAdmin1(fc, ['CHN', 'MNG', 'TWN']).features.map((f) => f.properties?.['adm0_a3'])).toEqual(['CHN', 'MNG', 'TWN']);
+  });
+});
+
+describe('dropReservoirs (review I-4)', () => {
+  it('drops features with featurecla Reservoir and lists their names, sorted', () => {
+    const fc: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [
+        feature(square(0, 0, 1), { name: 'Lake Volta', featurecla: 'Reservoir' }),
+        feature(square(2, 0, 1), { name: 'Lake Ladoga', featurecla: 'Lake' }),
+        feature(square(4, 0, 1), { name: 'Bratsk Reservoir', featurecla: 'Reservoir' }),
+        feature(square(6, 0, 1), { name: 'Alkali', featurecla: 'Alkaline Lake' }),
+      ],
+    };
+    const { kept, dropped } = dropReservoirs(fc);
+    expect(kept.features.map((f) => f.properties?.['name'])).toEqual(['Lake Ladoga', 'Alkali']);
+    expect(dropped).toEqual(['Bratsk Reservoir', 'Lake Volta']);
   });
 });

@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { geometryQuery, runOverpass, tagsQuery, wayTagsQuery } from '../../tools/map-pipeline/ohm/overpass';
+import { geometryQuery, OVERPASS_CLIENT_TIMEOUT_MS, OVERPASS_TIMEOUT_S, runOverpass, tagsQuery, wayTagsQuery } from '../../tools/map-pipeline/ohm/overpass';
 
 /** A fake fetch that replays canned responses; no network is touched. */
 function fakeFetch(responses: (() => Response)[]) {
   const calls: RequestInit[] = [];
-  const impl = async (_url: string | URL | Request, init?: RequestInit): Promise<Response> => {
+  const impl = async (_url: string, init?: RequestInit): Promise<Response> => {
     calls.push(init ?? {});
     const next = responses.shift();
     if (!next) throw new Error('no more canned responses');
@@ -44,6 +44,18 @@ describe('runOverpass', () => {
     const remark = json({ elements: [], remark: 'runtime error: Query timed out in "query" at line 1 after 301 seconds.' });
     const { impl, calls } = fakeFetch([remark, remark, remark, remark]);
     await expect(runOverpass('q', { fetchImpl: impl, sleep: noSleep })).rejects.toThrow(/runtime error/);
+    expect(calls).toHaveLength(4);
+  });
+
+  it('the client timeout leaves a margin over the 300 s server timeout (m3)', () => {
+    expect(OVERPASS_TIMEOUT_S).toBe(300);
+    expect(OVERPASS_CLIENT_TIMEOUT_MS).toBe(360_000);
+  });
+
+  it('a 200 response that is not JSON fails with the status, URL and body text, after retries (m4)', async () => {
+    const html = () => new Response('<html>Server overloaded</html>', { status: 200 });
+    const { impl, calls } = fakeFetch([html, html, html, html]);
+    await expect(runOverpass('q', { fetchImpl: impl, sleep: noSleep })).rejects.toThrow(/non-JSON.*HTTP 200.*overpass-api\.openhistoricalmap\.org.*Server overloaded/);
     expect(calls).toHaveLength(4);
   });
 

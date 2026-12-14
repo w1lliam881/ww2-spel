@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ROOT } from '../guardrails/root';
-import { fileDigest, findProvenanceDirs, verifyProvenance } from '../../tools/map-pipeline/provenance';
+import { digest, fileDigest, findProvenanceDirs, findUncoveredFiles, gzDigest, verifyProvenance } from '../../tools/map-pipeline/provenance';
 import { GZIP_OS_BYTE, gzipStable, normalizeGzipHeader, stableStringify } from '../../tools/map-pipeline/stable';
 import { validateDataDir } from '../../tools/data/validate-data';
 
@@ -60,13 +60,68 @@ describe('verifyProvenance', () => {
   it('a file name that escapes the directory is rejected', () => {
     const dir = pinnedDir(tempDir());
     writeFileSync(join(dir, 'provenance.json'), JSON.stringify({ files: { '../x': { sha256: 'a', bytes: 1 } } }));
-    expect(verifyProvenance(dir)).toEqual([{ file: '../x', expected: 'a', actual: 'invalid file name' }]);
+    // The two real files are no longer listed, so they are reported as unlisted too (review I-3).
+    expect(verifyProvenance(dir)).toEqual([
+      { file: '../x', expected: 'a', actual: 'invalid file name' },
+      { file: 'a.bin', expected: 'listed in provenance.json', actual: 'unlisted file' },
+      { file: 'b.txt', expected: 'listed in provenance.json', actual: 'unlisted file' },
+    ]);
   });
 
-  it('throws when provenance.json has no files map', () => {
+  it('a missing or empty files map is a mismatch (review I-3)', () => {
     const dir = tempDir();
     writeFileSync(join(dir, 'provenance.json'), '{}');
-    expect(() => verifyProvenance(dir)).toThrow(/files/);
+    expect(verifyProvenance(dir)).toEqual([{ file: 'provenance.json', expected: 'a non-empty "files" map', actual: 'no "files" map' }]);
+    writeFileSync(join(dir, 'provenance.json'), '{"files":{}}');
+    expect(verifyProvenance(dir)).toEqual([{ file: 'provenance.json', expected: 'a non-empty "files" map', actual: 'empty "files" map' }]);
+  });
+
+  it('an empty files map does not hide a changed snapshot', () => {
+    const dir = pinnedDir(tempDir());
+    writeFileSync(join(dir, 'provenance.json'), '{"files":{}}');
+    writeFileSync(join(dir, 'a.bin'), 'changed');
+    expect(verifyProvenance(dir).map((m) => m.actual).sort()).toEqual(['empty "files" map', 'unlisted file', 'unlisted file']);
+  });
+
+  it('a file in the directory that the map does not list is a mismatch (review I-3)', () => {
+    const dir = pinnedDir(tempDir());
+    writeFileSync(join(dir, 'rogue.gz'), 'x');
+    mkdirSync(join(dir, 'subdir'));
+    expect(verifyProvenance(dir)).toEqual([{ file: 'rogue.gz', expected: 'listed in provenance.json', actual: 'unlisted file' }]);
+  });
+
+  it('a missing or unparseable provenance.json is a mismatch, not a throw', () => {
+    const dir = tempDir();
+    expect(verifyProvenance(dir)).toEqual([{ file: 'provenance.json', expected: 'present', actual: 'missing' }]);
+    writeFileSync(join(dir, 'provenance.json'), '{ nope');
+    expect(verifyProvenance(dir)).toEqual([{ file: 'provenance.json', expected: 'valid JSON', actual: expect.stringMatching(/JSON/) }]);
+  });
+
+  it('an empty name, a directory name and a provenance.json self-entry return mismatches instead of throwing (m10)', () => {
+    const dir = pinnedDir(tempDir());
+    mkdirSync(join(dir, 'sub'));
+    const prov = JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, unknown> };
+    prov.files[''] = { sha256: 'e', bytes: 0 };
+    prov.files['sub'] = { sha256: 's', bytes: 0 };
+    prov.files['provenance.json'] = { sha256: 'p', bytes: 0 };
+    prov.files['a\\b'] = { sha256: 'b', bytes: 0 };
+    writeFileSync(join(dir, 'provenance.json'), JSON.stringify(prov));
+    expect(verifyProvenance(dir)).toEqual([
+      { file: '', expected: 'e', actual: 'invalid file name' },
+      { file: 'a\\b', expected: 'b', actual: 'invalid file name' },
+      { file: 'provenance.json', expected: 'p', actual: 'invalid file name' },
+      { file: 'sub', expected: 's', actual: 'not a regular file' },
+    ]);
+  });
+
+  it('findUncoveredFiles lists files in raw dirs that have no provenance.json (m11)', () => {
+    const root = tempDir();
+    pinnedDir(join(root, 'ohm', '1936-01-01'));
+    mkdirSync(join(root, 'stray', 'deep'), { recursive: true });
+    writeFileSync(join(root, 'stray', 'deep', 'x.gz'), 'x');
+    writeFileSync(join(root, 'top.txt'), 'y');
+    expect(findUncoveredFiles(root)).toEqual([join(root, 'stray', 'deep', 'x.gz'), join(root, 'top.txt')]);
+    expect(findUncoveredFiles(join(root, 'nope'))).toEqual([]);
   });
 
   it('findProvenanceDirs finds every nested dir with a provenance.json, sorted', () => {
@@ -78,10 +133,31 @@ describe('verifyProvenance', () => {
     expect(findProvenanceDirs(join(root, 'does-not-exist'))).toEqual([]);
   });
 
-  it('the committed data/raw snapshots verify', () => {
-    const found = findProvenanceDirs(join(ROOT, 'data', 'raw'));
-    expect(found.map((d) => d.slice(join(ROOT, 'data', 'raw').length + 1).replaceAll('\\', '/'))).toEqual(['naturalearth', 'ohm/1936-01-01']);
+  it('the committed data/raw snapshots verify, and pin exactly the expected files', () => {
+    const raw = join(ROOT, 'data', 'raw');
+    const found = findProvenanceDirs(raw);
+    expect(found.map((d) => d.slice(raw.length + 1).replaceAll('\\', '/'))).toEqual(['naturalearth', 'ohm/1936-01-01']);
     for (const dir of found) expect(verifyProvenance(dir), dir).toEqual([]);
+    const keys = (dir: string) => Object.keys((JSON.parse(readFileSync(join(raw, dir, 'provenance.json'), 'utf8')) as { files: object }).files).sort();
+    expect(keys('ohm/1936-01-01')).toEqual(['snapshot.topo.json.gz']);
+    expect(keys('naturalearth')).toEqual(['ne_10m_admin_1_chn_mng_twn.geojson.gz', 'ne_10m_land.geojson.gz', 'ne_50m_lakes_min5000km2.geojson.gz']);
+    expect(findUncoveredFiles(raw)).toEqual([]);
+  });
+
+  it('the committed .gz files record the sha256 of their uncompressed content (m9)', () => {
+    const raw = join(ROOT, 'data', 'raw');
+    for (const dir of findProvenanceDirs(raw)) {
+      const files = (JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, { contentSha256: string }> }).files;
+      for (const [name, entry] of Object.entries(files)) {
+        expect(entry.contentSha256, name).toBe(digest(gunzipSync(readFileSync(join(dir, name)))).sha256);
+      }
+    }
+  });
+
+  it('gzDigest records sha256 and bytes of the gzip and the sha256 of the content', () => {
+    const content = Buffer.from('hello');
+    const gz = gzipStable(content);
+    expect(gzDigest(gz, content)).toEqual({ sha256: digest(gz).sha256, bytes: gz.length, contentSha256: digest(content).sha256 });
   });
 });
 
@@ -120,6 +196,31 @@ describe('validate:data wiring', () => {
       .map((i) => i.path.replaceAll('\\', '/'));
     expect(paths).toContain('raw/ohm/1936-01-01/a.bin');
     expect(paths.some((p) => !p.startsWith('raw/'))).toBe(true);
+  });
+
+  it('a file under data/raw that no provenance.json covers is a validate:data error (m11)', () => {
+    const dataDir = dataDirWithRaw();
+    mkdirSync(join(dataDir, 'raw', 'other'));
+    writeFileSync(join(dataDir, 'raw', 'other', 'x.json'), '{}');
+    const errors = validateDataDir(dataDir).filter((i) => i.severity === 'error');
+    expect(errors.map((e) => e.path.replaceAll('\\', '/'))).toEqual(['raw/other/x.json']);
+  });
+
+  it('each unverified license in a provenance.json is a validate:data warning, not an error', () => {
+    const dataDir = dataDirWithRaw();
+    const file = join(dataDir, 'raw', 'ohm', '1936-01-01', 'provenance.json');
+    const prov = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    prov['unverifiedLicenses'] = [
+      { ruleId: 'cc-by-4.0-no-source', licenseId: 'CC-BY-4.0', values: ['CC BY 4.0'], ways: 26, relations: ['Polska'] },
+      { ruleId: 'cco-4.0-no-source', licenseId: 'unknown', values: ['CCO 4.0'], ways: 11, relations: ['Perú'] },
+    ];
+    writeFileSync(file, JSON.stringify(prov));
+    const issues = validateDataDir(dataDir);
+    expect(issues.filter((i) => i.severity === 'error')).toEqual([]);
+    const warnings = issues.filter((i) => i.severity === 'warning');
+    expect(warnings).toHaveLength(2);
+    expect(warnings[0]!.path.replaceAll('\\', '/')).toBe('raw/ohm/1936-01-01/provenance.json');
+    expect(warnings[0]!.message).toMatch(/unverified license.*cc-by-4\.0-no-source.*26 way.*Polska/);
   });
 
   it('an unreadable provenance.json is a validate:data error, not a crash', () => {

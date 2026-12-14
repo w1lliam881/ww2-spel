@@ -3,7 +3,7 @@
   "repository": "https://github.com/nvkelso/natural-earth-vector",
   "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
   "commitDate": "2022-06-02T00:25:00-07:00",
-  "fetchedAt": "2026-12-14T20:15:59.695Z",
+  "fetchedAt": "2026-12-14T21:26:41.360Z",
   "downloads": {
     "ne_10m_land": {
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
@@ -18,8 +18,18 @@
       "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
       "bytes": 876018,
       "output": "ne_50m_lakes_min5000km2.geojson.gz",
-      "filter": "features with spherical area >= 5000 km² (d3-geo geoArea × 6371.0088² km², winding-independent: min(a, 4π − a)); re-serialised with sorted keys",
-      "kept": "36 features"
+      "filter": "features with spherical area >= 5000 km² (d3-geo geoArea × 6371.0088² km², winding-independent: min(a, 4π − a)), then every featurecla=Reservoir dropped (mostly created after 1936; Natural Earth has no fill date); re-serialised with sorted keys",
+      "kept": "28 features",
+      "dropped": [
+        "Bratsk Reservoir",
+        "Lake Volta",
+        "Lake Volta",
+        "Represa de Sobradinho",
+        "Rybinsk Reservoir",
+        "Samara Reservoir",
+        "Smallwood Reservoir",
+        "Vilyuy Reservoir"
+      ]
     },
     "ne_10m_admin_1_states_provinces": {
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
@@ -33,15 +43,18 @@
   "files": {
     "ne_10m_land.geojson.gz": {
       "sha256": "a6fcbd10f12306d5b232f4a814a77c1a036a189592e61cc3dcc3f5eb96878eb6",
-      "bytes": 3519273
+      "bytes": 3519273,
+      "contentSha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
     },
     "ne_50m_lakes_min5000km2.geojson.gz": {
-      "sha256": "a986fd25cf79d55925a8a59f1e729eda58170d5fdb61518834f5d8f366254039",
-      "bytes": 72770
+      "sha256": "dce5a5a0638cb27c48d7a294fc04934d9d51d908ccd7e4f92a22c572d5b1f76e",
+      "bytes": 53864,
+      "contentSha256": "a027d3a468e57e18d2c9f44624dc469fb3490ddfd8b4d54336dd94949c12a332"
     },
     "ne_10m_admin_1_chn_mng_twn.geojson.gz": {
       "sha256": "df45a547a74ba3291ee9f8a16edde37aa06f09f18fa3e991fe935aba8d7c8f5a",
-      "bytes": 545159
+      "bytes": 545159,
+      "contentSha256": "79d97510caefb764cf10ef34000c8038bffe7f7fc561888e24ae0cc211308f89"
     }
   }
 }

@@ -3,7 +3,7 @@ import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseBundle, validateBundle } from '../../src/content/validate';
 import type { ValidationIssue } from '../../src/content/schema';
-import { findProvenanceDirs, PROVENANCE_FILE, verifyProvenance } from '../map-pipeline/provenance';
+import { findProvenanceDirs, findUncoveredFiles, PROVENANCE_FILE, verifyProvenance } from '../map-pipeline/provenance';
 
 const SCENARIO = join('scenarios', '1936-01-01');
 
@@ -34,20 +34,40 @@ function keyed(issues: ValidationIssue[], prefix: string, items: [string, unknow
 }
 
 /**
- * Verifies every `<dataDir>/raw/**` directory that has a provenance.json: each pinned file must match
- * its recorded sha256 and size. Issue paths are relative to `dataDir` (e.g. `raw/ohm/1936-01-01/x.gz`).
+ * Verifies the pinned raw inputs under `<dataDir>/raw`. Issue paths are relative to `dataDir`.
+ * - Errors: every provenance mismatch (see verifyProvenance), and every file in a directory that has
+ *   no provenance.json.
+ * - Warnings: each entry of a provenance.json's `unverifiedLicenses` (accepted under the license
+ *   policy but not yet verified at its source; the release gate turns these into errors).
  */
 export function validateRawProvenance(dataDir: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
-  for (const dir of findProvenanceDirs(join(dataDir, 'raw'))) {
+  const raw = join(dataDir, 'raw');
+  for (const dir of findProvenanceDirs(raw)) {
     const rel = relative(dataDir, dir);
     try {
       for (const m of verifyProvenance(dir)) {
         issues.push({ severity: 'error', path: join(rel, m.file), message: `does not match provenance.json: expected ${m.expected}, got ${m.actual}` });
       }
+      const prov = JSON.parse(readFileSync(join(dir, PROVENANCE_FILE), 'utf8')) as { unverifiedLicenses?: unknown };
+      if (Array.isArray(prov.unverifiedLicenses)) {
+        for (const u of prov.unverifiedLicenses as { ruleId?: string; licenseId?: string; values?: string[]; ways?: number; relations?: string[] }[]) {
+          issues.push({
+            severity: 'warning',
+            path: join(rel, PROVENANCE_FILE),
+            message: `unverified license (rule ${String(u.ruleId)}, ${String(u.licenseId)}; tag values ${JSON.stringify(u.values ?? [])}): ${String(u.ways)} way(s) in ${(u.relations ?? []).join(', ')}; blocks a release until verified`,
+          });
+        }
+      }
     } catch (e) {
-      issues.push({ severity: 'error', path: join(rel, PROVENANCE_FILE), message: `cannot verify provenance: ${e instanceof Error ? e.message : String(e)}` });
+      // verifyProvenance reports bad JSON as a mismatch; this only catches unexpected I/O errors.
+      if (!issues.some((i) => i.path === join(rel, PROVENANCE_FILE) && i.severity === 'error')) {
+        issues.push({ severity: 'error', path: join(rel, PROVENANCE_FILE), message: `cannot verify provenance: ${e instanceof Error ? e.message : String(e)}` });
+      }
     }
+  }
+  for (const file of findUncoveredFiles(raw)) {
+    issues.push({ severity: 'error', path: relative(dataDir, file), message: 'file under data/raw is not covered by any provenance.json' });
   }
   return issues;
 }
@@ -121,7 +141,7 @@ function validateContent(dataDir: string): ValidationIssue[] {
 function main(): void {
   const dataDir = resolve(import.meta.dirname, '../../data');
   const issues = validateDataDir(dataDir);
-  for (const i of issues) console.log(`${i.severity} ${i.path}: ${i.message}`);
+  for (const i of issues) console.log(`${i.severity === 'warning' ? 'WARNING' : i.severity} ${i.path}: ${i.message}`);
   const errors = issues.filter((i) => i.severity === 'error').length;
   console.log(`validate:data: ${errors} error(s), ${issues.length - errors} warning(s)`);
   process.exit(errors > 0 ? 1 : 0);

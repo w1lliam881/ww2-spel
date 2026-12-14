@@ -52,13 +52,41 @@ describe('isValidOn', () => {
     expect(isValidOn({ start_date: '1920', end_date: 'unknown' }, DAY).valid).toBe(false);
   });
 
+  it('an impossible day (30 February, 31 April) is unparseable, so invalid', () => {
+    expect(isValidOn({ start_date: '1920', end_date: '1936-02-30' }, DAY)).toEqual({ valid: false, ambiguous: false });
+    expect(isValidOn({ start_date: '1920-04-31' }, DAY).valid).toBe(false);
+  });
+
+  it('a year must have four digits', () => {
+    expect(isValidOn({ start_date: '936' }, DAY).valid).toBe(false);
+  });
+
+  it('surrounding whitespace is trimmed', () => {
+    expect(isValidOn({ start_date: ' 1932-03-01 ', end_date: '1945-08-18\t' }, DAY)).toEqual({ valid: true, ambiguous: false });
+  });
+
+  it('an EDTF qualified date (~ ? %) is decided on its base date and is always ambiguous', () => {
+    expect(isValidOn({ start_date: '~1920' }, DAY)).toEqual({ valid: true, ambiguous: true });
+    expect(isValidOn({ start_date: '1920?', end_date: '1950-05~' }, DAY)).toEqual({ valid: true, ambiguous: true });
+    expect(isValidOn({ start_date: '1930', end_date: '1936-01-01%' }, DAY)).toEqual({ valid: true, ambiguous: true });
+    expect(isValidOn({ start_date: '~1950' }, DAY)).toEqual({ valid: false, ambiguous: false });
+  });
+
+  it('EDTF forms without a single base date (.., [..], {..}, intervals) are included as ambiguous', () => {
+    for (const start_date of ['..1920', '[1920,1921]', '{1920..1925}', '1920/1925', '19XX']) {
+      expect(isValidOn({ start_date }, DAY), start_date).toEqual({ valid: true, ambiguous: true });
+    }
+    expect(isValidOn({ start_date: '1920', end_date: '1940..' }, DAY)).toEqual({ valid: true, ambiguous: true });
+  });
+
   it('negative (BCE) years compare correctly', () => {
     expect(isValidOn({ start_date: '-0500', end_date: '-0499' }, '-0500-06-01').valid).toBe(true);
     expect(isValidOn({ start_date: '-0500' }, DAY).valid).toBe(true);
   });
 
-  it('rejects a target day that is not a full YYYY-MM-DD date', () => {
+  it('rejects a target day that is not a full, real YYYY-MM-DD date', () => {
     expect(() => isValidOn({ start_date: '1920' }, '1936')).toThrow();
+    expect(() => isValidOn({ start_date: '1920' }, '1936-02-30')).toThrow();
   });
 });
 
@@ -70,8 +98,16 @@ describe('parseOhmDate', () => {
   });
 
   it('rejects malformed dates and impossible months/days', () => {
-    for (const s of ['', '1936-13', '1936-02-32', '1936-1-1', '1936-01-01T00:00', '~1936']) {
+    for (const s of ['', '1936-13', '1936-02-32', '1936-02-30', '1935-02-29', '1900-02-29', '1936-04-31', '1936-1-1', '1936-01-01T00:00', '~1936', '936', '36']) {
       expect(parseOhmDate(s), s).toBeNull();
     }
+  });
+
+  it('knows leap years, including centuries and BCE years', () => {
+    for (const s of ['1936-02-29', '2000-02-29', '-0004-02-29', '0000-02-29']) expect(parseOhmDate(s), s).not.toBeNull();
+  });
+
+  it('trims surrounding whitespace', () => {
+    expect(parseOhmDate(' 1936-05-07 ')).toMatchObject({ precise: true });
   });
 });

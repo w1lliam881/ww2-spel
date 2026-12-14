@@ -133,6 +133,59 @@ describe('assembleRelations', () => {
     expect(rings).toEqual([1, 2]);
   });
 
+  describe('rings osmtogeojson would drop silently (review I-2)', () => {
+    const sq: [number, number][] = [
+      [0, 0],
+      [4, 0],
+      [4, 4],
+      [0, 4],
+      [0, 0],
+    ];
+
+    it('a valid square plus a stray unclosed 2-node outer way fails', () => {
+      const r = relation(60, [line(1, 'outer', sq), line(2, 'outer', [[10, 10], [11, 10]])]);
+      const { features, failed } = assembleRelations({ elements: [r] });
+      expect(features).toEqual([]);
+      expect(failed).toEqual([{ id: 60, name: 'R60', reason: expect.stringMatching(/dangling|not used/) }]);
+    });
+
+    it('a valid square plus a stray unclosed 3-node outer way fails', () => {
+      const r = relation(61, [line(1, 'outer', sq), line(2, 'outer', [[10, 10], [11, 10], [11, 11]])]);
+      const { failed } = assembleRelations({ elements: [r] });
+      expect(failed).toEqual([{ id: 61, name: 'R61', reason: expect.stringMatching(/dangling|not used/) }]);
+    });
+
+    it('a valid square plus an inner ring that lies outside it fails', () => {
+      const r = relation(62, [line(1, 'outer', sq), line(2, 'inner', [[10, 10], [11, 10], [11, 11], [10, 11], [10, 10]])]);
+      const { failed } = assembleRelations({ elements: [r] });
+      expect(failed).toEqual([{ id: 62, name: 'R62', reason: expect.stringMatching(/not used in any ring/) }]);
+    });
+
+    it('a closed 3-point outer ring (too short to be a polygon) fails', () => {
+      const r = relation(63, [line(1, 'outer', sq), line(2, 'outer', [[10, 10], [11, 10], [10, 10]])]);
+      const { failed } = assembleRelations({ elements: [r] });
+      expect(failed).toEqual([{ id: 63, name: 'R63', reason: expect.stringMatching(/not used in any ring/) }]);
+    });
+
+    it('members with other roles are reported as warnings, not failures; label/admin_centre nodes are not', () => {
+      const r = {
+        ...relation(64, [line(1, 'outer', sq), line(2, 'subarea', [[1, 1], [2, 2]])]),
+      };
+      (r.members as unknown[]).push({ type: 'relation', ref: 99, role: 'outer' }, { type: 'node', ref: 5, role: 'admin_centre', lat: 1, lon: 1 });
+      const { features, failed, warnings } = assembleRelations({ elements: [r] });
+      expect(failed).toEqual([]);
+      expect(features).toHaveLength(1);
+      expect(warnings).toEqual([{ id: 64, name: 'R64', message: 'members ignored by assembly: relation:outer×1, way:subarea×1' }]);
+    });
+
+    it('an empty-role way is joined as outer, like osmtogeojson does', () => {
+      const r = relation(65, [line(1, 'outer', sq.slice(0, 3)), line(2, '', sq.slice(2))]);
+      const { features, failed } = assembleRelations({ elements: [r] });
+      expect(failed).toEqual([]);
+      expect(features).toHaveLength(1);
+    });
+  });
+
   it('does not mutate its input', () => {
     const input: unknown = JSON.parse(JSON.stringify(squareFixture));
     const before = JSON.stringify(input);

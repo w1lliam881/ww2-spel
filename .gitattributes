@@ -1,0 +1,2 @@
+# Pinned raw map inputs are byte-exact (sha256 in provenance.json): never convert line endings.
+data/raw/** -text

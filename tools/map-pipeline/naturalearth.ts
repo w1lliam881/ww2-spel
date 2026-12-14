@@ -26,3 +26,18 @@ export function filterAdmin1(fc: FeatureCollection, codes: readonly string[]): F
   const keep = new Set(codes);
   return { ...fc, features: fc.features.filter((f) => keep.has(String(f.properties?.['adm0_a3']))) };
 }
+
+/**
+ * Drops lakes whose `featurecla` is `Reservoir`. The 1936 map must not show water bodies created
+ * later, and Natural Earth's large reservoirs are mostly post-1936 (Rybinsk 1941, Kuybyshev 1955,
+ * Bratsk and Vilyuy 1960s, Volta 1965, Smallwood and Sobradinho 1970s). Natural Earth has no fill
+ * date, so all reservoirs are dropped; the dropped names are returned for provenance.
+ */
+export function dropReservoirs(fc: FeatureCollection): { kept: FeatureCollection; dropped: string[] } {
+  const isReservoir = (f: Feature): boolean => f.properties?.['featurecla'] === 'Reservoir';
+  const dropped = fc.features
+    .filter(isReservoir)
+    .map((f) => String(f.properties?.['name'] ?? ''))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return { kept: { ...fc, features: fc.features.filter((f) => !isReservoir(f)) }, dropped };
+}
