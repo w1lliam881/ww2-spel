@@ -1,0 +1,43 @@
+import { toScenarioInput } from '../../src/content/toScenarioInput';
+import { createInitialState } from '../../src/engine';
+import { minimalBundle, pol, reg } from './fixtures/minimalBundle';
+
+it('maps manifest, polities and regions, sorted by id', () => {
+  const b = minimalBundle();
+  const out = toScenarioInput(b);
+  expect(out.scenarioId).toBe('1936-01-01');
+  expect(out.startDate).toBe('1936-01-01');
+  expect(out.dataVersion).toBe('0.1.0');
+  expect(out.polities.map((p) => p.id)).toEqual(['AAA', 'BBB', 'CCC']);
+  expect(out.regions.map((r) => r.id)).toEqual(['R_A', 'R_B', 'R_C']);
+  expect(out.polities[2]).toEqual({ id: 'CCC', legalStatus: 'colony', overlords: ['AAA'], playable: true });
+  expect(out.regions[0]).toEqual({ id: 'R_A', kind: 'territory', owner: 'AAA', controller: 'AAA', claims: [] });
+});
+
+it('keeps only overlord relationships, in data order; client_of is not an overlord', () => {
+  const b = minimalBundle();
+  const c = pol(b, 'CCC');
+  c.relationships = [
+    { type: 'overlord', with: 'BBB', fact: c.legalStatus as never },
+    { type: 'client_of', with: 'AAA', fact: c.legalStatus as never },
+    { type: 'overlord', with: 'AAA', fact: c.legalStatus as never },
+  ];
+  expect(toScenarioInput(b).polities[2]?.overlords).toEqual(['BBB', 'AAA']);
+});
+
+it('passes legalStatus null, playability and region controller/claims through', () => {
+  const b = minimalBundle();
+  pol(b, 'BBB').legalStatus = { value: null, confidence: 'unknown', sources: [] };
+  pol(b, 'BBB').playability = { playable: false, rationale: 'x' };
+  reg(b, 'R_A').controller = 'BBB';
+  reg(b, 'R_A').claims = ['BBB'];
+  const out = toScenarioInput(b);
+  expect(out.polities[1]).toMatchObject({ legalStatus: null, playable: false });
+  expect(out.regions[0]).toMatchObject({ owner: 'AAA', controller: 'BBB', claims: ['BBB'] });
+});
+
+it('feeds createInitialState', () => {
+  const s = createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'AAA' });
+  expect(s.polityIds).toEqual(['AAA', 'BBB', 'CCC']);
+  expect(() => createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'ZZZ' })).toThrow(/unknown polity/);
+});
