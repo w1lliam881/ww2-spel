@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from './root';
 import { checkDependencyLicenses, type PackageLock } from '../../tools/check-dep-licenses';
 
 const readLock = (): PackageLock =>
-  JSON.parse(readFileSync('package-lock.json', 'utf8')) as PackageLock;
+  JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf8')) as PackageLock;
 
 it('flags a GPL production dependency', () => {
   const lock = { packages: { 'node_modules/x': { version: '1.0.0', license: 'GPL-3.0' } } };
@@ -37,6 +39,18 @@ it('flags a missing license on a production dependency, using the nested package
   expect(checkDependencyLicenses(lock).violations).toEqual([
     { name: '@s/z', version: '3.0.0', license: 'UNKNOWN' },
   ]);
+});
+
+it('treats devOptional and peer entries as production (fail-safe)', () => {
+  const lock = {
+    packages: {
+      'node_modules/d': { version: '1.0.0', license: 'GPL-3.0', devOptional: true },
+      'node_modules/p': { version: '1.0.0', license: 'GPL-3.0', peer: true },
+    },
+  };
+  const result = checkDependencyLicenses(lock);
+  expect(result.violations.map((v) => v.name)).toEqual(['d', 'p']);
+  expect(result.devReport).toEqual([]);
 });
 
 it('current lockfile has no production violations', () => {

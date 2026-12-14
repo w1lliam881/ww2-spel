@@ -32,7 +32,7 @@ export default tseslint.config(
         'error',
         {
           patterns: [
-            { group: ['react', 'react-dom', 'react-dom/*', 'react/*'], message: 'Engine must not depend on React.' },
+            { group: ['react', 'react/*', 'react-*', 'react-*/*', 'zustand', 'zustand/*'], message: 'Engine must not depend on React or the store library.' },
             {
               group: ['**/ui', '**/ui/*', '**/store', '**/store/*', '**/content', '**/content/*', '**/persistence', '**/persistence/*'],
               message: 'Engine must not import ui, store, content or persistence.',
@@ -42,7 +42,7 @@ export default tseslint.config(
       ],
       'no-restricted-globals': [
         'error',
-        ...['window', 'document', 'localStorage', 'indexedDB', 'navigator', 'self'].map((name) => ({
+        ...['window', 'document', 'localStorage', 'indexedDB', 'navigator', 'self', 'globalThis', 'global'].map((name) => ({
           name,
           message: 'Engine must not touch browser globals.',
         })),
@@ -54,9 +54,37 @@ export default tseslint.config(
       ],
       'no-restricted-syntax': [
         'error',
+        { selector: "NewExpression[callee.name='Date']", message: 'The engine must not read the clock.' },
+        { selector: "MemberExpression[object.name='Date']", message: 'The engine must not use Date.' },
         {
-          selector: "NewExpression[callee.name='Date']",
-          message: 'The engine must not read the clock.',
+          selector: "VariableDeclarator[init.name=/^(Math|Date)$/]",
+          message: 'Do not alias or destructure Math/Date in the engine.',
+        },
+        {
+          selector: "AssignmentExpression[right.name=/^(Math|Date)$/]",
+          message: 'Do not alias or destructure Math/Date in the engine.',
+        },
+        { selector: "CallExpression[callee.name='require']", message: 'Use static ES imports in the engine.' },
+        { selector: 'ImportExpression', message: 'Dynamic import is not allowed in the engine.' },
+      ],
+    },
+  },  {
+    // Test integrity (AST backup for the regex scanner in tests/guardrails/test-integrity.ts).
+    files: ['tests/**/*.{js,jsx,mjs,cjs,ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "MemberExpression[property.name=/^(skip|only|todo|skipIf)$/]",
+          message: 'Skipped, focused and todo tests are banned.',
+        },
+        {
+          selector: "MemberExpression[computed=true][property.value=/^(skip|only|todo|skipIf)$/]",
+          message: 'Skipped, focused and todo tests are banned.',
+        },
+        {
+          selector: "Identifier[name=/^(xit|xtest|xdescribe|skip|skipIf)$/]",
+          message: 'Skipped, focused and todo tests are banned.',
         },
       ],
     },

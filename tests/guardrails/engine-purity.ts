@@ -1,60 +1,41 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
+import { ROOT } from './root';
+import { scanFiles, scanSource, type FileViolation, type Rule, type Violation } from './scan';
 
-const ROOT = process.cwd();
+export type { Violation };
+
 const ENGINE_DIR = join(ROOT, 'src/engine');
 
-/** Patterns that must never appear in `src/engine/**` (it must stay pure and deterministic). */
-export const FORBIDDEN_PATTERNS: readonly { name: string; pattern: RegExp }[] = [
-  { name: 'react import', pattern: /(?:from|import\s*\()\s*['"]react(?:-dom)?(?:['"/])/ },
+// Module specifier prefix: `from 'x'`, side-effect `import 'x'`, `import('x')`, `require('x')`.
+const SPECIFIER = String.raw`(?:from|import\s*\(?|require\s*\()\s*['"]`;
+
+/**
+ * Regex layer for `src/engine/**`: a fast, readable first line of defence. The ESLint AST rules in
+ * eslint.config.js are the authoritative layer for forms a regex cannot see (aliases, dynamic access).
+ */
+export const FORBIDDEN_PATTERNS: readonly Rule[] = [
+  { name: 'react/zustand import', pattern: new RegExp(`${SPECIFIER}(?:react(?:-[^'"/]*)?|zustand)(?=['"/])`) },
   {
     name: 'ui/store/content/persistence import',
-    pattern: /(?:from|import\s*\()\s*['"][^'"]*\/(?:ui|store|content|persistence)(?:\/|['"])/,
+    pattern: new RegExp(`${SPECIFIER}[^'"]*\\/(?:ui|store|content|persistence)(?:\\/|['"])`),
   },
-  { name: 'window', pattern: /\bwindow\./ },
-  { name: 'document', pattern: /\bdocument\./ },
+  { name: 'window', pattern: /\bwindow\s*(?:\?\.|\.|\[)|\btypeof\s+window\b/ },
+  { name: 'document', pattern: /\bdocument\s*(?:\?\.|\.|\[)|\btypeof\s+document\b/ },
+  { name: 'globalThis', pattern: /\bglobalThis\b/ },
   { name: 'localStorage', pattern: /\blocalStorage\b/ },
   { name: 'indexedDB', pattern: /\bindexedDB\b/ },
-  { name: 'Math.random', pattern: /Math\.random/ },
-  { name: 'Date.now', pattern: /Date\.now/ },
-  { name: 'new Date(', pattern: /new Date\(/ },
+  { name: 'Math.random', pattern: /\bMath\s*(?:\?\.\s*|\.\s*|\[\s*['"`])random\b/ },
+  { name: 'Math.random (destructured)', pattern: /\brandom\b[^}]*\}\s*=\s*Math\b/ },
+  { name: 'Date.now', pattern: /\bDate\s*(?:\?\.\s*|\.\s*|\[\s*['"`])now\b/ },
+  { name: 'Date.now (destructured)', pattern: /\bnow\b[^}]*\}\s*=\s*Date\b/ },
+  { name: 'new Date(', pattern: /\bnew\s+Date\s*\(/ },
 ];
 
-export interface Violation {
-  line: number;
-  rule: string;
-  text: string;
-}
-
 export function findViolations(source: string): Violation[] {
-  const found: Violation[] = [];
-  source.split('\n').forEach((text, index) => {
-    for (const { name, pattern } of FORBIDDEN_PATTERNS) {
-      if (pattern.test(text)) found.push({ line: index + 1, rule: name, text: text.trim() });
-    }
-  });
-  return found;
+  return scanSource(source, FORBIDDEN_PATTERNS);
 }
 
-function listSources(dir: string): string[] {
-  let entries: string[];
-  try {
-    entries = readdirSync(dir);
-  } catch {
-    return []; // src/engine does not exist yet
-  }
-  return entries.flatMap((entry) => {
-    const path = join(dir, entry);
-    if (statSync(path).isDirectory()) return listSources(path);
-    return /\.tsx?$/.test(entry) ? [path] : [];
-  });
-}
-
-export function scanEngineSources(): (Violation & { file: string })[] {
-  return listSources(ENGINE_DIR).flatMap((file) =>
-    findViolations(readFileSync(file, 'utf8')).map((v) => ({
-      file: relative(ROOT, file),
-      ...v,
-    })),
-  );
+/** A missing `dir` means there is nothing to scan yet; any other filesystem error is rethrown. */
+export function scanEngineSources(dir: string = ENGINE_DIR): FileViolation[] {
+  return scanFiles(dir, /\.tsx?$/, FORBIDDEN_PATTERNS);
 }

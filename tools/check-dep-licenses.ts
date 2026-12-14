@@ -6,6 +6,8 @@ export interface LockEntry {
   version?: string;
   license?: unknown;
   dev?: boolean;
+  devOptional?: boolean;
+  peer?: boolean;
   link?: boolean;
 }
 
@@ -58,6 +60,11 @@ function packageName(path: string): string | undefined {
   return at === -1 ? undefined : path.slice(at + marker.length);
 }
 
+/**
+ * Only entries flagged `dev: true` count as dev dependencies. `devOptional` (needed by dev tooling or
+ * by an optional production dependency) and `peer` entries are deliberately treated as production:
+ * the check fails safe, at the cost of occasionally blocking a license that is in fact dev-only.
+ */
 export function checkDependencyLicenses(lock: PackageLock): LicenseCheckResult {
   const violations: LicenseRecord[] = [];
   const devReport: LicenseRecord[] = [];
