@@ -1,0 +1,44 @@
+// @vitest-environment node
+import type { Feature, FeatureCollection, Polygon } from 'geojson';
+import { describe, expect, it } from 'vitest';
+import { filterAdmin1, filterLakes, sphericalAreaKm2 } from '../../tools/map-pipeline/naturalearth';
+
+const square = (lon: number, lat: number, size: number, clockwise = false): Polygon => {
+  const ring: [number, number][] = [
+    [lon, lat],
+    [lon + size, lat],
+    [lon + size, lat + size],
+    [lon, lat + size],
+    [lon, lat],
+  ];
+  return { type: 'Polygon', coordinates: [clockwise ? ring.reverse() : ring] };
+};
+const feature = (geometry: Polygon, properties: Record<string, unknown>): Feature => ({ type: 'Feature', properties, geometry });
+
+describe('sphericalAreaKm2', () => {
+  it('a 1°×1° cell at the equator is about 12,364 km², whatever the ring winding', () => {
+    expect(sphericalAreaKm2(feature(square(0, 0, 1), {}))).toBeCloseTo(12364, -1);
+    expect(sphericalAreaKm2(feature(square(0, 0, 1, true), {}))).toBeCloseTo(12364, -1);
+  });
+});
+
+describe('filterLakes', () => {
+  it('keeps lakes of at least the threshold and drops smaller ones', () => {
+    const fc: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [feature(square(0, 0, 1), { name: 'big' }), feature(square(5, 0, 0.5, true), { name: 'small' }), feature(square(9, 0, 0.7), { name: 'mid' })],
+    };
+    // 0.5° cell ≈ 3,091 km²; 0.7° cell ≈ 6,059 km²
+    expect(filterLakes(fc, 5000).features.map((f) => f.properties?.['name'])).toEqual(['big', 'mid']);
+  });
+});
+
+describe('filterAdmin1', () => {
+  it('keeps only features whose adm0_a3 is in the set', () => {
+    const fc: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: ['CHN', 'MNG', 'TWN', 'HKG', 'JPN'].map((a3) => feature(square(0, 0, 1), { adm0_a3: a3 })),
+    };
+    expect(filterAdmin1(fc, ['CHN', 'MNG', 'TWN']).features.map((f) => f.properties?.['adm0_a3'])).toEqual(['CHN', 'MNG', 'TWN']);
+  });
+});

@@ -1,0 +1,146 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Polygon, Position } from 'geojson';
+import { describe, expect, it } from 'vitest';
+import { ROOT } from '../guardrails/root';
+import { assembleRelations } from '../../tools/map-pipeline/ohm/assemble';
+
+const squareFixture: unknown = JSON.parse(readFileSync(join(ROOT, 'tests/map-pipeline/fixtures/square-relation.json'), 'utf8'));
+
+/** Planar shoelace area in square degrees. */
+function ringArea(ring: Position[]): number {
+  let sum = 0;
+  for (let i = 0; i + 1 < ring.length; i++) {
+    const [x1, y1] = ring[i] as [number, number];
+    const [x2, y2] = ring[i + 1] as [number, number];
+    sum += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(sum) / 2;
+}
+
+type Member = { type: string; ref: number; role: string; geometry?: { lat: number; lon: number }[] };
+const line = (ref: number, role: string, pts: [number, number][]): Member => ({
+  type: 'way',
+  ref,
+  role,
+  geometry: pts.map(([lon, lat]) => ({ lat, lon })),
+});
+const relation = (id: number, members: Member[], tags: Record<string, string> = {}) => ({
+  type: 'relation',
+  id,
+  members,
+  tags: { type: 'boundary', boundary: 'administrative', admin_level: '2', name: `R${id}`, ...tags },
+});
+
+describe('assembleRelations', () => {
+  it('assembles the square fixture into one Polygon of about 1 deg²', () => {
+    const { features, failed } = assembleRelations(squareFixture);
+    expect(failed).toEqual([]);
+    expect(features).toHaveLength(1);
+    const geometry = features[0]!.geometry as Polygon;
+    expect(geometry.type).toBe('Polygon');
+    expect(geometry.coordinates).toHaveLength(1);
+    expect(ringArea(geometry.coordinates[0]!)).toBeCloseTo(1, 6);
+  });
+
+  it('carries the documented properties', () => {
+    const { features } = assembleRelations(squareFixture, { isoDay: '1936-01-01' });
+    expect(features[0]!.properties).toEqual({
+      ohmRelation: 1001,
+      name: 'Quadratien',
+      nameEn: 'Squareland',
+      startDate: '1930',
+      endDate: '1940-05-01',
+      ambiguousDate: false,
+    });
+  });
+
+  it('marks ambiguousDate when the start date is imprecise and touches the day', () => {
+    const { features } = assembleRelations(squareFixture, { isoDay: '1930-06-15' });
+    expect(features[0]!.properties?.['ambiguousDate']).toBe(true);
+  });
+
+  it('a relation made only of boundary-role lines with no closed ring goes to failed', () => {
+    const lineOnly = relation(42, [
+      line(1, 'boundary', [
+        [28, 60],
+        [29, 61],
+      ]),
+      line(2, 'boundary', [
+        [29, 61],
+        [30, 63],
+      ]),
+    ]);
+    const { features, failed } = assembleRelations({ elements: [lineOnly] });
+    expect(features).toEqual([]);
+    expect(failed).toHaveLength(1);
+    expect(failed[0]).toMatchObject({ id: 42, name: 'R42' });
+    expect(failed[0]!.reason).toMatch(/outer/);
+  });
+
+  it('an outer ring that does not close goes to failed', () => {
+    const open = relation(43, [
+      line(1, 'outer', [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ]),
+      line(2, 'outer', [
+        [1, 1],
+        [0, 1],
+        [0, 0.5],
+      ]),
+    ]);
+    const { features, failed } = assembleRelations({ elements: [open] });
+    expect(features).toEqual([]);
+    expect(failed[0]).toMatchObject({ id: 43 });
+    expect(failed[0]!.reason).toMatch(/unclosed/);
+  });
+
+  it('a member way without geometry goes to failed', () => {
+    const missing = relation(44, [
+      line(1, 'outer', [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 0],
+      ]),
+      { type: 'way', ref: 2, role: 'outer' },
+    ]);
+    const { failed } = assembleRelations({ elements: [missing] });
+    expect(failed[0]).toMatchObject({ id: 44 });
+    expect(failed[0]!.reason).toMatch(/geometry/);
+  });
+
+  it('builds a MultiPolygon with a hole and sorts features by relation id', () => {
+    const square = (x: number, y: number, s: number): [number, number][] => [
+      [x, y],
+      [x + s, y],
+      [x + s, y + s],
+      [x, y + s],
+      [x, y],
+    ];
+    const multi = relation(50, [line(1, 'outer', square(0, 0, 4)), line(2, 'inner', square(1, 1, 1)), line(3, 'outer', square(10, 0, 1))]);
+    const single = relation(7, [line(4, 'outer', square(20, 0, 1))]);
+    const { features, failed } = assembleRelations({ elements: [multi, single] });
+    expect(failed).toEqual([]);
+    expect(features.map((f) => f.properties?.['ohmRelation'])).toEqual([7, 50]);
+    const geom = features[1]!.geometry;
+    expect(geom.type).toBe('MultiPolygon');
+    if (geom.type !== 'MultiPolygon') return;
+    const rings = geom.coordinates.map((p) => p.length).sort();
+    expect(rings).toEqual([1, 2]);
+  });
+
+  it('does not mutate its input', () => {
+    const input: unknown = JSON.parse(JSON.stringify(squareFixture));
+    const before = JSON.stringify(input);
+    assembleRelations(input);
+    expect(JSON.stringify(input)).toBe(before);
+  });
+
+  it('throws on input that is not an Overpass JSON document', () => {
+    expect(() => assembleRelations({ nope: true })).toThrow(/elements/);
+  });
+});

@@ -1,8 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseBundle, validateBundle } from '../../src/content/validate';
 import type { ValidationIssue } from '../../src/content/schema';
+import { findProvenanceDirs, PROVENANCE_FILE, verifyProvenance } from '../map-pipeline/provenance';
 
 const SCENARIO = join('scenarios', '1936-01-01');
 
@@ -33,10 +34,37 @@ function keyed(issues: ValidationIssue[], prefix: string, items: [string, unknow
 }
 
 /**
+ * Verifies every `<dataDir>/raw/**` directory that has a provenance.json: each pinned file must match
+ * its recorded sha256 and size. Issue paths are relative to `dataDir` (e.g. `raw/ohm/1936-01-01/x.gz`).
+ */
+export function validateRawProvenance(dataDir: string): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  for (const dir of findProvenanceDirs(join(dataDir, 'raw'))) {
+    const rel = relative(dataDir, dir);
+    try {
+      for (const m of verifyProvenance(dir)) {
+        issues.push({ severity: 'error', path: join(rel, m.file), message: `does not match provenance.json: expected ${m.expected}, got ${m.actual}` });
+      }
+    } catch (e) {
+      issues.push({ severity: 'error', path: join(rel, PROVENANCE_FILE), message: `cannot verify provenance: ${e instanceof Error ? e.message : String(e)}` });
+    }
+  }
+  return issues;
+}
+
+/**
+ * Validates `dataDir`: the pinned raw inputs under `<dataDir>/raw` (see {@link validateRawProvenance})
+ * and the content (see {@link validateContent}). Each part reports its issues independently.
+ */
+export function validateDataDir(dataDir: string): ValidationIssue[] {
+  return [...validateRawProvenance(dataDir), ...validateContent(dataDir)];
+}
+
+/**
  * Loads `<dataDir>/sources.json`, the scenario manifest, `polities/*.json` (directory optional)
  * and `map/regions.json` (optional object keyed by region id), then validates shape and cross-references.
  */
-export function validateDataDir(dataDir: string): ValidationIssue[] {
+function validateContent(dataDir: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const scenarioDir = join(dataDir, SCENARIO);
 

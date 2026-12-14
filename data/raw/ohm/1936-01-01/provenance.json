@@ -1,0 +1,3820 @@
+{
+  "source": "OpenHistoricalMap (CC0 except where a license=* tag says otherwise)",
+  "date": "1936-01-01",
+  "fetchedAt": "2026-12-14T20:15:56.583Z",
+  "overpassTimestamp": "2026-12-14T20:09:46Z",
+  "overpassTimestamps": [
+    "2026-12-14T20:09:46Z"
+  ],
+  "queries": [
+    "[out:json][timeout:300];rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"2\"];out tags;",
+    "[out:json][timeout:300];rel(id:2690839,2690856,2690861,2690947,2690949,2690950,2691478,2691741,2691745,2691746,2692205,2692218,2692233,2692855,2692906,2693259,2693292,2693293,2693418,2694159,2694422,2694430,2694462,2694471,2694575);out geom;",
+    "[out:json][timeout:300];rel(id:2694638,2694890,2695633,2696299,2697727,2698263,2704702,2739874,2745674,2746467,2747831,2748545,2751259,2798802,2800293,2800554,2801012,2801185,2801340,2801347,2801349,2801387,2801981,2802055,2803134);out geom;",
+    "[out:json][timeout:300];rel(id:2803189,2803203,2803204,2803437,2803502,2803504,2806844,2807009,2807603,2807664,2808152,2808161,2808163,2822863,2828270,2828299,2828423,2828425,2828747,2828750,2828769,2828774,2828810,2830878,2831062);out geom;",
+    "[out:json][timeout:300];rel(id:2831077,2831167,2831242,2831312,2831358,2831411,2831414,2831426,2831467,2831731,2831866,2831873,2831964,2831970,2832944,2832972,2834750,2834829,2834850,2834851,2839466,2839750,2841711,2841717,2842571);out geom;",
+    "[out:json][timeout:300];rel(id:2846160,2846170,2846172,2846175,2846179,2846200,2846213,2846236,2846264,2848182,2848194,2848197,2848277,2848286,2848313,2848316,2848317,2848318,2848319,2848320,2848364,2848366,2848458,2848476,2848477);out geom;",
+    "[out:json][timeout:300];rel(id:2848478,2848479,2848480,2848483,2848485,2848686,2848857,2848865,2848878,2848975,2849759,2851104,2851157,2851798,2853735,2855612,2858751,2860484,2860947,2861172,2861194,2861549,2863122,2863620,2863987);out geom;",
+    "[out:json][timeout:300];rel(id:2863990,2864005,2864414,2864434,2865840,2865901,2869937,2870046,2871201,2873306,2874803,2876346,2876367,2876371,2879275,2883430,2885965,2889834,2889894,2889933,2893390,2901216,2901231,2905001,2905974);out geom;",
+    "[out:json][timeout:300];rel(id:2906073,2917850,2920371,2923088,2923091,2923092,2926848,2942671,2959045,2960814,2961066,2961074,2961649,2961758,2962009,2962062,2962074,2962839,2965458,2969588,2979243,2980166);out geom;",
+    "[out:json][timeout:300];rel(id:2690839,2690856,2690861,2690947,2690949,2690950,2691478,2691741,2691745,2691746,2692205,2692218,2692233,2692855,2692906,2693259,2693292,2693293,2693418,2694159,2694422,2694430,2694462,2694471,2694575,2694638,2694890,2695633,2696299,2697727,2698263,2704702,2739874,2745674,2746467,2747831,2748545,2751259,2798802,2800293,2800554,2801012,2801185,2801340,2801347,2801349,2801387,2801981,2802055,2803134,2803189,2803203,2803204,2803437,2803502,2803504,2806844,2807009,2807603,2807664,2808152,2808161,2808163,2822863,2828270,2828299,2828423,2828425,2828747,2828750,2828769,2828774,2828810,2830878,2831062,2831077,2831167,2831242,2831312,2831358,2831411,2831414,2831426,2831467,2831731,2831866,2831873,2831964,2831970,2832944,2832972,2834750,2834829,2834850,2834851,2839466,2839750,2841711,2841717,2842571,2846160,2846170,2846172,2846175,2846179,2846200,2846213,2846236,2846264,2848182,2848194,2848197,2848277,2848286,2848313,2848316,2848317,2848318,2848319,2848320,2848364,2848366,2848458,2848476,2848477,2848478,2848479,2848480,2848483,2848485,2848686,2848857,2848865,2848878,2848975,2849759,2851104,2851157,2851798,2853735,2855612,2858751,2860484,2860947,2861172,2861194,2861549,2863122,2863620,2863987,2863990,2864005,2864414,2864434,2865840,2865901,2869937,2870046,2871201,2873306,2874803,2876346,2876367,2876371,2879275,2883430,2885965,2889834,2889894,2889933,2893390,2901216,2901231,2905001,2905974,2906073,2917850,2920371,2923088,2923091,2923092,2926848,2942671,2959045,2960814,2961066,2961074,2961649,2961758,2962009,2962062,2962074,2962839,2965458,2969588,2979243,2980166);way(r);out tags;"
+  ],
+  "relationIds": [
+    2690839,
+    2690856,
+    2690861,
+    2690947,
+    2690949,
+    2690950,
+    2691478,
+    2691741,
+    2691745,
+    2691746,
+    2692205,
+    2692218,
+    2692233,
+    2692855,
+    2692906,
+    2693259,
+    2693292,
+    2693293,
+    2693418,
+    2694159,
+    2694422,
+    2694430,
+    2694462,
+    2694471,
+    2694575,
+    2694638,
+    2694890,
+    2695633,
+    2696299,
+    2697727,
+    2698263,
+    2704702,
+    2739874,
+    2745674,
+    2746467,
+    2747831,
+    2748545,
+    2751259,
+    2798802,
+    2800293,
+    2800554,
+    2801012,
+    2801185,
+    2801340,
+    2801347,
+    2801349,
+    2801387,
+    2801981,
+    2802055,
+    2803134,
+    2803189,
+    2803203,
+    2803204,
+    2803437,
+    2803502,
+    2803504,
+    2806844,
+    2807009,
+    2807603,
+    2807664,
+    2808152,
+    2808161,
+    2808163,
+    2822863,
+    2828270,
+    2828299,
+    2828423,
+    2828425,
+    2828747,
+    2828750,
+    2828769,
+    2828774,
+    2828810,
+    2830878,
+    2831062,
+    2831077,
+    2831167,
+    2831242,
+    2831312,
+    2831358,
+    2831411,
+    2831414,
+    2831426,
+    2831467,
+    2831731,
+    2831866,
+    2831873,
+    2831964,
+    2831970,
+    2832944,
+    2832972,
+    2834750,
+    2834829,
+    2834850,
+    2834851,
+    2839466,
+    2839750,
+    2841711,
+    2841717,
+    2842571,
+    2846160,
+    2846170,
+    2846172,
+    2846175,
+    2846179,
+    2846200,
+    2846213,
+    2846236,
+    2846264,
+    2848182,
+    2848194,
+    2848197,
+    2848277,
+    2848286,
+    2848313,
+    2848316,
+    2848317,
+    2848318,
+    2848319,
+    2848320,
+    2848364,
+    2848366,
+    2848458,
+    2848476,
+    2848477,
+    2848478,
+    2848479,
+    2848480,
+    2848483,
+    2848485,
+    2848686,
+    2848857,
+    2848865,
+    2848878,
+    2848975,
+    2849759,
+    2851104,
+    2851157,
+    2851798,
+    2853735,
+    2855612,
+    2858751,
+    2860484,
+    2860947,
+    2861172,
+    2861194,
+    2861549,
+    2863122,
+    2863620,
+    2863987,
+    2863990,
+    2864005,
+    2864414,
+    2864434,
+    2865840,
+    2865901,
+    2869937,
+    2870046,
+    2871201,
+    2873306,
+    2874803,
+    2876346,
+    2876367,
+    2876371,
+    2879275,
+    2883430,
+    2885965,
+    2889834,
+    2889894,
+    2889933,
+    2893390,
+    2901216,
+    2901231,
+    2905001,
+    2905974,
+    2906073,
+    2917850,
+    2920371,
+    2923088,
+    2923091,
+    2923092,
+    2926848,
+    2942671,
+    2959045,
+    2960814,
+    2961066,
+    2961074,
+    2961649,
+    2961758,
+    2962009,
+    2962062,
+    2962074,
+    2962839,
+    2965458,
+    2969588,
+    2979243,
+    2980166
+  ],
+  "ambiguousDates": [],
+  "unparseableDates": [],
+  "licenseExclusions": [
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462426 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462427 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462428 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462429 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462430 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462431 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462432 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462433 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462434 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462435 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462436 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462437 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462438 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 202462439 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 205751671 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 205751676 has license=CCO 4.0"
+    },
+    {
+      "id": 2691741,
+      "name": "Colony of Basutoland",
+      "reason": "way 205751677 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462440 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462441 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462442 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462443 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462444 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462445 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462446 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462447 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462448 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462449 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462450 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462451 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462452 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462453 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462454 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462455 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462456 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462457 has license=CCO 4.0"
+    },
+    {
+      "id": 2691745,
+      "name": "Bechuanaland Protectorate",
+      "reason": "way 202462471 has license=CCO 4.0"
+    },
+    {
+      "id": 2691746,
+      "name": "Swaziland Protectorate",
+      "reason": "way 202462472 has license=CCO 4.0"
+    },
+    {
+      "id": 2691746,
+      "name": "Swaziland Protectorate",
+      "reason": "way 202462605 has license=CCO 4.0"
+    },
+    {
+      "id": 2691746,
+      "name": "Swaziland Protectorate",
+      "reason": "way 205451100 has license=CCO 4.0"
+    },
+    {
+      "id": 2691746,
+      "name": "Swaziland Protectorate",
+      "reason": "way 205451101 has license=CCO 4.0"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205161970 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205161975 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205161976 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205161977 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205161978 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162006 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162105 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162927 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162928 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162929 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162930 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162931 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162932 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162933 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162934 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205162935 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205163754 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "reason": "way 205163755 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2692906,
+      "name": "México",
+      "reason": "way 199949652 has license=CC0 / public domain"
+    },
+    {
+      "id": 2695633,
+      "name": "Magyar Királyság",
+      "reason": "way 198557032 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2695633,
+      "name": "Magyar Királyság",
+      "reason": "way 199548319 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2695633,
+      "name": "Magyar Királyság",
+      "reason": "way 199618927 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2695633,
+      "name": "Magyar Királyság",
+      "reason": "way 199618928 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2695633,
+      "name": "Magyar Királyság",
+      "reason": "way 199622949 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094251 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094252 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094253 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094262 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094270 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094272 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094281 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094293 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094331 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094367 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094398 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094408 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094422 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094485 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094487 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094499 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094511 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094518 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094530 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094531 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094549 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094566 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094567 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094568 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094570 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094581 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094582 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094590 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094730 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094775 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094806 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094877 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094885 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094897 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200094909 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095070 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095071 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095072 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095073 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095074 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095077 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095078 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095079 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095082 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095106 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095107 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095108 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095224 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095328 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095329 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095351 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095354 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095360 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095365 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095371 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095372 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095373 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095420 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095428 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095436 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095558 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095559 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095570 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095577 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095603 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095613 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095617 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095626 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095640 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095781 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095786 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095833 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095862 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095893 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095943 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095973 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200095976 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200096002 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200096005 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200096006 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 200096007 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 201844021 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 201863369 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 205282679 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2696299,
+      "name": "République française",
+      "reason": "way 205282680 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2698263,
+      "name": "Colónia de Moçambique",
+      "reason": "way 202462469 has license=CCO 4.0"
+    },
+    {
+      "id": 2698263,
+      "name": "Colónia de Moçambique",
+      "reason": "way 202462470 has license=CCO 4.0"
+    },
+    {
+      "id": 2698263,
+      "name": "Colónia de Moçambique",
+      "reason": "way 205263855 has license=CCO 4.0"
+    },
+    {
+      "id": 2698263,
+      "name": "Colónia de Moçambique",
+      "reason": "way 205747170 has license=CCO 4.0"
+    },
+    {
+      "id": 2739874,
+      "name": "Andorra",
+      "reason": "way 200094622 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2739874,
+      "name": "Andorra",
+      "reason": "way 200095564 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2739874,
+      "name": "Andorra",
+      "reason": "way 200095569 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198557032 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198557033 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198567349 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198567350 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198567884 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198746646 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 198746880 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199460832 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199460834 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199460835 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199460837 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199547739 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199547740 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199547741 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199547742 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199547743 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199547744 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199548319 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199601385 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199601386 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199611118 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199611138 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199618927 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199618928 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199622949 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199998016 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199998017 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199998019 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199998020 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 199998028 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 200568665 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2747831,
+      "name": "Kraljevina Jugoslavija / Краљевина Југославија",
+      "reason": "way 200845524 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200087889 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200088000 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200088055 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200088059 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200088095 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090381 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090514 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090637 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090643 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090646 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090658 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090663 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090668 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090669 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090681 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090690 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090747 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090962 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200090983 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091032 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091127 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091259 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091260 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091261 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091262 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091263 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091264 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091265 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091266 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091268 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091330 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091380 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091408 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091413 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091467 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091556 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091591 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091648 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091663 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091677 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091693 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091701 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091767 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091823 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091826 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091849 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091888 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091956 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200091981 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092001 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092012 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092036 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092062 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092090 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092130 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092175 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092188 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092189 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092190 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092194 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092208 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092251 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092263 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092265 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092268 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092271 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092282 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092299 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092307 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092332 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092363 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092398 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092449 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092452 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092455 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092616 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092619 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092637 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092651 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092663 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092664 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092665 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092676 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092680 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092711 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092721 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092748 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092776 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092779 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092790 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092822 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092846 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092847 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092876 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092890 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200092982 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200093025 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200093031 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200094230 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200094231 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200094233 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200094235 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200094236 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200094237 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 200648488 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2807009,
+      "name": "Portugal",
+      "reason": "way 205268542 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201439355 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201439356 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201439357 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201439358 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201439368 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201439374 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201440142 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2808163,
+      "name": "Costa Rica",
+      "reason": "way 201995042 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2831062,
+      "name": "Canada",
+      "reason": "way 199691220 has license=CC0 / public domain"
+    },
+    {
+      "id": 2831062,
+      "name": "Canada",
+      "reason": "way 199949018 has license=CC0 / public domain"
+    },
+    {
+      "id": 2831062,
+      "name": "Canada",
+      "reason": "way 199949034 has license=CC0 / public domain"
+    },
+    {
+      "id": 2831062,
+      "name": "Canada",
+      "reason": "way 199949035 has license=CC0 / public domain"
+    },
+    {
+      "id": 2831062,
+      "name": "Canada",
+      "reason": "way 199949128 has license=CC0 / public domain"
+    },
+    {
+      "id": 2831467,
+      "name": "Southern Rhodesia",
+      "reason": "way 202462468 has license=CCO 4.0"
+    },
+    {
+      "id": 2831467,
+      "name": "Southern Rhodesia",
+      "reason": "way 202462606 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462426 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462427 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462428 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462429 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462430 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462431 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462432 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462433 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462434 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462435 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462436 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462437 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462438 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462439 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462440 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462441 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462442 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462443 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462444 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462445 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462446 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462447 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462448 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462449 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462450 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462451 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462452 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462453 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462454 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462455 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462456 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462457 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462468 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462469 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462470 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462471 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462472 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462605 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 202462606 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205263855 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205451100 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205451101 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205747170 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205751671 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205751676 has license=CCO 4.0"
+    },
+    {
+      "id": 2831731,
+      "name": "Union of South Africa",
+      "reason": "way 205751677 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202001353 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202001387 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202001405 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003424 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003425 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003458 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003459 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003468 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003469 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003485 has license=CCO 4.0"
+    },
+    {
+      "id": 2848857,
+      "name": "Ecuador",
+      "reason": "way 202003522 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003424 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003425 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003458 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003459 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003468 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003469 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003485 has license=CCO 4.0"
+    },
+    {
+      "id": 2848865,
+      "name": "Perú",
+      "reason": "way 202003522 has license=CCO 4.0"
+    },
+    {
+      "id": 2848975,
+      "name": "Colombia",
+      "reason": "way 202001353 has license=CCO 4.0"
+    },
+    {
+      "id": 2848975,
+      "name": "Colombia",
+      "reason": "way 202001387 has license=CCO 4.0"
+    },
+    {
+      "id": 2848975,
+      "name": "Colombia",
+      "reason": "way 202001405 has license=CCO 4.0"
+    },
+    {
+      "id": 2851104,
+      "name": "Italia",
+      "reason": "way 198567349 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2851104,
+      "name": "Italia",
+      "reason": "way 198746646 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205161970 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205161975 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205161976 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205161977 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205161978 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162006 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162105 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162927 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162928 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162929 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162930 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162931 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162932 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162933 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162934 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205162935 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205163754 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851157,
+      "name": "Soviet Union",
+      "reason": "way 205163755 has license=Creative Commons BY 4.0 International"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 198764277 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 198764389 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 198764390 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 198764578 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 198765001 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 198765255 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460291 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460293 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460294 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460295 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460296 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460297 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460298 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460299 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460300 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460301 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460302 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460303 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460304 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460305 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460306 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460307 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460308 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460309 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460311 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460313 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460314 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460315 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460319 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460321 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460322 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460323 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460324 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460325 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460326 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460328 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460329 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460330 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 199460332 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 200885447 has license=CC BY 4.0"
+    },
+    {
+      "id": 2851798,
+      "name": "Norge",
+      "reason": "way 200885467 has license=CC BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 198557033 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 198567350 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 198567884 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 198746880 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199460832 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199460834 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199460835 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199460837 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199547739 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199547740 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199547741 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199547742 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199547743 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199547744 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199601385 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199601386 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199611118 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199611138 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199998016 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199998017 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199998019 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199998020 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 199998028 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 200568665 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2858751,
+      "name": "Österreich",
+      "reason": "way 200845524 has license=CC-BY 4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200087889 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200088000 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200088055 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200088059 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200088095 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090381 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090514 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090637 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090643 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090646 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090658 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090663 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090668 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090669 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090681 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090690 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090747 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090962 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200090983 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091032 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091127 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091259 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091260 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091261 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091262 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091263 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091264 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091265 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091266 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091268 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091330 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091380 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091408 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091413 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091467 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091556 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091591 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091648 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091663 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091677 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091693 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091701 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091767 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091823 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091826 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091849 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091888 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091956 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200091981 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092001 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092012 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092036 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092062 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092090 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092130 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092175 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092188 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092189 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092190 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092194 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092208 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092251 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092263 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092265 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092268 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092271 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092282 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092299 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092307 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092332 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092363 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092398 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092449 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092452 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092455 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092616 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092619 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092637 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092651 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092663 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092664 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092665 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092676 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092680 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092711 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092721 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092748 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092776 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092779 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092790 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092822 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092846 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092847 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092876 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092890 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200092982 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200093025 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200093031 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094230 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094231 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094233 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094235 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094236 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094237 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094251 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094252 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094253 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094262 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094270 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094272 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094281 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094293 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094331 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094367 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094398 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094408 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094422 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094485 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094487 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094499 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094511 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094518 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094530 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094531 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094549 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094566 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094567 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094568 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094570 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094581 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094582 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094590 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094622 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094730 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094775 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094806 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094877 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094885 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094897 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200094909 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095070 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095071 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095072 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095073 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095074 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095077 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095078 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095079 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095082 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095106 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095107 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095108 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095224 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095328 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095329 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095351 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095354 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095360 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095365 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095371 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095372 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095373 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095420 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095428 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095436 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095558 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095559 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095564 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095569 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095570 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095577 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095603 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095613 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095617 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095626 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095640 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095781 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095786 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095833 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095862 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095893 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095943 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095973 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200095976 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200096002 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200096005 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200096006 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200096007 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 200648488 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 201844021 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 201863369 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 205268542 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 205283251 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2860484,
+      "name": "España",
+      "reason": "way 205283252 has license=CC-BY-4.0"
+    },
+    {
+      "id": 2870046,
+      "name": "Sverige",
+      "reason": "way 198764277 has license=CC BY 4.0"
+    },
+    {
+      "id": 2870046,
+      "name": "Sverige",
+      "reason": "way 198764389 has license=CC BY 4.0"
+    },
+    {
+      "id": 2870046,
+      "name": "Sverige",
+      "reason": "way 198764390 has license=CC BY 4.0"
+    },
+    {
+      "id": 2870046,
+      "name": "Sverige",
+      "reason": "way 198764578 has license=CC BY 4.0"
+    },
+    {
+      "id": 2870046,
+      "name": "Sverige",
+      "reason": "way 198765001 has license=CC BY 4.0"
+    },
+    {
+      "id": 2870046,
+      "name": "Sverige",
+      "reason": "way 198765255 has license=CC BY 4.0"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201439355 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201439356 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201439357 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201439358 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201439368 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201439374 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201440142 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2871201,
+      "name": "Nicaragua",
+      "reason": "way 201995042 has license=Creative Commons Attribution 4.0 International license"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199691220 has license=CC0 / public domain"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199917619 has license=CC0 / public domain"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199949018 has license=CC0 / public domain"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199949034 has license=CC0 / public domain"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199949035 has license=CC0 / public domain"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199949128 has license=CC0 / public domain"
+    },
+    {
+      "id": 2874803,
+      "name": "United States",
+      "reason": "way 199949652 has license=CC0 / public domain"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460291 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460293 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460294 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460295 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460296 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460297 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460298 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460299 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460300 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460301 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460302 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460303 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460304 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460305 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460306 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460307 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460308 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460309 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460311 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460313 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460314 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460315 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460319 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460321 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460322 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460323 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460324 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460325 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460326 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460328 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460329 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460330 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 199460332 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 200885447 has license=CC BY 4.0"
+    },
+    {
+      "id": 2959045,
+      "name": "Suomi",
+      "reason": "way 200885467 has license=CC BY 4.0"
+    }
+  ],
+  "assemblyFailures": [
+    {
+      "id": 2694422,
+      "name": "Граница СССР-Финляндия",
+      "reason": "unclosed ring(s): 1 of 1 rings do not close"
+    },
+    {
+      "id": 2694430,
+      "name": "Граница СССР-Финляндия",
+      "reason": "unclosed ring(s): 1 of 1 rings do not close"
+    },
+    {
+      "id": 2848320,
+      "name": "Trucial States",
+      "reason": "unclosed ring(s): 1 of 21 rings do not close"
+    },
+    {
+      "id": 2863990,
+      "name": "République syrienne",
+      "reason": "unclosed ring(s): 1 of 1 rings do not close"
+    }
+  ],
+  "simplification": "-i ohm.json name=ohm -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001",
+  "simplifier": "mapshaper 0.8.23 applyCommands",
+  "featureCount": 166,
+  "files": {
+    "snapshot.topo.json.gz": {
+      "sha256": "fb6ee1f0473c2bce2cf656f3b68c21181faebb3024ab1bd5c26a1b00839bc021",
+      "bytes": 1113937
+    }
+  }
+}

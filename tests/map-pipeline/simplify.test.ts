@@ -1,0 +1,65 @@
+// @vitest-environment node
+import type { Feature, FeatureCollection } from 'geojson';
+import { describe, expect, it } from 'vitest';
+import { SIMPLIFY_COMMAND, simplifyToTopoJSON } from '../../tools/map-pipeline/ohm/simplify';
+
+/** Two neighbours sharing a wiggly border with sub-100 m bumps, and a tiny island. */
+function fixture(): FeatureCollection {
+  const border: [number, number][] = [];
+  for (let i = 0; i <= 100; i++) border.push([10 + i * 0.01, 50 + (i % 2 === 0 ? 0 : 0.0002)]);
+  const west: Feature = {
+    type: 'Feature',
+    properties: { ohmRelation: 1, name: 'North' },
+    geometry: { type: 'Polygon', coordinates: [[...border, [11, 51], [10, 51], [10, 50]]] },
+  };
+  const east: Feature = {
+    type: 'Feature',
+    properties: { ohmRelation: 2, name: 'South' },
+    geometry: { type: 'Polygon', coordinates: [[...[...border].reverse(), [10, 49], [11, 49], [11, 50]]] },
+  };
+  const islet: Feature = {
+    type: 'Feature',
+    properties: { ohmRelation: 3, name: 'Islet' },
+    geometry: { type: 'Polygon', coordinates: [[[20, 40], [20.0003, 40], [20.0003, 40.0003], [20, 40.0003], [20, 40]]] },
+  };
+  return { type: 'FeatureCollection', features: [west, east, islet] };
+}
+
+type Topo = {
+  type: string;
+  arcs: number[][][];
+  objects: Record<string, { geometries: { arcs: number[][]; properties: Record<string, unknown> }[] }>;
+  transform?: { scale: [number, number] };
+};
+
+describe('simplifyToTopoJSON', () => {
+  it('is deterministic: two runs on the same input give byte-identical output', async () => {
+    const a = await simplifyToTopoJSON(fixture());
+    const b = await simplifyToTopoJSON(fixture());
+    expect(a).toBe(b);
+  });
+
+  it('produces a TopoJSON with one shared arc for the common border', async () => {
+    const topo = JSON.parse(await simplifyToTopoJSON(fixture())) as Topo;
+    expect(topo.type).toBe('Topology');
+    const geoms = topo.objects['ohm']!.geometries;
+    expect(geoms.map((g) => g.properties['ohmRelation'])).toEqual([1, 2, 3]);
+    const arcIds = (g: (typeof geoms)[number]) => new Set(g.arcs.flat().map((i) => (i < 0 ? ~i : i)));
+    const shared = [...arcIds(geoms[0]!)].filter((i) => arcIds(geoms[1]!).has(i));
+    expect(shared.length).toBeGreaterThan(0);
+  });
+
+  it('removes sub-tolerance wiggles, keeps tiny islands and rounds to a 0.0001° grid', async () => {
+    const topo = JSON.parse(await simplifyToTopoJSON(fixture())) as Topo;
+    const vertices = topo.arcs.reduce((n, arc) => n + arc.length, 0);
+    expect(vertices).toBeLessThan(40); // the 101-vertex border collapses at ~100 m tolerance
+    expect(topo.objects['ohm']!.geometries[2]!.arcs.length).toBeGreaterThan(0);
+    expect(topo.transform?.scale[0]).toBeCloseTo(0.0001, 10);
+    expect(topo.transform?.scale[1]).toBeCloseTo(0.0001, 10);
+  });
+
+  it('states the exact command', () => {
+    expect(SIMPLIFY_COMMAND).toMatch(/-simplify .*interval=100/);
+    expect(SIMPLIFY_COMMAND).toMatch(/precision=0\.0001/);
+  });
+});

@@ -1,0 +1,47 @@
+{
+  "source": "Natural Earth (public domain)",
+  "repository": "https://github.com/nvkelso/natural-earth-vector",
+  "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "commitDate": "2022-06-02T00:25:00-07:00",
+  "fetchedAt": "2026-12-14T20:15:59.695Z",
+  "downloads": {
+    "ne_10m_land": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+      "bytes": 10157965,
+      "output": "ne_10m_land.geojson.gz",
+      "filter": "none: the downloaded bytes, gzipped unchanged",
+      "kept": "11 features"
+    },
+    "ne_50m_lakes": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_lakes.geojson",
+      "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
+      "bytes": 876018,
+      "output": "ne_50m_lakes_min5000km2.geojson.gz",
+      "filter": "features with spherical area >= 5000 km² (d3-geo geoArea × 6371.0088² km², winding-independent: min(a, 4π − a)); re-serialised with sorted keys",
+      "kept": "36 features"
+    },
+    "ne_10m_admin_1_states_provinces": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+      "bytes": 40726851,
+      "output": "ne_10m_admin_1_chn_mng_twn.geojson.gz",
+      "filter": "features with adm0_a3 in {CHN, MNG, TWN}; re-serialised with sorted keys",
+      "kept": "75 features"
+    }
+  },
+  "files": {
+    "ne_10m_land.geojson.gz": {
+      "sha256": "a6fcbd10f12306d5b232f4a814a77c1a036a189592e61cc3dcc3f5eb96878eb6",
+      "bytes": 3519273
+    },
+    "ne_50m_lakes_min5000km2.geojson.gz": {
+      "sha256": "a986fd25cf79d55925a8a59f1e729eda58170d5fdb61518834f5d8f366254039",
+      "bytes": 72770
+    },
+    "ne_10m_admin_1_chn_mng_twn.geojson.gz": {
+      "sha256": "df45a547a74ba3291ee9f8a16edde37aa06f09f18fa3e991fe935aba8d7c8f5a",
+      "bytes": 545159
+    }
+  }
+}
