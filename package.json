@@ -17,7 +17,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check:licenses": "tsx tools/check-dep-licenses.ts",
-    "validate:data": "node -e \"console.log('validate:data: not implemented until Task 2')\"",
+    "validate:data": "tsx tools/data/validate-data.ts",
     "build:data": "node -e \"console.log('build:data: not implemented until Task 10')\"",
     "report:data": "node -e \"console.error('report:data: not implemented until Task 8');process.exit(1)\"",
     "map:fetch": "node -e \"console.error('map:fetch: not implemented until Task 4');process.exit(1)\"",
