@@ -1,8 +1,7 @@
 import { z } from 'zod';
 import { factSchema, localizedTextSchema, qidSchema } from './fact';
 
-// {0,15}: one to sixteen characters in total (the plan text says {1,15}, which would forbid ids like "A").
-export const POLITY_ID_PATTERN = /^[A-Z][A-Z0-9_]{0,15}$/;
+export const POLITY_ID_PATTERN = /^[A-Z][A-Z0-9_]{1,15}$/;
 export const polityIdSchema = z.string().regex(POLITY_ID_PATTERN);
 export type PolityId = string;
 

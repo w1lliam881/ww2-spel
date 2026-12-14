@@ -34,7 +34,7 @@ function keyed(issues: ValidationIssue[], prefix: string, items: [string, unknow
 
 /**
  * Loads `<dataDir>/sources.json`, the scenario manifest, `polities/*.json` (directory optional)
- * and `map/regions.json` (optional array of regions), then validates shape and cross-references.
+ * and `map/regions.json` (optional object keyed by region id), then validates shape and cross-references.
  */
 export function validateDataDir(dataDir: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
@@ -54,17 +54,25 @@ export function validateDataDir(dataDir: string): ValidationIssue[] {
     for (const name of readdirSync(polityDir).filter((n) => n.endsWith('.json')).sort()) {
       const r = readJson(join(polityDir, name), join(SCENARIO, 'polities', name));
       if (r.issue) issues.push(r.issue);
-      else polityFiles.push([name.replace(/\.json$/, ''), r.value]);
+      else {
+        const stem = name.replace(/\.json$/, '');
+        const id = idOf(r.value);
+        // Reported at polities.<file stem>: the file name must equal the polity id it contains.
+        if (id !== undefined && id !== stem) {
+          issues.push({ severity: 'error', path: `polities.${stem}`, message: `file ${name} contains polity id "${id}"; the file name must match the id` });
+        }
+        polityFiles.push([stem, r.value]);
+      }
     }
   }
 
-  let regionItems: [string, unknown][] = [];
+  let regions: unknown = {};
   const regionsFile = join(scenarioDir, 'map', 'regions.json');
   if (existsSync(regionsFile)) {
     const r = readJson(regionsFile, join(SCENARIO, 'map', 'regions.json'));
     if (r.issue) issues.push(r.issue);
-    else if (Array.isArray(r.value)) regionItems = r.value.map((v, i): [string, unknown] => [String(i), v]);
-    else issues.push({ severity: 'error', path: join(SCENARIO, 'map', 'regions.json'), message: 'expected an array of regions' });
+    else if (typeof r.value === 'object' && r.value !== null && !Array.isArray(r.value)) regions = r.value;
+    else issues.push({ severity: 'error', path: join(SCENARIO, 'map', 'regions.json'), message: 'expected an object keyed by region id' });
   }
 
   if (issues.some((i) => i.severity === 'error')) return issues;
@@ -73,7 +81,7 @@ export function validateDataDir(dataDir: string): ValidationIssue[] {
     manifest,
     sources,
     polities: keyed(issues, 'polities', polityFiles),
-    regions: keyed(issues, 'regions', regionItems),
+    regions,
     topology: null,
   };
   const parsed = parseBundle(raw);

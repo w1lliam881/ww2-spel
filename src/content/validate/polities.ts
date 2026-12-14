@@ -31,7 +31,7 @@ function checkPolity(out: Issues, b: ScenarioBundle, key: PolityId, p: PolityDat
     ['population', p.population],
     ['gdpPerCapita', p.gdpPerCapita],
   ];
-  for (const [name, fact] of facts) checkFact(out, `${base}.${name}`, fact, b.sources);
+  for (const [name, fact] of facts) checkFact(out, `${base}.${name}`, fact, b.sources, name === 'regimeCategory');
 
   checkText(out, `${base}.name`, p.name);
   checkText(out, `${base}.officialName.value`, p.officialName.value);
@@ -40,6 +40,11 @@ function checkPolity(out: Issues, b: ScenarioBundle, key: PolityId, p: PolityDat
   checkText(out, `${base}.capital.value.name`, p.capital.value?.name);
   checkText(out, `${base}.headOfState.value.title`, p.headOfState.value?.title);
   checkText(out, `${base}.headOfGovernment.value.title`, p.headOfGovernment.value?.title);
+
+  for (const role of ['headOfState', 'headOfGovernment'] as const) {
+    const person = p[role].value;
+    if (person && (typeof person.name !== 'string' || blank(person.name))) out.error(`${base}.${role}.value.name`, 'person name must be non-blank');
+  }
 
   if (p.regimeCategory.confidence !== 'gameplay' && p.regimeCategory.confidence !== 'unknown') {
     out.error(`${base}.regimeCategory`, "regimeCategory is a gameplay classification: confidence must be 'gameplay' or 'unknown'");

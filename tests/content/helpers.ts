@@ -14,9 +14,14 @@ export function errorPaths(mutate: (b: ScenarioBundle) => void): string[] {
     .map((i) => i.path);
 }
 
-/** Asserts the mutation produces an error at exactly `path` (and nothing throws). */
-export function expectError(mutate: (b: ScenarioBundle) => void, path: string): void {
-  expect(errorPaths(mutate)).toContain(path);
+/**
+ * Asserts the mutation produces an issue with severity 'error' at exactly `path`
+ * (and, when given, whose message contains `fragment`).
+ */
+export function expectError(mutate: (b: ScenarioBundle) => void, path: string, fragment?: string): void {
+  const hits = issuesFor(mutate).filter((i) => i.severity === 'error' && i.path === path);
+  expect(hits.length, `expected an error at ${path}`).toBeGreaterThan(0);
+  if (fragment !== undefined) expect(hits.map((i) => i.message).join(' | ')).toContain(fragment);
 }
 
 export function expectValid(mutate: (b: ScenarioBundle) => void): void {

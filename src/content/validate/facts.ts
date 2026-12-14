@@ -7,8 +7,17 @@ export function independentSourceCount(sources: Source[]): number {
   return sources.filter((s) => s.kind !== 'wikimedia').length + (wikimedia ? 1 : 0);
 }
 
-/** Applies the Fact confidence rules at `path`. */
-export function checkFact<T>(out: Issues, path: string, fact: Fact<T>, registry: Record<SourceId, Source>): void {
+/**
+ * Applies the Fact confidence rules at `path`. 'gameplay' confidence is a design value, not a
+ * historical claim, so it is only accepted where `allowGameplay` is set (regimeCategory).
+ */
+export function checkFact<T>(
+  out: Issues,
+  path: string,
+  fact: Fact<T>,
+  registry: Record<SourceId, Source>,
+  allowGameplay = false,
+): void {
   const known: Source[] = [];
   const distinct = [...new Set(fact.sources)];
   for (const id of distinct) {
@@ -24,6 +33,9 @@ export function checkFact<T>(out: Issues, path: string, fact: Fact<T>, registry:
     out.error(path, "a null value requires confidence 'unknown'");
   }
 
+  if (fact.confidence === 'gameplay' && !allowGameplay) {
+    out.error(path, "'gameplay' confidence is only allowed for regimeCategory; historical facts must be verified, estimated or unknown");
+  }
   if (fact.confidence === 'verified' && independentSourceCount(known) < 2) {
     out.error(path, "'verified' needs at least 2 independent sources (Wikidata and Wikipedia count as one)");
   }

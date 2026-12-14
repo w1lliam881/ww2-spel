@@ -68,9 +68,9 @@ function source(id: string, kind: Source['kind'], redistributed: boolean): Sourc
 
 /** Two sovereign states A and B, a colony C of A, one region each, and five sources. */
 export function minimalBundle(): ScenarioBundle {
-  const c = polity('C', 'colony', '#33aa33');
+  const c = polity('CCC', 'colony', '#33aa33');
   c.deFactoStatus = est('dependent');
-  c.relationships = [{ type: 'overlord', with: 'A', fact: est(true) }];
+  c.relationships = [{ type: 'overlord', with: 'AAA', fact: est(true) }];
   return {
     manifest: { id: '1936-01-01', startDate: '1936-01-01', dataVersion: '0.1.0', title: { en: 'January 1936' } },
     sources: {
@@ -80,8 +80,8 @@ export function minimalBundle(): ScenarioBundle {
       wikidata: source('wikidata', 'wikimedia', true),
       'wikipedia-en': source('wikipedia-en', 'wikimedia', false),
     },
-    polities: { A: polity('A', 'sovereign_state', '#aa3333'), B: polity('B', 'sovereign_state', '#3333aa'), C: c },
-    regions: { R_A: region('R_A', 'A'), R_B: region('R_B', 'B'), R_C: region('R_C', 'C') },
+    polities: { AAA: polity('AAA', 'sovereign_state', '#aa3333'), BBB: polity('BBB', 'sovereign_state', '#3333aa'), CCC: c },
+    regions: { R_A: region('R_A', 'AAA'), R_B: region('R_B', 'BBB'), R_C: region('R_C', 'CCC') },
     topology: null,
   };
 }
