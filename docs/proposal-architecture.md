@@ -1,6 +1,6 @@
 # WORLD AT WAR – 1936: Architecture & Data Design
 
-Status: **architecture approved (2026-12-14); revision 2 adds the owner's decisions and the verified license findings. Revision 2 awaits approval together with the Stage 1 plan.**
+Status: **approved (2026-12-14). Revision 3 adds the multi-axis status model and the development workflow requirements.**
 Stage 1 plan: `docs/superpowers/plans/2026-12-14-stage1-map-and-country-selection.md`
 License evidence: `docs/data-licenses.md`
 
@@ -16,6 +16,8 @@ License evidence: `docs/data-licenses.md`
 | D4 | **Language.** English first, with translation support from day one; Swedish to be added later. |
 | D5 | **Future systems** to design for (not built in Stage 1): <ul><li>governments changing through elections, revolutions, coups and instability</li><li>propaganda, censorship, media control and public opinion</li><li>colonial independence and decolonisation</li><li>historical events that influence AI decisions without forcing outcomes</li><li>countries with their own goals that react to each other</li></ul> |
 | D6 | Every value is one of **verified**, **estimated**, **gameplay** or **unknown**, and the UI shows which. |
+| D7 | **Status model.** The model distinguishes four kinds of thing: geographic entities (regions), sovereign entities, dependencies and playable entities. Political entities whose sovereignty or recognition was disputed may still be playable. (Revision 3.) |
+| D8 | **Workflow.** <ul><li>One task at a time, each checked by an independent reviewer (correctness, architecture, code quality, edge cases, test coverage).</li><li>All tests run after every task; findings are fixed before moving on; one commit per reviewed task.</li><li>No skipped or weakened tests.</li><li>No merge, pull request, deploy or release without the owner's approval.</li><li>The map and data pipeline must be reproducible: pinned inputs with checksums and byte-identical rebuilds.</li></ul> |
 
 ### Change caused by license verification
 
@@ -93,22 +95,48 @@ The dependency direction is strict: `ui → store → (worker) → engine ← co
 
 ## 2. Map and polity data model
 
-### 2.1 Polities
+### 2.1 Polities and the four kinds of entity
 
-A **polity** is any political entity on the map: a sovereign state, a colony, a protectorate, a mandate, a leased territory, a free city, an international zone or a de facto regime. Every dependency is a polity with its own id, so that independence later (D2/D5) just changes its status and overlord; nothing gets created from scratch.
+| Concept | What it is | Where it lives |
+|---|---|---|
+| **Geographic entity** | A piece of land with a geographic name (e.g. Gran Chaco, Svalbard). Never a political actor. | `Region` |
+| **Political entity (polity)** | Anything that governs or is governed as a unit: a state, colony, protectorate, mandate, free city, regime, … | `Polity` |
+| **Sovereign entity** | A polity with no `overlord` relationship. It may still be unrecognised, protected or a client of another state. | derived |
+| **Dependency** | A polity with ≥1 `overlord` relationship (colony, protectorate, mandate, condominium, leased territory, integral part). | derived |
+| **Playable entity** | A gameplay decision with a written rationale, independent of recognition. | `playability` |
 
-```ts
-legalStatus: 'sovereign' | 'colony' | 'protectorate' | 'mandate' | 'condominium'
-           | 'leased_territory' | 'free_city' | 'international_zone'
-           | 'integral_part'      // legally part of the metropole but colonial in practice, e.g. French Algeria
-           | 'de_facto_regime'    // e.g. Chinese factions nominally under the central government
-overlords: PolityId[]             // [] for sovereign; two for a condominium; several for Tangier
-playable: boolean                 // with a written rationale in the data
-```
+A polity's political status is recorded on **separate axes**. The first four are historical facts with sources and confidence:
+1. `legalStatus`: the formal arrangement. Values: `sovereign_state`, `partially_recognised_state`, `unrecognised_state`, `protected_state`, `colony`, `protectorate`, `mandate`, `condominium`, `leased_territory`, `integral_part`, `free_city`, `international_zone`, `autonomous_regime`.
+2. `deFactoStatus`: `independent`, `autonomous` or `dependent`.
+3. `relationships`: typed links to other polities, each a sourced fact:
+   - `overlord`
+   - `personal_union`
+   - `external_relations_conducted_by`
+   - `external_relations_guided_by`
+   - `sovereignty_claimed_by`
+   - `client_of`
+   - `nominal_authority_of`
+4. `recognition`: a short sourced description.
+5. `playability` (gameplay, not a fact): `{ playable, rationale }`.
+
+Examples (1 Jan 1936; single-source evidence until cross-checked):
+
+| Polity | Legal status | Relationships |
+|---|---|---|
+| Iceland | sovereign state | personal union with Denmark; foreign affairs conducted by Denmark at Iceland's request |
+| Bhutan | protected state | external relations guided by Britain under the Treaty of Punakha (1910); internal administration not interfered with |
+| Tibet | unrecognised state | de facto independent; sovereignty claimed by China |
+| Mongolia | partially recognised state | client of the USSR; claimed by China |
+| Manchukuo | partially recognised state | client of Japan; claimed by China |
+
+All five are playable.
+
+Only `overlord` relationships drive the "coloured as owner's empire" display and the dependency logic. A client state like Manchukuo keeps its own colour, and its client status becomes a diplomacy and politics input in later stages. Independence later means removing an `overlord` relationship and changing `legalStatus`; nothing gets created from scratch.
 
 ### 2.2 Regions
 
-A **region** is the atomic unit of territory. It has:
+A **region** is the atomic unit of territory and the only *geographic entity*. It has:
+- an optional `geoName`
 
 - `owner` (the legal sovereign) and `controller` (who holds it militarily)
 - `claims`

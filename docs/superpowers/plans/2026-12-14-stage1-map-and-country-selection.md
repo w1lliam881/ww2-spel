@@ -15,7 +15,28 @@
 
 ## Global Constraints
 
-- **Branch:** `claude/zen-edison-gjznyv`. Commit after each task. Commit messages carry no model names.
+- **Branch:** `claude/zen-edison-gjznyv`. Commit after each task, and only after its review has passed. Commit messages carry no model names.
+- **Never merge into `main`, open a pull request, deploy or publish a release without the owner's explicit approval.** The repository is public, so pushes to the work branch are visible.
+- **Workflow per task:**
+  1. implement (test-first)
+  2. run the task's tests and the full suite
+  3. independent review covering correctness, architecture, code quality, edge cases and test coverage
+  4. fix every finding
+  5. re-review
+  6. commit
+
+  Only one task is in progress at a time.
+- **Test integrity:**
+  - A failing test is never skipped, deleted, loosened or rewritten to pass. Fix the code. If the test itself is wrong, say so explicitly in the review and get it acknowledged.
+  - `.skip`, `.only`, `.todo`, `xit` and `xdescribe` are banned; a guardrail test enforces this.
+- **Reproducibility:**
+  - Node version is pinned (`.nvmrc` = 22, `engines` in package.json).
+  - `npm ci` uses the committed lockfile.
+  - Network fetches (`map:fetch`, `research:*`) are separate from builds.
+  - Builds (`map:build`, `build:data`) run offline from pinned inputs whose SHA-256 is recorded in `provenance.json`. They produce byte-identical outputs on repeated runs.
+- **Facts vs gameplay:**
+  - Historical facts live in `Fact<T>` fields with sources.
+  - Gameplay values (`color`, `regimeCategory`, `playability`, `area`) are typed or named so they can never be confused with facts.
 - **Never invent a historical fact.** If no source is found, the value is `null` with confidence `unknown`.
 - Confidence rules:
   - `verified`: ≥ 2 independent agreeing sources. Wikidata and Wikipedia together count as **one** (Wikimedia) source.
@@ -45,11 +66,25 @@
 4. **Missing translations.** A missing `sv` string falls back to English, never showing a raw key. Test in Task 9.
 5. **Data drift.** A polity that owns no region, or a region whose owner doesn't exist, must fail validation and not render as a blank area. Test in Task 2 (`validateBundle`) and Task 6 (pipeline output).
 
+## Independent review checklist (every task)
+
+The reviewer is a fresh agent that did not write the code. It reads the task text, this plan's Global Constraints, the spec and the diff. It reports findings in three categories: **must fix**, **should fix** and **note**. The task is committed only when there are no must-fix or should-fix findings left. The reviewer checks:
+
+1. **Correctness:** the code does what the task says, and the interfaces match the plan's names and types exactly.
+2. **Architecture:** layer boundaries hold (engine purity; content vs engine; data vs logic), and nothing blocks the finer-region future (no one-region-per-polity assumptions).
+3. **Code quality:** readable and focused files, no dead code, no copy-paste, honest names, and types without `any`.
+4. **Edge cases:** empty, missing, duplicate and malformed inputs; unknown ids; diacritics; boundary dates.
+5. **Test coverage:** every behaviour in the task has a test that would fail without it, and the assertions are meaningful.
+6. **Test integrity:** compare the test diff against the plan. No weakened, skipped or deleted assertions.
+7. **Historical integrity** (data tasks): every fact has sources and the right confidence; nothing is presented as verified without two independent sources; gameplay values are not mixed into facts.
+8. **Licensing:** no data from rejected sources; new dependencies are on the license allow-list.
+9. **Reproducibility** (pipeline tasks): pinned inputs, checksums, and byte-identical rebuilds.
+
 ---
 
 ## User checkpoints inside Stage 1
 
-- **CP-A (now):** approve this plan, including the default status decisions in Task 6.
+- **CP-A (done 2026-12-14):** plan approved with workflow requirements; the status model and table were revised in Task 2 and Task 6.
 - **CP-B (Task 7):** approve the China 1936 factions research memo before any faction territory is drawn.
 - **CP-C (Task 13):** review the data report and map screenshots before Stage 1 is called done.
 
@@ -92,8 +127,8 @@ tests/ (mirrors src/ and tools/; plus tests/e2e/smoke.spec.ts, tests/guardrails/
 ### Task 1: Project scaffold, CI and guardrails
 
 **Files:**
-- Create: `package.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts` (also holds the Vitest config), `eslint.config.js`, `index.html`, `.gitignore` (adds `node_modules`, `dist`, `public/generated`), `src/main.tsx`, `src/ui/App.tsx`, `.github/workflows/ci.yml`, `tools/check-dep-licenses.ts`
-- Test: `tests/guardrails/engine-purity.test.ts`, `tests/guardrails/dep-licenses.test.ts`, `tests/ui/App.test.tsx`
+- Create: `package.json`, `.nvmrc`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts` (also holds the Vitest config), `eslint.config.js`, `index.html`, `.gitignore` (adds `node_modules`, `dist`, `public/generated`), `src/main.tsx`, `src/ui/App.tsx`, `.github/workflows/ci.yml`, `tools/check-dep-licenses.ts`
+- Test: `tests/guardrails/engine-purity.test.ts`, `tests/guardrails/test-integrity.test.ts`, `tests/guardrails/dep-licenses.test.ts`, `tests/ui/App.test.tsx`
 
 **Interfaces:**
 - Produces npm scripts that later tasks rely on:
@@ -120,6 +155,14 @@ it('detects a planted violation', () => {
   expect(findViolations('const x = Math.random();')).toHaveLength(1);
 });
 
+// tests/guardrails/test-integrity.test.ts
+it('no test file uses skip/only/todo/xit/xdescribe', () => {
+  expect(scanTestSources()).toEqual([]);   // reads tests/**/*.{ts,tsx} except this file's own pattern list
+});
+it('detects a planted it.skip', () => {
+  expect(findBannedTestModifiers("it.skip('x', () => {})")).toHaveLength(1);
+});
+
 // tests/guardrails/dep-licenses.test.ts
 it('flags a GPL production dependency', () => {
   const lock = { packages: { 'node_modules/x': { version: '1.0.0', license: 'GPL-3.0' } } };
@@ -132,7 +175,7 @@ it('current lockfile has no production violations', () => {
 ```
 
 - [ ] **Step 3:** Run `npm test`. Expected: FAIL (helpers not defined).
-- [ ] **Step 4:** Implement `scanEngineSources`/`findViolations` (test helper in `tests/guardrails/`) and `checkDependencyLicenses`.
+- [ ] **Step 4:** Implement `scanEngineSources`/`findViolations` and `scanTestSources`/`findBannedTestModifiers` (test helpers in `tests/guardrails/`) and `checkDependencyLicenses`. Add `.nvmrc` with `22` and `"engines": { "node": ">=22 <23" }`.
   - Add ESLint `no-restricted-imports` and `no-restricted-globals` for `src/engine/**`.
   - Add `App.tsx` rendering a placeholder heading through `t()`. Task 9 supplies i18n; for now use a stub `t` that returns the key.
 - [ ] **Step 5:** Add `ci.yml`. On push and PR it runs `npm ci`, `lint`, `typecheck`, `test`, `check:licenses`, `validate:data` and `build` on Node 22.
@@ -165,8 +208,37 @@ type Source = {
 };
 
 type PolityId = string;                       // /^[A-Z][A-Z0-9_]{1,15}$/
-type LegalStatus = 'sovereign' | 'colony' | 'protectorate' | 'mandate' | 'condominium' | 'leased_territory'
-                 | 'free_city' | 'international_zone' | 'integral_part' | 'de_facto_regime';
+
+// --- Political status: four separate axes (historical facts) + playability (gameplay) ---
+// 1. Formal arrangement on 1936-01-01:
+type LegalStatus =
+  | 'sovereign_state'              // independent and widely recognised
+  | 'partially_recognised_state'   // claims statehood; recognised by some states (e.g. Manchukuo, Tuva, Mongolia)
+  | 'unrecognised_state'           // de facto independent; (almost) no formal recognition (e.g. Tibet)
+  | 'protected_state'              // internal sovereignty; external relations guided/conducted by another (e.g. Bhutan)
+  | 'colony' | 'protectorate' | 'mandate' | 'condominium' | 'leased_territory'
+  | 'integral_part'                // legally part of the metropole but colonial in practice (e.g. French Algeria)
+  | 'free_city' | 'international_zone'
+  | 'autonomous_regime';           // nominally under a state, governing itself (e.g. Chinese factions, if approved)
+// 2. Relationships with other polities, each one a sourced fact:
+type RelationshipType =
+  | 'overlord'                       // formal dependency: colony/protectorate/mandate/condominium/leased/integral_part
+  | 'personal_union'                 // shared monarch (Iceland–Denmark)
+  | 'external_relations_conducted_by'// Iceland by Denmark at Iceland's request; Danzig by Poland
+  | 'external_relations_guided_by'   // Bhutan by Britain (Treaty of Punakha 1910)
+  | 'sovereignty_claimed_by'         // e.g. Tibet, Mongolia, Manchukuo claimed by China
+  | 'client_of'                      // de facto subordination per historians (Manchukuo→Japan, Mongolia→USSR)
+  | 'nominal_authority_of';          // autonomous regime nominally under a government
+type PolityRelationship = { type: RelationshipType; with: PolityId; fact: Fact<true>; note?: string };
+// 3. De facto independence (historians' assessment):
+type DeFactoStatus = 'independent' | 'autonomous' | 'dependent';
+// 4. International recognition, a short sourced description:   recognition: Fact<LocalizedText>
+// Playability is gameplay and deliberately not a Fact:
+type Playability = { playable: boolean; rationale: string };   // rationale is free text, shown as "Game design choice"
+// Derived terms used in code and UI (never stored):
+//   dependency       ⇔ has ≥1 'overlord' relationship
+//   sovereign entity ⇔ no 'overlord' relationship (it may still be contested, protected or a client)
+//   geographic entity = a Region (below), which is never a polity
 type WorldArea = 'europe' | 'middle_east' | 'africa' | 'asia' | 'oceania' | 'north_america'
                | 'central_america_caribbean' | 'south_america';
 type RegimeCategory = 'liberal_democracy' | 'constitutional_monarchy' | 'authoritarian' | 'fascist'
@@ -176,9 +248,10 @@ type PersonRef = { name: string; title: LocalizedText; wikidata?: string };
 type PolityData = {
   id: PolityId; name: LocalizedText; aliases: string[];
   officialName: Fact<LocalizedText>;
-  legalStatus: LegalStatus; overlords: PolityId[]; statusNote?: Fact<string>;
-  playable: boolean; playableRationale?: string;
-  area: WorldArea; color: string;             // color: '#rrggbb', gameplay value
+  legalStatus: Fact<LegalStatus>; deFactoStatus: Fact<DeFactoStatus>;
+  recognition: Fact<LocalizedText>; relationships: PolityRelationship[];
+  playability: Playability;                   // gameplay
+  area: WorldArea; color: string;             // gameplay: grouping and '#rrggbb'
   wikidata?: string;                          // QID
   capital: Fact<{ name: LocalizedText; lon: number; lat: number }>;
   headOfState: Fact<PersonRef>; headOfGovernment: Fact<PersonRef>;
@@ -190,6 +263,7 @@ type PolityData = {
 type RegionId = string;                       // /^R_[A-Z0-9_]+$/
 type RegionData = {
   id: RegionId; kind: 'territory' | 'disputed_zone' | 'undefined_zone';
+  geoName?: LocalizedText;                     // geographic name, e.g. 'Gran Chaco', 'Svalbard' — not a polity
   owner: PolityId | null; controller: PolityId | null; claims: PolityId[];
   boundaryBasis: 'historical' | 'approximate' | 'constructed';
   sources: SourceId[]; note?: string;
@@ -201,7 +275,12 @@ type ValidationIssue = { severity: 'error' | 'warning'; path: string; message: s
 function validateBundle(b: ScenarioBundle): ValidationIssue[];
 ```
 
-- [ ] **Step 1: Write failing tests.** Each test starts from `minimalBundle()`: two sovereign polities A and B, a colony C with `overlords: ['A']`, one region each, and three sources. The test mutates one thing and asserts the error path:
+- [ ] **Step 1: Write failing tests.** Each test starts from `minimalBundle()`:
+  - two sovereign states A and B
+  - a colony C with an `overlord` relationship to A
+  - one region each, and three sources
+
+  The test mutates one thing and asserts the error path:
 
 ```ts
 it('verified needs two distinct sources', () => expectError(b => { b.polities.A.population = { value: 1, confidence: 'verified', sources: ['s1'] }; }, 'polities.A.population'));
@@ -211,9 +290,16 @@ it('unknown requires null and null requires unknown', ...);
 it('gameplay is the only allowed confidence for regimeCategory', ...);
 it('unknown source id is an error', ...);
 it('redistributed source must have commercialUse allowed', ...);  // license.commercialUse 'unclear' → error
-it('sovereign has no overlords; non-sovereign has ≥1 existing overlord', ...);
-it('free_city and international_zone may have no overlords', ...);  // Danzig, Tangier
-it('playable requires playableRationale', ...);
+it('colony/protectorate/mandate/condominium/leased_territory/integral_part need ≥1 overlord relationship', ...);
+it('sovereign_state, partially/unrecognised and protected_state have no overlord relationship', ...);
+it('protected_state needs an external_relations_guided_by or _conducted_by relationship', ...);
+it('autonomous_regime needs a nominal_authority_of relationship', ...);
+it('free_city and international_zone may have no overlord', ...);   // Danzig, Tangier
+it('relationship targets must exist and must not be the polity itself', ...);
+it('overlord relationships must not form a cycle', ...);
+it('a disputed or unrecognised legalStatus still validates as playable', ...);   // playability is independent of status
+it('playability.rationale must be non-empty', ...);
+it('legalStatus, deFactoStatus and recognition follow the Fact rules like any other fact', ...);
 it('every polity owns at least one region', ...);                 // delete C's region → error 'polities.C'
 it('region owner, controller and claims must exist', ...);
 it('LocalizedText.en must be non-empty', ...);
@@ -243,9 +329,10 @@ it('minimal bundle is valid', () => expect(validateBundle(minimalBundle())).toEq
 ```ts
 // src/engine/core/types.ts
 type ScenarioInput = { scenarioId: string; dataVersion: string; startDate: string;
-  polities: { id: string; legalStatus: string; overlords: string[]; playable: boolean }[];
+  polities: { id: string; legalStatus: string | null; overlords: string[]; playable: boolean }[];
+  // overlords = targets of 'overlord' relationships, in data order; derived by toScenarioInput
   regions: { id: string; kind: string; owner: string | null; controller: string | null; claims: string[] }[] };
-type PolityState = { id: string; legalStatus: string; overlords: string[]; playable: boolean };
+type PolityState = { id: string; legalStatus: string | null; overlords: string[]; playable: boolean };
 type RegionState = { id: string; kind: string; owner: string | null; controller: string | null; claims: string[] };
 type GameState = { formatVersion: 1; scenarioId: string; dataVersion: string; date: string;
   playerPolity: string | null; polityIds: string[]; regionIds: string[];
@@ -267,6 +354,11 @@ function toScenarioInput(b: ScenarioBundle): ScenarioInput;
   - A condominium returns `overlords[0]`.
   - The cycle X→Y→X throws `/cycle/`.
   - `regionsOwnedBy` returns `[]` for an unknown polity.
+  - **Future regional warfare:**
+    - A polity owning two regions R_A_1 and R_A_2 gets both back from `regionsOwnedBy`.
+    - A region whose `controller` differs from its `owner` keeps both values unchanged.
+    - No engine function assumes one region per polity. A guardrail test asserts that no engine code builds a region id from a polity id (no `` `R_${` `` pattern).
+  - `toScenarioInput` turns `relationships` into `overlords`, keeping only the `overlord` type. A `client_of` relationship (e.g. Manchukuo → Japan) is **not** an overlord.
 - [ ] **Step 2:** Run `npx vitest tests/engine tests/content/toScenarioInput.test.ts`. Expected: FAIL.
 - [ ] **Step 3:** Implement. Iterate over sorted ids only; there is no other logic.
 - [ ] **Step 4:** Run the tests. Expected: PASS. `tests/guardrails` stays green.
@@ -310,8 +402,15 @@ function assembleRelations(overpassJson: unknown): { features: GeoJSON.Feature[]
   4. If `checkLicenseTags` finds violations, exclude those features and list them.
   5. Assemble the features.
   6. Run a topology-preserving simplification over all features together (tolerance about 100 m; coordinates rounded to 4 decimals) and write `snapshot.topo.json.gz`, which must be **≤ 15 MB**.
-  7. Write `provenance.json`: `{ fetchedAt, overpassTimestamp, queries, relationIds, ambiguousDates, licenseExclusions, assemblyFailures }`.
-- [ ] **Step 6: Implement `fetch-naturalearth.ts`.** Download these from `raw.githubusercontent.com/nvkelso/natural-earth-vector`, then gzip them and record provenance (URL, commit SHA, date):
+  7. Write `provenance.json`: `{ fetchedAt, overpassTimestamp, queries, relationIds, ambiguousDates, licenseExclusions, assemblyFailures, files: { [name]: { sha256, bytes } } }`.
+  8. Gzip with header mtime 0 and stable key order, so that re-compressing identical data gives identical bytes.
+
+  Also add `verifyProvenance(dir: string): { file: string; expected: string; actual: string }[]` in `tools/map-pipeline/provenance.ts`. It returns mismatches. `map:build` and `validate:data` fail on any mismatch.
+
+  Tests for this:
+  - `verifyProvenance` on a fixture dir with one byte changed returns 1 mismatch.
+  - `gzipStable(x)` gives identical bytes twice.
+- [ ] **Step 6: Implement `fetch-naturalearth.ts`.** Download these from `raw.githubusercontent.com/nvkelso/natural-earth-vector` **at a pinned commit SHA** (not `master`), then gzip them and record provenance (URL, commit SHA, date, sha256):
   - `ne_10m_land`
   - `ne_50m_lakes`, keeping lakes ≥ 5,000 km²
   - `ne_10m_admin_1_states_provinces`, filtered to China, Mongolia and Taiwan
@@ -392,25 +491,37 @@ Auto-gap rule: a gap under 1,000 km² that touches exactly one region is merged 
   - `regions.json`: `Record<RegionId, RegionData>`.
   - `validation-report.json`: `{ gaps, overlaps, log, unresolvedCount }`.
 
-**Default status decisions (approved as part of CP-A unless changed):**
+**Status decisions (revised 2026-12-14 after research; all values become sourced `Fact`s in Task 6/8):**
 
-| Polity | Default | Basis to cite in data |
-|---|---|---|
-| All sovereign states, incl. the dominions (Canada, Australia, New Zealand, South Africa, Irish Free State), Egypt and Iraq | `sovereign`, playable | Cross-check the roster against Wikipedia "List of sovereign states in the 1930s" and a second reference |
-| Andorra, Liechtenstein, Luxembourg, Monaco, San Marino, Vatican City | `sovereign`, playable (D2: "all independent states") | Same |
-| Iceland | `sovereign`, playable. Note: personal union with Denmark, foreign affairs conducted by Denmark (Danish–Icelandic Act of Union 1918) | Cite |
-| Mongolia, Tibet | `sovereign`, playable. Note: limited international recognition | Cite |
-| Manchukuo, Tannu Tuva | `sovereign`, playable. Note: recognised by very few states; Manchukuo is claimed by China (`claims: ['CHN']` on its region) | Cite |
-| Nepal, Muscat and Oman, Yemen, Saudi Arabia, Afghanistan, Ethiopia, Liberia | `sovereign`, playable | Cite |
-| Bhutan | `protectorate` of GBR, not playable (Treaty of Punakha 1910: external affairs guided by Britain). *Flag for owner review.* | Cite |
-| Danzig | `free_city` with `overlords: []` (under League of Nations protection; Poland conducted its foreign relations — recorded in `statusNote`). Not playable | Cite |
-| Tangier | `international_zone`, `overlords: []` (same exception), not playable | Cite |
-| Newfoundland | `colony`-equivalent: legalStatus `colony`, overlord GBR, note "self-government suspended 1934; Commission of Government". Not playable | Cite |
-| Philippines | `colony`, overlord USA, note "Commonwealth since Nov 1935". Not playable | Cite |
-| French Algeria | `integral_part`, overlord FRA (separate polity so decolonisation is possible later) | Cite |
-| Sudan | `condominium`, overlords ['GBR','EGY'] | Cite |
-| Interior Oman (Imamate) | Undefined zone `R_UNDEF_OMAN_INTERIOR`, claims ['OMA']. *Flag for owner review* (Treaty of Seeb 1920 autonomy) | Cite |
-| Chinese factions | Decided at CP-B (Task 7) | Memo |
+Terms:
+- **geographic entity** = a region (e.g. "Gran Chaco", "Svalbard"); it is never a polity.
+- **sovereign entity** = a polity with no `overlord` relationship.
+- **dependency** = a polity with ≥1 `overlord` relationship.
+- **playable** = a gameplay choice, independent of recognition. Per the owner's requirement, de facto self-governing entities are playable even when their sovereignty or recognition was disputed.
+
+Evidence gathered on 2026-12-14 is from English Wikipedia and the primary texts it quotes. It is therefore **one source family**: each item is `estimated` ("single source; not cross-checked") until Task 8 adds a non-Wikimedia second source.
+
+| Polity | legalStatus | deFactoStatus | Relationships | Recognition (summary) | Playable | Evidence so far |
+|---|---|---|---|---|---|---|
+| Iceland (ISL) | `sovereign_state` | independent | `personal_union` DEN; `external_relations_conducted_by` DEN | Recognised as a sovereign state by the 1918 Act of Union | yes | Danish–Icelandic Act of Union (1 Dec 1918), as described in Wikipedia "Kingdom of Iceland" and "Danish–Icelandic Act of Union": Denmark represented Iceland's foreign affairs and defence at Iceland's request |
+| Bhutan (BHU) | `protected_state` | independent (internal) | `external_relations_guided_by` GBR | — (research in Task 8) | **yes** (changed from "no") | Treaty of Punakha (1910), revised Art. VIII: Britain "undertakes to exercise no interference in the internal administration of Bhutan"; Bhutan "agrees to be guided by the advice of the British Government in regard to its external relations" |
+| Tibet (TIB) | `unrecognised_state` | independent | `sovereignty_claimed_by` CHN | Almost no formal recognition; the Nationalist government claimed it | yes | Wikipedia "Tibet (1912–1951)": de facto independent 1912–1951; "almost no country formally recognized" the declared independence |
+| Mongolia (MNG) | `partially_recognised_state` | independent (de facto; Soviet-aligned) | `sovereignty_claimed_by` CHN; `client_of` SOV | Internationally recognised as part of China until 1945; ties with the USSR | yes | Wikipedia "Mongolian People's Republic": described as a Soviet satellite; China recognised independence only after the 1945 referendum. *Whether USSR recognition in 1936 was formal de jure recognition must be confirmed in Task 8; until then the recognition text says "disputed; see sources".* |
+| Tannu Tuva (TUV) | `partially_recognised_state` | independent (de facto; Soviet-aligned) | `client_of` SOV (to confirm) | Formally recognised only by the USSR (1924) and Mongolia (1926) | yes | Wikipedia "Tuvan People's Republic". A Chinese claim is **not** asserted until sourced |
+| Manchukuo (MAN) | `partially_recognised_state` | dependent (Japanese client) | `client_of` JPN; `sovereignty_claimed_by` CHN | By 1936-01-01: El Salvador (3 Mar 1934), Dominican Republic (1934), Costa Rica (23 Sep 1934); USSR de facto only (23 Mar 1935) | yes | Wikipedia "Manchukuo" |
+| All other independent states, incl. the dominions (Canada, Australia, New Zealand, South Africa, Irish Free State), Egypt, Iraq, Nepal, Muscat and Oman, Yemen, Saudi Arabia, Afghanistan, Ethiopia, Liberia and the microstates (Andorra, Liechtenstein, Luxembourg, Monaco, San Marino, Vatican City) | `sovereign_state` | independent | Treaty relationships recorded where sourced (e.g. Egypt–GBR 1922 reserved points, Iraq–GBR 1930 treaty) as notes; **not** as `overlord` | sourced per polity | yes | Cross-check the roster against Wikipedia "List of sovereign states in the 1930s" plus a second reference in Task 8 |
+| Danzig (DAN) | `free_city` | autonomous | `external_relations_conducted_by` POL | Under League of Nations protection | no | Treaty of Versailles provisions, to cite |
+| Tangier (TGR) | `international_zone` | dependent | none (multi-power administration in a note) | — | no | to cite |
+| Newfoundland (NFL) | `colony`-like: `colony` with a note "Dominion; self-government suspended 1934 (Commission of Government)" | dependent | `overlord` GBR | — | no | to cite |
+| Philippines (PHI) | `colony` with a note "Commonwealth since 15 Nov 1935" | autonomous | `overlord` USA | — | no | to cite |
+| French Algeria (ALG) | `integral_part` | dependent | `overlord` FRA | — | no | to cite |
+| Sudan (SUD) | `condominium` | dependent | `overlord` GBR, `overlord` EGY | — | no | to cite |
+| Interior Oman | not a polity in Stage 1: undefined zone `R_UNDEF_OMAN_INTERIOR`, `claims ['OMA']` | — | — | — | — | Treaty of Seeb (1920) autonomy, to cite. **Owner to review at CP-C** whether the Imamate should become a playable `autonomous_regime` |
+| Chinese factions | decided at CP-B (Task 7) | | `nominal_authority_of` CHN | | per memo | memo |
+
+Colonies, protectorates, mandates and leased territories are dependencies (not playable in Stage 1). Each is its own polity so independence can happen later without creating new entities.
+
+Region claims mirror the relationship facts: R_TIB, R_MNG and R_MAN get `claims: ['CHN']`.
 
 **Known conflicts from the spike that must each get a rule with a cited source:**
 
@@ -451,6 +562,8 @@ it('every region id in topology exists in regions.json and vice versa', ...);
 it('bundle validates with zero errors', () => expect(errors(validateBundle(loadDataBundle()))).toEqual([]));
 it('topology file is at most 2 MB uncompressed', ...);
 it('every rule cites at least one source except subtract', ...);
+it('map build is reproducible: two runs of map:build give byte-identical outputs', ...); // compare sha256 of regions.topo.json, regions.json, validation-report.json
+it('build fails when a pinned input does not match its provenance sha256', ...);
 
 // tests/data/map-checkpoints.test.ts — table-driven: point-in-polygon on regions.topo.json, owner via regions.json,
 // then expectTop compared with topOverlord(state, owner); expectPolity compared with owner exactly.
@@ -522,7 +635,7 @@ it('every rule cites at least one source except subtract', ...);
 | St. John's | −52.71, 47.56 | top GBR |
 
 - [ ] **Step 2:** Run `npx vitest tests/data`. Expected: FAIL (no outputs yet).
-- [ ] **Step 3:** Write a roster file for every polity. Fill only the roster fields: `id`, `name`, `aliases`, `legalStatus`, `overlords`, `playable`, `playableRationale`, `area`, `color`, `wikidata`. Every other `Fact` is `{ value: null, confidence: 'unknown', sources: [] }`; Task 8 fills them in.
+- [ ] **Step 3:** Write a roster file for every polity. Fill only the roster fields: `id`, `name`, `aliases`, `legalStatus`, `deFactoStatus`, `relationships`, `playability`, `area`, `color`, `wikidata`. Status facts use the evidence in the table above (confidence `estimated`, note `single source; not cross-checked`) until Task 8 cross-checks them. Every other `Fact` is `{ value: null, confidence: 'unknown', sources: [] }`; Task 8 fills them in.
   - **Do not** set the names from the OHM `name` tag without checking them. The English short name follows common historical usage, with the source cited in `officialName` later. Polity ids used above are binding.
 - [ ] **Step 4:** Write the rules file. Each rule's `sources` must exist in `sources.json`; add reference sources as needed.
   - Implement `build-map.ts`: snapshot + Natural Earth → `applyRules` → TopoJSON (shared arcs, quantised) + `regions.json` + `validation-report.json`.
@@ -563,7 +676,7 @@ it('every rule cites at least one source except subtract', ...);
   The memo also states how boundaries will be approximated (modern Natural Earth admin-1 units ± hand-drawn cuts for 1936 provinces such as Chahar and Suiyuan) and that these regions get `boundaryBasis: 'approximate'`.
 - [ ] **Step 2: STOP.** Present the memo to the owner (CP-B) and wait for approval or changes.
 - [ ] **Step 3:** Add a checkpoint test row for each approved faction (its seat, e.g. Taiyuan for Shanxi if approved). Assert that each faction region has `boundaryBasis === 'approximate'`. Expected: FAIL.
-- [ ] **Step 4:** Add faction polities: `legalStatus: 'de_facto_regime'`, `overlords: ['CHN']`, `playable: true`, rationale cited. Add the `carve` rules and rebuild the map.
+- [ ] **Step 4:** Add faction polities: `legalStatus: 'autonomous_regime'` (sourced), relationship `nominal_authority_of` CHN (sourced), `playability: { playable: true, rationale }`. Add the `carve` rules and rebuild the map.
 - [ ] **Step 5:** Run `npm run map:build && npx vitest tests/data && npm run validate:data`. Expected: PASS.
 - [ ] **Step 6:** Commit: `Add approved 1936 Chinese factions with approximate boundaries`.
 
@@ -756,7 +869,9 @@ Layout:
 - The list shows playable polities grouped by `area`, with a toggle for non-playable ones.
 - Selecting in the list highlights on the map, and vice versa.
 - `FactValue` shows the value plus a badge: ✓ Verified, ≈ Estimate, ◆ Game value, or ? Unknown. A tooltip lists source titles, and the `note` when present.
-- Non-playable polities show their status and overlord. "Play as" is disabled and its tooltip says why.
+- Each polity shows a **Status** section with separate rows: legal status, de facto status, relationships (e.g. "Personal union with Denmark", "Claimed by China", "Client of Japan") and recognition. Every row has a confidence badge.
+- Playability is shown separately as a game-design label: "Playable (game design choice)" with the rationale. It is never mixed into the historical rows.
+- Non-playable polities show "Play as" disabled, with a tooltip that says why.
 - `GameScreen` shows the top bar with the player polity, `formatGameDate(startDate)`, the map with the player's regions outlined, and a notice that time controls come in Stage 2.
 - `CreditsScreen` lists every source with a `credit` or `redistributed: true`, showing its license name and link.
 
@@ -765,6 +880,7 @@ Layout:
   - A panel for a polity whose facts are all unknown renders "Unknown" for each row, with no `NaN`, `undefined` or `null` text.
   - A verified fact shows the ✓ badge, and its tooltip contains both source titles.
   - Choosing "Play as" for a playable polity sets `screen` to `'game'`. For a colony the button is disabled.
+  - For Manchukuo, the status rows show "Partially recognised state", "Client of Japan" and "Claimed by China" as three distinct rows, and the playability label is separate from them.
   - Credits include the Maddison citation text.
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement.
@@ -802,7 +918,8 @@ Layout:
    - All location checkpoints pass.
    - Approximate boundaries are labelled.
 2. **Polities**
-   - Every sovereign polity per the approved roster is playable, plus Manchukuo, Tannu Tuva and the CP-B-approved Chinese factions.
+   - Every sovereign entity (no `overlord` relationship) in the approved roster is playable, including partially recognised, unrecognised and protected states (Manchukuo, Tannu Tuva, Mongolia, Tibet, Bhutan, Iceland), plus the CP-B-approved Chinese factions.
+   - Legal status, de facto status, relationships, recognition and playability are separate fields; the first four are sourced facts and the last is gameplay.
    - Every dependency is shown with its legal status and overlord, coloured by its top overlord.
 3. **Facts**
    - Every displayed fact carries one of the four confidence badges and its sources.
