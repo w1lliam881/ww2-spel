@@ -5,7 +5,15 @@ it('engine code never builds a region id from a polity id', () => {
 });
 
 it('detects each planted pattern', () => {
-  for (const line of ['const id = `R_${polity}`;', "const id = 'R_' + polity;", 'const id = "R_" + polity;']) {
+  const planted = [
+    'const id = `R_${polity}`;',
+    'const id = `Region:R_${polity}`;',
+    "const id = 'R_' + polity;",
+    'const id = "R_" + polity;',
+    'const id = `R_` + polity;',
+    "const id = 'R_'.concat(polity);",
+  ];
+  for (const line of planted) {
     expect(findRegionIdViolations(line), line).toHaveLength(1);
   }
 });

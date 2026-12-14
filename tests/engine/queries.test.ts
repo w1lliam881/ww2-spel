@@ -18,6 +18,9 @@ it('topOverlord follows multi-step chains', () => {
 it('a condominium resolves to overlords[0]', () => {
   const s = state([P('F'), P('E'), P('NH', { overlords: ['F', 'E'] })]);
   expect(topOverlord(s, 'NH')).toBe('F');
+  // dependenciesOf means any direct overlord, not only the primary one.
+  expect(dependenciesOf(s, 'F')).toEqual(['NH']);
+  expect(dependenciesOf(s, 'E')).toEqual(['NH']);
 });
 
 it('topOverlord throws on a cycle', () => {
@@ -47,4 +50,10 @@ it('dependenciesOf lists direct dependents sorted, [] for unknown', () => {
   const s = state([P('A'), P('Z', { overlords: ['A'] }), P('M', { overlords: ['A'] }), P('Q', { overlords: ['M'] })]);
   expect(dependenciesOf(s, 'A')).toEqual(['M', 'Z']);
   expect(dependenciesOf(s, 'NOPE')).toEqual([]);
+});
+
+it('a self-overlord is a cycle for topOverlord and its own dependency', () => {
+  const s = state([P('A', { overlords: ['A'] })]);
+  expect(() => topOverlord(s, 'A')).toThrow(/cycle/);
+  expect(dependenciesOf(s, 'A')).toEqual(['A']);
 });

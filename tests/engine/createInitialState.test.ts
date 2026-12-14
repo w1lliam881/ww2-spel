@@ -10,8 +10,9 @@ const base = () =>
 it('is deterministic and JSON round-trips', () => {
   const a = createInitialState(base(), { playerPolity: 'AAA' });
   const b = createInitialState(base(), { playerPolity: 'AAA' });
-  expect(a).toEqual(b);
-  expect(JSON.parse(JSON.stringify(a))).toEqual(a);
+  expect(a).toStrictEqual(b);
+  expect(JSON.parse(JSON.stringify(a))).toStrictEqual(a);
+  expect(JSON.stringify(JSON.parse(JSON.stringify(a)))).toBe(JSON.stringify(a));
 });
 
 it('sets metadata and date from the input', () => {
@@ -64,4 +65,23 @@ it('keeps owner and controller separate and supports many regions per polity', (
   const s = createInitialState(i, { playerPolity: 'A' });
   expect(s.regions['R_B_1']).toMatchObject({ owner: 'B', controller: 'A', claims: ['A'] });
   expect(s.regionIds).toHaveLength(3);
+});
+
+it('produces identical bytes and key order for shuffled and sorted input', () => {
+  const polities = [P('AAA'), P('BBB'), P('CCC', { overlords: ['AAA'] })];
+  const regions = [R('R_A', 'AAA'), R('R_A_1', 'AAA'), R('R_AB', 'BBB'), R('R_B', 'BBB')];
+  const sorted = createInitialState(input(polities, regions), { playerPolity: 'AAA' });
+  const shuffled = createInitialState(input([polities[2]!, polities[0]!, polities[1]!], [regions[3]!, regions[1]!, regions[0]!, regions[2]!]), {
+    playerPolity: 'AAA',
+  });
+  expect(JSON.stringify(shuffled)).toBe(JSON.stringify(sorted));
+  expect(Object.keys(sorted.polities)).toEqual(sorted.polityIds);
+  expect(Object.keys(sorted.regions)).toEqual(sorted.regionIds);
+  expect(sorted.regionIds).toEqual(['R_A', 'R_AB', 'R_A_1', 'R_B']);
+});
+
+it('accepts empty input', () => {
+  const s = createInitialState(input([], []), { playerPolity: null });
+  expect(s.polityIds).toEqual([]);
+  expect(s.regions).toStrictEqual({});
 });

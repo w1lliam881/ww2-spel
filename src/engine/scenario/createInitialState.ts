@@ -1,39 +1,48 @@
+import { compareIds } from '../core/ids';
 import type { GameState, PolityState, RegionState, ScenarioInput } from '../core/types';
 
-/** Plain code-unit ordering; locale-independent so results are deterministic everywhere. */
-export const compareIds = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
-
-function indexById<T extends { id: string }>(items: T[], what: string, copy: (item: T) => T): Record<string, T> {
-  const out: Record<string, T> = Object.create(null) as Record<string, T>;
-  for (const item of [...items].sort((a, b) => compareIds(a.id, b.id))) {
-    if (item.id in out) throw new Error(`duplicate ${what} id: ${item.id}`);
-    out[item.id] = copy(item);
+/** Copies items into an id-keyed record in sorted order; throws on duplicate ids (deterministic message). */
+function indexSorted<T extends { id: string }>(
+  items: readonly T[],
+  what: string,
+  copy: (item: T) => T,
+): { ids: string[]; byId: Record<string, T> } {
+  const sorted = [...items].sort((a, b) => compareIds(a.id, b.id));
+  const ids: string[] = [];
+  const byId: Record<string, T> = {};
+  for (const item of sorted) {
+    if (ids[ids.length - 1] === item.id) throw new Error(`duplicate ${what} id: ${item.id}`);
+    ids.push(item.id);
+    byId[item.id] = copy(item);
   }
-  return out;
+  return { ids, byId };
 }
 
+/**
+ * Precondition: `input` is validated content. Referential integrity (region owners/controllers/claims,
+ * overlord targets, overlord cycles) is NOT re-checked here; that is the content validator's job, and
+ * `topOverlord` fails loudly if it is violated. Only `opts.playerPolity` and duplicate ids are checked.
+ */
 export function createInitialState(input: ScenarioInput, opts: { playerPolity: string | null }): GameState {
-  const polities = indexById<PolityState>(input.polities, 'polity', (p) => ({ ...p, overlords: [...p.overlords] }));
-  const regions = indexById<RegionState>(input.regions, 'region', (r) => ({ ...r, claims: [...r.claims] }));
+  const polities = indexSorted<PolityState>(input.polities, 'polity', (p) => ({ ...p, overlords: [...p.overlords] }));
+  const regions = indexSorted<RegionState>(input.regions, 'region', (r) => ({ ...r, claims: [...r.claims] }));
 
   const { playerPolity } = opts;
   if (playerPolity !== null) {
-    const p = polities[playerPolity];
+    const p = Object.hasOwn(polities.byId, playerPolity) ? polities.byId[playerPolity] : undefined;
     if (!p) throw new Error(`unknown polity: ${playerPolity}`);
     if (!p.playable) throw new Error(`polity not playable: ${playerPolity}`);
   }
 
-  const polityIds = Object.keys(polities).sort(compareIds);
-  const regionIds = Object.keys(regions).sort(compareIds);
   return {
     formatVersion: 1,
     scenarioId: input.scenarioId,
     dataVersion: input.dataVersion,
     date: input.startDate,
     playerPolity,
-    polityIds,
-    regionIds,
-    polities: Object.fromEntries(polityIds.map((id) => [id, polities[id] as PolityState])),
-    regions: Object.fromEntries(regionIds.map((id) => [id, regions[id] as RegionState])),
+    polityIds: polities.ids,
+    regionIds: regions.ids,
+    polities: polities.byId,
+    regions: regions.byId,
   };
 }

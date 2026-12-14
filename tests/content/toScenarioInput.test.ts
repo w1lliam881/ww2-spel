@@ -41,3 +41,26 @@ it('feeds createInitialState', () => {
   expect(s.polityIds).toEqual(['AAA', 'BBB', 'CCC']);
   expect(() => createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'ZZZ' })).toThrow(/unknown polity/);
 });
+
+it('sorts by code-unit order regardless of record order', () => {
+  const b = minimalBundle();
+  const rev = <T>(o: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(o).reverse());
+  b.regions = {
+    ...rev(b.regions),
+    R_AB: { ...reg(b, 'R_A'), id: 'R_AB' },
+    R_A_1: { ...reg(b, 'R_A'), id: 'R_A_1' },
+  };
+  b.polities = rev(b.polities);
+  const out = toScenarioInput(b);
+  expect(out.polities.map((p) => p.id)).toEqual(['AAA', 'BBB', 'CCC']);
+  expect(out.regions.map((r) => r.id)).toEqual(['R_A', 'R_AB', 'R_A_1', 'R_B', 'R_C']);
+});
+
+it('shares no arrays with the bundle', () => {
+  const b = minimalBundle();
+  const out = toScenarioInput(b);
+  reg(b, 'R_A').claims.push('BBB');
+  pol(b, 'CCC').relationships.push({ type: 'overlord', with: 'BBB', fact: pol(b, 'CCC').legalStatus as never });
+  expect(out.regions[0]?.claims).toEqual([]);
+  expect(out.polities[2]?.overlords).toEqual(['AAA']);
+});

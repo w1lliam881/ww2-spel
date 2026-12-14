@@ -1,7 +1,7 @@
-import type { ScenarioInput } from '../engine';
+import { compareIds, type ScenarioInput } from '../engine';
 import type { ScenarioBundle } from './schema';
 
-const byId = (a: { id: string }, b: { id: string }): number => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const byId = (a: { id: string }, b: { id: string }): number => compareIds(a.id, b.id);
 
 export function toScenarioInput(b: ScenarioBundle): ScenarioInput {
   return {
