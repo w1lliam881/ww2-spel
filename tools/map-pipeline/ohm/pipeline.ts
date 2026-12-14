@@ -81,6 +81,8 @@ export type OhmProvenanceInput = {
   simplifier: string;
   assembler: string;
   featureCount: number;
+  /** Relations kept as linework because assembly failed (the snapshot's `ohmFailed` object). */
+  lineworkCount: number;
   files: Record<string, GzFileDigest>;
 };
 
@@ -105,6 +107,7 @@ export function buildOhmProvenance(i: OhmProvenanceInput): Record<string, unknow
     simplifier: i.simplifier,
     assembler: i.assembler,
     featureCount: i.featureCount,
+    lineworkCount: i.lineworkCount,
     files: i.files,
   };
 }

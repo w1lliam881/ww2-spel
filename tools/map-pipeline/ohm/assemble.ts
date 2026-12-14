@@ -13,8 +13,14 @@
  * Members that assembly ignores (ways with roles other than outer/inner/empty, relation members) are
  * reported in `warnings`; label and admin_centre nodes are expected and not reported.
  * Like osmtogeojson, a way with an empty role is treated as outer.
+ *
+ * A failed relation is not dropped (ruling R24): it is also returned in `linework`, as a
+ * MultiLineString of its raw way geometry with `assemblyFailed: true` and the reason, so the curation
+ * rules can repair it (`closeRings`) or drop it explicitly. The linework holds each outer/inner/empty
+ * role way with complete geometry once (by way id, in member order); a relation with no such ways
+ * contributes all its ways with complete geometry instead.
  */
-import type { Feature, MultiPolygon, Polygon, Position } from 'geojson';
+import type { Feature, MultiLineString, MultiPolygon, Polygon, Position } from 'geojson';
 import osmtogeojson from 'osmtogeojson';
 import { isValidOn } from './dates';
 
@@ -29,6 +35,9 @@ export type OhmFeatureProperties = {
   endDate: string | null;
   ambiguousDate: boolean;
 };
+
+/** Properties of a relation kept as raw linework because assembly failed. */
+export type OhmLineworkProperties = OhmFeatureProperties & { assemblyFailed: true; assemblyFailure: string };
 
 type Point = { lat: number; lon: number };
 type Member = { type: string; ref: number; role?: string; geometry?: (Point | null)[] };
@@ -68,6 +77,25 @@ function roleSummary(members: Member[]): string {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([k, n]) => `${k}×${n}`)
     .join(', ');
+}
+
+/** The way's points if it has at least two and none is missing, else null. */
+const completeGeometry = (m: Member): Point[] | null =>
+  Array.isArray(m.geometry) && m.geometry.length >= 2 && m.geometry.every((p) => p !== null) ? (m.geometry as Point[]) : null;
+
+/** The raw linework of a relation (see the module comment). */
+function lineworkOf(members: Member[]): MultiLineString {
+  const ways = members.filter((m) => m.type === 'way');
+  const ringWays = ways.filter(ringRole);
+  const seen = new Set<number>();
+  const coordinates: Position[][] = [];
+  for (const m of ringWays.length > 0 ? ringWays : ways) {
+    const points = completeGeometry(m);
+    if (seen.has(m.ref) || points === null) continue;
+    seen.add(m.ref);
+    coordinates.push(points.map((p) => [p.lon, p.lat]));
+  }
+  return { type: 'MultiLineString', coordinates };
 }
 
 /** Returns a reason the relation cannot be assembled, or the polygon geometry. */
@@ -122,31 +150,39 @@ function assembleOne(rel: Relation): { reason: string } | { geometry: Polygon | 
 export function assembleRelations(
   overpassJson: unknown,
   opts: { isoDay?: string } = {},
-): { features: Feature<Polygon | MultiPolygon, OhmFeatureProperties>[]; failed: AssemblyFailure[]; warnings: AssemblyWarning[] } {
+): {
+  features: Feature<Polygon | MultiPolygon, OhmFeatureProperties>[];
+  linework: Feature<MultiLineString, OhmLineworkProperties>[];
+  failed: AssemblyFailure[];
+  warnings: AssemblyWarning[];
+} {
   const features: Feature<Polygon | MultiPolygon, OhmFeatureProperties>[] = [];
+  const linework: Feature<MultiLineString, OhmLineworkProperties>[] = [];
   const failed: AssemblyFailure[] = [];
   const warnings: AssemblyWarning[] = [];
   for (const rel of relationsOf(overpassJson)) {
     const tags = rel.tags ?? {};
     const ignored = ignoredMembers(rel.members ?? []);
     if (ignored.length > 0) warnings.push({ id: rel.id, name: tags['name'] ?? '', message: `members ignored by assembly: ${roleSummary(ignored)}` });
+    const properties: OhmFeatureProperties = {
+      ohmRelation: rel.id,
+      name: tags['name'] ?? null,
+      nameEn: tags['name:en'] ?? null,
+      startDate: tags['start_date'] ?? null,
+      endDate: tags['end_date'] ?? null,
+      ambiguousDate: opts.isoDay === undefined ? false : isValidOn(tags, opts.isoDay).ambiguous,
+    };
     const result = assembleOne(rel);
     if ('reason' in result) {
       failed.push({ id: rel.id, name: tags['name'] ?? '', reason: result.reason });
+      linework.push({
+        type: 'Feature',
+        properties: { ...properties, assemblyFailed: true, assemblyFailure: result.reason },
+        geometry: lineworkOf(rel.members ?? []),
+      });
       continue;
     }
-    features.push({
-      type: 'Feature',
-      properties: {
-        ohmRelation: rel.id,
-        name: tags['name'] ?? null,
-        nameEn: tags['name:en'] ?? null,
-        startDate: tags['start_date'] ?? null,
-        endDate: tags['end_date'] ?? null,
-        ambiguousDate: opts.isoDay === undefined ? false : isValidOn(tags, opts.isoDay).ambiguous,
-      },
-      geometry: result.geometry,
-    });
+    features.push({ type: 'Feature', properties, geometry: result.geometry });
   }
-  return { features, failed, warnings };
+  return { features, linework, failed, warnings };
 }

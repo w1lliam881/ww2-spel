@@ -20,3 +20,5 @@ Both scripts check this at start-up:
 - If a proxy is set and Node is older than 22.21, they stop with an error.
 
 OHM license tags are decided by `tools/map-pipeline/ohm/license-policy.json`. See `docs/data-licenses.md`.
+
+The snapshot layout, the curation engine and its conventions are described in `tools/map-pipeline/README.md`.

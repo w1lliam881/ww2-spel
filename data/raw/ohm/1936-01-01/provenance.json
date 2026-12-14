@@ -1,8 +1,8 @@
 {
   "source": "OpenHistoricalMap (CC0 unless a license=* tag says otherwise; see licensePolicy)",
   "date": "1936-01-01",
-  "fetchedAt": "2026-12-14T21:26:33.901Z",
-  "overpassTimestamp": "2026-12-14T21:16:13Z",
+  "fetchedAt": "2026-12-14T21:55:02.385Z",
+  "overpassTimestamp": "2026-12-14T21:53:03Z",
   "queries": [
     "[out:json][timeout:300];rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"2\"];out tags;",
     "[out:json][timeout:300];rel(id:2690839,2690856,2690861,2690947,2690949,2690950,2691478,2691741,2691745,2691746,2692205,2692218,2692233,2692855,2692906,2693259,2693292,2693293,2693418,2694159,2694422,2694430,2694462,2694471,2694575);out geom;",
@@ -535,15 +535,16 @@
       "message": "members ignored by assembly: relation:subarea×1"
     }
   ],
-  "simplification": "-i ohm.json name=ohm -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001",
+  "simplification": "-i ohm.json ohmFailed.json combine-files -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001",
   "simplifier": "mapshaper 0.8.23 applyCommands",
   "assembler": "osmtogeojson 3.0.0-beta.5",
   "featureCount": 193,
+  "lineworkCount": 4,
   "files": {
     "snapshot.topo.json.gz": {
-      "sha256": "65f170104fd4312c792eeab9a1762d57f26be708d2732b7ec7763d013441edf9",
-      "bytes": 1545965,
-      "contentSha256": "a75fcdfe9fd51a296b58b76f47af878089c15aaf104d04f0a6f2705387610a34"
+      "sha256": "7f64a0a87ec361f4b0b02f0ff3cbf1087123e9c23b87e1d1c1d348a3e8c02925",
+      "bytes": 1551004,
+      "contentSha256": "dc6102c59357a9f5b97d1941039228aeded59b0c5380d746a8d4eb32f452f228"
     }
   }
 }

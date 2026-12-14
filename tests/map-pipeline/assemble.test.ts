@@ -113,6 +113,92 @@ describe('assembleRelations', () => {
     expect(failed[0]!.reason).toMatch(/geometry/);
   });
 
+  describe('keeps failed relations as raw linework (R24)', () => {
+    it('an unclosed outer ring becomes a MultiLineString of its ways with assemblyFailed and the reason', () => {
+      const open = relation(43, [
+        line(1, 'outer', [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+        ]),
+        line(2, 'outer', [
+          [1, 1],
+          [0, 1],
+          [0, 0.5],
+        ]),
+      ]);
+      const { linework, failed } = assembleRelations({ elements: [open] }, { isoDay: '1936-01-01' });
+      expect(linework).toHaveLength(1);
+      expect(linework[0]!.geometry).toEqual({
+        type: 'MultiLineString',
+        coordinates: [
+          [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+          ],
+          [
+            [1, 1],
+            [0, 1],
+            [0, 0.5],
+          ],
+        ],
+      });
+      expect(linework[0]!.properties).toEqual({
+        ohmRelation: 43,
+        name: 'R43',
+        nameEn: null,
+        startDate: null,
+        endDate: null,
+        ambiguousDate: false,
+        assemblyFailed: true,
+        assemblyFailure: failed[0]!.reason,
+      });
+    });
+
+    it('uses only ring-role ways with complete geometry, once each; with no ring-role ways, all ways', () => {
+      const r = relation(45, [
+        line(1, 'outer', [
+          [0, 0],
+          [1, 0],
+        ]),
+        line(1, 'outer', [
+          [0, 0],
+          [1, 0],
+        ]),
+        line(2, 'subarea', [
+          [5, 5],
+          [6, 6],
+        ]),
+        { type: 'way', ref: 3, role: 'outer' },
+      ]);
+      const boundaryOnly = relation(46, [
+        line(4, 'boundary', [
+          [28, 60],
+          [29, 61],
+        ]),
+      ]);
+      const { linework } = assembleRelations({ elements: [r, boundaryOnly] });
+      expect(linework.map((f) => f.properties.ohmRelation)).toEqual([45, 46]);
+      expect(linework[0]!.geometry.coordinates).toEqual([
+        [
+          [0, 0],
+          [1, 0],
+        ],
+      ]);
+      expect(linework[1]!.geometry.coordinates).toEqual([
+        [
+          [28, 60],
+          [29, 61],
+        ],
+      ]);
+    });
+
+    it('assembled relations produce no linework', () => {
+      expect(assembleRelations(squareFixture).linework).toEqual([]);
+    });
+  });
+
   it('builds a MultiPolygon with a hole and sorts features by relation id', () => {
     const square = (x: number, y: number, s: number): [number, number][] => [
       [x, y],

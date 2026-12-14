@@ -1,7 +1,8 @@
 // @vitest-environment node
-import type { Feature, FeatureCollection } from 'geojson';
+import type { Feature, FeatureCollection, Polygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
 import { SIMPLIFY_COMMAND, simplifyToTopoJSON } from '../../tools/map-pipeline/ohm/simplify';
+import { snapshotFeatures } from '../../tools/map-pipeline/ohm/snapshot';
 
 /** Two neighbours sharing a wiggly border with sub-100 m bumps, and a tiny island. */
 function fixture(): FeatureCollection {
@@ -58,7 +59,39 @@ describe('simplifyToTopoJSON', () => {
     expect(topo.transform?.scale[1]).toBeCloseTo(0.0001, 10);
   });
 
+  it('writes failed relations as linework in a second object that shares arcs with its neighbours (R24)', async () => {
+    const fc = fixture();
+    const south = fc.features[1]!;
+    // The southern neighbour failed assembly: its ring is the shared border plus an open line.
+    const failed: Feature = {
+      type: 'Feature',
+      properties: { ...south.properties, assemblyFailed: true, assemblyFailure: 'unclosed ring(s)' },
+      geometry: { type: 'MultiLineString', coordinates: [(south.geometry as Polygon).coordinates[0]!.slice(0, -1)] },
+    };
+    const lines: FeatureCollection = { type: 'FeatureCollection', features: [failed] };
+    const topo = JSON.parse(await simplifyToTopoJSON({ ...fc, features: [fc.features[0]!, fc.features[2]!] }, lines)) as Topo;
+    expect(Object.keys(topo.objects)).toEqual(['ohm', 'ohmFailed']);
+    const [poly] = topo.objects['ohm']!.geometries;
+    const [line] = topo.objects['ohmFailed']!.geometries;
+    expect(line!.properties).toMatchObject({ ohmRelation: 2, assemblyFailed: true });
+    const arcIds = (g: { arcs: unknown }) => new Set((g.arcs as number[] | number[][]).flat(2).map((i) => (i < 0 ? ~i : i)));
+    expect([...arcIds(line!)].filter((i) => arcIds(poly!).has(i)).length).toBeGreaterThan(0);
+
+    // mapshaper writes a one-line MultiLineString as a LineString (as it writes one-part MultiPolygons as Polygons).
+    const features = snapshotFeatures(topo as never);
+    expect(features.map((f) => [f.properties?.['ohmRelation'], f.geometry?.type])).toEqual([
+      [1, 'Polygon'],
+      [2, 'LineString'],
+      [3, 'Polygon'],
+    ]);
+  });
+
+  it('writes an empty ohmFailed object when nothing failed', async () => {
+    const topo = JSON.parse(await simplifyToTopoJSON(fixture())) as Topo;
+    expect(topo.objects['ohmFailed']!.geometries).toEqual([]);
+  });
+
   it('states the exact command', () => {
-    expect(SIMPLIFY_COMMAND).toBe('-i ohm.json name=ohm -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001');
+    expect(SIMPLIFY_COMMAND).toBe('-i ohm.json ohmFailed.json combine-files -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001');
   });
 });

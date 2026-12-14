@@ -1,7 +1,8 @@
 /**
  * map:fetch (OHM part): fetches country-level boundaries valid on a date from OpenHistoricalMap,
  * applies the license policy, assembles and simplifies them, and writes the pinned snapshot
- * `data/raw/ohm/<date>/snapshot.topo.json.gz` with its `provenance.json`.
+ * `data/raw/ohm/<date>/snapshot.topo.json.gz` with its `provenance.json`. Relations that fail
+ * assembly are kept as raw linework in the snapshot's `ohmFailed` object (see ohm/snapshot.ts).
  *
  *   tsx tools/map-pipeline/cli/fetch-ohm.ts --date 1936-01-01
  *
@@ -92,17 +93,18 @@ async function main(): Promise<void> {
   log(`license: ${plan.included.length} included, ${plan.exclusions.length} exclusion entries (${new Set(plan.exclusions.map((e) => e.relationId)).size} relations), ${plan.unverifiedLicenses.length} unverified license rule(s) in use`);
 
   // 5. Assemble.
-  const { features, failed: assemblyFailures, warnings: assemblyWarnings } = assembleRelations(
+  const { features, linework, failed: assemblyFailures, warnings: assemblyWarnings } = assembleRelations(
     { elements: geometry.filter((g) => included.has(g.id)) },
     { isoDay: date },
   );
-  log(`assembled ${features.length} features, ${assemblyFailures.length} failures, ${assemblyWarnings.length} warnings`);
+  log(`assembled ${features.length} features, ${assemblyFailures.length} failures (kept as linework), ${assemblyWarnings.length} warnings`);
   for (const f of assemblyFailures) log(`  failed ${f.id} ${f.name}: ${f.reason}`);
 
-  // 6. Simplify; run twice as a determinism self-check.
+  // 6. Simplify polygons and failed linework together; run twice as a determinism self-check.
   const collection: FeatureCollection = { type: 'FeatureCollection', features };
-  const topo = await simplifyToTopoJSON(collection);
-  if ((await simplifyToTopoJSON(collection)) !== topo) throw new Error('simplification is not deterministic: two runs differ');
+  const lines: FeatureCollection = { type: 'FeatureCollection', features: linework };
+  const topo = await simplifyToTopoJSON(collection, lines);
+  if ((await simplifyToTopoJSON(collection, lines)) !== topo) throw new Error('simplification is not deterministic: two runs differ');
   const content = Buffer.from(topo, 'utf8');
   const gz = gzipStable(content);
   if (!gzipStable(content).equals(gz)) throw new Error('gzipStable is not deterministic');
@@ -129,6 +131,7 @@ async function main(): Promise<void> {
     simplifier: `mapshaper ${packageVersion('mapshaper')} applyCommands`,
     assembler: `osmtogeojson ${packageVersion('osmtogeojson')}`,
     featureCount: features.length,
+    lineworkCount: linework.length,
     files: { [SNAPSHOT_FILE]: gzDigest(gz, content) },
   });
   writeFileSync(join(outDir, PROVENANCE_FILE), `${JSON.stringify(provenance, null, 2)}\n`);

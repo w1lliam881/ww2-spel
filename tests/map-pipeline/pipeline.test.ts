@@ -68,6 +68,7 @@ describe('buildOhmProvenance', () => {
     simplifier: 'mapshaper 0.8.23 applyCommands',
     assembler: 'osmtogeojson 3.0.0-beta.5',
     featureCount: 2,
+    lineworkCount: 1,
     files: { 'snapshot.topo.json.gz': { sha256: 's', bytes: 1, contentSha256: 'c' } },
   };
 
@@ -93,6 +94,7 @@ describe('buildOhmProvenance', () => {
       'simplifier',
       'assembler',
       'featureCount',
+      'lineworkCount',
       'files',
     ]);
   });

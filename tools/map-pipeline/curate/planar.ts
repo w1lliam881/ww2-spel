@@ -1,0 +1,189 @@
+/**
+ * Small planar helpers on lon/lat coordinates (no spherical maths; areas here are in square
+ * degrees and only used for orientation, centroids and point-in-polygon tests).
+ */
+import type { Geometry, MultiPolygon, Position } from 'geojson';
+
+export type Pt = [number, number];
+export type Bbox = [number, number, number, number];
+
+/** Decimal places of every output coordinate: 1e-6° is about 0.11 m. */
+export const OUTPUT_DECIMALS = 6;
+
+export const EMPTY: MultiPolygon = { type: 'MultiPolygon', coordinates: [] };
+export const isEmpty = (g: MultiPolygon): boolean => g.coordinates.length === 0;
+
+/** Shoelace area of a closed ring in square degrees; > 0 for counter-clockwise (y north). */
+export function signedArea(ring: Position[]): number {
+  let sum = 0;
+  for (let i = 0; i + 1 < ring.length; i++) sum += ring[i]![0]! * ring[i + 1]![1]! - ring[i + 1]![0]! * ring[i]![1]!;
+  return sum / 2;
+}
+
+/** Even-odd ray cast. Points exactly on an edge may go either way. */
+export function pointInRing(p: Pt, ring: Position[]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i] as Pt;
+    const [xj, yj] = ring[j] as Pt;
+    if (yi > p[1] !== yj > p[1] && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** Inside the outer ring and outside every hole (even-odd over all rings). */
+export function pointInPolygon(p: Pt, rings: Position[][]): boolean {
+  return rings.reduce((inside, ring) => (pointInRing(p, ring) ? !inside : inside), false);
+}
+
+/** Planar area-weighted centroid of a polygon with holes; the outer ring's vertex mean if it has no area. */
+export function polygonCentroid(rings: Position[][]): Pt {
+  let area = 0;
+  let cx = 0;
+  let cy = 0;
+  rings.forEach((ring, r) => {
+    let a = 0;
+    let x = 0;
+    let y = 0;
+    for (let i = 0; i + 1 < ring.length; i++) {
+      const [x1, y1] = ring[i] as Pt;
+      const [x2, y2] = ring[i + 1] as Pt;
+      const cross = x1 * y2 - x2 * y1;
+      a += cross;
+      x += (x1 + x2) * cross;
+      y += (y1 + y2) * cross;
+    }
+    if (a === 0) return;
+    // Ring centroid (x, y) / 3a is independent of winding; weight by |area|, holes negative.
+    const w = (r === 0 ? 1 : -1) * Math.abs(a / 2);
+    area += w;
+    cx += (w * x) / (3 * a);
+    cy += (w * y) / (3 * a);
+  });
+  if (area === 0) {
+    const pts = rings[0] ?? [];
+    const n = Math.max(1, pts.length);
+    return [pts.reduce((s, q) => s + q[0]!, 0) / n, pts.reduce((s, q) => s + q[1]!, 0) / n];
+  }
+  return [cx / area, cy / area];
+}
+
+/**
+ * A point strictly inside a polygon: on a horizontal line between two vertex latitudes near the
+ * middle of the polygon, the midpoint of the widest inside interval. Deterministic.
+ */
+export function interiorPoint(rings: Position[][]): Pt {
+  const ys = [...new Set(rings.flat().map((p) => p[1]!))].sort((a, b) => a - b);
+  const mid = (ys[0]! + ys[ys.length - 1]!) / 2;
+  // Candidate scan lines halfway between consecutive vertex latitudes, nearest the middle first.
+  const lines: number[] = [];
+  for (let i = 0; i + 1 < ys.length; i++) lines.push((ys[i]! + ys[i + 1]!) / 2);
+  lines.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid) || a - b);
+  for (const y of lines) {
+    const xs: number[] = [];
+    for (const ring of rings) {
+      for (let i = 0; i + 1 < ring.length; i++) {
+        const [x1, y1] = ring[i] as Pt;
+        const [x2, y2] = ring[i + 1] as Pt;
+        if (y1 > y !== y2 > y) xs.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
+      }
+    }
+    xs.sort((a, b) => a - b);
+    let best: Pt | null = null;
+    let width = 0;
+    for (let i = 0; i + 1 < xs.length; i += 2) {
+      if (xs[i + 1]! - xs[i]! > width) {
+        width = xs[i + 1]! - xs[i]!;
+        best = [(xs[i]! + xs[i + 1]!) / 2, y];
+      }
+    }
+    if (best) return best;
+  }
+  throw new Error('interiorPoint: polygon has no interior');
+}
+
+/** Distance from p to the segment ab, in degrees. */
+export function pointSegmentDistance(p: Pt, a: Position, b: Position): number {
+  const [ax, ay] = a as Pt;
+  const [bx, by] = b as Pt;
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / len2));
+  return Math.hypot(p[0] - (ax + t * dx), p[1] - (ay + t * dy));
+}
+
+export function bboxOf(g: MultiPolygon): Bbox {
+  const b: Bbox = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const poly of g.coordinates) {
+    for (const [x, y] of poly[0] ?? []) {
+      if (x! < b[0]) b[0] = x!;
+      if (y! < b[1]) b[1] = y!;
+      if (x! > b[2]) b[2] = x!;
+      if (y! > b[3]) b[3] = y!;
+    }
+  }
+  return b;
+}
+
+export const bboxesIntersect = (a: Bbox, b: Bbox): boolean => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
+
+/** Polygon or MultiPolygon (or null) as a MultiPolygon; anything else is an error. */
+export function toMultiPolygon(g: Geometry | null, what: string): MultiPolygon {
+  if (g === null) return EMPTY;
+  if (g.type === 'Polygon') return { type: 'MultiPolygon', coordinates: [g.coordinates] };
+  if (g.type === 'MultiPolygon') return { type: 'MultiPolygon', coordinates: g.coordinates };
+  throw new Error(`${what}: expected Polygon or MultiPolygon geometry, got ${g.type}`);
+}
+
+/** All polygons of several MultiPolygons in one (overlaps are not resolved). */
+export const concat = (gs: MultiPolygon[]): MultiPolygon => ({ type: 'MultiPolygon', coordinates: gs.flatMap((g) => g.coordinates) });
+
+const round = (v: number): number => Math.round(v * 10 ** OUTPUT_DECIMALS) / 10 ** OUTPUT_DECIMALS + 0; // + 0 turns -0 into 0
+
+const comparePt = (a: Position, b: Position): number => a[0]! - b[0]! || a[1]! - b[1]!;
+
+/** Rounds, drops repeated vertices and degenerate rings, winds as asked and starts at the smallest vertex. */
+function canonicalRing(ring: Position[], clockwise: boolean): Position[] | null {
+  const pts: Position[] = [];
+  for (const p of ring) {
+    const q = [round(p[0]!), round(p[1]!)];
+    const last = pts[pts.length - 1];
+    if (!last || last[0] !== q[0] || last[1] !== q[1]) pts.push(q);
+  }
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+  if (first && last && first[0] === last[0] && first[1] === last[1]) pts.pop();
+  if (pts.length < 3) return null;
+  const area = signedArea([...pts, pts[0]!]);
+  if (area === 0) return null;
+  if (area < 0 !== clockwise) pts.reverse();
+  let start = 0;
+  for (let i = 1; i < pts.length; i++) if (comparePt(pts[i]!, pts[start]!) < 0) start = i;
+  const rotated = [...pts.slice(start), ...pts.slice(0, start)];
+  return [...rotated, rotated[0]!];
+}
+
+const compareRings = (a: Position[], b: Position[]): number => comparePt(a[0]!, b[0]!) || a.length - b.length || (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1);
+
+/**
+ * The canonical output form: coordinates rounded to {@link OUTPUT_DECIMALS} decimals; outer rings
+ * clockwise and holes counter-clockwise (y north), the winding d3-geo and TopoJSON expect; every
+ * ring starting at its smallest vertex (by lon, then lat); holes and polygons sorted by that vertex.
+ * Rings that collapse when rounded are dropped (a polygon whose outer ring collapses goes with it).
+ */
+export function canonicalMultiPolygon(g: MultiPolygon): MultiPolygon {
+  const polys: Position[][][] = [];
+  for (const poly of g.coordinates) {
+    const outer = poly[0] ? canonicalRing(poly[0], true) : null;
+    if (!outer) continue;
+    const holes = poly
+      .slice(1)
+      .map((h) => canonicalRing(h, false))
+      .filter((h): h is Position[] => h !== null)
+      .sort(compareRings);
+    polys.push([outer, ...holes]);
+  }
+  polys.sort((a, b) => compareRings(a[0]!, b[0]!));
+  return { type: 'MultiPolygon', coordinates: polys };
+}
