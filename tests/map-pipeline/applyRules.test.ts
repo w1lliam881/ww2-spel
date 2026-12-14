@@ -1,10 +1,11 @@
 // @vitest-environment node
 import type { Feature, MultiPolygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { applyRules, type CuratedRegion } from '../../tools/map-pipeline/curate/applyRules';
+import { applyRules, NOT_A_RULE, type CuratedRegion } from '../../tools/map-pipeline/curate/applyRules';
 import { areaKm2 } from '../../tools/map-pipeline/curate/area';
+import { findGaps, isSliver } from '../../tools/map-pipeline/curate/gaps';
 import type { Rule } from '../../tools/map-pipeline/rules/schema';
-import { A, B, LAND, failedFeature, inside, multi, ohmFeature, planarArea, polygon, rectKm2, relDiff, signedRingArea, square } from './fixtures/curation';
+import { A, B, LAND, failedFeature, inside, multi, ohmFeature, planarArea, polygon, rectKm2, relDiff, signedRingArea, square, type Ring } from './fixtures/curation';
 
 const S = ['test-source'];
 const assign = (ohmRelation: number, polity: string, extra: Partial<Rule> = {}): Rule => ({ op: 'assign', ohmRelation, polity, sources: S, ...extra }) as Rule;
@@ -275,6 +276,21 @@ describe('applyRules: assign and drop', () => {
     expect(log).toContainEqual(expect.objectContaining({ rule: 1, op: 'drop', detail: expect.stringMatching(/relation 2.*administrative umbrella/) }));
   });
 
+  it('two polities of two relations each keep their overlap, and it is reported (allow-overlaps)', async () => {
+    const { regions, overlaps } = await applyRules(
+      [ohmFeature(1, polygon(square(0, 0, 2, 1))), ohmFeature(2, polygon(square(0, 1, 2, 2))), ohmFeature(3, polygon(square(1, 0, 3, 1))), ohmFeature(4, polygon(square(1, 1, 3, 2)))],
+      [assign(1, 'AAA'), assign(2, 'AAA'), assign(3, 'BBB'), assign(4, 'BBB')],
+      LAND,
+      [],
+    );
+    expect(planarArea(region(regions, 'R_AAA').geometry)).toBeCloseTo(4, 9);
+    expect(planarArea(region(regions, 'R_BBB').geometry)).toBeCloseTo(4, 9);
+    expect(overlaps).toHaveLength(1);
+    expect(overlaps[0]!.a).toBe('R_AAA');
+    expect(overlaps[0]!.b).toBe('R_BBB');
+    expect(relDiff(overlaps[0]!.areaKm2, rectKm2(1, 0, 2, 2))).toBeLessThan(1e-3);
+  });
+
   it('a relation neither assigned nor dropped throws, listing every such relation', async () => {
     await expect(applyRules([ohmFeature(1, A), ohmFeature(2, B), ohmFeature(3, polygon(square(5, 5, 6, 6)))], [assign(1, 'AAA')], LAND, [])).rejects.toThrow(
       /2 relation\(s\) neither assigned nor dropped: 2 \(Relation 2\), 3 \(Relation 3\)/,
@@ -332,7 +348,7 @@ describe('applyRules: closeRings (R24)', () => {
   it('closes a gap no wider than maxGapKm, logs its size, and runs before assign', async () => {
     const { regions, log } = await applyRules(
       [failedFeature(7, openSquare(0.003))],
-      [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, sources: S, note: 'OHM ring has a 0.33 km gap' }],
+      [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'OHM ring has a 0.33 km gap' }],
       LAND,
       [],
     );
@@ -342,21 +358,92 @@ describe('applyRules: closeRings (R24)', () => {
     expect(snaps).toHaveLength(1);
     expect(snaps[0]!.rule).toBe(1);
     expect(snaps[0]!.detail).toMatch(/relation 7.*0\.334 km/);
+    expect(snaps[0]!.kind).toBe('gap');
+    expect(entries[0]!.detail).toMatch(/relation 7 .*assembly failed: unclosed ring\(s\): 2 dangling way end\(s\)/);
     expect(entries.at(-1)!.detail).toMatch(/relation 7.*polygonised into 1 polygon/);
     expect(log.lastIndexOf(entries.at(-1)!)).toBeLessThan(log.findIndex((e) => e.op === 'assign'));
   });
 
+  it('trims a dangling spur (R28): logged as its own kind, no spike, no gap', async () => {
+    const KM = 180 / (Math.PI * 6371.0088);
+    const ring = square(0, 0, 1, 1);
+    const spur: [number, number][] = [
+      [0, 0],
+      [-0.3 * KM, 0],
+    ];
+    const { regions, log } = await applyRules(
+      [failedFeature(7, [spur, ring.slice(0, 3), ring.slice(2)])],
+      [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 0.1, maxSpurKm: 0.5, sources: S, note: 'OHM ring has a 0.3 km spur' }],
+      LAND,
+      [],
+    );
+    const g = region(regions, 'R_AAA').geometry;
+    expect(g.coordinates).toHaveLength(1);
+    expect(g.coordinates[0]![0]).toHaveLength(5);
+    expect(planarArea(g)).toBeCloseTo(1, 9);
+    const spurs = log.filter((e) => e.op === 'closeRings' && e.kind === 'spur');
+    expect(spurs).toHaveLength(1);
+    expect(spurs[0]!.detail).toMatch(/relation 7 .*removed dangling way of 0\.300 km from \[0, 0\] to \[-0\.0026\d+, 0\] \(way 0\)/);
+    expect(log.filter((e) => e.kind === 'gap')).toEqual([]);
+  });
+
+  it('a spur longer than maxSpurKm throws a spur error naming the relation', async () => {
+    const KM = 180 / (Math.PI * 6371.0088);
+    const ring = square(0, 0, 1, 1);
+    await expect(
+      applyRules(
+        [failedFeature(7, [[[0, 0], [-0.3 * KM, 0]], ring.slice(0, 3), ring.slice(2)])],
+        [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, maxSpurKm: 0.2, sources: S, note: 'n' }],
+        LAND,
+        [],
+      ),
+    ).rejects.toThrow(/rule 1 \(closeRings\): relation 7 .*dangling way of 0\.300 km .*exceeds maxSpurKm 0\.2/);
+  });
+
+  it('logs the ways assembly left out of the linework (m5)', async () => {
+    const f = failedFeature(7, openSquare(0.003));
+    f.properties!['omittedWays'] = [11, 12];
+    const { log } = await applyRules([f], [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'n' }], LAND, []);
+    expect(log.find((e) => e.op === 'closeRings')!.detail).toBe(
+      'relation 7 (Relation 7): assembly failed: unclosed ring(s): 2 dangling way end(s) among the outer/inner ways; 2 way(s) of linework; ways left out of the linework: 11, 12',
+    );
+  });
+
+  it('refuses a relation whose ways lack geometry (m5): closeRings cannot repair missing ways', async () => {
+    await expect(
+      applyRules(
+        [failedFeature(7, openSquare(0.003), 'member way(s) without complete geometry: 42')],
+        [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'n' }],
+        LAND,
+        [],
+      ),
+    ).rejects.toThrow(/rule 1 \(closeRings\): relation 7 .*member way\(s\) without complete geometry: 42.*drop it/);
+  });
+
+  it('two rings touching at a vertex throw, naming the relation, instead of losing one', async () => {
+    const a = square(0, 0, 1, 1);
+    const b: [number, number][] = [[1, 1], [3, 1], [3, 3], [1, 3], [1, 1]];
+    await expect(
+      applyRules(
+        [failedFeature(7, [a.slice(0, 3), b.slice(0, 3), a.slice(2), b.slice(2)])],
+        [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'n' }],
+        LAND,
+        [],
+      ),
+    ).rejects.toThrow(/relation 7 .*4 way ends meet at \[1, 1\]/);
+  });
+
   it('throws on a gap wider than maxGapKm, naming the relation and the gap size', async () => {
     await expect(
-      applyRules([failedFeature(7, openSquare(0.02))], [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, sources: S, note: 'n' }], LAND, []),
+      applyRules([failedFeature(7, openSquare(0.02))], [assign(7, 'AAA'), { op: 'closeRings', ohmRelation: 7, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'n' }], LAND, []),
     ).rejects.toThrow(/relation 7.*2\.22\d km.*maxGapKm 1/);
   });
 
   it('closeRings on a relation that did not fail, or is missing, throws', async () => {
-    await expect(applyRules([ohmFeature(1, A)], [assign(1, 'AAA'), { op: 'closeRings', ohmRelation: 1, maxGapKm: 1, sources: S, note: 'n' }], LAND, [])).rejects.toThrow(
+    await expect(applyRules([ohmFeature(1, A)], [assign(1, 'AAA'), { op: 'closeRings', ohmRelation: 1, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'n' }], LAND, [])).rejects.toThrow(
       /relation 1 did not fail assembly/,
     );
-    await expect(applyRules([ohmFeature(1, A)], [assign(1, 'AAA'), { op: 'closeRings', ohmRelation: 8, maxGapKm: 1, sources: S, note: 'n' }], LAND, [])).rejects.toThrow(
+    await expect(applyRules([ohmFeature(1, A)], [assign(1, 'AAA'), { op: 'closeRings', ohmRelation: 8, maxGapKm: 1, maxSpurKm: 1, sources: S, note: 'n' }], LAND, [])).rejects.toThrow(
       /relation 8 not found/,
     );
   });
@@ -517,6 +604,204 @@ describe('applyRules: subtract, zone, carve and assignGap', () => {
   });
 });
 
+describe('applyRules: the fixed order of operations (each adjacent pair, review I-3)', () => {
+  // Each case gives a different result if its two ops ran the other way round; the rule lists put
+  // the later op first to show that the list order does not matter.
+  const carveRule = (from: string, polity: string): Rule => ({ op: 'carve', from, polity, admin1: ['XX-1'], boundaryBasis: 'approximate', sources: S, note: 'n' });
+  const admin1 = (g: ReturnType<typeof polygon>): Feature[] => [{ type: 'Feature', properties: { adm1_code: 'XX-1' }, geometry: g }];
+
+  it('splitParts runs before carve: the carve only sees the parts that stayed', async () => {
+    // AAA = [0,2]×[0,2] + [5,6]×[0,1]; the carve mask [1,5.5]×[-1,3] covers some of both parts.
+    const { regions } = await applyRules(
+      [ohmFeature(1, multi([square(0, 0, 2, 2)], [square(5, 0, 6, 1)]))],
+      [carveRule('AAA', 'CCC'), { op: 'splitParts', polity: 'AAA', bbox: [4, -1, 7, 2], newPolity: 'DDD', sources: S }, assign(1, 'AAA')],
+      LAND,
+      [],
+      admin1(polygon(square(1, -1, 5.5, 3))),
+    );
+    expect(planarArea(region(regions, 'R_CCC').geometry)).toBeCloseTo(2, 9); // carve first: 2.5
+    expect(planarArea(region(regions, 'R_DDD').geometry)).toBeCloseTo(1, 9); // carve first: 0.5
+  });
+
+  it('carve runs before subtract: the subtract acts on what the carve left', async () => {
+    // A = [0,2]×[0,2], B = [1,3]×[0,2]; carve CCC = A ∩ [0.5,1.5]; then AAA minus BBB.
+    const { regions } = await applyRules(
+      [ohmFeature(1, A), ohmFeature(2, B)],
+      [{ op: 'subtract', from: 'AAA', minus: ['BBB'], reason: 'r' }, carveRule('AAA', 'CCC'), assign(1, 'AAA'), assign(2, 'BBB')],
+      LAND,
+      [],
+      admin1(polygon(square(0.5, -1, 1.5, 3))),
+    );
+    expect(planarArea(region(regions, 'R_CCC').geometry)).toBeCloseTo(2, 9); // subtract first: 1
+    expect(planarArea(region(regions, 'R_AAA').geometry)).toBeCloseTo(1, 9);
+  });
+
+  it('subtract runs before zone: an overlapOf zone takes only the overlap the subtract left', async () => {
+    // A = [0,2]², B = [1,3]×[0,2], C = [1.5,4]×[0,2]; AAA minus CCC leaves A ∩ B = [1,1.5]×[0,2].
+    const { regions } = await applyRules(
+      [ohmFeature(1, A), ohmFeature(2, B), ohmFeature(3, polygon(square(1.5, 0, 4, 2)))],
+      [
+        { op: 'zone', id: 'R_Z', kind: 'disputed_zone', geometry: { overlapOf: ['AAA', 'BBB'] }, owner: null, controller: null, claims: ['AAA', 'BBB'], sources: S, note: 'n' },
+        { op: 'subtract', from: 'AAA', minus: ['CCC'], reason: 'r' },
+        assign(1, 'AAA'),
+        assign(2, 'BBB'),
+        assign(3, 'CCC'),
+      ],
+      LAND,
+      [],
+    );
+    expect(planarArea(region(regions, 'R_Z').geometry)).toBeCloseTo(1, 9); // zone first: 2
+  });
+
+  it('zone runs before the clip to land: a zone with no land throws there', async () => {
+    const sea = polygon(square(20, 20, 21, 21));
+    await expect(
+      applyRules(
+        [ohmFeature(1, A)],
+        [{ op: 'zone', id: 'R_Z', kind: 'undefined_zone', geometry: { file: 'sea.geojson' }, owner: null, controller: null, claims: [], sources: S, note: 'n' }, assign(1, 'AAA')],
+        { type: 'Feature', properties: {}, geometry: polygon(square(-10, -10, 10, 10)) },
+        [],
+        undefined,
+        { loadFile: () => ({ type: 'Feature', properties: {}, geometry: sea }) },
+      ),
+    ).rejects.toThrow(/region R_Z has no land left after clipping/); // clip first: the sea zone survives
+  });
+
+  it('the clip to land runs before assignGap: a region at sea is not rescued by a gap given to it', async () => {
+    const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 3, 2)) };
+    await expect(
+      applyRules(
+        [ohmFeature(1, A), ohmFeature(2, polygon(square(20, 20, 21, 21)))],
+        [{ op: 'assignGap', near: [2.5, 1], polity: 'PPP', sources: S, note: 'n' }, assign(1, 'AAA'), assign(2, 'PPP')],
+        land,
+        [],
+      ),
+    ).rejects.toThrow(/region R_PPP has no land left after clipping/); // assignGap first: R_PPP keeps the gap
+  });
+});
+
+describe('applyRules: rounding, gap reuse and review m-items', () => {
+  it('computes gaps on geometry rounded to the output grid, so gaps recomputed from the output agree (m1)', async () => {
+    // A 4e-7° (4.4 cm) wide, 4° long strip between A and B (about 0.02 km²) closes when rounded.
+    // CCC has a hole holding DDD's half: the other half [3.75,4]×[0.5,1] is a gap touching CCC and DDD.
+    // The land edge at the top is slanted, so clipping makes vertices off the output grid.
+    const features = [
+      ohmFeature(1, polygon(square(0, 0, 1, 4))),
+      ohmFeature(2, polygon(square(1.0000004, 0, 2, 4))),
+      ohmFeature(3, polygon(square(3, 0, 5, 2), square(3.5, 0.5, 4, 1))),
+      ohmFeature(4, polygon(square(3.5, 0.5, 3.75, 1))),
+    ];
+    const coast = polygon([[-1, -1], [6, -1], [6, 3.123456789], [-1, 2.987654321], [-1, -1]]);
+    const land: Feature = { type: 'Feature', properties: {}, geometry: coast };
+    const out = await applyRules(features, [assign(1, 'AAA'), assign(2, 'BBB'), assign(3, 'CCC'), assign(4, 'DDD')], land, []);
+    expect(out.gaps.filter((g) => g.near[0] > 1 && g.near[0] < 1.000001)).toEqual([]);
+    const outRegions = out.regions.map((r) => ({ id: r.properties.id, geometry: r.geometry }));
+    const recomputed = (await findGaps(outRegions, multi(coast.coordinates as Ring[]), [])).filter((p) => !isSliver(p));
+    const unresolved = out.gaps.filter((g) => g.resolved === 'unresolved');
+    expect(recomputed.map((p) => p.near)).toEqual(unresolved.map((g) => g.near));
+    recomputed.forEach((p, k) => expect(relDiff(p.areaKm2, unresolved[k]!.areaKm2)).toBeLessThan(1e-9));
+    expect(unresolved.length).toBeGreaterThan(0);
+  });
+
+  it('leaves pieces under 0.01 km² as slivers: logged, not reported as gaps', async () => {
+    // A 2e-6° (22 cm) wide, 0.2° long strip: about 0.005 km².
+    const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 2, 0.2)) };
+    const { gaps, log } = await applyRules([ohmFeature(1, polygon(square(0, 0, 1, 0.2))), ohmFeature(2, polygon(square(1.000002, 0, 2, 0.2)))], [assign(1, 'AAA'), assign(2, 'BBB')], land, []);
+    expect(gaps).toEqual([]);
+    const sliver = log.find((e) => /sliver/.test(e.detail))!;
+    expect(sliver.detail).toBe('1 sliver(s) under 0.01 km² left as they are (rounding noise, not gaps)');
+    expect(sliver.areaKm2).toBeGreaterThan(0.004);
+    expect(sliver.areaKm2).toBeLessThan(0.01);
+  });
+
+  it('does not log a clip when mapshaper only inserts a vertex on an edge (m2)', async () => {
+    // The land vertex (10, 10) lies on A's top edge; the clip adds it to A's ring and removes nothing.
+    const land: Feature = { type: 'Feature', properties: {}, geometry: polygon([[-5, -5], [30, -5], [30, 10], [10, 10], [-5, 10], [-5, -5]]) };
+    const { log, regions } = await applyRules([ohmFeature(1, polygon(square(0, 0, 20, 10)))], [assign(1, 'AAA')], land, []);
+    expect(region(regions, 'R_AAA').geometry.coordinates[0]![0]).toContainEqual([10, 10]);
+    expect(log.filter((e) => e.op === 'clip')).toEqual([]);
+  });
+
+  it('logs rings and polygons that collapse when rounded (m6)', async () => {
+    const { log, regions } = await applyRules(
+      [ohmFeature(1, polygon(square(0, 0, 2, 2), square(1, 1, 1 + 3e-7, 1 + 3e-7))), ohmFeature(2, multi([square(3, 0, 5, 2)], [square(6, 6, 6 + 3e-7, 6 + 3e-7)]))],
+      [assign(1, 'AAA'), assign(2, 'BBB')],
+      LAND,
+      [],
+    );
+    const rounds = log.filter((e) => e.op === 'round');
+    expect(rounds.map((e) => e.detail)).toEqual([
+      'R_AAA: 0 polygon(s) and 1 hole(s) collapsed when rounded to 6 decimals and were dropped',
+      'R_BBB: 1 polygon(s) and 0 hole(s) collapsed when rounded to 6 decimals and were dropped',
+    ]);
+    expect(rounds.every((e) => e.rule === NOT_A_RULE)).toBe(true);
+    expect(region(regions, 'R_AAA').geometry.coordinates[0]).toHaveLength(1);
+    expect(region(regions, 'R_BBB').geometry.coordinates).toHaveLength(1);
+  });
+
+  it('a gap taken by one rule is gone for the next (gaps are computed once and reused, m3)', async () => {
+    const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 4, 2)) };
+    const base = [ohmFeature(1, polygon(square(0, 0, 2, 2)))];
+    const out = await applyRules(
+      base,
+      [assign(1, 'AAA'), { op: 'assignGap', near: [3, 1], polity: 'PPP', sources: S, note: 'n' }],
+      land,
+      [],
+    );
+    expect(planarArea(region(out.regions, 'R_PPP').geometry)).toBeCloseTo(4, 9);
+    await expect(
+      applyRules(
+        base,
+        [assign(1, 'AAA'), { op: 'assignGap', near: [3, 1], polity: 'PPP', sources: S, note: 'n' }, { op: 'assignGap', near: [3.5, 1.5], polity: 'QQQ', sources: S, note: 'n' }],
+        land,
+        [],
+      ),
+    ).rejects.toThrow(/rule 2 \(assignGap\): no gap contains \[3\.5, 1\.5\]/);
+  });
+
+  it('a file zone changes the gaps: a later gapNear sees the gap it covered as gone (m3)', async () => {
+    const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 6, 2)) };
+    const zone = (id: string, geometry: { gapNear: [number, number] } | { file: string }): Rule =>
+      ({ op: 'zone', id, kind: 'undefined_zone', geometry, owner: null, controller: null, claims: [], sources: S, note: 'n' }) as Rule;
+    // Gaps: [2,3]×[0,2] and [4,6]×[0,2], split by CCC at [3,4].
+    const features = [ohmFeature(1, polygon(square(0, 0, 2, 2))), ohmFeature(2, polygon(square(3, 0, 4, 2)))];
+    await expect(
+      applyRules(features, [assign(1, 'AAA'), assign(2, 'CCC'), zone('R_Z1', { gapNear: [2.5, 1] }), zone('R_Z2', { file: 'f.geojson' }), zone('R_Z3', { gapNear: [5, 1] })], land, [], undefined, {
+        loadFile: () => polygon(square(4, 0, 6, 2)),
+      }),
+    ).rejects.toThrow(/rule 4 \(zone\): no gap contains \[5, 1\]/);
+  });
+
+  it('a file zone is cut out of earlier zones too (m7)', async () => {
+    const { regions, log } = await applyRules(
+      [ohmFeature(1, A), ohmFeature(2, B)],
+      [
+        assign(1, 'AAA'),
+        assign(2, 'BBB'),
+        { op: 'zone', id: 'R_Z1', kind: 'disputed_zone', geometry: { overlapOf: ['AAA', 'BBB'] }, owner: null, controller: null, claims: ['AAA', 'BBB'], sources: S, note: 'n' },
+        { op: 'zone', id: 'R_Z2', kind: 'undefined_zone', geometry: { file: 'f.geojson' }, owner: null, controller: null, claims: [], sources: S, note: 'n' },
+      ],
+      LAND,
+      [],
+      undefined,
+      { loadFile: () => polygon(square(1.5, 0, 2.5, 2)) },
+    );
+    expect(planarArea(region(regions, 'R_Z1').geometry)).toBeCloseTo(1, 9);
+    expect(log.some((e) => e.detail === 'R_Z2 taken out of R_Z1')).toBe(true);
+  });
+
+  it('splitParts moves a part whose centroid lies on the bbox edge, and the new region is historical (m7)', async () => {
+    const { regions } = await applyRules(
+      [ohmFeature(1, multi([square(0, 0, 2, 2)], [square(5, 0, 6, 1)]))],
+      [assign(1, 'AAA'), { op: 'splitParts', polity: 'AAA', bbox: [5.5, 0.5, 7, 2], newPolity: 'DDD', sources: S }],
+      LAND,
+      [],
+    );
+    expect(planarArea(region(regions, 'R_DDD').geometry)).toBeCloseTo(1, 9);
+    expect(region(regions, 'R_DDD').properties.boundaryBasis).toBe('historical');
+  });
+});
+
 describe('applyRules: input validation', () => {
   const bad = (rule: unknown) => applyRules([ohmFeature(1, A)], [assign(1, 'AAA'), rule as Rule], LAND, []);
 
@@ -529,7 +814,10 @@ describe('applyRules: input validation', () => {
     await expect(bad({ op: 'assignGap', near: [0, 0], polity: 'AAA', sources: S, note: '' })).rejects.toThrow(/rules\[1\]\.note/);
   });
 
-  it('rejects maxGapKm above 1', async () => {
-    await expect(bad({ op: 'closeRings', ohmRelation: 1, maxGapKm: 1.5, sources: S, note: 'n' })).rejects.toThrow(/rules\[1\]\.maxGapKm/);
+  it('rejects maxGapKm or maxSpurKm above 1, below 0 or missing', async () => {
+    await expect(bad({ op: 'closeRings', ohmRelation: 1, maxGapKm: 1.5, maxSpurKm: 1, sources: S, note: 'n' })).rejects.toThrow(/rules\[1\]\.maxGapKm/);
+    await expect(bad({ op: 'closeRings', ohmRelation: 1, maxGapKm: 1, maxSpurKm: 1.5, sources: S, note: 'n' })).rejects.toThrow(/rules\[1\]\.maxSpurKm/);
+    await expect(bad({ op: 'closeRings', ohmRelation: 1, maxGapKm: -0.1, maxSpurKm: 1, sources: S, note: 'n' })).rejects.toThrow(/rules\[1\]\.maxGapKm/);
+    await expect(bad({ op: 'closeRings', ohmRelation: 1, maxGapKm: 1, sources: S, note: 'n' })).rejects.toThrow(/rules\[1\]\.maxSpurKm/);
   });
 });

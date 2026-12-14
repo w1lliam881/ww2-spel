@@ -4,15 +4,19 @@
  * are read through `options.loadFile`, and the output depends only on the inputs.
  *
  * Fixed order of operations (rules of one kind run in rule-list order):
- *   0. closeRings  (ruling R24: polygonise relations that failed assembly)
+ *   0. closeRings  (rulings R24, R28: polygonise relations that failed assembly)
  *   1. assign / drop  — every input relation must be assigned or dropped, else this throws
  *   2. splitParts   3. carve   4. subtract   5. zone
- *   6. clip every region to land and cut out lakes
+ *   6. clip every region to land, cut out lakes and round to the output grid
  *   7. assignGap    8. auto gaps    9. overlap check (on the final, rounded geometry)
  *
  * Region ids: `R_<POLITY>` for territories, the rule's id for zones. Output regions are sorted by id
- * and canonical (see planar.ts `canonicalMultiPolygon`: 6 decimals, outer rings clockwise).
- * Log entries carry the index of the rule in the input list, or {@link NOT_A_RULE} for steps 6 and 8.
+ * and canonical (see planar.ts `canonicalize`: 6 decimals, outer rings clockwise).
+ * Gaps (steps 5, 7, 8) are computed once and reused until coverage changes; pieces under
+ * GAP_EPSILON_KM2 are slivers, not gaps. Every input must be valid lon/lat with no edge spanning
+ * more than 180° of longitude (planar.ts `assertLonLat`).
+ * Log entries carry the index of the rule in the input list, or {@link NOT_A_RULE} for steps that
+ * are not rules (clip, rounding, slivers, auto gaps).
  */
 import type { Feature, GeoJSON, MultiPolygon, Position } from 'geojson';
 import type { SourceId } from '../../../src/content/schema/fact';
@@ -21,15 +25,16 @@ import { regionDataSchema, type RegionData, type RegionId } from '../../../src/c
 import { parseRules, type Rule } from '../rules/schema';
 import { areaKm2 } from './area';
 import { closeRings } from './closeRings';
-import { autoResolution, findGaps, type Gap, type GapPiece } from './gaps';
+import { autoResolution, findGaps, GAP_EPSILON_KM2, isSliver, type Gap, type GapPiece } from './gaps';
 import { clipAndErase, clipEach, eraseEach, unionByKey } from './geometry';
 import { findOverlaps, type Overlap } from './overlaps';
-import { bboxesIntersect, bboxOf, canonicalMultiPolygon, EMPTY, isEmpty, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
+import { assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
 
 export type { Gap } from './gaps';
 export type { Overlap } from './overlaps';
 export type CuratedRegion = Feature<MultiPolygon, RegionData>;
-export type CurationLog = { rule: number; op: string; detail: string; areaKm2?: number }[];
+/** `kind` separates the closeRings cases (ruling R28): `gap` (two ring ends joined) and `spur` (a dangling way trimmed). */
+export type CurationLog = { rule: number; op: string; detail: string; areaKm2?: number; kind?: 'gap' | 'spur' }[];
 export type CurationResult = { regions: CuratedRegion[]; log: CurationLog; gaps: Gap[]; overlaps: Overlap[] };
 export type ApplyRulesOptions = {
   /** Returns the GeoJSON of a file named by a rule (`zone` geometry.file, `carve` extraFile). */
@@ -38,8 +43,10 @@ export type ApplyRulesOptions = {
 
 /** The `rule` of log entries written by pipeline steps rather than rules (clip, auto gaps). */
 export const NOT_A_RULE = -1;
+/** Area changes up to this (1 m²) are float noise of the set operations, not changes worth a log entry. */
+export const AREA_NOISE_KM2 = 1e-6;
 
-type Input = { id: number; name: string; failure: string | null; repaired: boolean; geometry: MultiPolygon; lines: Position[][] };
+type Input = { id: number; name: string; failure: string | null; repaired: boolean; geometry: MultiPolygon; lines: Position[][]; omittedWays: number[] };
 
 type Work = {
   id: RegionId;
@@ -54,6 +61,8 @@ type Work = {
 };
 
 type RuleOf<K extends Rule['op']> = Extract<Rule, { op: K }>;
+/** Gap pieces (slivers left out), the ones rules have taken, and the slivers. */
+type GapCache = { pieces: GapPiece[]; taken: Set<GapPiece>; slivers: { count: number; areaKm2: number } };
 
 const territoryId = (polity: PolityId): RegionId => `R_${polity}`;
 const fmtPt = (p: readonly number[]): string => `[${p[0]}, ${p[1]}]`;
@@ -67,13 +76,15 @@ function readInputs(features: Feature[]): Input[] {
     if (typeof id !== 'number' || !Number.isInteger(id) || id <= 0) throw new Error(`applyRules: input feature ${n} has no valid ohmRelation`);
     if (byId.has(id)) throw new Error(`applyRules: relation ${id} appears more than once in the input`);
     const name = typeof p['name'] === 'string' ? p['name'] : '';
+    assertLonLat(f.geometry, `applyRules: relation ${id}`);
     if (p['assemblyFailed'] === true) {
       const g = f.geometry;
       const lines = g === null ? [] : g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : null;
       if (lines === null) throw new Error(`applyRules: relation ${id} failed assembly but has ${g?.type} geometry, not linework`);
-      byId.set(id, { id, name, failure: String(p['assemblyFailure'] ?? 'assembly failed'), repaired: false, geometry: EMPTY, lines });
+      const omitted = Array.isArray(p['omittedWays']) ? (p['omittedWays'] as unknown[]).map(Number) : [];
+      byId.set(id, { id, name, failure: String(p['assemblyFailure'] ?? 'assembly failed'), repaired: false, geometry: EMPTY, lines, omittedWays: omitted });
     } else {
-      byId.set(id, { id, name, failure: null, repaired: false, geometry: toMultiPolygon(f.geometry, `applyRules: relation ${id}`), lines: [] });
+      byId.set(id, { id, name, failure: null, repaired: false, geometry: toMultiPolygon(f.geometry, `applyRules: relation ${id}`), lines: [], omittedWays: [] });
     }
   });
   return [...byId.values()].sort((a, b) => a.id - b.id);
@@ -90,6 +101,7 @@ function polygonsOf(g: GeoJSON, what: string): MultiPolygon[] {
       return g.geometries.flatMap((x) => polygonsOf(x, what));
     case 'Polygon':
     case 'MultiPolygon':
+      assertLonLat(g, what);
       return [toMultiPolygon(g, what)];
     default:
       throw new Error(`${what}: expected polygons, found ${g.type}`);
@@ -101,6 +113,8 @@ class Curation {
   private readonly log: CurationLog = [];
   private readonly gaps: Gap[] = [];
   private readonly inputs: Map<number, Input>;
+  /** The current gaps, computed once and reused until region coverage changes (see gapAt). */
+  private gapCache: GapCache | null = null;
 
   constructor(
     inputs: Input[],
@@ -136,8 +150,17 @@ class Curation {
     throw new Error(`applyRules: rule ${i} (${this.rules[i]!.op}): ${message}`);
   }
 
-  private record(rule: number, op: string, detail: string, km2?: number): void {
-    this.log.push(km2 === undefined ? { rule, op, detail } : { rule, op, detail, areaKm2: km2 });
+  /** Runs `fn`, reporting any error it throws as an error of rule i. */
+  private attempt<T>(i: number, fn: () => T): T {
+    try {
+      return fn();
+    } catch (e) {
+      this.fail(i, e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  private record(rule: number, op: string, detail: string, km2?: number, kind?: 'gap' | 'spur'): void {
+    this.log.push({ rule, op, detail, ...(km2 === undefined ? {} : { areaKm2: km2 }), ...(kind === undefined ? {} : { kind }) });
   }
 
   private input(i: number, ohmRelation: number): Input {
@@ -190,7 +213,8 @@ class Curation {
 
   private loadPolygons(i: number, file: string): MultiPolygon[] {
     if (!this.options.loadFile) this.fail(i, `${file} cannot be read: no options.loadFile was given`);
-    const polys = polygonsOf(this.options.loadFile(file), `${file}`);
+    const load = this.options.loadFile;
+    const polys = this.attempt(i, () => polygonsOf(load(file), file));
     if (polys.length === 0) this.fail(i, `${file} holds no polygons`);
     return polys;
   }
@@ -199,12 +223,40 @@ class Curation {
     return [...this.regions.values()].map((r) => ({ id: r.id, geometry: r.geometry }));
   }
 
-  /** The current gap that contains `near`, recorded as resolved by rule. */
+  /**
+   * The gaps as they are now. They are computed once and reused: a rule that resolves a gap marks its
+   * piece as taken (the piece then belongs to a region, which removes exactly that piece from the
+   * gaps), and any other change to region coverage calls {@link invalidateGaps}.
+   */
+  private async currentGaps(): Promise<GapCache> {
+    if (!this.gapCache) {
+      const all = await findGaps(this.regionGeometries(), this.land, this.lakes);
+      const slivers = all.filter(isSliver);
+      this.gapCache = { pieces: all.filter((p) => !isSliver(p)), taken: new Set(), slivers: { count: slivers.length, areaKm2: slivers.reduce((a, p) => a + p.areaKm2, 0) } };
+    }
+    return this.gapCache;
+  }
+
+  private invalidateGaps(): void {
+    this.gapCache = null;
+  }
+
+  /** The current gap that contains `near`, taken and recorded as resolved by rule. */
   private async gapAt(i: number, near: Pt): Promise<GapPiece> {
-    const pieces = await findGaps(this.regionGeometries(), this.land, this.lakes);
-    const piece = pieces.find((p) => pointInPolygon(near, p.geometry.coordinates)) ?? this.fail(i, `no gap contains ${fmtPt(near)}`);
+    const gaps = await this.currentGaps();
+    const piece = gaps.pieces.find((p) => !gaps.taken.has(p) && pointInPolygon(near, p.geometry.coordinates)) ?? this.fail(i, `no gap contains ${fmtPt(near)}`);
+    gaps.taken.add(piece);
     this.gaps.push({ near: piece.near, areaKm2: piece.areaKm2, resolved: 'rule' });
     return piece;
+  }
+
+  /** Rounds a region to the output grid, logging rings that collapse. */
+  private round(r: Work): void {
+    const c = canonicalize(r.geometry);
+    if (c.droppedHoles + c.droppedPolygons > 0) {
+      this.record(NOT_A_RULE, 'round', `${r.id}: ${c.droppedPolygons} polygon(s) and ${c.droppedHoles} hole(s) collapsed when rounded to ${OUTPUT_DECIMALS} decimals and were dropped`);
+    }
+    r.geometry = c.geometry;
   }
 
   // ---- 0. closeRings ----
@@ -216,20 +268,27 @@ class Curation {
       if (input.failure === null) this.fail(i, `relation ${r.ohmRelation} did not fail assembly; closeRings is not needed`);
       if (seen.has(r.ohmRelation)) this.fail(i, `relation ${r.ohmRelation} has more than one closeRings rule`);
       seen.add(r.ohmRelation);
-      let result: ReturnType<typeof closeRings>;
-      try {
-        result = closeRings(input.lines, r.maxGapKm, label(input));
-      } catch (e) {
-        this.fail(i, e instanceof Error ? e.message : String(e));
+      if (/without complete geometry/.test(input.failure)) {
+        this.fail(i, `${label(input)} failed assembly because ${input.failure}; closeRings cannot repair missing ways, so drop it or fix it in OHM`);
       }
+      const result = this.attempt(i, () => closeRings(input.lines, { maxGapKm: r.maxGapKm, maxSpurKm: r.maxSpurKm }, label(input)));
       input.geometry = result.geometry;
       input.repaired = true;
-      for (const g of result.snapped) {
-        this.record(i, 'closeRings', `${label(input)}: snapped a ${g.km.toFixed(3)} km gap between ${fmtPt(g.from)} and ${fmtPt(g.to)}`);
+      const omitted = input.omittedWays.length > 0 ? `; ways left out of the linework: ${input.omittedWays.join(', ')}` : '';
+      this.record(i, 'closeRings', `${label(input)}: assembly failed: ${input.failure}; ${input.lines.length} way(s) of linework${omitted}`);
+      for (const t of result.trimmed) {
+        const ways = `way${t.ways.length > 1 ? 's' : ''} ${t.ways.join(', ')}`;
+        this.record(i, 'closeRings', `${label(input)}: removed dangling way of ${t.km.toFixed(3)} km from ${fmtPt(t.junction)} to ${fmtPt(t.free)} (${ways})`, undefined, 'spur');
       }
-      if (result.degenerateRings > 0) this.record(i, 'closeRings', `${label(input)}: dropped ${result.degenerateRings} ring(s) with no area (dangling ways)`);
-      if (result.snapped.length === 0) this.record(i, 'closeRings', `${label(input)}: rings closed without snapping`);
-      this.record(i, 'closeRings', `${label(input)}: polygonised into ${result.geometry.coordinates.length} polygon(s)`, areaKm2(result.geometry));
+      for (const g of result.snapped) {
+        this.record(i, 'closeRings', `${label(input)}: snapped a ${g.km.toFixed(3)} km gap between ${fmtPt(g.from)} and ${fmtPt(g.to)}`, undefined, 'gap');
+      }
+      this.record(
+        i,
+        'closeRings',
+        `${label(input)}: polygonised into ${result.geometry.coordinates.length} polygon(s) from ${result.rings.length} ring(s)`,
+        areaKm2(result.geometry),
+      );
     }
   }
 
@@ -315,7 +374,13 @@ class Curation {
       const matches = this.admin1.filter((f) => f.properties?.['adm1_code'] === code);
       if (matches.length === 0) this.fail(i, `admin-1 ${code} not found (matched on adm1_code)`);
       if (matches.length > 1) this.fail(i, `admin-1 ${code} matches ${matches.length} features`);
-      masks.push(toMultiPolygon(matches[0]!.geometry, `admin-1 ${code}`));
+      const g = matches[0]!.geometry;
+      masks.push(
+        this.attempt(i, () => {
+          assertLonLat(g, `admin-1 ${code}`);
+          return toMultiPolygon(g, `admin-1 ${code}`);
+        }),
+      );
     }
     if (r.extraFile) masks.push(...this.loadPolygons(i, r.extraFile));
     const carved = (await clipEach([{ key: from.id, geometry: from.geometry }], masks)).get(from.id)!;
@@ -356,6 +421,7 @@ class Curation {
       );
       this.setGeometry(i, a, rest.get(a.id)!, 'zone');
       this.setGeometry(i, b, rest.get(b.id)!, 'zone');
+      this.invalidateGaps();
       this.record(i, 'zone', `${r.id}: overlap of ${g.overlapOf.join(' and ')} removed from both`, areaKm2(geometry));
     } else if ('gapNear' in g) {
       const piece = await this.gapAt(i, g.gapNear);
@@ -365,6 +431,7 @@ class Curation {
       const polys = this.loadPolygons(i, g.file);
       geometry = (await unionByKey(polys.map((p) => ({ key: r.id, geometry: p })))).get(r.id)!;
       approximate = true; // hand-drawn, not an OHM boundary
+      this.invalidateGaps();
       this.record(i, 'zone', `${r.id}: from ${g.file}`, areaKm2(geometry));
       const box = bboxOf(geometry);
       const hit = [...this.regions.values()].filter((x) => bboxesIntersect(bboxOf(x.geometry), box));
@@ -374,7 +441,7 @@ class Curation {
       );
       for (const x of hit) {
         const removed = areaKm2(x.geometry) - areaKm2(rest.get(x.id)!);
-        if (removed <= 0) continue;
+        if (removed <= AREA_NOISE_KM2) continue;
         this.setGeometry(i, x, rest.get(x.id)!, 'zone');
         this.record(i, 'zone', `${r.id} taken out of ${x.id}`, removed);
       }
@@ -392,7 +459,7 @@ class Curation {
     });
   }
 
-  // ---- 6. clip to land, cut out lakes ----
+  // ---- 6. clip to land, cut out lakes, round to the output grid ----
 
   private async clipToLand(): Promise<void> {
     const all = [...this.regions.values()];
@@ -406,8 +473,12 @@ class Curation {
       if (isEmpty(g)) throw new Error(`applyRules: region ${r.id} has no land left after clipping to land and removing lakes`);
       const removed = areaKm2(r.geometry) - areaKm2(g);
       r.geometry = g;
-      if (removed > 0) this.record(NOT_A_RULE, 'clip', `${r.id}: sea and lakes removed`, removed);
+      if (removed > AREA_NOISE_KM2) this.record(NOT_A_RULE, 'clip', `${r.id}: sea and lakes removed`, removed);
+      // The gap steps see the geometry as it will be written, so gaps recomputed from the output agree.
+      this.round(r);
+      if (isEmpty(r.geometry)) throw new Error(`applyRules: region ${r.id} vanished when rounded to the output precision`);
     }
+    this.invalidateGaps();
   }
 
   // ---- 7. assignGap ----
@@ -422,7 +493,9 @@ class Curation {
   // ---- 8. auto gaps ----
 
   private async autoGaps(): Promise<void> {
-    const pieces = await findGaps(this.regionGeometries(), this.land, this.lakes);
+    const gaps = await this.currentGaps();
+    const pieces = gaps.pieces.filter((p) => !gaps.taken.has(p));
+    if (gaps.slivers.count > 0) this.record(NOT_A_RULE, 'gap', `${gaps.slivers.count} sliver(s) under ${GAP_EPSILON_KM2} km² left as they are (rounding noise, not gaps)`, gaps.slivers.areaKm2);
     const merges: { key: RegionId; geometry: MultiPolygon }[] = [];
     for (const p of pieces) {
       const resolved = autoResolution(p);
@@ -439,6 +512,7 @@ class Curation {
     const targets = [...new Set(merges.map((m) => m.key))];
     const union = await unionByKey([...targets.map((id) => ({ key: id, geometry: this.regions.get(id)!.geometry })), ...merges]);
     for (const id of targets) this.regions.get(id)!.geometry = union.get(id)!;
+    this.invalidateGaps();
   }
 
   // ---- 9. output and overlap check ----
@@ -446,7 +520,8 @@ class Curation {
   private async finish(): Promise<CurationResult> {
     const regions: CuratedRegion[] = [];
     for (const r of [...this.regions.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
-      const geometry = canonicalMultiPolygon(r.geometry);
+      this.round(r);
+      const geometry = r.geometry;
       if (isEmpty(geometry)) throw new Error(`applyRules: region ${r.id} vanished when rounded to the output precision`);
       const data: RegionData = {
         id: r.id,
@@ -485,6 +560,8 @@ export async function applyRules(
   } catch (e) {
     throw new Error(`applyRules: ${e instanceof Error ? e.message : String(e)}`);
   }
+  assertLonLat(land.geometry, 'applyRules: land');
+  lakes.forEach((l, n) => assertLonLat(l.geometry, `applyRules: lake ${n}`));
   const landGeometry = toMultiPolygon(land.geometry, 'applyRules: land');
   const lakeGeometries = lakes.map((l, n) => toMultiPolygon(l.geometry, `applyRules: lake ${n}`));
   return new Curation(readInputs(features), parsed, landGeometry, lakeGeometries, admin1, options).run();

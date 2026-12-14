@@ -65,7 +65,7 @@ describe('simplifyToTopoJSON', () => {
     // The southern neighbour failed assembly: its ring is the shared border plus an open line.
     const failed: Feature = {
       type: 'Feature',
-      properties: { ...south.properties, assemblyFailed: true, assemblyFailure: 'unclosed ring(s)' },
+      properties: { ...south.properties, assemblyFailed: true, assemblyFailure: 'unclosed ring(s)', omittedWays: [7, 9] },
       geometry: { type: 'MultiLineString', coordinates: [(south.geometry as Polygon).coordinates[0]!.slice(0, -1)] },
     };
     const lines: FeatureCollection = { type: 'FeatureCollection', features: [failed] };
@@ -73,7 +73,7 @@ describe('simplifyToTopoJSON', () => {
     expect(Object.keys(topo.objects)).toEqual(['ohm', 'ohmFailed']);
     const [poly] = topo.objects['ohm']!.geometries;
     const [line] = topo.objects['ohmFailed']!.geometries;
-    expect(line!.properties).toMatchObject({ ohmRelation: 2, assemblyFailed: true });
+    expect(line!.properties).toMatchObject({ ohmRelation: 2, assemblyFailed: true, omittedWays: [7, 9] });
     const arcIds = (g: { arcs: unknown }) => new Set((g.arcs as number[] | number[][]).flat(2).map((i) => (i < 0 ? ~i : i)));
     expect([...arcIds(line!)].filter((i) => arcIds(poly!).has(i)).length).toBeGreaterThan(0);
 

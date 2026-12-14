@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type { MultiPolygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { AUTO_GAP_MAX_KM2, autoResolution, findGaps } from '../../tools/map-pipeline/curate/gaps';
+import { AUTO_GAP_MAX_KM2, autoResolution, findGaps, GAP_EPSILON_KM2, isSliver } from '../../tools/map-pipeline/curate/gaps';
 import { pointInPolygon } from '../../tools/map-pipeline/curate/planar';
 import { inside, multi, rectKm2, relDiff, square } from './fixtures/curation';
 
@@ -78,5 +78,18 @@ describe('findGaps (synthetic squares, land covering everything)', () => {
     for (const g of gaps) expect(pointInPolygon(g.near, g.geometry.coordinates)).toBe(true);
     const sorted = [...gaps].sort((p, q) => p.near[0] - q.near[0] || p.near[1] - q.near[1]);
     expect(gaps).toEqual(sorted);
+  });
+
+  it('the auto rule is strictly under 1,000 km² (review m7)', () => {
+    expect(autoResolution({ areaKm2: 999.999, touches: ['R_A'] })).toBe('auto');
+    expect(autoResolution({ areaKm2: 1000, touches: ['R_A'] })).toBe('unresolved');
+    expect(autoResolution({ areaKm2: 1, touches: [] })).toBe('unresolved');
+    expect(autoResolution({ areaKm2: 1, touches: ['R_A', 'R_B'] })).toBe('unresolved');
+  });
+
+  it('pieces under 0.01 km² are slivers (rounding noise), not gaps', () => {
+    expect(GAP_EPSILON_KM2).toBe(0.01);
+    expect(isSliver({ areaKm2: 0.00999 })).toBe(true);
+    expect(isSliver({ areaKm2: 0.01 })).toBe(false);
   });
 });

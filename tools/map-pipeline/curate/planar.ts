@@ -166,24 +166,67 @@ function canonicalRing(ring: Position[], clockwise: boolean): Position[] | null 
 
 const compareRings = (a: Position[], b: Position[]): number => comparePt(a[0]!, b[0]!) || a.length - b.length || (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1);
 
+/** A canonical MultiPolygon and what rounding dropped from it. */
+export type Canonical = { geometry: MultiPolygon; droppedHoles: number; droppedPolygons: number };
+
 /**
  * The canonical output form: coordinates rounded to {@link OUTPUT_DECIMALS} decimals; outer rings
  * clockwise and holes counter-clockwise (y north), the winding d3-geo and TopoJSON expect; every
  * ring starting at its smallest vertex (by lon, then lat); holes and polygons sorted by that vertex.
- * Rings that collapse when rounded are dropped (a polygon whose outer ring collapses goes with it).
+ * Rings that collapse when rounded are dropped (a polygon whose outer ring collapses goes with its
+ * holes) and counted, so the caller can log them.
  */
-export function canonicalMultiPolygon(g: MultiPolygon): MultiPolygon {
+export function canonicalize(g: MultiPolygon): Canonical {
   const polys: Position[][][] = [];
+  let droppedHoles = 0;
+  let droppedPolygons = 0;
   for (const poly of g.coordinates) {
     const outer = poly[0] ? canonicalRing(poly[0], true) : null;
-    if (!outer) continue;
+    if (!outer) {
+      droppedPolygons++;
+      continue;
+    }
     const holes = poly
       .slice(1)
       .map((h) => canonicalRing(h, false))
       .filter((h): h is Position[] => h !== null)
       .sort(compareRings);
+    droppedHoles += poly.length - 1 - holes.length;
     polys.push([outer, ...holes]);
   }
   polys.sort((a, b) => compareRings(a[0]!, b[0]!));
-  return { type: 'MultiPolygon', coordinates: polys };
+  return { geometry: { type: 'MultiPolygon', coordinates: polys }, droppedHoles, droppedPolygons };
+}
+
+export const canonicalMultiPolygon = (g: MultiPolygon): MultiPolygon => canonicalize(g).geometry;
+
+/**
+ * Checks that every vertex is a valid lon/lat and that no edge spans more than 180° of longitude.
+ * All geometry is planar in lon/lat, so an edge from 179° to −179° would run the long way round the
+ * world: features that cross the antimeridian must be split there, and their parts on either side
+ * of ±180° are separate polygons.
+ */
+export function assertLonLat(g: Geometry | null, what: string): void {
+  if (g === null) return;
+  const lines: Position[][] =
+    g.type === 'Polygon' || g.type === 'MultiLineString'
+      ? g.coordinates
+      : g.type === 'MultiPolygon'
+        ? g.coordinates.flat()
+        : g.type === 'LineString' || g.type === 'MultiPoint'
+          ? [g.coordinates]
+          : g.type === 'Point'
+            ? [[g.coordinates]]
+            : [];
+  if (g.type === 'GeometryCollection') for (const x of g.geometries) assertLonLat(x, what);
+  for (const line of lines) {
+    for (let i = 0; i < line.length; i++) {
+      const [x, y] = line[i] as Pt;
+      if (!(Math.abs(x) <= 180 && Math.abs(y) <= 90)) throw new Error(`${what}: [${x}, ${y}] is not a valid [lon, lat]`);
+      const next = line[i + 1];
+      if (next && Math.abs(next[0]! - x) > 180) {
+        throw new Error(`${what}: the edge from [${x}, ${y}] to [${next[0]}, ${next[1]}] spans more than 180° of longitude; split features at the antimeridian`);
+      }
+    }
+  }
 }

@@ -74,8 +74,8 @@ export function planarArea(g: Polygon | MultiPolygon): number {
 
 /**
  * Area of a lon/lat rectangle bounded by meridians and parallels, in km² (R = 6371.0088 km).
- * areaKm2 follows d3-geo, which treats polygon edges as great-circle arcs, so for these small
- * test squares it differs from this by up to about 1e-4 (relative); compare with {@link relDiff}.
+ * areaKm2 treats edges as straight lon/lat lines, so for these rectangles it equals this up to
+ * rounding; compare with {@link relDiff}.
  */
 export function rectKm2(x0: number, y0: number, x1: number, y1: number): number {
   const R = 6371.0088;

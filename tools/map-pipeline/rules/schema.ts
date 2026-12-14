@@ -9,11 +9,15 @@ import { regionIdSchema } from '../../../src/content/schema/region';
 
 /** The widest ring gap `closeRings` may bridge (ruling R24). */
 export const MAX_CLOSE_RINGS_GAP_KM = 1;
+/** The longest dangling spur `closeRings` may trim (ruling R28). */
+export const MAX_CLOSE_RINGS_SPUR_KM = 1;
 
 const sources = z.array(sourceIdSchema).min(1, 'cite at least one source');
 const text = z.string().trim().min(1, 'must not be empty');
 const ohmRelation = z.number().int().positive();
-const lonLat = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
+const lon = z.number().min(-180).max(180);
+const lat = z.number().min(-90).max(90);
+const lonLat = z.tuple([lon, lat]);
 
 const assign = z.strictObject({ op: z.literal('assign'), ohmRelation, polity: polityIdSchema, sources, note: text.optional() });
 
@@ -22,7 +26,10 @@ const drop = z.strictObject({ op: z.literal('drop'), ohmRelation, reason: text, 
 const closeRings = z.strictObject({
   op: z.literal('closeRings'),
   ohmRelation,
-  maxGapKm: z.number().positive().max(MAX_CLOSE_RINGS_GAP_KM),
+  /** The widest gap between two ring ends that may be joined; 0 allows none. */
+  maxGapKm: z.number().min(0).max(MAX_CLOSE_RINGS_GAP_KM),
+  /** The longest dangling way (dead-end overshoot) that may be trimmed; 0 allows none. */
+  maxSpurKm: z.number().min(0).max(MAX_CLOSE_RINGS_SPUR_KM),
   sources,
   note: text,
 });
@@ -32,7 +39,7 @@ const splitParts = z
     op: z.literal('splitParts'),
     polity: polityIdSchema,
     /** [minLon, minLat, maxLon, maxLat]; a part moves when its centroid is inside (edges included). */
-    bbox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    bbox: z.tuple([lon, lat, lon, lat]),
     newPolity: polityIdSchema,
     sources,
   })

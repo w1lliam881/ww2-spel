@@ -18,7 +18,8 @@
  * MultiLineString of its raw way geometry with `assemblyFailed: true` and the reason, so the curation
  * rules can repair it (`closeRings`) or drop it explicitly. The linework holds each outer/inner/empty
  * role way with complete geometry once (by way id, in member order); a relation with no such ways
- * contributes all its ways with complete geometry instead.
+ * contributes all its ways with complete geometry instead. The ids of the ways left out are
+ * recorded in `omittedWays`.
  */
 import type { Feature, MultiLineString, MultiPolygon, Polygon, Position } from 'geojson';
 import osmtogeojson from 'osmtogeojson';
@@ -36,8 +37,12 @@ export type OhmFeatureProperties = {
   ambiguousDate: boolean;
 };
 
-/** Properties of a relation kept as raw linework because assembly failed. */
-export type OhmLineworkProperties = OhmFeatureProperties & { assemblyFailed: true; assemblyFailure: string };
+/**
+ * Properties of a relation kept as raw linework because assembly failed. `omittedWays` lists the
+ * way ids left out of the linework (no complete geometry, or a non-ring role while ring-role ways
+ * exist), ascending; it is absent when no way was left out.
+ */
+export type OhmLineworkProperties = OhmFeatureProperties & { assemblyFailed: true; assemblyFailure: string; omittedWays?: number[] };
 
 type Point = { lat: number; lon: number };
 type Member = { type: string; ref: number; role?: string; geometry?: (Point | null)[] };
@@ -83,8 +88,8 @@ function roleSummary(members: Member[]): string {
 const completeGeometry = (m: Member): Point[] | null =>
   Array.isArray(m.geometry) && m.geometry.length >= 2 && m.geometry.every((p) => p !== null) ? (m.geometry as Point[]) : null;
 
-/** The raw linework of a relation (see the module comment). */
-function lineworkOf(members: Member[]): MultiLineString {
+/** The raw linework of a relation (see the module comment) and the ids of the ways left out. */
+function lineworkOf(members: Member[]): { geometry: MultiLineString; omittedWays: number[] } {
   const ways = members.filter((m) => m.type === 'way');
   const ringWays = ways.filter(ringRole);
   const seen = new Set<number>();
@@ -95,7 +100,8 @@ function lineworkOf(members: Member[]): MultiLineString {
     seen.add(m.ref);
     coordinates.push(points.map((p) => [p.lon, p.lat]));
   }
-  return { type: 'MultiLineString', coordinates };
+  const omittedWays = [...new Set(ways.map((m) => m.ref).filter((ref) => !seen.has(ref)))].sort((a, b) => a - b);
+  return { geometry: { type: 'MultiLineString', coordinates }, omittedWays };
 }
 
 /** Returns a reason the relation cannot be assembled, or the polygon geometry. */
@@ -175,10 +181,11 @@ export function assembleRelations(
     const result = assembleOne(rel);
     if ('reason' in result) {
       failed.push({ id: rel.id, name: tags['name'] ?? '', reason: result.reason });
+      const { geometry, omittedWays } = lineworkOf(rel.members ?? []);
       linework.push({
         type: 'Feature',
-        properties: { ...properties, assemblyFailed: true, assemblyFailure: result.reason },
-        geometry: lineworkOf(rel.members ?? []),
+        properties: { ...properties, assemblyFailed: true, assemblyFailure: result.reason, ...(omittedWays.length > 0 ? { omittedWays } : {}) },
+        geometry,
       });
       continue;
     }

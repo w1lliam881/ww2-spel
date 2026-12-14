@@ -13,6 +13,12 @@ import { eraseEach, type RegionGeometry } from './geometry';
 import { interiorPoint, pointSegmentDistance, signedArea, type Pt } from './planar';
 
 export const AUTO_GAP_MAX_KM2 = 1000;
+/**
+ * Pieces smaller than this are slivers, not gaps: rounding to the output grid (planar.ts) moves
+ * edges by up to 0.5e-6° (about 5 cm), which opens slivers of at most a few hundred m² along
+ * coasts and borders. The same floor as overlaps (overlaps.ts OVERLAP_EPSILON_KM2).
+ */
+export const GAP_EPSILON_KM2 = 0.01;
 /** Gap edges come from region edges (mapshaper only snaps within ~1e-13°), so 1e-9° (0.1 mm) is ample. */
 export const TOUCH_TOLERANCE_DEG = 1e-9;
 
@@ -76,6 +82,9 @@ export async function findGaps(regions: RegionGeometry[], land: MultiPolygon, la
     })
     .sort((a, b) => a.near[0] - b.near[0] || a.near[1] - b.near[1]);
 }
+
+/** True for a piece below {@link GAP_EPSILON_KM2}: noise, not a gap. */
+export const isSliver = (p: Pick<GapPiece, 'areaKm2'>): boolean => p.areaKm2 < GAP_EPSILON_KM2;
 
 /** The brief's auto-gap rule. */
 export function autoResolution(gap: Pick<GapPiece, 'areaKm2' | 'touches'>): 'auto' | 'unresolved' {

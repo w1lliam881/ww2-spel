@@ -180,6 +180,9 @@ describe('assembleRelations', () => {
       ]);
       const { linework } = assembleRelations({ elements: [r, boundaryOnly] });
       expect(linework.map((f) => f.properties.ohmRelation)).toEqual([45, 46]);
+      // The ways left out are recorded (review m5); the property is absent when none are.
+      expect(linework[0]!.properties.omittedWays).toEqual([2, 3]);
+      expect(linework[1]!.properties).not.toHaveProperty('omittedWays');
       expect(linework[0]!.geometry.coordinates).toEqual([
         [
           [0, 0],

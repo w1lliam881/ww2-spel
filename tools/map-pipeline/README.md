@@ -10,7 +10,7 @@ Two stages, kept apart so builds never touch the network:
 `data/raw/ohm/<date>/snapshot.topo.json.gz` is TopoJSON with two objects that share one arc topology:
 
 - `ohm`: the assembled country polygons. Properties: `ohmRelation, name, nameEn, startDate, endDate, ambiguousDate`.
-- `ohmFailed`: relations that failed assembly, kept as raw linework (ruling R24). The geometry is a LineString or MultiLineString of the relation's ways, and the properties add `assemblyFailed: true` and `assemblyFailure` (the reason). They are still listed in provenance `assemblyFailures`; `lineworkCount` counts them.
+- `ohmFailed`: relations that failed assembly, kept as raw linework (ruling R24). The geometry is a LineString or MultiLineString of the relation's ways, and the properties add `assemblyFailed: true` and `assemblyFailure` (the reason). When assembly left ways out of the linework (no complete geometry, or a non-ring role), their ids are in `omittedWays`; the property is absent otherwise (none of the four 1936 failures has any). They are still listed in provenance `assemblyFailures`; `lineworkCount` counts them.
 
 `ohm/snapshot.ts` `snapshotFeatures(topology)` returns both, sorted by relation id. A curation rule must handle every failed relation, with `closeRings` or `drop`.
 
@@ -26,14 +26,14 @@ All polygon set operations (union, difference, intersection, the overlap mosaic)
   - Its default snapping only merges points within about 1e-13°, which is float noise, so input coordinates pass through unchanged.
   - `-dissolve2` is always run with `allow-overlaps`. Without it, dissolving several keys at once gives an area shared by two keys to only one of them.
 - **Speed.** Clipping all 193 OHM polygons to Natural Earth 10m land took about 1.5 s with mapshaper. The same clip with `polygon-clipping` (MIT) took about 70 s, and its union of the world failed with "Infinite loop when putting segment endpoints in a priority queue".
-  - A full `applyRules` run on the real snapshot, with one region per relation, takes about 6.5 s.
+  - A full `applyRules` run on the real snapshot, with one region per relation, takes about 7 s.
 - **Determinism.** Identical inputs give identical output. A test runs `applyRules` twice and compares the JSON; two real-snapshot runs gave identical sha256.
 
 `@turf/*` was not used. Its clipping in v7 is `polyclip-ts`, a port of the same algorithm as polygon-clipping.
 
 ### Conventions
 
-- **Order of operations** is fixed: closeRings → assign/drop → splitParts → carve → subtract → zone → clip to land and remove lakes → assignGap → auto gaps → overlap check. Rules of one op run in list order.
+- **Order of operations** is fixed: closeRings → assign/drop → splitParts → carve → subtract → zone → clip to land, remove lakes and round to the output grid → assignGap → auto gaps → overlap check. Rules of one op run in list order. Each adjacent pair has a test whose result changes if the two are swapped.
 - **Unassigned relations throw.** Every snapshot relation must be assigned or dropped. A relation that failed assembly must also be repaired with `closeRings` or dropped.
 - **Region ids** are `R_<POLITY>` for territories, and the rule's `id` for zones. Several relations assigned to one polity are merged.
 - **boundaryBasis** is `historical` by default. It is `approximate` for:
@@ -41,15 +41,26 @@ All polygon set operations (union, difference, intersection, the overlap mosaic)
   - a zone drawn from a file.
 - **Sources** of a territory are the union of the sources of the rules that built it. The parts moved by `splitParts` and `carve` keep the sources of the region they came from. Subtract rules carry no sources.
 - **Output geometry**: MultiPolygon. Coordinates are rounded to **6 decimals** (1e-6°, about 0.11 m). Outer rings are clockwise and holes counter-clockwise, with y pointing north. This is the winding d3-geo and TopoJSON expect, and the opposite of RFC 7946. Every ring starts at its smallest vertex, and polygons and holes are sorted. Regions are sorted by id.
-- **Areas** (`curate/area.ts` `areaKm2`) are spherical: d3-geo `geoArea` per ring × R², with R = 6371.0088 km. Edges are great-circle arcs, as in d3-geo. Each ring counts min(a, 4π − a), so winding does not matter.
-- **Gaps** are land minus lakes minus all regions, split into connected pieces.
+- **Areas** (`curate/area.ts` `areaKm2`) are spherical (R = 6371.0088 km) with edges as **straight lines in lon/lat**, like every other step (mapshaper, gaps, point-in-polygon). Each edge adds R² ∫ sin φ dλ, computed exactly for φ linear in λ, so a vertex inserted on an edge does not change the area. (The first version used d3-geo `geoArea`, whose great-circle edges made a collinear vertex inserted by mapshaper look like a 3.76 km² clip.) Winding does not matter.
+- **Longitude.** All geometry is planar in lon/lat. Any input with a vertex outside ±180°/±90° or an edge spanning more than 180° of longitude throws: features must be split at the antimeridian, and their parts on either side of ±180° are separate polygons (for `splitParts`, separate parts). `splitParts` bboxes and `gapNear`/`assignGap` points are range-checked the same way.
+- **Gaps** are land minus lakes minus all regions, split into connected pieces. They are computed on region geometry already rounded to the output grid (after the clip), so gaps recomputed from the written regions agree: on the real snapshot, 609 of 609 unresolved gaps recompute at the same points.
+  - Pieces under **0.01 km²** (the overlap epsilon) are slivers, not gaps: rounding moves edges by up to 5 cm, which opens slivers of a few hundred m² along coasts. They are left as they are and counted in one log line.
   - A gap *touches* a region when they share a stretch of boundary (to within 1e-9°). A shared single point does not count.
   - Auto-gap rule: a gap under 1,000 km² that touches exactly one region is merged into it (`resolved: 'auto'`).
   - Gaps taken by `assignGap` or a `zone` with `gapNear` are `resolved: 'rule'`. Every other gap is `unresolved`.
+  - The gaps are computed once and reused: a rule that takes a gap removes that piece, and only a change of coverage (a zone from `overlapOf` or a file, the clip, the auto-gap merge) recomputes them.
   - Each gap's `near` is a point inside it.
 - **Overlaps** are pairs of regions whose shared area is over **0.01 km²**. They are computed on the final, rounded geometry. The epsilon sits above rounding noise: on the real snapshot the largest noise pair was 0.004 km², and the smallest real overlap 0.59 km².
-- **`closeRings`** joins ways that meet exactly. It then bridges the closest open ends, if they are at most `maxGapKm` (≤ 1 km) apart, with a straight segment, and logs each gap.
-  - A dangling way closes back on itself into a ring with no area, which is dropped and logged. This is the 1936 Syrian Republic's case.
-  - Any wider gap throws, with its size.
+- **`closeRings`** (rulings R24, R28) repairs the linework of a relation that failed assembly. It works on the endpoint graph of the ways and never guesses:
+  - A **dangling spur** is a chain of ways from a free end F to a junction J where three or more way ends meet: a dead-end overshoot. It is trimmed and logged (`kind: 'spur'`, "removed dangling way of N km from J to F") if it is at most `maxSpurKm` (≤ 1 km) long; a longer one throws a spur error.
+  - Any node where three or more way ends still meet throws (rings touching or crossing there cannot be told apart).
+  - A **gap** is two open ring ends to join. An end is joined only to its one other open end within `maxGapKm` (≤ 1 km), with a straight segment, logged as `kind: 'gap'`. No end within `maxGapKm` throws a gap error; two or more throws "ambiguous gap near …", so two open rings close together are never bridged into one.
+  - Every ring is checked (closed, no repeated vertex, non-zero area, not self-intersecting) and every way must be in exactly one ring or trimmed; otherwise it throws, naming the relation. A relation that failed because ways have no geometry is refused: drop it.
+  - The 1936 cases are both **spurs**, not gaps; each ring is closed without its spur. Trucial States (2848320): way 5 (2 points, 0.375 km) from J (56.0341, 26.0773), where ways 4, 5 and 35 meet, to F (56.0308, 26.0789). Syrian Republic (2863990): way 46 (2 points, 0.389 km) from J (35.8589, 35.9574), where ways 24, 43 and 46 meet, to F (35.8552, 35.9592). The first version bridged both spurs as gaps, which gave Trucial a J→F→J spike and Syria a zero-area ring.
 - **`carve`** matches admin-1 features on Natural Earth `adm1_code` (e.g. `CHN-1756`, Xinjiang), which is unique; names are not.
-- **Log** entries carry the index of the rule in the input list, or `-1` for the clip and auto-gap steps.
+- **Log** entries carry the index of the rule in the input list, or `-1` for steps that are not rules (clip, rounding, slivers, auto gaps). Rings and polygons that collapse when rounded are logged per region (`op: 'round'`).
+
+### Extension point
+
+Rules address a polity's territory through a one-territory-per-polity lookup (`R_<POLITY>`). An op that must act on one region of a polity with several regions (for example, one zone of a polity that also owns a territory) will need region-addressed ops instead; add them as new ops rather than overloading the polity ones.
+
