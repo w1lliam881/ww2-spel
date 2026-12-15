@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseBundle, validateBundle } from '../../src/content/validate';
-import type { ValidationIssue } from '../../src/content/schema';
+import type { ScenarioBundle, ValidationIssue } from '../../src/content/schema';
+import { TOPOLOGY_FILE, TOPOLOGY_OBJECT } from '../map-pipeline/build/files';
 import { findProvenanceDirs, findUncoveredFiles, PROVENANCE_FILE, verifyProvenance } from '../map-pipeline/provenance';
 
 const SCENARIO = join('scenarios', '1936-01-01');
@@ -80,16 +81,26 @@ export function validateDataDir(dataDir: string): ValidationIssue[] {
   return [...validateRawProvenance(dataDir), ...validateContent(dataDir)];
 }
 
+/** The repository's data directory. */
+export const DATA_DIR = resolve(import.meta.dirname, '../../data');
+
 /**
- * Loads `<dataDir>/sources.json`, the scenario manifest, `polities/*.json` (directory optional)
- * and `map/regions.json` (optional object keyed by region id), then validates shape and cross-references.
+ * Reads `<dataDir>/sources.json`, the scenario manifest, `polities/*.json` (directory optional),
+ * `map/regions.json` (optional object keyed by region id) and `map/regions.topo.json` (optional) into
+ * a raw bundle. Read problems are returned as issues; `raw` is absent when any is an error.
  */
-function validateContent(dataDir: string): ValidationIssue[] {
+function readContent(dataDir: string): { raw?: unknown; issues: ValidationIssue[] } {
   const issues: ValidationIssue[] = [];
   const scenarioDir = join(dataDir, SCENARIO);
 
   const need = (file: string, label: string): unknown => {
     const r = existsSync(file) ? readJson(file, label) : { issue: { severity: 'error', path: label, message: 'file is missing' } as ValidationIssue };
+    if (r.issue) issues.push(r.issue);
+    return r.value;
+  };
+  const optional = (file: string, label: string): unknown => {
+    if (!existsSync(file)) return undefined;
+    const r = readJson(file, label);
     if (r.issue) issues.push(r.issue);
     return r.value;
   };
@@ -115,32 +126,71 @@ function validateContent(dataDir: string): ValidationIssue[] {
   }
 
   let regions: unknown = {};
-  const regionsFile = join(scenarioDir, 'map', 'regions.json');
-  if (existsSync(regionsFile)) {
-    const r = readJson(regionsFile, join(SCENARIO, 'map', 'regions.json'));
-    if (r.issue) issues.push(r.issue);
-    else if (typeof r.value === 'object' && r.value !== null && !Array.isArray(r.value)) regions = r.value;
-    else issues.push({ severity: 'error', path: join(SCENARIO, 'map', 'regions.json'), message: 'expected an object keyed by region id' });
+  const regionsLabel = join(SCENARIO, 'map', 'regions.json');
+  const regionsValue = optional(join(scenarioDir, 'map', 'regions.json'), regionsLabel);
+  if (regionsValue !== undefined) {
+    if (typeof regionsValue === 'object' && regionsValue !== null && !Array.isArray(regionsValue)) regions = regionsValue;
+    else issues.push({ severity: 'error', path: regionsLabel, message: 'expected an object keyed by region id' });
   }
+  const topology = optional(join(scenarioDir, 'map', TOPOLOGY_FILE), join(SCENARIO, 'map', TOPOLOGY_FILE)) ?? null;
 
-  if (issues.some((i) => i.severity === 'error')) return issues;
+  if (issues.some((i) => i.severity === 'error')) return { issues };
+  return { raw: { manifest, sources, polities: keyed(issues, 'polities', polityFiles), regions, topology }, issues };
+}
 
-  const raw = {
-    manifest,
-    sources,
-    polities: keyed(issues, 'polities', polityFiles),
-    regions,
-    topology: null,
-  };
-  const parsed = parseBundle(raw);
-  issues.push(...parsed.issues);
-  if (parsed.bundle) issues.push(...validateBundle(parsed.bundle));
+/**
+ * The map topology must hold exactly one object, `regions`, whose geometry ids are exactly the
+ * region ids of regions.json. A null topology (no map built yet) is not checked.
+ */
+export function checkTopology(topology: unknown, regions: Record<string, unknown>): ValidationIssue[] {
+  if (topology === null || topology === undefined) return [];
+  const path = join(SCENARIO, 'map', TOPOLOGY_FILE);
+  const objects = (topology as { objects?: Record<string, { geometries?: { id?: unknown }[] }> }).objects;
+  const names = objects ? Object.keys(objects) : [];
+  if (names.length !== 1 || names[0] !== TOPOLOGY_OBJECT || !Array.isArray(objects?.[TOPOLOGY_OBJECT]?.geometries)) {
+    return [{ severity: 'error', path, message: `expected exactly one TopoJSON object "${TOPOLOGY_OBJECT}" with geometries, found: ${names.join(', ') || 'none'}` }];
+  }
+  const issues: ValidationIssue[] = [];
+  const ids = objects[TOPOLOGY_OBJECT]!.geometries!.map((g) => String(g.id));
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) issues.push({ severity: 'error', path, message: `region ${id} has more than one shape` });
+    seen.add(id);
+    if (!Object.hasOwn(regions, id)) issues.push({ severity: 'error', path, message: `shape ${id} has no entry in regions.json` });
+  }
+  for (const id of Object.keys(regions)) {
+    if (!seen.has(id)) issues.push({ severity: 'error', path: `regions.${id}`, message: `region has no shape in ${TOPOLOGY_FILE}` });
+  }
   return issues;
 }
 
+/** Shape, cross-reference and topology checks of the content (see {@link readContent}). */
+function validateContent(dataDir: string): ValidationIssue[] {
+  const { raw, issues } = readContent(dataDir);
+  if (raw === undefined) return issues;
+  const parsed = parseBundle(raw);
+  issues.push(...parsed.issues);
+  if (parsed.bundle) issues.push(...validateBundle(parsed.bundle), ...checkTopology(parsed.bundle.topology, parsed.bundle.regions));
+  return issues;
+}
+
+/**
+ * The scenario bundle of `dataDir` (default: the repository's data/), shape-checked by zod.
+ * Throws, listing the problems, if a file cannot be read or the shape is invalid. Cross-reference
+ * rules are not applied: run `validateBundle` on the result.
+ */
+export function loadDataBundle(dataDir: string = DATA_DIR): ScenarioBundle {
+  const { raw, issues } = readContent(dataDir);
+  const parsed = raw === undefined ? { issues: [] } : parseBundle(raw);
+  const problems = [...issues, ...parsed.issues].filter((i) => i.severity === 'error');
+  if (!('bundle' in parsed) || parsed.bundle === undefined || problems.length > 0) {
+    throw new Error(`loadDataBundle: ${problems.map((i) => `${i.path}: ${i.message}`).join('; ') || 'no bundle'}`);
+  }
+  return parsed.bundle;
+}
+
 function main(): void {
-  const dataDir = resolve(import.meta.dirname, '../../data');
-  const issues = validateDataDir(dataDir);
+  const issues = validateDataDir(DATA_DIR);
   for (const i of issues) console.log(`${i.severity === 'warning' ? 'WARNING' : i.severity} ${i.path}: ${i.message}`);
   const errors = issues.filter((i) => i.severity === 'error').length;
   console.log(`validate:data: ${errors} error(s), ${issues.length - errors} warning(s)`);

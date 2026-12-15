@@ -1,0 +1,2594 @@
+[
+  {
+    "op": "assign",
+    "ohmRelation": 2690839,
+    "polity": "ERI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Italian Eritrea\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2690856,
+    "polity": "NGA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony and Protectorate of Nigeria\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2690861,
+    "polity": "ANG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese Angola\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2690947,
+    "polity": "TUN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French protectorate of Tunisia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2690949,
+    "polity": "MAR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French protectorate in Morocco\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2690950,
+    "polity": "ZAN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Zanzibar Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2691478,
+    "polity": "DAN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Free City of Danzig\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2691741,
+    "polity": "BAS",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Basutoland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2691745,
+    "polity": "BEC",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Bechuanaland Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2691746,
+    "polity": "SWZ",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Swaziland Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2692205,
+    "polity": "POL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Poland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2692218,
+    "polity": "LTU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Lithuania\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2692233,
+    "polity": "CSK",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Czechoslovakia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2692855,
+    "polity": "GIB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Gibraltar\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2692906,
+    "polity": "MEX",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Mexico\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2693259,
+    "polity": "ROU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Romania\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2693292,
+    "polity": "GBR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"United Kingdom\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2693293,
+    "polity": "GBR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Isle of Man\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2693418,
+    "polity": "MCO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Monaco\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2694159,
+    "polity": "BTG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Togoland\"."
+  },
+  {
+    "op": "drop",
+    "ohmRelation": 2694422,
+    "reason": "Boundary line between Finland and the USSR, not a territory.",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  {
+    "op": "drop",
+    "ohmRelation": 2694430,
+    "reason": "Boundary line between Finland and the USSR, not a territory.",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2694462,
+    "polity": "MAC",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese Macau\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2694471,
+    "polity": "CHN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"China\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2694575,
+    "polity": "HKG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Hong Kong\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2694638,
+    "polity": "GER",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"German Reich\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2694890,
+    "polity": "IRN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Iran\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2695633,
+    "polity": "HUN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Hungary\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2696299,
+    "polity": "FRA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French Republic\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2697727,
+    "polity": "IRL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Irish Free State\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2698263,
+    "polity": "MOZ",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Mozambique\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2704702,
+    "polity": "LAT",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Latvia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2739874,
+    "polity": "AND",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Andorra\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2745674,
+    "polity": "INC",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Indochinese Union\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2746467,
+    "polity": "LIE",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Liechtenstein\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2747831,
+    "polity": "YUG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Yugoslavia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2748545,
+    "polity": "LUX",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Luxembourg\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2751259,
+    "polity": "VAT",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Vatican City\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2798802,
+    "polity": "SUI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Switzerland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2800293,
+    "polity": "BEL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Belgium\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2800554,
+    "polity": "ALB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Albanian Kingdom\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801012,
+    "polity": "TUR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Turkey\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801185,
+    "polity": "MLT",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Crown Colony of Malta\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801340,
+    "polity": "GRE",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Greece\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801347,
+    "polity": "CHL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Chile\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801349,
+    "polity": "CYP",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Cyprus\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801387,
+    "polity": "EST",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Estonia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2801981,
+    "polity": "ISL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Iceland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2802055,
+    "polity": "URU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Uruguay\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803134,
+    "polity": "NYA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Nyasaland Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803189,
+    "polity": "LBY",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Italian Libya\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803203,
+    "polity": "SUD",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Anglo-Egyptian Sudan\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803204,
+    "polity": "EGY",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Egypt\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803437,
+    "polity": "FSL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French Somaliland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803502,
+    "polity": "GAM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Gambia Colony and Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2803504,
+    "polity": "PGU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese Guinea\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2806844,
+    "polity": "GUY",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Guiana\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2807009,
+    "polity": "POR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portugal\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2807603,
+    "polity": "BHO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Honduras Colony\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2807664,
+    "polity": "GUA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Guatemala\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2808152,
+    "polity": "SAL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"El Salvador\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2808161,
+    "polity": "HON",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Honduras\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2808163,
+    "polity": "COS",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Costa Rica\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2822863,
+    "polity": "AFG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Afghanistan\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828270,
+    "polity": "GBR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Guernsey\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828299,
+    "polity": "GBR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Jersey\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828423,
+    "polity": "GCO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Northern Territories\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828425,
+    "polity": "GCO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Gold Coast Colony\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828747,
+    "polity": "FCM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French Cameroon\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828750,
+    "polity": "BCM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Cameroons\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828769,
+    "polity": "LIB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Liberia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828774,
+    "polity": "SLE",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Sierra Leone Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2828810,
+    "polity": "TIB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Tibet\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2830878,
+    "polity": "NFL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Commission Government of Newfoundland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831062,
+    "polity": "CAN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Canada\"."
+  },
+  {
+    "op": "drop",
+    "ohmRelation": 2831077,
+    "reason": "Dominion of Newfoundland: self-government was suspended in 1934 and the Commission of Government relation (2830878) is used for the same territory.",
+    "sources": [
+      "openhistoricalmap",
+      "wp-dominion-of-newfoundland"
+    ]
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831167,
+    "polity": "GEI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Gilbert and Ellice Islands Colony\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831242,
+    "polity": "SOL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Solomon Islands Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831312,
+    "polity": "SPM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Saint Pierre and Miquelon\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831358,
+    "polity": "LEB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Lebanese Republic\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831411,
+    "polity": "KEN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Protectorate of Kenya\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831414,
+    "polity": "KEN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Kenya\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831426,
+    "polity": "UGA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Protectorate of Uganda\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831467,
+    "polity": "SRH",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Southern Rhodesia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831731,
+    "polity": "SAF",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Union of South Africa\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831866,
+    "polity": "SEY",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Seychelles\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831873,
+    "polity": "MUS",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Mauritius\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831964,
+    "polity": "BER",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Bermuda\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2831970,
+    "polity": "JAM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-colony-of-jamaica"
+    ],
+    "note": "Cayman Islands: a dependency of Jamaica in 1936 (Colony of Jamaica and Dependencies)."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2832944,
+    "polity": "BAR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Barbados\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2832972,
+    "polity": "LWI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Guiana\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2834750,
+    "polity": "WWI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Windward Islands\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2834829,
+    "polity": "TRI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Trinidad and Tobago Colony\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2834850,
+    "polity": "JAM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Jamaica\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2834851,
+    "polity": "BAH",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of the Bahamas\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2839466,
+    "polity": "IRQ",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Hashemite Kingdom of Iraq\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2839750,
+    "polity": "CAB",
+    "sources": [
+      "openhistoricalmap",
+      "wp-cabinda-province"
+    ],
+    "note": "Cabinda (Protectorate of the Portuguese Congo): distinct from the colony of Angola under the 1933 constitution; administration passed to Angola only in 1956."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2841711,
+    "polity": "DOM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Dominican Republic\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2841717,
+    "polity": "HAI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Haiti\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2842571,
+    "polity": "VEN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"United States of Venezuela\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846160,
+    "polity": "NZL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Dominion of New Zealand\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846170,
+    "polity": "WSM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Territory of Western Samoa\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846172,
+    "polity": "PIT",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Pitcairn Islands\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846175,
+    "polity": "NHB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"New Hebrides / Nouvelles-Hébrides\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846179,
+    "polity": "NRU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Nauru\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846200,
+    "polity": "TON",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Protectorate of Tonga\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846213,
+    "polity": "FIJ",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Fiji\"."
+  },
+  {
+    "op": "drop",
+    "ohmRelation": 2846236,
+    "reason": "British Western Pacific Territories: an administrative umbrella (the High Commission), not a territory; its members have their own relations.",
+    "sources": [
+      "openhistoricalmap",
+      "wp-high-commissioner-for-the-western-pacific"
+    ]
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2846264,
+    "polity": "COK",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Cook Islands\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848182,
+    "polity": "MDV",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Maldives Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848194,
+    "polity": "SHN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Saint Helena Crown Colony\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848197,
+    "polity": "AUS",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Australia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848277,
+    "polity": "STS",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of the Straits Settlement\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848286,
+    "polity": "NBO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"North Borneo\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848313,
+    "polity": "CEY",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Ceylon\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848316,
+    "polity": "PAL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Palestine Mandate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848317,
+    "polity": "TRJ",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Emirate of Transjordan\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848318,
+    "polity": "BHR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Protectorate of Bahrain\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848319,
+    "polity": "QAT",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Protectorate of Qatar\"."
+  },
+  {
+    "op": "closeRings",
+    "ohmRelation": 2848320,
+    "maxGapKm": 0,
+    "maxSpurKm": 0.5,
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "Trucial States: the OHM rings have dangling spurs; trimming spurs up to 0.5 km closes them, no gap is bridged."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848320,
+    "polity": "TRU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Trucial States\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848364,
+    "polity": "KUW",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Protectorate of Kuwait\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848366,
+    "polity": "TGR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Tangier International Zone\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848458,
+    "polity": "FMS",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Federated Malay States\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848476,
+    "polity": "JOH",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Johore Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848477,
+    "polity": "KEL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kelantan Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848478,
+    "polity": "TRE",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Trengganu Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848479,
+    "polity": "KED",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kedah Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848480,
+    "polity": "PRL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Perlis Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848483,
+    "polity": "IND",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Raj\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848485,
+    "polity": "ADP",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Aden Protectorate\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848686,
+    "polity": "BOL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Bolivia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848857,
+    "polity": "ECU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Ecuador\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848865,
+    "polity": "PER",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Peru\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848878,
+    "polity": "BUL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Tsardom of Bulgaria\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2848975,
+    "polity": "COL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colombia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2849759,
+    "polity": "TUV",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Tuvan People's Republic\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2851104,
+    "polity": "ITA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Italy\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2851157,
+    "polity": "SOV",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Soviet Union\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2851798,
+    "polity": "NOR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Norway\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2853735,
+    "polity": "SMR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"San Marino\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2855612,
+    "polity": "TAN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Tanganyika Territory\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2858751,
+    "polity": "AUT",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Austria\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2860484,
+    "polity": "ESP",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Spain\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2860947,
+    "polity": "ARG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Argentina\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2861172,
+    "polity": "GLP",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Guadelupe\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2861194,
+    "polity": "GUF",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of French Guiana\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2861549,
+    "polity": "CUB",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Cuba\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2863122,
+    "polity": "PAR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Paraguay\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2863620,
+    "polity": "RUA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Ruanda-Urundi\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2863987,
+    "polity": "LTK",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Alawite State\"."
+  },
+  {
+    "op": "closeRings",
+    "ohmRelation": 2863990,
+    "maxGapKm": 0,
+    "maxSpurKm": 0.5,
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "Syrian Republic: the OHM rings have dangling spurs; trimming spurs up to 0.5 km closes them, no gap is bridged."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2863990,
+    "polity": "SYR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Syrian Republic\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2864005,
+    "polity": "JDR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Jabal al-Druze\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2864414,
+    "polity": "PTI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese Timor\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2864434,
+    "polity": "DEI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Dutch East Indies\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2865840,
+    "polity": "MDG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Colony of Madagascar and Dependencies\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2865901,
+    "polity": "REU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"La Réunion\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2869937,
+    "polity": "DEN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Denmark\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2870046,
+    "polity": "SWE",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Sweden\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2871201,
+    "polity": "NIC",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Nicaragua\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2873306,
+    "polity": "PAN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Panama\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2874803,
+    "polity": "USA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"United States\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2876346,
+    "polity": "PYF",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French Establishments in Oceania\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2876367,
+    "polity": "NCL",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"New Caledonia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2876371,
+    "polity": "WLF",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Wallis and Futuna Colony\"."
+  },
+  {
+    "op": "drop",
+    "ohmRelation": 2879275,
+    "reason": "Kingdom of Sine: a traditional kingdom inside French West Africa, not a separate polity on the political map.",
+    "sources": [
+      "openhistoricalmap",
+      "wp-kingdom-of-sine"
+    ]
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2883430,
+    "polity": "NLD",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of the Netherlands\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2885965,
+    "polity": "MAN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Manchukuo\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2889834,
+    "polity": "PHI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Commonwealth of the Philippines\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2889894,
+    "polity": "JPN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Empire of Japan\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2889933,
+    "polity": "KWA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kwangchowan\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2893390,
+    "polity": "NEP",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Nepal\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2901216,
+    "polity": "LIU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-liugong-island"
+    ],
+    "note": "Liugong Island: still leased to Britain after Weihaiwei returned to China in 1930."
+  },
+  {
+    "op": "drop",
+    "ohmRelation": 2901231,
+    "reason": "British concession in Tianjin: a foreign concession inside a Chinese city (about 4 km²), not modelled as a polity in Stage 1; its area falls to China.",
+    "sources": [
+      "openhistoricalmap",
+      "wp-foreign-concessions-in-tianjin"
+    ]
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2905001,
+    "polity": "BRA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Brazil\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2905974,
+    "polity": "OMA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Sultanate of Muscat and Oman\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2906073,
+    "polity": "BHU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Bhutan\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2917850,
+    "polity": "AOF",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French West Africa\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2920371,
+    "polity": "DOD",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Italian Islands of the Aegean\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2923088,
+    "polity": "GCO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Ashanti Colony\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2923091,
+    "polity": "ETH",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Ethiopian Empire\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2923092,
+    "polity": "SOM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Italian Somaliland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2926848,
+    "polity": "BSO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Somaliland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2942671,
+    "polity": "MNG",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Mongolian People's Republic\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2959045,
+    "polity": "FIN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Finland\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2960814,
+    "polity": "YEM",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Kingdom of Yemen\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2961066,
+    "polity": "BRU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Protectorate of Brunei\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2961074,
+    "polity": "SAR",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"British Protectorate of Sarawak\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2961649,
+    "polity": "FRI",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French Settlements in India\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2961758,
+    "polity": "BCO",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Belgian Congo\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2962009,
+    "polity": "CPV",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese Cape Verde\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2962062,
+    "polity": "NRH",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Northern Rhodesia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2962074,
+    "polity": "STP",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese São Tomé and Príncipe\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2962839,
+    "polity": "STP",
+    "sources": [
+      "openhistoricalmap",
+      "wp-portuguese-sao-tome-and-principe"
+    ],
+    "note": "Fort of São João Baptista de Ajudá (Ouidah): a Portuguese enclave administered from São Tomé and Príncipe."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2965458,
+    "polity": "PIN",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Portuguese India\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2969588,
+    "polity": "AEF",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"French Equatorial Africa\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2979243,
+    "polity": "SAU",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Saudi Arabia\"."
+  },
+  {
+    "op": "assign",
+    "ohmRelation": 2980166,
+    "polity": "SIA",
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "OHM relation \"Siam\"."
+  },
+  {
+    "op": "splitParts",
+    "polity": "FRA",
+    "bbox": [
+      -9,
+      18,
+      12.1,
+      37.2
+    ],
+    "newPolity": "ALG",
+    "sources": [
+      "openhistoricalmap",
+      "wp-french-algeria"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "ESP",
+    "bbox": [
+      -6.5,
+      34.5,
+      -1.5,
+      35.9
+    ],
+    "newPolity": "SMO",
+    "sources": [
+      "openhistoricalmap",
+      "wp-spanish-protectorate-in-morocco"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "ESP",
+    "bbox": [
+      -17.5,
+      20.5,
+      -8.5,
+      28.0
+    ],
+    "newPolity": "SAH",
+    "sources": [
+      "openhistoricalmap",
+      "wp-spanish-sahara"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "ESP",
+    "bbox": [
+      -10.6,
+      29.0,
+      -9.8,
+      29.6
+    ],
+    "newPolity": "IFN",
+    "sources": [
+      "openhistoricalmap",
+      "wp-ifni"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "ESP",
+    "bbox": [
+      5.0,
+      -2.0,
+      12.0,
+      4.0
+    ],
+    "newPolity": "GNE",
+    "sources": [
+      "openhistoricalmap",
+      "wp-spanish-guinea"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "NLD",
+    "bbox": [
+      -58.5,
+      1.5,
+      -53.5,
+      6.5
+    ],
+    "newPolity": "SUR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-surinam-dutch-colony"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "NLD",
+    "bbox": [
+      -70.5,
+      11.5,
+      -62.5,
+      18.5
+    ],
+    "newPolity": "CUR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-colony-of-curacao-and-dependencies"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "DEN",
+    "bbox": [
+      -75,
+      59,
+      -25,
+      84
+    ],
+    "newPolity": "GRL",
+    "sources": [
+      "openhistoricalmap",
+      "wp-greenland"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "DEN",
+    "bbox": [
+      -25,
+      69,
+      -10,
+      84
+    ],
+    "newPolity": "GRL",
+    "sources": [
+      "openhistoricalmap",
+      "wp-greenland"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "USA",
+    "bbox": [
+      -68.0,
+      17.8,
+      -65.2,
+      18.6
+    ],
+    "newPolity": "PRI",
+    "sources": [
+      "openhistoricalmap",
+      "wp-puerto-rico"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "USA",
+    "bbox": [
+      -65.1,
+      17.6,
+      -64.5,
+      18.5
+    ],
+    "newPolity": "VIR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-united-states-virgin-islands"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "USA",
+    "bbox": [
+      144.5,
+      13.2,
+      145.0,
+      13.7
+    ],
+    "newPolity": "GUM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-guam"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "USA",
+    "bbox": [
+      -171.2,
+      -14.6,
+      -168.0,
+      -11.0
+    ],
+    "newPolity": "ASM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-american-samoa"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "USA",
+    "bbox": [
+      -80.2,
+      8.8,
+      -79.4,
+      9.5
+    ],
+    "newPolity": "PCZ",
+    "sources": [
+      "openhistoricalmap",
+      "wp-panama-canal-zone"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      124.0,
+      33.0,
+      128.0,
+      43.1
+    ],
+    "newPolity": "KOR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-korea-under-japanese-rule"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      128.0,
+      34.5,
+      129.0,
+      43.1
+    ],
+    "newPolity": "KOR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-korea-under-japanese-rule"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      129.0,
+      35.0,
+      131.0,
+      43.1
+    ],
+    "newPolity": "KOR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-korea-under-japanese-rule"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      119.0,
+      21.5,
+      122.5,
+      25.7
+    ],
+    "newPolity": "TWN",
+    "sources": [
+      "openhistoricalmap",
+      "wp-taiwan-under-japanese-rule"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      141.0,
+      45.8,
+      144.8,
+      50.1
+    ],
+    "newPolity": "KAR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-karafuto-prefecture"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      120.8,
+      38.6,
+      122.5,
+      39.7
+    ],
+    "newPolity": "KWT",
+    "sources": [
+      "openhistoricalmap",
+      "wp-kwantung-leased-territory"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      130.0,
+      0.0,
+      172.5,
+      19.0
+    ],
+    "newPolity": "SSM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-south-seas-mandate"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "JPN",
+    "bbox": [
+      143.0,
+      19.0,
+      146.0,
+      21.0
+    ],
+    "newPolity": "SSM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-south-seas-mandate"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "ARG",
+    "bbox": [
+      -61.5,
+      -53.2,
+      -57.5,
+      -50.9
+    ],
+    "newPolity": "FLK",
+    "sources": [
+      "openhistoricalmap",
+      "wp-falkland-islands"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "NZL",
+    "bbox": [
+      -170.2,
+      -19.3,
+      -169.6,
+      -18.8
+    ],
+    "newPolity": "NIU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-niue"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "NZL",
+    "bbox": [
+      -172.7,
+      -9.6,
+      -170.9,
+      -8.3
+    ],
+    "newPolity": "TKL",
+    "sources": [
+      "openhistoricalmap",
+      "wp-tokelau"
+    ]
+  },
+  {
+    "op": "splitParts",
+    "polity": "IRN",
+    "bbox": [
+      54.95,
+      25.8,
+      55.1,
+      25.95
+    ],
+    "newPolity": "TRU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-abu-musa"
+    ]
+  },
+  {
+    "op": "subtract",
+    "from": "CHN",
+    "minus": [
+      "MAN"
+    ],
+    "reason": "Manchukuo held Manchuria and Rehe; China claims it (region claims via sovereignty_claimed_by)."
+  },
+  {
+    "op": "subtract",
+    "from": "CHN",
+    "minus": [
+      "KWA",
+      "LIU"
+    ],
+    "reason": "Kwangchowan (leased to France) and Liugong Island (leased to Britain) are not under Chinese administration."
+  },
+  {
+    "op": "subtract",
+    "from": "INC",
+    "minus": [
+      "KWA"
+    ],
+    "reason": "Kwangchowan is its own leased territory, administered by French Indochina but not part of it."
+  },
+  {
+    "op": "subtract",
+    "from": "USA",
+    "minus": [
+      "PHI"
+    ],
+    "reason": "The Commonwealth of the Philippines is its own polity under US sovereignty."
+  },
+  {
+    "op": "subtract",
+    "from": "DEN",
+    "minus": [
+      "ISL"
+    ],
+    "reason": "Iceland is a sovereign kingdom in personal union with Denmark, not Danish territory."
+  },
+  {
+    "op": "subtract",
+    "from": "EGY",
+    "minus": [
+      "SUD"
+    ],
+    "reason": "Anglo-Egyptian Sudan administers the Halaib area north of the 22nd parallel (administrative line of 1902); flagged for owner review."
+  },
+  {
+    "op": "subtract",
+    "from": "NZL",
+    "minus": [
+      "WSM",
+      "COK"
+    ],
+    "reason": "Western Samoa (mandate) and the Cook Islands are separate polities under New Zealand."
+  },
+  {
+    "op": "subtract",
+    "from": "TAN",
+    "minus": [
+      "ZAN"
+    ],
+    "reason": "Zanzibar and Pemba belong to the Zanzibar protectorate, not to Tanganyika."
+  },
+  {
+    "op": "subtract",
+    "from": "NCL",
+    "minus": [
+      "WLF"
+    ],
+    "reason": "Wallis and Futuna is a separate French protectorate."
+  },
+  {
+    "op": "subtract",
+    "from": "IND",
+    "minus": [
+      "FRI"
+    ],
+    "reason": "The French settlements in India (e.g. Mahé) are French, not British India."
+  },
+  {
+    "op": "subtract",
+    "from": "ALB",
+    "minus": [
+      "ITA"
+    ],
+    "reason": "Sazan (Saseno) island is Italian from 1920."
+  },
+  {
+    "op": "subtract",
+    "from": "YEM",
+    "minus": [
+      "IND"
+    ],
+    "reason": "Perim island is British (administered from Aden, part of British India until 1937)."
+  },
+  {
+    "op": "subtract",
+    "from": "GER",
+    "minus": [
+      "LUX"
+    ],
+    "reason": "The Moselle, Sauer and Our border rivers are a German-Luxembourg condominium; the strip is shown with Luxembourg. Flagged for owner review."
+  },
+  {
+    "op": "subtract",
+    "from": "SAF",
+    "minus": [
+      "BAS"
+    ],
+    "reason": "Basutoland is a British colony enclaved in South Africa, not part of it (default rule of the plan; the snapshot shows no overlap)."
+  },
+  {
+    "op": "subtract",
+    "from": "NOR",
+    "minus": [
+      "SOV"
+    ],
+    "reason": "Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932; it is not Norwegian."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_CHACO",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "BOL",
+        "PAR"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "BOL",
+      "PAR"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-chaco-war"
+    ],
+    "note": "Chaco Boreal, claimed by both Bolivia and Paraguay; the Chaco War was fought 1932-1935 and the 1938 treaty gave about three quarters to Paraguay. The 1935 ceasefire positions are not sourced yet, so the controller is null."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_IRQ_SAU_NEUTRAL_ZONE",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "IRQ",
+        "SAU"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "IRQ",
+      "SAU"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-saudi-arabian-iraqi-neutral-zone"
+    ],
+    "note": "Saudi-Iraqi Neutral Zone: left undivided by the Uqair Protocol of 1922; the border inside it was not settled."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_OMA_TRU",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "OMA",
+        "TRU"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "OMA",
+      "TRU"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-trucial-states",
+      "wp-muscat-and-oman"
+    ],
+    "note": "The OHM relations of Muscat and Oman and of the Trucial States overlap here (the mountains around Madha); no source read gives a 1936 line, so the plan default (disputed zone) applies."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_IND_TIB",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "IND",
+        "TIB"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "IND",
+      "TIB"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-mcmahon-line"
+    ],
+    "note": "Overlap of British India and Tibet in OHM. The McMahon Line of 1914 was revived by British India only in 1935 and was not implemented on the ground; the controller is null until sourced."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_BHU_TIB",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "BHU",
+        "TIB"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "BHU",
+      "TIB"
+    ],
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "Overlap of the OHM relations of Bhutan and Tibet; no source read on this boundary in 1936, so the plan default (disputed zone) applies."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_ARG_CHL",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "ARG",
+        "CHL"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "ARG",
+      "CHL"
+    ],
+    "sources": [
+      "openhistoricalmap"
+    ],
+    "note": "Overlap of the OHM relations of Argentina and Chile (southern Patagonian ice field); no source read on this boundary in 1936, so the plan default (disputed zone) applies."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_MAN_SOV",
+    "kind": "disputed_zone",
+    "geometry": {
+      "overlapOf": [
+        "MAN",
+        "SOV"
+      ]
+    },
+    "owner": null,
+    "controller": "SOV",
+    "claims": [
+      "CHN",
+      "SOV"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-bolshoy-ussuriysky-island"
+    ],
+    "note": "Bolshoy Ussuriysky Island: occupied by the Soviet Union in 1929, which China did not accept. Manchukuo held the adjacent bank in 1936."
+  },
+  {
+    "op": "zone",
+    "id": "R_UNDEF_OMAN_INTERIOR",
+    "kind": "undefined_zone",
+    "geometry": {
+      "gapNear": [
+        56.54,
+        20.34
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "OMA"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-treaty-of-seeb",
+      "wp-imamate-of-oman"
+    ],
+    "note": "Interior Oman: the Treaty of Seeb (1920) gave the Imamate autonomy in the interior while recognising the sovereignty of the Sultanate. The OHM gap also covers Dhofar and the central coast (see the owner review)."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_ADEN_YEMEN",
+    "kind": "disputed_zone",
+    "geometry": {
+      "gapNear": [
+        46.9,
+        14.05
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "ADP",
+      "YEM"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-aden-protectorate",
+      "wp-kingdom-of-yemen"
+    ],
+    "note": "OHM leaves this area between the Aden Protectorate and Yemen unassigned; Yemen's imam attacked the British-protected area after 1918. Owner to review whether it belongs to the Aden Protectorate."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_ILEMI",
+    "kind": "disputed_zone",
+    "geometry": {
+      "gapNear": [
+        35.15,
+        4.81
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "KEN",
+      "SUD"
+    ],
+    "sources": [
+      "openhistoricalmap",
+      "wp-ilemi-triangle"
+    ],
+    "note": "Ilemi Triangle: the dispute arose from the 1914 straight-line boundary between Kenya and the Sudan."
+  },
+  {
+    "op": "assignGap",
+    "near": [
+      33.69,
+      21.88
+    ],
+    "polity": "EGY",
+    "sources": [
+      "openhistoricalmap",
+      "wp-bir-tawil"
+    ],
+    "note": "Bir Tawil: south of the 1899 political line but placed under Egyptian administration from Cairo by the 1902 administrative boundary. The Egypt-Sudan dispute dates from 1958, so the plan default (disputed zone) is not applied (see the owner review)."
+  },
+  {
+    "op": "assignGap",
+    "near": [
+      -61.02,
+      14.64
+    ],
+    "polity": "MTQ",
+    "sources": [
+      "openhistoricalmap",
+      "wp-martinique"
+    ],
+    "note": "Martinique has no OHM relation on the date; the island is a French colony (new polity MTQ)."
+  },
+  {
+    "op": "assignGap",
+    "near": [
+      -36.49,
+      -54.43
+    ],
+    "polity": "FLK",
+    "sources": [
+      "openhistoricalmap",
+      "wp-falkland-islands-dependencies"
+    ],
+    "note": "South Georgia: part of the Falkland Islands Dependencies."
+  },
+  {
+    "op": "assignGap",
+    "near": [
+      53.0,
+      45.75
+    ],
+    "polity": "SOV",
+    "sources": [
+      "openhistoricalmap",
+      "natural-earth"
+    ],
+    "note": "Land on the north Caspian shore that Natural Earth's modern coastline adds where the sea has receded; it touches only the USSR."
+  },
+  {
+    "op": "assignGap",
+    "near": [
+      16.879,
+      42.755
+    ],
+    "polity": "ITA",
+    "sources": [
+      "openhistoricalmap",
+      "wp-lastovo"
+    ],
+    "note": "Lastovo (Lagosta): Italian from the First World War until 1947; no OHM relation covers the island on the date."
+  }
+]

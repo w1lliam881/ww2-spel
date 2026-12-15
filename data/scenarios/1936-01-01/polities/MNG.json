@@ -1,0 +1,106 @@
+{
+  "id": "MNG",
+  "name": {
+    "en": "Mongolia"
+  },
+  "aliases": [
+    "Mongolian People's Republic",
+    "Outer Mongolia"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "partially_recognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-mongolian-people-s-republic"
+    ],
+    "note": "single source; not cross-checked. Provisional: Task 8 must confirm recognition; if no recognition by a state other than Tuva can be sourced, change to unrecognised_state."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-mongolian-people-s-republic"
+    ],
+    "note": "single source; not cross-checked; de facto; Soviet satellite"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-mongolian-people-s-republic"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "China recognised its independence only after 1945"
+    },
+    {
+      "type": "client_of",
+      "with": "SOV",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-mongolian-people-s-republic"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "described as the first Soviet satellite state"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing on 1 January 1936: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#6551b8",
+  "wikidata": "Q212056",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

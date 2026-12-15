@@ -1,0 +1,86 @@
+{
+  "id": "SMO",
+  "name": {
+    "en": "Spanish Morocco"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "protectorate",
+    "confidence": "estimated",
+    "sources": [
+      "wp-spanish-protectorate-in-morocco"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "ESP",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-spanish-protectorate-in-morocco"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#d5a4d6",
+  "wikidata": "Q457242",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

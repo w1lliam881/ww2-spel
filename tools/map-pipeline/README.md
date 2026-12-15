@@ -3,7 +3,7 @@
 Two stages, kept apart so builds never touch the network:
 
 - **`map:fetch`** (network): `cli/fetch-ohm.ts` and `cli/fetch-naturalearth.ts` write the pinned inputs under `data/raw/` with a `provenance.json` each. See the root README for the proxy setting.
-- **`map:build`** (offline, Task 6): reads only the pinned inputs and applies the curation rules with `curate/applyRules.ts`.
+- **`map:build`** (offline): `cli/build-map.ts` reads only the pinned inputs and applies the curation rules with `curate/applyRules.ts` (see [Map build](#map-build-buildbuildmapts)).
 
 ## OHM snapshot layout
 
@@ -66,4 +66,16 @@ All polygon set operations (union, difference, intersection, the overlap mosaic)
 ### Extension point
 
 Rules address a polity's territory through a one-territory-per-polity lookup (`R_<POLITY>`). An op that must act on one region of a polity with several regions (for example, one zone of a polity that also owns a territory) will need region-addressed ops instead; add them as new ops rather than overloading the polity ones.
+
+## Map build (`build/buildMap.ts`)
+
+`npm run map:build` writes `data/scenarios/1936-01-01/map/`: `regions.topo.json`, `regions.json` and `validation-report.json`. It is offline and deterministic: the same inputs give byte-identical files (`stableStringify`, no timestamps).
+
+1. **Inputs are verified first.** `verifyProvenance` checks every pinned file under `data/raw/ohm/1936-01-01` and `data/raw/naturalearth` against its `provenance.json`, and the sha256 of `tools/map-pipeline/ohm/license-policy.json` must equal `provenance.licensePolicy.sha256` of the OHM snapshot. Any mismatch stops the build with a message naming the file.
+2. **Land is clipped to latitude ≥ −60° before curation (ruling R31).** Antarctica is out of Stage 1 scope: Natural Earth land is clipped to that box and dissolved into one feature, so the Antarctic claims in the OHM relations (e.g. Adélie Land in Madagascar's relation) leave no territory. The validation report logs this as the first entry (`op: 'scope'`).
+3. **Curation**: `applyRules` with the rules in `rules/1936-01-01.json`; files named by rules resolve relative to that directory.
+4. **Claims** (ruling R32): a territory's `claims` are the targets of its owner's `sovereignty_claimed_by` relationships, read from `data/scenarios/1936-01-01/polities/`; zones keep the claims of their rule.
+5. **Outputs**: `regions.json` is `Record<RegionId, RegionData>`; `regions.topo.json` has one object, `regions`, simplified with Douglas–Peucker at 1 km (topology-preserving, every shape kept) and quantised to 100,000 steps per axis (about 1.5 MB); `validation-report.json` is `{ gaps, overlaps, log, unresolvedCount }`, computed on the full-resolution geometry.
+
+`tests/data/map-output.test.ts` checks the outputs (overlaps, gaps, ids, size, reproducibility, provenance failures) and `tests/data/map-checkpoints.test.ts` checks the place checkpoints in `checkpoints.json` against the topology.
 

@@ -1,0 +1,78 @@
+{
+  "id": "TGR",
+  "name": {
+    "en": "Tangier"
+  },
+  "aliases": [
+    "Tangier International Zone"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "international_zone",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tangier-international-zone"
+    ],
+    "note": "single source; not cross-checked. International zone from 1925; administered by several powers."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tangier-international-zone"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": false,
+    "rationale": "Not playable per the Stage 1 status table (gameplay choice)."
+  },
+  "area": "africa",
+  "color": "#517db8",
+  "wikidata": "Q3497642",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "TON",
+  "name": {
+    "en": "Tonga"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "protected_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tonga"
+    ],
+    "note": "single source; not cross-checked. British protected state from 1900 (Treaty of Friendship); Tonga never gave up its sovereignty."
+  },
+  "deFactoStatus": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "external_relations_conducted_by",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-tonga"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Treaty of Friendship"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice). Owner to confirm at CP-C."
+  },
+  "area": "oceania",
+  "color": "#b89051",
+  "wikidata": "Q678",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

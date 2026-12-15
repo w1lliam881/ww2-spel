@@ -1,0 +1,92 @@
+{
+  "id": "DAN",
+  "name": {
+    "en": "Danzig"
+  },
+  "aliases": [
+    "Free City of Danzig"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "free_city",
+    "confidence": "estimated",
+    "sources": [
+      "wp-free-city-of-danzig"
+    ],
+    "note": "single source; not cross-checked. City-state under League of Nations protection."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-free-city-of-danzig"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "external_relations_conducted_by",
+      "with": "POL",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-free-city-of-danzig"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "union with Poland covering foreign policy, defence and customs"
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Not playable per the Stage 1 status table (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b87051",
+  "wikidata": "Q216173",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

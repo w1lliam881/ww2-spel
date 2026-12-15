@@ -1,0 +1,93 @@
+{
+  "id": "TUV",
+  "name": {
+    "en": "Tannu Tuva"
+  },
+  "aliases": [
+    "Tuvan People's Republic",
+    "Tuva"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "partially_recognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tuvan-people-s-republic"
+    ],
+    "note": "single source; not cross-checked. Formally recognised only by the USSR (1924) and Mongolia (1926)."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tuvan-people-s-republic"
+    ],
+    "note": "single source; not cross-checked; de facto"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "client_of",
+      "with": "SOV",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-list-of-sovereign-states-in-the-1930s"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "listed as a satellite state of the Soviet Union"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing on 1 January 1936: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#8a51b8",
+  "wikidata": "Q816709",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

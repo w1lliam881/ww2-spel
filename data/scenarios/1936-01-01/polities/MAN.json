@@ -1,0 +1,102 @@
+{
+  "id": "MAN",
+  "name": {
+    "en": "Manchukuo"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "partially_recognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-manchukuo"
+    ],
+    "note": "single source; not cross-checked. Limited diplomatic recognition; Japanese puppet state."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-manchukuo"
+    ],
+    "note": "single source; not cross-checked; Japanese client"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "client_of",
+      "with": "JPN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-manchukuo"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "puppet state of the Empire of Japan"
+    },
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-manchukuo"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Playable per the Stage 1 status table (gameplay choice), although de facto a Japanese client."
+  },
+  "area": "asia",
+  "color": "#a051b8",
+  "wikidata": "Q30623",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

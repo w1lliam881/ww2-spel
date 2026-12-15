@@ -1,0 +1,89 @@
+{
+  "id": "BHU",
+  "name": {
+    "en": "Bhutan"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "protected_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-treaty-of-punakha"
+    ],
+    "note": "single source; not cross-checked. Our classification: the sources name no category. Treaty of Punakha (1910): no British interference in internal administration; external relations guided by British advice."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-treaty-of-punakha"
+    ],
+    "note": "single source; not cross-checked; internal"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "external_relations_guided_by",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-treaty-of-punakha"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Treaty of Punakha (1910), revised Article VIII"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing on 1 January 1936: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#51b6b8",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}

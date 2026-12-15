@@ -21,7 +21,7 @@
     "build:data": "node -e \"console.log('build:data: not implemented until Task 10')\"",
     "report:data": "node -e \"console.error('report:data: not implemented until Task 8');process.exit(1)\"",
     "map:fetch": "tsx tools/map-pipeline/cli/fetch-ohm.ts --date 1936-01-01 && tsx tools/map-pipeline/cli/fetch-naturalearth.ts",
-    "map:build": "node -e \"console.error('map:build: not implemented until Task 6');process.exit(1)\"",
+    "map:build": "tsx tools/map-pipeline/cli/build-map.ts",
     "research:wikidata": "node -e \"console.error('research:wikidata: not implemented until Task 8');process.exit(1)\"",
     "research:maddison": "node -e \"console.error('research:maddison: not implemented until Task 8');process.exit(1)\""
   },

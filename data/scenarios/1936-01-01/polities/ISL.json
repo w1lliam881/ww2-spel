@@ -1,0 +1,103 @@
+{
+  "id": "ISL",
+  "name": {
+    "en": "Iceland"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-danish-icelandic-act-of-union"
+    ],
+    "note": "single source; not cross-checked. Act of Union 1918: sovereign kingdom in personal union with Denmark."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-danish-icelandic-act-of-union"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "personal_union",
+      "with": "DEN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-danish-icelandic-act-of-union"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "shared king (Christian X)"
+    },
+    {
+      "type": "external_relations_conducted_by",
+      "with": "DEN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-kingdom-of-iceland"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Denmark represented Iceland internationally at its request"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#a7b851",
+  "wikidata": "Q62567",
+  "capital": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  }
+}
