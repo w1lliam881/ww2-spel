@@ -16,9 +16,9 @@
     "value": "leased_territory",
     "confidence": "estimated",
     "sources": [
-      "wp-liugong-island"
+      "wp-british-weihaiwei"
     ],
-    "note": "single source; not cross-checked. Weihaiwei returned to China in 1930, but Britain kept a lease of Liugong Island (Japan held it expired in 1940)."
+    "note": "single source; not cross-checked. After Weihaiwei returned to China in 1930, the Chinese government leased Liugong Island (Liu-kung Tao) to the Royal Navy for ten years; effective British control ended with a Japanese landing on 1 October 1940."
   },
   "deFactoStatus": {
     "value": null,
@@ -38,7 +38,7 @@
         "value": true,
         "confidence": "estimated",
         "sources": [
-          "wp-liugong-island"
+          "wp-british-weihaiwei"
         ],
         "note": "single source; not cross-checked"
       }

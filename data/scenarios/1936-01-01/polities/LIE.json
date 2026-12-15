@@ -30,7 +30,21 @@
     "confidence": "unknown",
     "sources": []
   },
-  "relationships": [],
+  "relationships": [
+    {
+      "type": "external_relations_conducted_by",
+      "with": "SUI",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-liechtenstein"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "partly: Liechtenstein's consular representation has been mostly handled by Switzerland since the Customs Treaty of 1923; its own diplomacy is not covered"
+    }
+  ],
   "playability": {
     "playable": true,
     "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."

@@ -32,7 +32,21 @@
     "confidence": "unknown",
     "sources": []
   },
-  "relationships": [],
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "MAR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-tangier-international-zone"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "under the nominal sovereignty of the Sultan of Morocco, who was himself under the French protectorate (MAR)"
+    }
+  ],
   "playability": {
     "playable": false,
     "rationale": "Not playable per the Stage 1 status table (gameplay choice)."

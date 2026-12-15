@@ -236,9 +236,10 @@
     "ohmRelation": 2694890,
     "polity": "IRN",
     "sources": [
-      "openhistoricalmap"
+      "openhistoricalmap",
+      "wp-name-of-iran"
     ],
-    "note": "OHM relation \"Iran\"."
+    "note": "OHM relation \"Iran\". Named Iran: from March 1935 Reza Shah asked foreign delegates to use \"Iran\" instead of \"Persia\"."
   },
   {
     "op": "assign",
@@ -1374,9 +1375,10 @@
     "ohmRelation": 2863990,
     "polity": "SYR",
     "sources": [
-      "openhistoricalmap"
+      "openhistoricalmap",
+      "wp-sanjak-of-alexandretta"
     ],
-    "note": "OHM relation \"Syrian Republic\"."
+    "note": "OHM relation \"Syrian Republic\". It includes the Sanjak of Alexandretta, an autonomous sanjak within the State of Syria (organic statute of 14 May 1930)."
   },
   {
     "op": "assign",
@@ -1564,9 +1566,9 @@
     "polity": "LIU",
     "sources": [
       "openhistoricalmap",
-      "wp-liugong-island"
+      "wp-british-weihaiwei"
     ],
-    "note": "Liugong Island: still leased to Britain after Weihaiwei returned to China in 1930."
+    "note": "Liugong Island: leased by China to the Royal Navy for ten years after Weihaiwei returned to China in 1930."
   },
   {
     "op": "drop",
@@ -1636,9 +1638,10 @@
     "ohmRelation": 2923091,
     "polity": "ETH",
     "sources": [
-      "openhistoricalmap"
+      "openhistoricalmap",
+      "wp-second-italo-ethiopian-war"
     ],
-    "note": "OHM relation \"Ethiopian Empire\"."
+    "note": "OHM relation \"Ethiopian Empire\". On 1 January 1936 Ethiopia was at war with Italy (since 3 October 1935): Italian forces had occupied Adwa, Aksum and Mekelle in the north and Gorahai in the Ogaden. The occupied areas are not drawn in Stage 1, so the whole region is shown under Ethiopian control (ruling R37)."
   },
   {
     "op": "assign",
@@ -2182,7 +2185,100 @@
     "sources": [
       "openhistoricalmap",
       "wp-abu-musa"
-    ]
+    ],
+    "note": "Abu Musa: Persia withdrew in 1904 and after 1908 the United Kingdom controlled the island with the other British-held islands of the Gulf; Iran disputed it from 1904."
+  },
+  {
+    "op": "splitParts",
+    "polity": "IRN",
+    "bbox": [
+      55.05,
+      26.15,
+      55.4,
+      26.35
+    ],
+    "newPolity": "TRU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-greater-and-lesser-tunbs"
+    ],
+    "note": "Greater and Lesser Tunbs: Persia withdrew in June 1904 and the sheikh of Sharjah hoisted his flag; Ras al-Khaimah was active on the Tunbs from 1921. Iran disputed this and took the islands only in 1971 (data review M1)."
+  },
+  {
+    "op": "carve",
+    "from": "YEM",
+    "polity": "IND",
+    "extraFile": "areas/kamaran.geojson",
+    "boundaryBasis": "approximate",
+    "sources": [
+      "natural-earth",
+      "wp-kamaran"
+    ],
+    "note": "Kamaran: occupied by Britain on 9 June 1915 and administered from Aden (part of British India until 1937), without a formal declaration of possession; the Treaty of Lausanne (1923) left its future to the parties concerned and Yemen claimed sovereignty (ruling R38). OHM includes the island in the Yemen relation; it is cut out with its Natural Earth outline (areas/kamaran.geojson)."
+  },
+  {
+    "op": "carve",
+    "from": "SAF",
+    "polity": "SWA",
+    "admin0": [
+      "NAM"
+    ],
+    "boundaryBasis": "approximate",
+    "sources": [
+      "natural-earth",
+      "wp-south-west-africa",
+      "wp-walvis-bay"
+    ],
+    "note": "South West Africa, approximated by modern Namibia (Natural Earth admin-0 NAM). Known differences: Walvis Bay is drawn with South West Africa, but it was legally part of the Cape Province of the Union and only administered with South West Africa (from 1922); Namibia's borders are otherwise taken as those of the mandate."
+  },
+  {
+    "op": "carve",
+    "from": "AOF",
+    "polity": "FTG",
+    "admin0": [
+      "TGO"
+    ],
+    "boundaryBasis": "approximate",
+    "sources": [
+      "natural-earth",
+      "wp-french-togoland",
+      "wp-togoland"
+    ],
+    "note": "French Togoland, approximated by modern Togo (Natural Earth admin-0 TGO): the French-ruled part of Togoland became the Republic of Togo in 1960, while British Togoland joined Ghana in 1957. Known difference: the 1936 line between French and British Togoland is taken as the modern Togo–Ghana border."
+  },
+  {
+    "op": "carve",
+    "from": "AUS",
+    "polity": "PAP",
+    "admin1": [
+      "PNG-1248",
+      "PNG-1244",
+      "PNG-1249",
+      "PNG-1254",
+      "PNG-1252",
+      "PNG-1256"
+    ],
+    "boundaryBasis": "approximate",
+    "sources": [
+      "natural-earth",
+      "wp-territory-of-papua",
+      "wp-southern-region-papua-new-guinea"
+    ],
+    "note": "Territory of Papua, approximated by the six provinces of the modern Southern Region of Papua New Guinea, formerly the Papua Region (Western, Gulf, Central, National Capital District, Milne Bay, Northern/Oro). Known difference: the sources read do not place the highland provinces; Southern Highlands is left with New Guinea although the 1936 line may have run differently."
+  },
+  {
+    "op": "carve",
+    "from": "AUS",
+    "polity": "NGU",
+    "admin0": [
+      "PNG"
+    ],
+    "boundaryBasis": "approximate",
+    "sources": [
+      "natural-earth",
+      "wp-territory-of-new-guinea"
+    ],
+    "note": "Territory of New Guinea, approximated by the rest of modern Papua New Guinea (Natural Earth admin-0 PNG after Papua is carved out): the northeastern part of New Guinea and the nearby islands. Known difference: the line with Papua follows modern provinces (see R_PAP)."
   },
   {
     "op": "subtract",
@@ -2199,7 +2295,11 @@
       "KWA",
       "LIU"
     ],
-    "reason": "Kwangchowan (leased to France) and Liugong Island (leased to Britain) are not under Chinese administration."
+    "reason": "Kwangchowan (leased to France) and Liugong Island (leased to Britain) are not under Chinese administration.",
+    "sources": [
+      "wp-guangzhouwan",
+      "wp-british-weihaiwei"
+    ]
   },
   {
     "op": "subtract",
@@ -2231,7 +2331,10 @@
     "minus": [
       "SUD"
     ],
-    "reason": "Anglo-Egyptian Sudan administers the Halaib area north of the 22nd parallel (administrative line of 1902); flagged for owner review."
+    "reason": "Anglo-Egyptian Sudan administers the Halaib area north of the 22nd parallel (administrative line of 1902); flagged for owner review.",
+    "sources": [
+      "wp-halaib-triangle"
+    ]
   },
   {
     "op": "subtract",
@@ -2272,7 +2375,10 @@
     "minus": [
       "ITA"
     ],
-    "reason": "Sazan (Saseno) island is Italian from 1920."
+    "reason": "Sazan (Saseno) island: Albania ceded it to Italy on 2 September 1920.",
+    "sources": [
+      "wp-sazan"
+    ]
   },
   {
     "op": "subtract",
@@ -2280,7 +2386,10 @@
     "minus": [
       "IND"
     ],
-    "reason": "Perim island is British (administered from Aden, part of British India until 1937)."
+    "reason": "Perim island is British (a dependency of Aden, part of British India until 1937).",
+    "sources": [
+      "wp-perim"
+    ]
   },
   {
     "op": "subtract",
@@ -2288,7 +2397,10 @@
     "minus": [
       "LUX"
     ],
-    "reason": "The Moselle, Sauer and Our border rivers are a German-Luxembourg condominium; the strip is shown with Luxembourg. Flagged for owner review."
+    "reason": "The Moselle, Sauer and Our border rivers are a German-Luxembourg condominium (since 1816); the strip is shown with Luxembourg. Flagged for owner review.",
+    "sources": [
+      "wp-moselle"
+    ]
   },
   {
     "op": "subtract",
@@ -2304,7 +2416,10 @@
     "minus": [
       "SOV"
     ],
-    "reason": "Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932; it is not Norwegian."
+    "reason": "Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932. Norway officially protested the Soviet claim on 19 December 1926 and backed private attempts to claim it (the Bratvaag expedition landed in August 1930), but never claimed it officially, so it is not Norwegian territory in 1936.",
+    "sources": [
+      "wp-victoria-island-russia"
+    ]
   },
   {
     "op": "zone",
@@ -2326,7 +2441,7 @@
       "openhistoricalmap",
       "wp-chaco-war"
     ],
-    "note": "Chaco Boreal, claimed by both Bolivia and Paraguay; the Chaco War was fought 1932-1935 and the 1938 treaty gave about three quarters to Paraguay. The 1935 ceasefire positions are not sourced yet, so the controller is null."
+    "note": "Chaco Boreal, claimed by both Bolivia and Paraguay; the Chaco War was fought 1932-1935 and the 1938 treaty gave about three quarters to Paraguay. The 1935 ceasefire positions are not sourced yet, so the controller is null. The OHM overlap reaches beyond the front: it also holds Villa Montes, against which a new Paraguayan attack was proposed and turned down, so it was in Bolivian hands (data review M11)."
   },
   {
     "op": "zone",
@@ -2393,7 +2508,7 @@
       "openhistoricalmap",
       "wp-mcmahon-line"
     ],
-    "note": "Overlap of British India and Tibet in OHM. The McMahon Line of 1914 was revived by British India only in 1935 and was not implemented on the ground; the controller is null until sourced."
+    "note": "Overlap of British India and Tibet in OHM. The McMahon Line of 1914 was revived by British India only in 1935. The Tawang district stayed in Tibetan hands until 1951 (a brief British visit in 1938 was protested and Tibetan authority restored), but the zone also holds land in the western sector, so the controller of the whole zone is null."
   },
   {
     "op": "zone",
@@ -2464,9 +2579,10 @@
     "id": "R_UNDEF_OMAN_INTERIOR",
     "kind": "undefined_zone",
     "geometry": {
-      "gapNear": [
-        56.54,
-        20.34
+      "from": "OMA",
+      "admin1": [
+        "OMN-2404",
+        "OMN-2414"
       ]
     },
     "owner": null,
@@ -2475,11 +2591,62 @@
       "OMA"
     ],
     "sources": [
-      "openhistoricalmap",
+      "natural-earth",
       "wp-treaty-of-seeb",
+      "wp-imamate-of-oman",
+      "wp-nizwa",
+      "wp-ibri"
+    ],
+    "note": "Interior Oman, the core of the Imamate of Oman: the Treaty of Seeb (1920) gave the Imamate autonomy in the interior, with its capital at Nizwa, while recognising the sovereignty of the Sultanate. Approximated by the modern governorates of Ad Dakhiliyah (Nizwa) and Ad Dhahirah (Ibri), as far as OHM gives them to Muscat and Oman (ruling R35). Known differences: the Imamate reached south to the Sharqiyah region and the Sharqiya Sands, which stay with Muscat and Oman here; Rustaq, an earlier Imamate capital, lies in Al Batinah South with the Sultan's coast and is not included, since no source read places it in 1936."
+  },
+  {
+    "op": "zone",
+    "id": "R_UNDEF_OMAN_CENTRAL",
+    "kind": "undefined_zone",
+    "geometry": {
+      "gapNear": [
+        56.54,
+        20.34
+      ],
+      "admin1": [
+        "OMN-2405",
+        "OMN-2414",
+        "OMN-2404",
+        "OMN-4836"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [],
+    "sources": [
+      "openhistoricalmap",
+      "natural-earth",
       "wp-imamate-of-oman"
     ],
-    "note": "Interior Oman: the Treaty of Seeb (1920) gave the Imamate autonomy in the interior while recognising the sovereignty of the Sultanate. The OHM gap also covers Dhofar and the central coast (see the owner review)."
+    "note": "Central Oman desert (modern Al Wusta and the desert west of Ad Dakhiliyah and Ad Dhahirah): no OHM relation covers it on the date and the sources read are silent on who held it; the Imamate was bounded in the west by the Rub' al Khali. An undefined zone, approximated by modern governorates (ruling R35)."
+  },
+  {
+    "op": "zone",
+    "id": "R_DISPUTED_KUW_SAU_NEUTRAL_ZONE",
+    "kind": "disputed_zone",
+    "geometry": {
+      "from": "KUW",
+      "admin0": [
+        "SAU"
+      ]
+    },
+    "owner": null,
+    "controller": null,
+    "claims": [
+      "KUW",
+      "SAU"
+    ],
+    "sources": [
+      "natural-earth",
+      "wp-saudi-arabian-kuwaiti-neutral-zone",
+      "wp-kuwait-saudi-arabia-border"
+    ],
+    "note": "Saudi Arabian–Kuwaiti neutral zone (about 5,770 km²), left undefined by the Uqair Convention of 1922, under which Najd and Kuwait shared equal rights; partitioned in 1965 (ratified 1970), when the border took its current place. Approximated by the part of the OHM Kuwait relation inside modern Saudi Arabia, which is the southern part that went to Saudi Arabia in the partition. Known difference: the northern part, which went to Kuwait, cannot be told apart from Kuwait in the admin data and stays in R_KUW (ruling R34)."
   },
   {
     "op": "zone",
@@ -2535,9 +2702,25 @@
     "polity": "EGY",
     "sources": [
       "openhistoricalmap",
-      "wp-bir-tawil"
+      "wp-bir-tawil",
+      "wp-halaib-triangle"
     ],
-    "note": "Bir Tawil: south of the 1899 political line but placed under Egyptian administration from Cairo by the 1902 administrative boundary. The Egypt-Sudan dispute dates from 1958, so the plan default (disputed zone) is not applied (see the owner review)."
+    "note": "Bir Tawil: south of the 1899 political line but placed under Egyptian administration from Cairo by the 1902 administrative boundary. The Egypt-Sudan dispute began after Sudanese independence in 1956 (Egyptian troops entered the Halaib area in February 1958), so the plan default (disputed zone) is not applied (see the owner review)."
+  },
+  {
+    "op": "assignGap",
+    "near": [
+      54.0,
+      18.0
+    ],
+    "polity": "OMA",
+    "sources": [
+      "openhistoricalmap",
+      "natural-earth",
+      "wp-dhofar",
+      "wp-muscat-and-oman"
+    ],
+    "note": "Dhofar: in a 1943 account quoted by the source, administered by the Sultan of Muscat himself, more as a private estate than as a province; no OHM relation covers it on the date (ruling R35). The gap given here is what remains of the Oman gap after the central desert zone, so its western edge follows modern admin lines, and it includes about 3,200 km² that Natural Earth puts in modern Yemen."
   },
   {
     "op": "assignGap",

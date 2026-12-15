@@ -17,15 +17,16 @@
     "sources": [
       "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "single source; not cross-checked. De jure independent; the source describes it as de facto a British protectorate (see the owner review)."
+    "note": "single source; not cross-checked. De jure independent; the sources describe it as under de facto British protection (see the owner review)."
   },
   "deFactoStatus": {
-    "value": "independent",
+    "value": "autonomous",
     "confidence": "estimated",
     "sources": [
+      "wp-muscat-and-oman",
       "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+    "note": "single source; not cross-checked; our classification (ruling R36): the sources describe a state under de facto British protection (\"state under the informal protection\" in the list of 1930s states), so it is recorded as self-governing under that protection, not as independent"
   },
   "recognition": {
     "value": null,

@@ -1,17 +1,27 @@
 # Owner review: Stage 1 map and roster (1 January 1936)
 
-Items for the owner from Task 6 (the 1936 rules, roster and map build). Rulings R30 to R33 apply. Each item gives what the plan expected, what the source says, the source and what was done. All sources are English Wikipedia, accessed 2026-12-15, so every fact they support is `estimated` with the note `single source; not cross-checked` until Task 8 adds a second source.
+Items for the owner from Task 6 (the 1936 rules, roster and map build). Rulings R30 to R33 apply, and R34 to R38 from fix round 1. Each item gives what the plan expected, what the source says, the source and what was done. All sources are English Wikipedia, accessed 2026-12-15, so every fact they support is `estimated` with the note `single source; not cross-checked` until Task 8 adds a second source.
 
-## 1. Checkpoint rows withheld (R30)
+## 1. Checkpoint rows withheld (R30 by analogy) and their supplementary rows
 
-These plan rows are not in `data/scenarios/1936-01-01/map/checkpoints.json`. They are not altered: the owner decides whether to move the point or drop the row.
+These plan rows are not in `data/scenarios/1936-01-01/map/checkpoints.json`. They are not altered: the owner decides whether to move the point or drop the row. R30 is applied here *by analogy* only: R30 covers a source that contradicts the plan, but here the sources agree with the plan (Danish, Italian). The cause is technical: Natural Earth 10m land, the land mask of the build, puts both plan points in the water.
 
 | Place | Plan row | What the source says | What was done |
 |---|---|---|---|
-| Sønderborg | 9.79, 54.91, top DEN | The point is inside the OHM relation of Denmark, but Natural Earth 10m land (`ne_10m_land`, the land mask of the build) has it in the water of the Als Sound, about 1.3 km from the nearest land of R_DEN. The town is Danish ([Sønderborg](https://en.wikipedia.org/wiki/S%C3%B8nderborg)); the problem is the coastline's resolution, not history. | Withheld. A point a little inland (on Als or on the mainland side) would pass. |
-| Zara (Zadar) | 15.23, 44.12, top ITA | The point is inside the OHM relation of Italy (the Zara enclave), but Natural Earth 10m land has it in the sea, about 0.4 km from the nearest land of R_ITA. Zara was Italian in 1936 ([Zadar](https://en.wikipedia.org/wiki/Zadar)). | Withheld. A point a little inland would pass. |
+| Sønderborg | 9.79, 54.91, top DEN | The point is inside the OHM relation of Denmark, but Natural Earth 10m land has it in the water of the Als Sound, about 1.3 km from the nearest land of R_DEN. The town is Danish ([Sønderborg](https://en.wikipedia.org/wiki/S%C3%B8nderborg)); the problem is the coastline's resolution, not history. | Withheld. Supplementary row **Dybbøl (Sønderborg)**, 9.7361, 54.9111, top DEN. |
+| Zara (Zadar) | 15.23, 44.12, top ITA | The point is inside the OHM relation of Italy (the Zara enclave), but Natural Earth 10m land has it in the sea, about 0.4 km from the nearest land of R_ITA. Zara was Italian in 1936 ([Zadar](https://en.wikipedia.org/wiki/Zadar)). | Withheld. Supplementary row **Krešimir Ćosić Hall (Zara)**, 15.2456, 44.1195, top ITA. |
 
-All other 58 rows are in `checkpoints.json` unaltered, each with its place article as source; none of those articles contradicts the plan.
+**The supplementary rows** keep the 1920 Schleswig border and the Zara enclave under test. Each has a distinct place name and a coordinate from a cited article, and each was checked to lie inside a region.
+- **Sønderborg.** The coordinates in the articles on Sønderborg (9.792, 54.914) and on Sønderborg Castle (9.784, 54.907) are both outside every region at the map's resolution: the castle is not on Natural Earth land, and the town point is 0.23 km inside it, which the 1 km simplification loses.
+  - Dybbøl is a separate town "around 6 km west of Sønderborg", in Sønderborg Municipality, so the row tests the border near Sønderborg rather than the town itself. It was German (Düppel) from 1864 to 1920, and the 1920 reunification was celebrated there.
+  - Sources: [Dybbøl](https://en.wikipedia.org/wiki/Dybb%C3%B8l), [Sønderborg](https://en.wikipedia.org/wiki/S%C3%B8nderborg).
+- **Zara.** The coordinates of Zadar Cathedral, Zadar and the Province of Zara all fall in the sea at this resolution, because Natural Earth smooths away the old-town peninsula. The hamlets of the enclave (Bokanjac, Arbanasi, Crno, Diklo) have no English article with coordinates.
+  - The Krešimir Ćosić Hall (formerly Sportski centar Višnjik) is an arena "located in Zadar". Its point is 0.34 km inside R_ITA.
+  - **That it lay inside the 1920–1947 enclave is our inference**, not a sourced statement. The [Province of Zara](https://en.wikipedia.org/wiki/Province_of_Zara) says the enclave included "the city of Zara" and the hamlets around it, and on a modern map Višnjik lies between the old town and those hamlets.
+  - Sources: [Krešimir Ćosić Hall](https://en.wikipedia.org/wiki/Kre%C5%A1imir_%C4%86osi%C4%87_Hall), [Province of Zara](https://en.wikipedia.org/wiki/Province_of_Zara).
+- **Decision needed:** keep the supplementary rows next to the withheld plan rows (A), or let them replace the plan rows (B).
+
+All other 58 plan rows are in `checkpoints.json` unaltered, each with its place article as source; none of those articles contradicts the plan. Fix round 1 also adds checkpoints for the new polities: Lomé (FTG), Rabaul (NGU), Port Moresby (PAP), Kamaran (IND) and Dhofar (OMA).
 
 ## 2. Roster statuses where a source differs from the plan (R30)
 
@@ -24,33 +34,70 @@ The plan's status table is kept unaltered; these are recorded for the owner.
 | Tannu Tuva (TUV) | `client_of` SOV "to confirm" | The list calls it a "satellite state of the Soviet Union", so `client_of SOV` is recorded with that source. Its own article says only "a period of increased Soviet influence". A Chinese claim is not asserted (no source read). | [List of sovereign states in the 1930s](https://en.wikipedia.org/wiki/List_of_sovereign_states_in_the_1930s), [Tuvan People's Republic](https://en.wikipedia.org/wiki/Tuvan_People%27s_Republic) |
 | Mongolia (MNG) | `partially_recognised_state` (provisional) | The list calls it a "satellite state of the Soviet Union" and names no recognising states. Kept provisional for Task 8, as the plan says. | [List of sovereign states in the 1930s](https://en.wikipedia.org/wiki/List_of_sovereign_states_in_the_1930s) |
 
+- **Muscat and Oman's de facto status (ruling R36).** `legalStatus` stays `sovereign_state` (the plan; de jure independent). `deFactoStatus` is now `autonomous` by our classification, not `independent`, so that it agrees with the sources: self-governing under informal British protection.
+  - The schema has no "protected" de facto value. `dependent` would imply British administration, which the sources do not describe.
+  - **Decision needed:** keep `autonomous` (A), or record `dependent` with a relationship to GBR (B).
+
 ## 3. Conflict and gap defaults that were not applied as written (R30)
 
 | Item | Plan default | What the source says | What was done |
 |---|---|---|---|
-| Bir Tawil | `disputed_zone` with sourced claims | Bir Tawil "was placed under Egyptian administration from Cairo" by the 1902 administrative boundary; the Egypt–Sudan dispute began in 1958, and today neither state claims it. No 1936 claims could be sourced. | `assignGap` to EGY (Egyptian administration under the 1902 line). [Bir Tawil](https://en.wikipedia.org/wiki/Bir_Tawil) |
-| Halaib | `subtract EGY minus SUD`, research and flag | The 1902 administrative boundary gave the Halaib area to the Sudan administration; the dispute also dates from 1958. | Applied as planned: Halaib is in R_SUD. [Halaib Triangle](https://en.wikipedia.org/wiki/Halaib_Triangle) |
-| USSR and Norway | one rule (zone if unclear) | Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932; no Norwegian claim is given. | `subtract NOR minus SOV`: the island is Soviet. [Victoria Island (Russia)](https://en.wikipedia.org/wiki/Victoria_Island_(Russia)) |
+| Bir Tawil | `disputed_zone` with sourced claims | Bir Tawil "was placed under Egyptian administration from Cairo" by the 1902 administrative boundary ([Bir Tawil](https://en.wikipedia.org/wiki/Bir_Tawil)), and today neither state claims it. The Egypt–Sudan dispute dates from after Sudanese independence: Egypt sent troops into the Halaib area in February 1958 ([Halaib Triangle](https://en.wikipedia.org/wiki/Halaib_Triangle)). No 1936 claims could be sourced. | `assignGap` to EGY (Egyptian administration under the 1902 line), citing both articles. |
+| Halaib | `subtract EGY minus SUD`, research and flag | The 1902 administrative boundary gave the Halaib area to the Sudan administration; the dispute dates from 1958. | Applied as planned: Halaib is in R_SUD. The rule cites the source. [Halaib Triangle](https://en.wikipedia.org/wiki/Halaib_Triangle) |
+| USSR and Norway | one rule (zone if unclear) | Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932. Norway "officially protested on 19 December" 1926 against the Soviet decree, then backed private attempts to claim it (the Bratvaag expedition landed in August 1930), but "never officially claimed the island later". | `subtract NOR minus SOV`: the island is Soviet, as Norway made no official claim. The rule now cites the source. [Victoria Island (Russia)](https://en.wikipedia.org/wiki/Victoria_Island_(Russia)) |
 | USSR and China/Manchukuo | one rule | Bolshoy Ussuriysky Island: occupied by the USSR in 1929, which China did not accept. | `zone R_DISPUTED_MAN_SOV`, controller SOV, claims CHN and SOV. Manchukuo's own position is not sourced. [Bolshoy Ussuriysky Island](https://en.wikipedia.org/wiki/Bolshoy_Ussuriysky_Island) |
 | South Africa and Basutoland | `subtract SAF minus BAS` | The OHM snapshot shows no overlap. | The rule is kept as written; it removes nothing. |
 | Svalbard | `assignGap` to NOR | Svalbard is inside Norway's OHM relation, so there is no gap. It has been part of the Kingdom of Norway since 1925. | No rule needed. [Svalbard](https://en.wikipedia.org/wiki/Svalbard) |
 | Kerguelen | FRA | Kerguelen, Crozet and Amsterdam–Saint-Paul are inside the OHM relation of Madagascar; they were administered from Madagascar from 1924. | Kept in R_MDG (top overlord FRA). [Kerguelen Islands](https://en.wikipedia.org/wiki/Kerguelen_Islands) |
-| Chaco | controller from the 1935 ceasefire positions, else null | The Chaco War article gives the 1938 treaty outcome but not the 1935 lines. | `zone R_DISPUTED_CHACO` with controller null and a note. [Chaco War](https://en.wikipedia.org/wiki/Chaco_War) |
+| Chaco | controller from the 1935 ceasefire positions, else null | The Chaco War article gives the 1938 treaty outcome but not the 1935 lines. | `zone R_DISPUTED_CHACO` with controller null and a note. The OHM overlap reaches beyond the front: it also holds Villa Montes, which Bolivia held in 1935 (a Paraguayan attack on it was proposed and turned down). With controller null this is accepted for Stage 1; to revisit at CP-B/C. [Chaco War](https://en.wikipedia.org/wiki/Chaco_War) |
 
 ## 4. Judgement calls for the owner
 
 ### Arabia
 
-- **Interior Oman.** As planned, an undefined zone `R_UNDEF_OMAN_INTERIOR` with claims [OMA]. The Treaty of Seeb (1920) gave the Imamate autonomy in the interior while recognising the Sultan's sovereignty, and the list of 1930s states lists the Imamate of Oman as an "unrecognized state". **The OHM gap is larger than the interior: it also covers Dhofar (Salalah) and the central coast**, which were the Sultan's. The owner should decide at CP-C whether the Imamate becomes a playable `autonomous_regime`, and the zone should then be cut to the interior with a drawn boundary (a `zone` with a file). [Treaty of Seeb](https://en.wikipedia.org/wiki/Treaty_of_Seeb), [Imamate of Oman](https://en.wikipedia.org/wiki/Imamate_of_Oman)
+- **Interior Oman (ruling R35).** The OHM gap around Oman (about 217,000 km²) is now split three ways. Before this, all of it was `R_UNDEF_OMAN_INTERIOR`, including Dhofar and the central coast, which were the Sultan's.
+  - **Imamate core.** `R_UNDEF_OMAN_INTERIOR` (undefined zone, claims [OMA], about 37,000 km²) is the part of Muscat and Oman's OHM relation inside the modern governorates of Ad Dakhiliyah (Nizwa, the Imamate's capital) and Ad Dhahirah (Ibri, its northern limit).
+    - The Treaty of Seeb (1920) gave the Imamate autonomy in the interior while recognising the Sultan's sovereignty.
+    - The list of 1930s states calls the Imamate of Oman an "unrecognized state".
+  - **Dhofar** (about 131,000 km²) goes to OMA by `assignGap`. The Dhofar article quotes a 1943 account: the Sultan administered it himself, more as a private estate than as a province.
+  - **The central desert.** Modern Al Wusta and the desert west of the interior (about 86,000 km²) is `R_UNDEF_OMAN_CENTRAL`, an undefined zone with no claims. No OHM relation covers it, and the sources read are silent on who held it; the Imamate was bounded in the west by the Rub' al Khali.
+  - **Where this deviates from R35's list:**
+    - **Rustaq**, an earlier Imamate capital, lies in modern Al Batinah South with the Sultan's coast. No source read places it in the 1936 Imamate, so it stays in R_OMA.
+    - The Imamate's reach "south to the Alsharqiyah region and the Sharqiya Sands" is not cut out either: that line is not sourced at governorate level.
+  - **Approximation.** The admin lines are modern; the gap given to OMA includes about 3,200 km² that Natural Earth puts in modern Yemen.
+  - **Decision needed** at CP-C: whether the Imamate becomes a playable `autonomous_regime` (A) or stays an undefined zone (B); and whether Rustaq and the Sharqiyah belong in it.
+  - Sources: [Treaty of Seeb](https://en.wikipedia.org/wiki/Treaty_of_Seeb), [Imamate of Oman](https://en.wikipedia.org/wiki/Imamate_of_Oman), [Nizwa](https://en.wikipedia.org/wiki/Nizwa), [Ibri](https://en.wikipedia.org/wiki/Ibri), [Dhofar](https://en.wikipedia.org/wiki/Dhofar).
 - **Hadhramaut and the Aden–Yemen gap.** The Aden Protectorate article says the protectorate covered "the hinterland of the port of Aden and the Hadhramaut"; OHM's Aden Protectorate relation includes the Hadhramaut coast (Mukalla is in R_ADP). OHM leaves an area of about 42,700 km² between the protectorate and Yemen unassigned (around 46.9° E, 14.05° N). It is `R_DISPUTED_ADEN_YEMEN` with claims [ADP, YEM]: Yemen's imam attacked the British-protected area after 1918. Owner to decide whether it should be Aden Protectorate. [Aden Protectorate](https://en.wikipedia.org/wiki/Aden_Protectorate), [Mutawakkilite Kingdom of Yemen](https://en.wikipedia.org/wiki/Mutawakkilite_Kingdom_of_Yemen)
 - **Oman and the Trucial States** overlap in OHM in the mountains around Madha (about 10,800 km²): a disputed zone by the plan's default, as no source read gives a 1936 line. The engine fix in this task makes the Nahwa enclave inside Madha come out of R_TRU correctly. [Madha](https://en.wikipedia.org/wiki/Madha)
-- **Abu Musa** was in Iran's OHM relation; it moves to the Trucial States, whose ruler of Sharjah held it with British backing after 1908 (Iran disputed it from 1904, which the map cannot show as a claim on a polity's own territory). **The Greater and Lesser Tunbs** stay with Iran as in OHM: the source does not make their 1936 control clear. [Abu Musa](https://en.wikipedia.org/wiki/Abu_Musa), [Greater and Lesser Tunbs](https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs)
-- **The Kuwait–Saudi neutral zone** is inside Kuwait's OHM relation; its rights were shared between Najd and Kuwait under the Uqair Convention (1922). The current rule ops cannot cut it out of R_KUW without a drawn boundary. [Saudi Arabian–Kuwaiti neutral zone](https://en.wikipedia.org/wiki/Saudi_Arabian%E2%80%93Kuwaiti_neutral_zone)
+- **Abu Musa and the Greater and Lesser Tunbs** (data review M1) are now treated alike: all three were in Iran's OHM relation and all three move to the Trucial States.
+  - **Abu Musa.** Persia withdrew in 1904, and "after 1908, the UK controlled the island along with the other British-held islands in the Persian Gulf". Iran disputed it from 1904.
+  - **The Tunbs.** The same 1904 sequence applies: Persia withdrew and Sharjah's flag was hoisted; Ras al-Khaimah was active on the Tunbs from 1921. Iran took them only in 1971.
+  - Iran's dispute cannot be shown as a claim on another polity's territory; it is in the rule notes.
+  - Sources: [Abu Musa](https://en.wikipedia.org/wiki/Abu_Musa), [Greater and Lesser Tunbs](https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs).
+- **The Kuwait–Saudi neutral zone (ruling R34)** is now `R_DISPUTED_KUW_SAU_NEUTRAL_ZONE`, a disputed zone with claims [KUW, SAU].
+  - The Uqair Convention (2 December 1922) left the area undefined, with equal rights for Najd and Kuwait. It was partitioned in 1965, ratified in 1970.
+  - **The zone is approximate and covers only the southern part** (about 2,400 km²): the part of Kuwait's OHM relation inside modern Saudi Arabia, which is what Saudi Arabia received in the partition. The northern part, which went to Kuwait, cannot be told apart from Kuwait in the admin data and stays in R_KUW.
+  - Sources: [Saudi Arabian–Kuwaiti neutral zone](https://en.wikipedia.org/wiki/Saudi_Arabian%E2%80%93Kuwaiti_neutral_zone), [Kuwait–Saudi Arabia border](https://en.wikipedia.org/wiki/Kuwait%E2%80%93Saudi_Arabia_border).
+- **Kamaran (ruling R38)** moves from Yemen to R_IND. It was administered from Aden, part of British India until 1937; it is cut out of Yemen's OHM polygon with its Natural Earth outline.
+  - Britain landed on the island on 9 June 1915 and administered it from Aden, but "never declared formal possession".
+  - The Treaty of Lausanne (1923) left its future to "the parties concerned", and Yemen claimed sovereignty. The unresolved sovereignty is in the rule note.
+  - **Decision needed:** keep it with British India (A), or make it a disputed zone with claims [IND, YEM] (B).
+  - Source: [Kamaran](https://en.wikipedia.org/wiki/Kamaran).
 
 ### Africa
 
 - **Cabinda** gets its own polity CAB (`protectorate`, overlord POR), not Angola: the 1933 Portuguese constitution distinguished the protectorate of Cabinda from the colony of Angola, and its administration passed to the governor-general of Angola only in 1956. [Cabinda Province](https://en.wikipedia.org/wiki/Cabinda_Province)
-- **South West Africa** (a South African mandate) is inside the OHM polygon of the Union of South Africa, and **French Togoland** inside French West Africa's (Lomé is in R_AOF). Neither has its own relation, and the rule ops cannot cut them out without a drawn boundary. The Windhoek checkpoint (top SAF) holds either way. [South West Africa](https://en.wikipedia.org/wiki/South_West_Africa), [French Togoland](https://en.wikipedia.org/wiki/French_Togoland)
+- **South West Africa and French Togoland (ruling R34)** are now their own polities. Both are drawn from modern borders; see section 5 for the known differences.
+  - **SWA:** `mandate`, overlord SAF, a League of Nations Class C mandate administered by the Union. It is carved out of R_SAF with modern Namibia.
+  - **FTG:** `mandate`, overlord FRA. It is carved out of R_AOF with modern Togo.
+  - Both are not playable.
+  - Sources: [South West Africa](https://en.wikipedia.org/wiki/South_West_Africa), [French Togoland](https://en.wikipedia.org/wiki/French_Togoland).
+- **Ethiopia at war (ruling R37).** On 1 January 1936 the Second Italo-Ethiopian War had been going on since 3 October 1935.
+  - Italian forces had taken Adwa (6 October), Aksum (15 October) and Mekelle (8 November) in the north, and Gorahai in the Ogaden (November).
+  - The war and the partial occupation are recorded as sourced notes on ETH and ITA and on R_ETH.
+  - **Known Stage 1 limitation:** the occupied areas are not drawn. All of R_ETH has owner and controller ETH.
+  - **Decision needed** for a later stage: draw the occupied areas with controller ITA (A), or keep the pre-war map (B).
+  - Source: [Second Italo-Ethiopian War](https://en.wikipedia.org/wiki/Second_Italo-Ethiopian_War).
 - **Cape Juby**, the southern zone of the Spanish protectorate in Morocco, is in one OHM part with Río de Oro and so goes to SAH, not SMO.
 - **Ilemi Triangle**: a disputed zone with claims [KEN, SUD] as planned; the dispute arose from the 1914 boundary. [Ilemi Triangle](https://en.wikipedia.org/wiki/Ilemi_Triangle)
 - **Kingdom of Sine** is dropped (plan default): a traditional kingdom inside French West Africa. [Kingdom of Sine](https://en.wikipedia.org/wiki/Kingdom_of_Sine)
@@ -59,11 +106,21 @@ The plan's status table is kept unaltered; these are recorded for the owner.
 
 - **British India** is `colony` with a note. The Raj comprised British India under direct rule and the princely states under British paramountcy; the schema has no exact category. Burma and Aden were provinces of British India until 1937, so they are in R_IND. **Sikkim**, listed as an "independent state under the Treaty of Tumlong", is inside the OHM relation of the Raj and is not a polity. [British Raj](https://en.wikipedia.org/wiki/British_Raj), [List of sovereign states in the 1930s](https://en.wikipedia.org/wiki/List_of_sovereign_states_in_the_1930s)
 - **Bhutan** is `protected_state` by our classification (the sources name no category); the list of 1930s states calls it an "independent state under the Treaty of Punakha". [Treaty of Punakha](https://en.wikipedia.org/wiki/Treaty_of_Punakha)
-- **Tibet's borders.** The British India–Tibet overlap (Tawang and the western sector) is `R_DISPUTED_IND_TIB` with controller null: the McMahon Line was revived by British India only in 1935. The Bhutan–Tibet overlap is a disputed zone by the plan default. [McMahon Line](https://en.wikipedia.org/wiki/McMahon_Line)
+- **Tibet's borders.** The British India–Tibet overlap (Tawang and the western sector) is `R_DISPUTED_IND_TIB`. The McMahon Line was revived by British India only in 1935.
+  - Tawang "remained in Tibetan hands until 1951"; a British visit came only in 1938.
+  - The controller stays null because the zone also holds western-sector land (data review M2).
+  - **Decision needed:** split off Tawang with controller TIB once a boundary is drawn (A), or keep one zone (B).
+  - The Bhutan–Tibet overlap is a disputed zone by the plan default.
+  - Source: [McMahon Line](https://en.wikipedia.org/wiki/McMahon_Line).
 - **Paracel and Spratly Islands** stay in R_CHN as in OHM, but France asserted claims to both in 1933 and occupied Spratly islands for Indochina, which China protested. A zone would need a drawn boundary. [Spratly Islands](https://en.wikipedia.org/wiki/Spratly_Islands), [Paracel Islands](https://en.wikipedia.org/wiki/Paracel_Islands)
 - **Concessions in China.** The British concession in Tianjin (about 4 km²) is dropped, so its area falls to China. Concessions are not modelled as polities in Stage 1. [Concessions in Tianjin](https://en.wikipedia.org/wiki/Concessions_in_Tianjin)
-- **Liugong Island** is LIU (`leased_territory`, overlord GBR): Weihaiwei went back to China in 1930, but Britain kept a lease of the island (Japan considered it expired in 1940). [Liugong Island](https://en.wikipedia.org/wiki/Liugong_Island)
-- **Papua and the New Guinea mandate** share one OHM polygon in Australia's relation, so both are in R_AUS; the Territory of New Guinea kept a distinct legal status. Norfolk Island, an Australian external territory, is also in R_AUS. [Territory of New Guinea](https://en.wikipedia.org/wiki/Territory_of_New_Guinea)
+- **Liugong Island** is LIU (`leased_territory`, overlord GBR). Weihaiwei went back to China in 1930, but "the Chinese government leased the island of Liu-kung Tao … to the Royal Navy for ten years"; effective control ended on 1 October 1940. It now cites [British Weihaiwei](https://en.wikipedia.org/wiki/British_Weihaiwei) (data review M7).
+- **Papua and the New Guinea mandate (ruling R34)** are now their own polities, carved out of Australia's OHM polygon with modern admin areas; see section 5 for the known differences.
+  - **NGU:** `mandate`, overlord AUS.
+  - **PAP:** overlord AUS, status `colony` by our classification. The ruling says "territory", but the schema has no external-territory status, so it is recorded as the US territories are: the Crown colony of British New Guinea, ceded to Australia in 1902 and constituted as a territory in 1906.
+  - Norfolk Island, an Australian external territory, stays in R_AUS.
+  - **Decision needed:** keep `colony` (A), or add an external-territory status to the schema (B).
+  - Sources: [Territory of New Guinea](https://en.wikipedia.org/wiki/Territory_of_New_Guinea), [Territory of Papua](https://en.wikipedia.org/wiki/Territory_of_Papua).
 - **Cook Islands and Niue** are separate polities (COK, NIU) with status `colony` and overlord NZL by our classification: both were brought within New Zealand's boundaries in 1901 and separately administered; the list of 1930s states calls them New Zealand "dependent territories". Niue is cut out of New Zealand's relation to match the Cook Islands. [Cook Islands](https://en.wikipedia.org/wiki/Cook_Islands), [Niue](https://en.wikipedia.org/wiki/Niue)
 - **Tokelau** is TKL with overlord GBR: its article says it was British territory administered by New Zealand from 1926 and part of New Zealand only from 1949. The list of 1930s states lists the Union Islands as a New Zealand dependent territory. [Tokelau](https://en.wikipedia.org/wiki/Tokelau)
 - **Tonga** is `protected_state` (Treaty of Friendship; Britain conducted its foreign affairs) and playable under the owner's rule that de facto self-governing entities are playable. Owner to confirm. [Tonga](https://en.wikipedia.org/wiki/Tonga)
@@ -72,7 +129,11 @@ The plan's status table is kept unaltered; these are recorded for the owner.
 ### Europe and the Americas
 
 - **The Moselle, Sauer and Our** border rivers are a German–Luxembourg condominium (since 1816); the schema has no condominium region, so the strip (about 7 km²) is shown with Luxembourg (`subtract GER minus LUX`). [Moselle](https://en.wikipedia.org/wiki/Moselle)
-- **Sazan (Saseno)** is Italian (`subtract ALB minus ITA`): Albania ceded it to Italy in 1920. [Sazan](https://en.wikipedia.org/wiki/Sazan)
+- **Sazan (Saseno)** is Italian (`subtract ALB minus ITA`): Albania ceded it to Italy on 2 September 1920. The rule cites the source. [Sazan](https://en.wikipedia.org/wiki/Sazan)
+- **Liechtenstein** now has `external_relations_conducted_by SUI` with the note "partly": consular representation has been handled by Switzerland since the Customs Treaty of 1923 (data review M9). [Liechtenstein](https://en.wikipedia.org/wiki/Liechtenstein)
+- **Tangier** now records `nominal_authority_of MAR`: the zone was under the nominal sovereignty of the Sultan of Morocco, who was himself under French protection (MAR is the French protectorate). [Tangier International Zone](https://en.wikipedia.org/wiki/Tangier_International_Zone)
+- **The Sanjak of Alexandretta** is in R_SYR, as an autonomous sanjak within the State of Syria under the organic statute of 1930; the rule note now says so. [Sanjak of Alexandretta](https://en.wikipedia.org/wiki/Sanjak_of_Alexandretta)
+- **Iran's name.** `name.en` is "Iran", with the alias "Persia". From March 1935 Reza Shah asked foreign delegates to use "Iran"; the rule note cites this. `officialName` stays unknown for Task 8. [Name of Iran](https://en.wikipedia.org/wiki/Name_of_Iran)
 - **Lastovo (Lagosta)** was Italian from the First World War until 1947 but no OHM relation covers it; an `assignGap` gives it to ITA. [Lastovo](https://en.wikipedia.org/wiki/Lastovo)
 - **Crown dependencies.** The Isle of Man, Guernsey and Jersey are in R_GBR as in OHM, although they are not part of the United Kingdom (the UK is responsible for their defence and external affairs). [Isle of Man](https://en.wikipedia.org/wiki/Isle_of_Man)
 - **Unincorporated US territories** (Puerto Rico, US Virgin Islands, Guam, American Samoa) are `colony` by our classification; the Panama Canal Zone is `leased_territory` by our classification (a concession "in perpetuity"). The Italian Aegean Islands are `colony` by our classification (a *possedimento*, between a colony and part of the motherland). Karafuto is `colony` (an outer land of Japan until 1943).
@@ -81,4 +142,20 @@ The plan's status table is kept unaltered; these are recorded for the owner.
 
 - **Antarctica** is clipped away (latitude ≥ −60°, ruling R31): the Antarctic claims inside OHM relations (e.g. Adélie Land in Madagascar's) leave no territory.
 - **The north Caspian shore.** Natural Earth's modern coastline has land where the 1936 sea was; an area of about 8,700 km² next to the USSR is given to it (`assignGap`), and some smaller pieces remain unresolved gaps.
-- **Islands missing from OHM.** 470 small gaps remain unresolved (all under 400 km², about 2,650 km² in total): islands with no OHM relation on the date, such as Heard Island, the Prince Edward Islands, the South Sandwich Islands, the Alacranes reef, Vis and Sušac and parts of the Lau group. They touch no region, so the engine cannot assign them automatically; they are listed in `validation-report.json`.
+- **Islands missing from OHM.** 472 small gaps remain unresolved (all under 400 km², about 2,660 km² in total): islands with no OHM relation on the date, such as Heard Island, the Prince Edward Islands, the South Sandwich Islands, the Alacranes reef, Vis and Sušac and parts of the Lau group. They touch no region, so the engine cannot assign them automatically; they are listed in `validation-report.json`.
+- **De facto status of dependencies (data review M8, for Task 8).** `deFactoStatus` is unknown on about 55 protectorates, mandates, leased territories and condominia, while colonies have `dependent`. This is honest but inconsistent; Task 8 should fill it from sources.
+
+## 5. Known map approximations and errors (Stage 1)
+
+These regions are drawn with modern Natural Earth admin boundaries (pinned commit ca96624a…, `ne_10m_admin_0_countries` and `ne_10m_admin_1_states_provinces`). Their regions, and those they were cut from, have `boundaryBasis: approximate`.
+
+| Region | Drawn as | Known difference from 1 January 1936 | Source |
+|---|---|---|---|
+| R_SWA (South West Africa) | modern Namibia, cut from R_SAF | **Walvis Bay** is drawn with SWA. It was part of the Cape Province of the Union; from 1922 it was administered "as if it were part of the mandated territory". Namibia's other borders are taken as the mandate's. | [Walvis Bay](https://en.wikipedia.org/wiki/Walvis_Bay), [South West Africa](https://en.wikipedia.org/wiki/South_West_Africa) |
+| R_FTG (French Togoland) | modern Togo, cut from R_AOF | The line between French and British Togoland is taken as the modern Togo–Ghana border. French Togoland became Togo in 1960, and British Togoland joined Ghana in 1957. | [French Togoland](https://en.wikipedia.org/wiki/French_Togoland), [Togoland](https://en.wikipedia.org/wiki/Togoland) |
+| R_PAP (Papua) | the six provinces of the modern Southern Region of Papua New Guinea (formerly the Papua Region), cut from R_AUS | The highland provinces are not placed by the sources read. Southern Highlands is left with New Guinea, although the 1936 line may have run differently. | [Territory of Papua](https://en.wikipedia.org/wiki/Territory_of_Papua), [Southern Region, Papua New Guinea](https://en.wikipedia.org/wiki/Southern_Region,_Papua_New_Guinea) |
+| R_NGU (New Guinea) | the rest of modern Papua New Guinea, cut from R_AUS | The line with Papua follows modern provinces (see R_PAP). | [Territory of New Guinea](https://en.wikipedia.org/wiki/Territory_of_New_Guinea) |
+| R_DISPUTED_KUW_SAU_NEUTRAL_ZONE | Kuwait's OHM relation inside modern Saudi Arabia | It covers only the southern part of the zone (about 2,400 of 5,770 km²). The northern part is in R_KUW. | [Saudi Arabian–Kuwaiti neutral zone](https://en.wikipedia.org/wiki/Saudi_Arabian%E2%80%93Kuwaiti_neutral_zone) |
+| Kamaran (in R_IND) | the Natural Earth outline of the island, buffered by about 400 m (`rules/areas/kamaran.geojson`), cut from R_YEM | The outline is modern; the sovereignty was unresolved (see section 4). | [Kamaran](https://en.wikipedia.org/wiki/Kamaran) |
+| R_UNDEF_OMAN_INTERIOR, R_UNDEF_OMAN_CENTRAL, Dhofar (in R_OMA) | modern Omani governorates | The Imamate's 1936 extent, the central desert and Dhofar's western edge follow modern admin lines (see section 4). The Dhofar gap includes about 3,200 km² in modern Yemen. | [Imamate of Oman](https://en.wikipedia.org/wiki/Imamate_of_Oman), [Dhofar](https://en.wikipedia.org/wiki/Dhofar) |
+| R_ETH | the OHM relation | The Italian-occupied areas of northern Ethiopia and the Ogaden are not drawn (ruling R37). | [Second Italo-Ethiopian War](https://en.wikipedia.org/wiki/Second_Italo-Ethiopian_War) |

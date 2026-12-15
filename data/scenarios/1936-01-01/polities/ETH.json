@@ -23,9 +23,10 @@
     "value": "independent",
     "confidence": "estimated",
     "sources": [
-      "wp-list-of-sovereign-states-in-the-1930s"
+      "wp-list-of-sovereign-states-in-the-1930s",
+      "wp-second-italo-ethiopian-war"
     ],
-    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+    "note": "single source; not cross-checked; at war with Italy since 3 October 1935 (Second Italo-Ethiopian War): Italian forces had taken Adwa (6 October), Aksum (15 October) and Mekelle (8 November 1935) in the north and Gorahai in the Ogaden. Stage 1 does not draw the occupied areas (known limitation, ruling R37)"
   },
   "recognition": {
     "value": null,

@@ -23,7 +23,9 @@ Every source below is English Wikipedia, accessed 2026-12-15: one source family,
 | New Zealand (2846160) | Western Samoa; Cook Islands | WSM, COK (own relations; `subtract NZL minus WSM, COK`) | [Territory of Western Samoa](https://en.wikipedia.org/wiki/Territory_of_Western_Samoa), [Cook Islands](https://en.wikipedia.org/wiki/Cook_Islands) |
 | New Zealand | Niue | NIU: brought within New Zealand's boundaries in 1901 by the same Order as the Cook Islands, so treated like them (owner review) | [Niue](https://en.wikipedia.org/wiki/Niue) |
 | New Zealand | Tokelau (Union Islands) | TKL: British sovereignty, administered by New Zealand from 1926, part of New Zealand only from 1949 | [Tokelau](https://en.wikipedia.org/wiki/Tokelau) |
-| Iran (2694890) | Abu Musa | moved to TRU, not a new polity: under the control of the ruler of Sharjah, with British backing after 1908; Iran disputed it from 1904 (owner review) | [Abu Musa](https://en.wikipedia.org/wiki/Abu_Musa) |
+| Iran (2694890) | Abu Musa | moved to TRU, not a new polity: Persia withdrew in 1904, and after 1908 the UK controlled the island with the other British-held islands of the Gulf; Iran disputed it from 1904 (owner review) | [Abu Musa](https://en.wikipedia.org/wiki/Abu_Musa) |
+| Iran (2694890) | Greater and Lesser Tunbs | moved to TRU (fix round 1, data review M1): the same 1904 sequence as Abu Musa (Persia withdrew, Sharjah's flag was hoisted), with Ras al-Khaimah active on the Tunbs from 1921; Iran took them in 1971 (owner review) | [Greater and Lesser Tunbs](https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs) |
+| Yemen (2960814) | Kamaran | moved to British India (ruling R38): occupied by Britain in 1915 and administered from Aden without a formal declaration of possession; Yemen claimed it. It is not a separate OHM part, so it is carved out with its Natural Earth outline (owner review) | [Kamaran](https://en.wikipedia.org/wiki/Kamaran) |
 
 ## Kept: metropolitan territory or the same dependency
 
@@ -34,7 +36,7 @@ Where a row names no source, the decision is our reading that the part is nation
 | Mexico | Baja California, the Gulf of California islands, Revillagigedo, Cozumel and the Yucatán coast | Kept: national territory. |
 | United Kingdom | Rockall area islet | Kept (Scotland). |
 | China | Hainan; Paracel and Spratly Islands | Hainan kept. The Paracels and Spratlys stay with China as in OHM, but France asserted claims to both in 1933 and occupied Spratly islands for Indochina ([Spratly Islands](https://en.wikipedia.org/wiki/Spratly_Islands), [Paracel Islands](https://en.wikipedia.org/wiki/Paracel_Islands)): owner review. |
-| Iran | Persian Gulf islands (Qeshm, Kish and others; Greater and Lesser Tunb) | Kept, except Abu Musa (above). The Tunbs' 1936 status is not clear from [Greater and Lesser Tunbs](https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs): owner review. |
+| Iran | Persian Gulf islands (Qeshm, Kish and others) | Kept, except Abu Musa and the Tunbs (above). |
 | Portugal | Azores, Madeira | Kept: archipelagos of Portugal, autonomous regions only from 1976 ([Azores](https://en.wikipedia.org/wiki/Azores), [Madeira](https://en.wikipedia.org/wiki/Madeira)). |
 | Spain | Canary Islands | Kept: national territory. |
 | Chile | Easter Island, Juan Fernández, San Félix, Tierra del Fuego, Chiloé | Kept: Easter Island was annexed in 1888 and belongs to the Valparaíso region ([Easter Island](https://en.wikipedia.org/wiki/Easter_Island)). |

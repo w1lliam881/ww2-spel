@@ -363,6 +363,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-british-weihaiwei": {
+    "id": "wp-british-weihaiwei",
+    "title": "British Weihaiwei",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/British_Weihaiwei",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-british-windward-islands": {
     "id": "wp-british-windward-islands",
     "title": "British Windward Islands",
@@ -516,6 +525,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-dhofar": {
+    "id": "wp-dhofar",
+    "title": "Dhofar",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Dhofar",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-dominion-of-newfoundland": {
     "id": "wp-dominion-of-newfoundland",
     "title": "Dominion of Newfoundland",
@@ -540,6 +558,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Dutch_East_Indies",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-dybbl": {
+    "id": "wp-dybbl",
+    "title": "Dybbøl",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Dybbøl",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -714,6 +741,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-french-togoland": {
+    "id": "wp-french-togoland",
+    "title": "French Togoland",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/French_Togoland",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-french-west-africa": {
     "id": "wp-french-west-africa",
     "title": "French West Africa",
@@ -768,6 +804,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-greater-and-lesser-tunbs": {
+    "id": "wp-greater-and-lesser-tunbs",
+    "title": "Greater and Lesser Tunbs",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-greater-lebanon": {
     "id": "wp-greater-lebanon",
     "title": "Greater Lebanon",
@@ -810,6 +855,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Guangzhouwan",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-halaib-triangle": {
+    "id": "wp-halaib-triangle",
+    "title": "Halaib Triangle",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Halaib_Triangle",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -864,6 +918,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/History_of_Trinidad_and_Tobago",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-ibri": {
+    "id": "wp-ibri",
+    "title": "Ibri",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ibri",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -966,6 +1029,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-kamaran": {
+    "id": "wp-kamaran",
+    "title": "Kamaran",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kamaran",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-karafuto-prefecture": {
     "id": "wp-karafuto-prefecture",
     "title": "Karafuto Prefecture",
@@ -1047,6 +1119,24 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-kresimir-cosic-hall": {
+    "id": "wp-kresimir-cosic-hall",
+    "title": "Krešimir Ćosić Hall",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Krešimir_Ćosić_Hall",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-kuwait-saudi-arabia-border": {
+    "id": "wp-kuwait-saudi-arabia-border",
+    "title": "Kuwait–Saudi Arabia border",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kuwait–Saudi_Arabia_border",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-kwantung-leased-territory": {
     "id": "wp-kwantung-leased-territory",
     "title": "Kwantung Leased Territory",
@@ -1083,6 +1173,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-liechtenstein": {
+    "id": "wp-liechtenstein",
+    "title": "Liechtenstein",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Liechtenstein",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-list-of-sovereign-states-in-the-1930s": {
     "id": "wp-list-of-sovereign-states-in-the-1930s",
     "title": "List of sovereign states in the 1930s",
@@ -1092,12 +1191,12 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
-  "wp-liugong-island": {
-    "id": "wp-liugong-island",
-    "title": "Liugong Island",
+  "wp-lome": {
+    "id": "wp-lome",
+    "title": "Lomé",
     "publisher": "Wikipedia",
     "kind": "wikimedia",
-    "url": "https://en.wikipedia.org/wiki/Liugong_Island",
+    "url": "https://en.wikipedia.org/wiki/Lomé",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1200,6 +1299,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-moselle": {
+    "id": "wp-moselle",
+    "title": "Moselle",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Moselle",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-mosul": {
     "id": "wp-mosul",
     "title": "Mosul",
@@ -1215,6 +1323,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Muscat_and_Oman",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-name-of-iran": {
+    "id": "wp-name-of-iran",
+    "title": "Name of Iran",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Name_of_Iran",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1251,6 +1368,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Niue",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-nizwa": {
+    "id": "wp-nizwa",
+    "title": "Nizwa",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Nizwa",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1299,6 +1425,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-perim": {
+    "id": "wp-perim",
+    "title": "Perim",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Perim",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-petsamo-province": {
     "id": "wp-petsamo-province",
     "title": "Petsamo Province",
@@ -1323,6 +1458,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Pondicherry",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-port-moresby": {
+    "id": "wp-port-moresby",
+    "title": "Port Moresby",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Port_Moresby",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1416,6 +1560,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-province-of-zara": {
+    "id": "wp-province-of-zara",
+    "title": "Province of Zara",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Province_of_Zara",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-puerto-rico": {
     "id": "wp-puerto-rico",
     "title": "Puerto Rico",
@@ -1431,6 +1584,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Pyongyang",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-rabaul": {
+    "id": "wp-rabaul",
+    "title": "Rabaul",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Rabaul",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1515,12 +1677,48 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-sanjak-of-alexandretta": {
+    "id": "wp-sanjak-of-alexandretta",
+    "title": "Sanjak of Alexandretta",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sanjak_of_Alexandretta",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-saudi-arabian-iraqi-neutral-zone": {
     "id": "wp-saudi-arabian-iraqi-neutral-zone",
     "title": "Saudi Arabian–Iraqi neutral zone",
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Saudi_Arabian–Iraqi_neutral_zone",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-saudi-arabian-kuwaiti-neutral-zone": {
+    "id": "wp-saudi-arabian-kuwaiti-neutral-zone",
+    "title": "Saudi Arabian–Kuwaiti neutral zone",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Saudi_Arabian–Kuwaiti_neutral_zone",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-sazan": {
+    "id": "wp-sazan",
+    "title": "Sazan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sazan",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-second-italo-ethiopian-war": {
+    "id": "wp-second-italo-ethiopian-war",
+    "title": "Second Italo-Ethiopian War",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Second_Italo-Ethiopian_War",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1551,12 +1749,39 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-snderborg": {
+    "id": "wp-snderborg",
+    "title": "Sønderborg",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sønderborg",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-south-seas-mandate": {
     "id": "wp-south-seas-mandate",
     "title": "South Seas Mandate",
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/South_Seas_Mandate",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-south-west-africa": {
+    "id": "wp-south-west-africa",
+    "title": "South West Africa",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/South_West_Africa",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-southern-region-papua-new-guinea": {
+    "id": "wp-southern-region-papua-new-guinea",
+    "title": "Southern Region, Papua New Guinea",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Southern_Region,_Papua_New_Guinea",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1704,6 +1929,24 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-territory-of-new-guinea": {
+    "id": "wp-territory-of-new-guinea",
+    "title": "Territory of New Guinea",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Territory_of_New_Guinea",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-territory-of-papua": {
+    "id": "wp-territory-of-papua",
+    "title": "Territory of Papua",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Territory_of_Papua",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-territory-of-western-samoa": {
     "id": "wp-territory-of-western-samoa",
     "title": "Territory of Western Samoa",
@@ -1737,6 +1980,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Tirana",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-togoland": {
+    "id": "wp-togoland",
+    "title": "Togoland",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Togoland",
     "redistributed": false,
     "accessed": "2026-12-15"
   },
@@ -1857,6 +2109,15 @@
     "redistributed": false,
     "accessed": "2026-12-15"
   },
+  "wp-victoria-island-russia": {
+    "id": "wp-victoria-island-russia",
+    "title": "Victoria Island (Russia)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Victoria_Island_(Russia)",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
   "wp-vilnius": {
     "id": "wp-vilnius",
     "title": "Vilnius",
@@ -1881,6 +2142,15 @@
     "publisher": "Wikipedia",
     "kind": "wikimedia",
     "url": "https://en.wikipedia.org/wiki/Wallis_and_Futuna",
+    "redistributed": false,
+    "accessed": "2026-12-15"
+  },
+  "wp-walvis-bay": {
+    "id": "wp-walvis-bay",
+    "title": "Walvis Bay",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Walvis_Bay",
     "redistributed": false,
     "accessed": "2026-12-15"
   },

@@ -57,22 +57,41 @@ describe('1936 map output', () => {
     expect(statSync(join(MAP_DIR, 'regions.topo.json')).size).toBeLessThanOrEqual(2 * 1024 * 1024);
   });
 
-  it('every rule cites at least one source except subtract, and every cited source exists in sources.json', () => {
+  it('every rule cites at least one source (subtract: when it encodes a historical claim), and every cited source exists in sources.json', () => {
     const rules = parseRules(readJson<unknown>(RULES_FILE));
     const sources = readJson<Record<string, unknown>>(join(ROOT, 'data', 'sources.json'));
     const missing: string[] = [];
     rules.forEach((r, i) => {
-      if (r.op === 'subtract') {
-        expect(r, `rule ${i}`).not.toHaveProperty('sources');
-        return;
-      }
-      expect(r.sources.length, `rule ${i}`).toBeGreaterThan(0);
-      for (const s of r.sources) if (!Object.hasOwn(sources, s)) missing.push(`rule ${i}: ${s}`);
+      const cited = r.op === 'subtract' ? (r.sources ?? []) : r.sources;
+      if (r.op !== 'subtract') expect(cited.length, `rule ${i}`).toBeGreaterThan(0);
+      for (const s of cited) if (!Object.hasOwn(sources, s)) missing.push(`rule ${i}: ${s}`);
     });
     expect(missing).toEqual([]);
+    // Data review M6: the subtract rules that encode a historical claim cite it.
+    const claimSubtracts: [from: string, minus: string][] = [
+      ['ALB', 'ITA'],
+      ['EGY', 'SUD'],
+      ['GER', 'LUX'],
+      ['NOR', 'SOV'],
+    ];
+    for (const [from, minus] of claimSubtracts) {
+      const rule = rules.find((r) => r.op === 'subtract' && r.from === from && r.minus.includes(minus));
+      expect(rule, `subtract ${from} minus ${minus}`).toBeDefined();
+      expect(rule!.op === 'subtract' && (rule!.sources ?? []).length > 0, `subtract ${from} minus ${minus} cites a source`).toBe(true);
+    }
   });
 
-  it('the validation report counts its unresolved gaps and lists each gap once', () => {
+  it('every arc of regions.topo.json is used by some region (review m-2)', () => {
+    const used = new Set<number>();
+    const walk = (x: unknown): void => {
+      if (typeof x === 'number') used.add(x < 0 ? ~x : x);
+      else if (Array.isArray(x)) x.forEach(walk);
+    };
+    for (const g of (topology.objects['regions'] as unknown as { geometries: { arcs?: unknown }[] }).geometries) walk(g.arcs);
+    expect(used.size).toBe(topology.arcs.length);
+  });
+
+  it('the validation report counts its unresolved gaps and gives each gap a distinct near point (the seam double count itself is guarded by the prepareLand seam test in buildMap.test.ts)', () => {
     expect(report.unresolvedCount).toBe(report.gaps.filter((g) => g.resolved === 'unresolved').length);
     const nears = report.gaps.map((g) => g.near.join(','));
     expect(new Set(nears).size).toBe(nears.length);

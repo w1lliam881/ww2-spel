@@ -7537,6 +7537,14 @@
    "resolved": "auto"
   },
   {
+   "areaKm2": 131356.3895424102,
+   "near": [
+    54.47416687061677,
+    18.843329500000003
+   ],
+   "resolved": "rule"
+  },
+  {
    "areaKm2": 0.8789018301110427,
    "near": [
     54.97385519769817,
@@ -8833,6 +8841,22 @@
    "resolved": "auto"
   },
   {
+   "areaKm2": 5.006676405825941,
+   "near": [
+    55.53475477685765,
+    23.82535
+   ],
+   "resolved": "unresolved"
+  },
+  {
+   "areaKm2": 3.849238757768507,
+   "near": [
+    55.67739725574833,
+    24.0302975
+   ],
+   "resolved": "unresolved"
+  },
+  {
    "areaKm2": 2.6413039017571287,
    "near": [
     56.53157656056173,
@@ -8841,10 +8865,10 @@
    "resolved": "auto"
   },
   {
-   "areaKm2": 217582.41062578282,
+   "areaKm2": 86217.16163787486,
    "near": [
-    56.54186086415116,
-    20.341254
+    56.631851623131524,
+    21.478649999999995
    ],
    "resolved": "rule"
   },
@@ -11158,154 +11182,202 @@
    "rule": 224
   },
   {
+   "areaKm2": 279.99886049028805,
+   "detail": "moved 2 part(s) of IRN to TRU",
+   "op": "splitParts",
+   "rule": 225
+  },
+  {
+   "areaKm2": 135.82702670355883,
+   "detail": "carved IND out of YEM (areas/kamaran.geojson)",
+   "op": "carve",
+   "rule": 226
+  },
+  {
+   "areaKm2": 823595.433041142,
+   "detail": "carved SWA out of SAF (admin-0 NAM)",
+   "op": "carve",
+   "rule": 227
+  },
+  {
+   "areaKm2": 55962.93502200459,
+   "detail": "carved FTG out of AOF (admin-0 TGO)",
+   "op": "carve",
+   "rule": 228
+  },
+  {
+   "areaKm2": 199930.50126483626,
+   "detail": "carved PAP out of AUS (admin-1 PNG-1248, PNG-1244, PNG-1249, PNG-1254, PNG-1252, PNG-1256)",
+   "op": "carve",
+   "rule": 229
+  },
+  {
+   "areaKm2": 264889.2920772917,
+   "detail": "carved NGU out of AUS (admin-0 PNG)",
+   "op": "carve",
+   "rule": 230
+  },
+  {
    "areaKm2": 1291118.2300750352,
    "detail": "CHN minus MAN: Manchukuo held Manchuria and Rehe; China claims it (region claims via sovereignty_claimed_by).",
    "op": "subtract",
-   "rule": 225
+   "rule": 231
   },
   {
    "areaKm2": 2176.060580481775,
    "detail": "CHN minus KWA, LIU: Kwangchowan (leased to France) and Liugong Island (leased to Britain) are not under Chinese administration.",
    "op": "subtract",
-   "rule": 226
+   "rule": 232
   },
   {
    "areaKm2": 2125.735933759366,
    "detail": "INC minus KWA: Kwangchowan is its own leased territory, administered by French Indochina but not part of it.",
    "op": "subtract",
-   "rule": 227
+   "rule": 233
   },
   {
    "areaKm2": 430808.1964841895,
    "detail": "USA minus PHI: The Commonwealth of the Philippines is its own polity under US sovereignty.",
    "op": "subtract",
-   "rule": 228
+   "rule": 234
   },
   {
    "areaKm2": 120174.29638985178,
    "detail": "DEN minus ISL: Iceland is a sovereign kingdom in personal union with Denmark, not Danish territory.",
    "op": "subtract",
-   "rule": 229
+   "rule": 235
   },
   {
    "areaKm2": 20305.532352105714,
    "detail": "EGY minus SUD: Anglo-Egyptian Sudan administers the Halaib area north of the 22nd parallel (administrative line of 1902); flagged for owner review.",
    "op": "subtract",
-   "rule": 230
+   "rule": 236
   },
   {
    "areaKm2": 9756.285002983583,
    "detail": "NZL minus WSM, COK: Western Samoa (mandate) and the Cook Islands are separate polities under New Zealand.",
    "op": "subtract",
-   "rule": 231
+   "rule": 237
   },
   {
    "areaKm2": 5800.949583842419,
    "detail": "TAN minus ZAN: Zanzibar and Pemba belong to the Zanzibar protectorate, not to Tanganyika.",
    "op": "subtract",
-   "rule": 232
+   "rule": 238
   },
   {
    "areaKm2": 1031.8264938950524,
    "detail": "NCL minus WLF: Wallis and Futuna is a separate French protectorate.",
    "op": "subtract",
-   "rule": 233
+   "rule": 239
   },
   {
-   "areaKm2": 20.759994501248002,
+   "areaKm2": 20.75999452266842,
    "detail": "IND minus FRI: The French settlements in India (e.g. Mahé) are French, not British India.",
    "op": "subtract",
-   "rule": 234
+   "rule": 240
   },
   {
    "areaKm2": 103.28997627498393,
-   "detail": "ALB minus ITA: Sazan (Saseno) island is Italian from 1920.",
+   "detail": "ALB minus ITA: Sazan (Saseno) island: Albania ceded it to Italy on 2 September 1920.",
    "op": "subtract",
-   "rule": 235
+   "rule": 241
   },
   {
-   "areaKm2": 159.83769345103065,
-   "detail": "YEM minus IND: Perim island is British (administered from Aden, part of British India until 1937).",
+   "areaKm2": 159.8376934521366,
+   "detail": "YEM minus IND: Perim island is British (a dependency of Aden, part of British India until 1937).",
    "op": "subtract",
-   "rule": 236
+   "rule": 242
   },
   {
    "areaKm2": 7.171502044948284,
-   "detail": "GER minus LUX: The Moselle, Sauer and Our border rivers are a German-Luxembourg condominium; the strip is shown with Luxembourg. Flagged for owner review.",
+   "detail": "GER minus LUX: The Moselle, Sauer and Our border rivers are a German-Luxembourg condominium (since 1816); the strip is shown with Luxembourg. Flagged for owner review.",
    "op": "subtract",
-   "rule": 237
+   "rule": 243
   },
   {
-   "areaKm2": -1.30385160446167e-8,
+   "areaKm2": 0,
    "detail": "SAF minus BAS: Basutoland is a British colony enclaved in South Africa, not part of it (default rule of the plan; the snapshot shows no overlap).",
    "op": "subtract",
-   "rule": 238
+   "rule": 244
   },
   {
    "areaKm2": 158.07347852532985,
-   "detail": "NOR minus SOV: Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932; it is not Norwegian.",
+   "detail": "NOR minus SOV: Victoria Island lies east of the Svalbard Treaty area and was annexed by the USSR in 1932. Norway officially protested the Soviet claim on 19 December 1926 and backed private attempts to claim it (the Bratvaag expedition landed in August 1930), but never claimed it officially, so it is not Norwegian territory in 1936.",
    "op": "subtract",
-   "rule": 239
+   "rule": 245
   },
   {
    "areaKm2": 327945.6444411458,
    "detail": "R_DISPUTED_CHACO: overlap of BOL and PAR removed from both",
    "op": "zone",
-   "rule": 240
+   "rule": 246
   },
   {
    "areaKm2": 6888.8894152265375,
    "detail": "R_DISPUTED_IRQ_SAU_NEUTRAL_ZONE: overlap of IRQ and SAU removed from both",
    "op": "zone",
-   "rule": 241
+   "rule": 247
   },
   {
    "areaKm2": 12210.094188806233,
    "detail": "R_DISPUTED_OMA_TRU: overlap of OMA and TRU removed from both",
    "op": "zone",
-   "rule": 242
+   "rule": 248
   },
   {
    "areaKm2": 3242.8133542846426,
    "detail": "R_DISPUTED_IND_TIB: overlap of IND and TIB removed from both",
    "op": "zone",
-   "rule": 243
+   "rule": 249
   },
   {
    "areaKm2": 1275.5651588603896,
    "detail": "R_DISPUTED_BHU_TIB: overlap of BHU and TIB removed from both",
    "op": "zone",
-   "rule": 244
+   "rule": 250
   },
   {
    "areaKm2": 1492.7491858590333,
    "detail": "R_DISPUTED_ARG_CHL: overlap of ARG and CHL removed from both",
    "op": "zone",
-   "rule": 245
+   "rule": 251
   },
   {
    "areaKm2": 430.3848867094122,
    "detail": "R_DISPUTED_MAN_SOV: overlap of MAN and SOV removed from both",
    "op": "zone",
-   "rule": 246
+   "rule": 252
   },
   {
-   "areaKm2": 217582.41062578282,
-   "detail": "R_UNDEF_OMAN_INTERIOR: gap near [56.54186086415116, 20.341254]",
+   "areaKm2": 37025.30008452992,
+   "detail": "R_UNDEF_OMAN_INTERIOR: admin-1 OMN-2404, OMN-2414 taken out of R_OMA",
    "op": "zone",
-   "rule": 247
+   "rule": 253
+  },
+  {
+   "areaKm2": 86217.16163787486,
+   "detail": "R_UNDEF_OMAN_CENTRAL: gap near [56.631851623131524, 21.478649999999995] within admin-1 OMN-2405, OMN-2414, OMN-2404, OMN-4836",
+   "op": "zone",
+   "rule": 254
+  },
+  {
+   "areaKm2": 2365.300727504272,
+   "detail": "R_DISPUTED_KUW_SAU_NEUTRAL_ZONE: admin-0 SAU taken out of R_KUW",
+   "op": "zone",
+   "rule": 255
   },
   {
    "areaKm2": 42682.1321399161,
    "detail": "R_DISPUTED_ADEN_YEMEN: gap near [46.90419674954693, 14.052469999999996]",
    "op": "zone",
-   "rule": 248
+   "rule": 256
   },
   {
    "areaKm2": 3384.7228770513043,
    "detail": "R_DISPUTED_ILEMI: gap near [35.15431738179697, 4.805700000000002]",
    "op": "zone",
-   "rule": 249
+   "rule": 257
   },
   {
    "areaKm2": 7266.2778952576045,
@@ -11332,7 +11404,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 16702.0633932231,
+   "areaKm2": 16702.063393221237,
    "detail": "R_AOF: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11344,7 +11416,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 5798091.817209478,
+   "areaKm2": 5798091.816719714,
    "detail": "R_AUS: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11500,7 +11572,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 388192.03717807215,
+   "areaKm2": 388192.03717807145,
    "detail": "R_DEI: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11692,7 +11764,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 117636.56595388148,
+   "areaKm2": 117663.49391220417,
    "detail": "R_IND: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11704,7 +11776,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 18793.54664872703,
+   "areaKm2": 18524.032769292593,
    "detail": "R_IRN: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11764,7 +11836,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 2726.922811828459,
+   "areaKm2": 2726.9228118282335,
    "detail": "R_KUW: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11932,7 +12004,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 1893.7607790564653,
+   "areaKm2": 1893.7607790565817,
    "detail": "R_NRH: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -11956,7 +12028,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 8092.812814743156,
+   "areaKm2": 8092.8128147430325,
    "detail": "R_OMA: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12058,7 +12130,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 26892.09960612189,
+   "areaKm2": 26892.099606132135,
    "detail": "R_SAF: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12076,7 +12148,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 29915.62161095068,
+   "areaKm2": 29915.621610950213,
    "detail": "R_SAU: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12196,7 +12268,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 8689.36336239364,
+   "areaKm2": 8958.877241827911,
    "detail": "R_TRU: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12256,7 +12328,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 8778.77029373197,
+   "areaKm2": 8751.842335409747,
    "detail": "R_YEM: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12400,6 +12472,12 @@
    "rule": -1
   },
   {
+   "areaKm2": 0.000489776604808867,
+   "detail": "R_PAP: sea and lakes removed",
+   "op": "clip",
+   "rule": -1
+  },
+  {
    "areaKm2": 1372.758859588992,
    "detail": "R_DISPUTED_OMA_TRU: sea and lakes removed",
    "op": "clip",
@@ -12409,35 +12487,41 @@
    "areaKm2": 2018.3772915720917,
    "detail": "gap near [33.685163695889415, 21.8836] → EGY",
    "op": "assignGap",
-   "rule": 250
+   "rule": 258
+  },
+  {
+   "areaKm2": 131356.3895424102,
+   "detail": "gap near [54.47416687061677, 18.843329500000003] → OMA",
+   "op": "assignGap",
+   "rule": 259
   },
   {
    "areaKm2": 1101.4421559715774,
    "detail": "gap near [-61.018149192233565, 14.6443345] → MTQ",
    "op": "assignGap",
-   "rule": 251
+   "rule": 260
   },
   {
    "areaKm2": 3593.7256045347344,
    "detail": "gap near [-36.49215382907623, -54.429783] → FLK",
    "op": "assignGap",
-   "rule": 252
+   "rule": 261
   },
   {
    "areaKm2": 8730.078039596186,
    "detail": "gap near [52.99501675798738, 45.74695] → SOV",
    "op": "assignGap",
-   "rule": 253
+   "rule": 262
   },
   {
    "areaKm2": 47.630494889743716,
    "detail": "gap near [16.879259415849454, 42.7553165] → ITA",
    "op": "assignGap",
-   "rule": 254
+   "rule": 263
   },
   {
-   "areaKm2": 0.03756072147529932,
-   "detail": "247 sliver(s) left as they are (under 0.01 km², at most 1 m wide by 2·area/perimeter, touching a region); widest 0.98 m near [11.873060999435424, 79.153235]",
+   "areaKm2": 0.03740552942782246,
+   "detail": "246 sliver(s) left as they are (under 0.01 km², at most 1 m wide by 2·area/perimeter, touching a region); widest 0.98 m near [11.873060999435424, 79.153235]",
    "op": "gap",
    "rule": -1
   },
@@ -19024,6 +19108,18 @@
    "rule": -1
   },
   {
+   "areaKm2": 5.006676405825941,
+   "detail": "unresolved gap near [55.53475477685765, 23.82535], touching R_TRU, R_UNDEF_OMAN_CENTRAL",
+   "op": "gap",
+   "rule": -1
+  },
+  {
+   "areaKm2": 3.849238757768507,
+   "detail": "unresolved gap near [55.67739725574833, 24.0302975], touching R_OMA, R_TRU, R_UNDEF_OMAN_CENTRAL",
+   "op": "gap",
+   "rule": -1
+  },
+  {
    "areaKm2": 2.6413039017571287,
    "detail": "gap near [56.53157656056173, -10.35398] merged into R_MUS",
    "op": "autoGap",
@@ -19469,7 +19565,7 @@
   },
   {
    "areaKm2": 10.173161741077797,
-   "detail": "gap near [149.7725680515838, -1.5772680000000001] merged into R_AUS",
+   "detail": "gap near [149.7725680515838, -1.5772680000000001] merged into R_NGU",
    "op": "autoGap",
    "rule": -1
   },
@@ -19744,5 +19840,5 @@
    "b": "R_PHI"
   }
  ],
- "unresolvedCount": 470
+ "unresolvedCount": 472
 }

@@ -520,5 +520,72 @@
     "sources": [
       "wp-st-john-s-newfoundland-and-labrador"
     ]
+  },
+  {
+    "place": "Dybbøl (Sønderborg)",
+    "lon": 9.7361,
+    "lat": 54.9111,
+    "expectTop": "DEN",
+    "sources": [
+      "wp-dybbl",
+      "wp-snderborg"
+    ]
+  },
+  {
+    "place": "Krešimir Ćosić Hall (Zara)",
+    "lon": 15.2456,
+    "lat": 44.1195,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-kresimir-cosic-hall",
+      "wp-province-of-zara"
+    ]
+  },
+  {
+    "place": "Lomé",
+    "lon": 1.2153,
+    "lat": 6.1308,
+    "expectPolity": "FTG",
+    "sources": [
+      "wp-lome",
+      "wp-french-togoland"
+    ]
+  },
+  {
+    "place": "Rabaul",
+    "lon": 152.1833,
+    "lat": -4.2,
+    "expectPolity": "NGU",
+    "sources": [
+      "wp-rabaul"
+    ]
+  },
+  {
+    "place": "Port Moresby",
+    "lon": 147.1494,
+    "lat": -9.4789,
+    "expectPolity": "PAP",
+    "sources": [
+      "wp-port-moresby",
+      "wp-southern-region-papua-new-guinea"
+    ]
+  },
+  {
+    "place": "Kamaran",
+    "lon": 42.59,
+    "lat": 15.35,
+    "expectPolity": "IND",
+    "sources": [
+      "wp-kamaran"
+    ]
+  },
+  {
+    "place": "Dhofar",
+    "lon": 54.0,
+    "lat": 18.0,
+    "expectPolity": "OMA",
+    "sources": [
+      "wp-dhofar"
+    ]
   }
 ]
