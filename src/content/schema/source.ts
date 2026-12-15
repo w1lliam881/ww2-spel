@@ -23,6 +23,8 @@ export const sourceSchema = z.strictObject({
       commercialUse: z.enum(COMMERCIAL_USE),
     })
     .optional(),
+  /** The date a web source was read, as YYYY-MM-DD (ruling R33). */
+  accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   /** Text for the credits screen. */
   credit: z.string().optional(),
 });
