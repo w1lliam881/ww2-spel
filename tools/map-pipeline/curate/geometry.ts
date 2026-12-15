@@ -9,11 +9,13 @@
  * through unchanged. Results are deterministic for identical inputs.
  *
  * Each item carries a string key; every function returns a Map from key to MultiPolygon, with an
- * empty MultiPolygon for an item that has nothing left.
+ * empty MultiPolygon for an item that has nothing left. mapshaper assigns holes to outer rings by
+ * bbox alone, so every result goes through planar.ts `regroupHoles`: each hole is given to the outer
+ * ring that contains it, and holes inside no outer ring are dropped.
  */
 import type { Feature, FeatureCollection, MultiPolygon } from 'geojson';
 import mapshaper from 'mapshaper';
-import { concat, EMPTY, isEmpty, toMultiPolygon } from './planar';
+import { concat, EMPTY, isEmpty, regroupHoles, toMultiPolygon } from './planar';
 
 export type Keyed = { key: string; geometry: MultiPolygon };
 /** A region's id and geometry, as the gap and overlap checks take them. */
@@ -22,10 +24,16 @@ export type RegionGeometry = { id: string; geometry: MultiPolygon };
 const KEY = 'rid';
 const OUTPUT = 'out.json';
 
+/**
+ * One Polygon feature per part. mapshaper 0.8 loses the other parts of a multi-part feature when a
+ * clip or erase removes one part exactly (a land island equal to a region's coast, say): erasing
+ * [0,2]² from the MultiPolygon {[0,2]², a 50 m islet} returns nothing. Parts as separate features
+ * are cut on their own; byKey regroups them by key.
+ */
 function collection(items: { key: string; geometry: MultiPolygon }[]): FeatureCollection {
   return {
     type: 'FeatureCollection',
-    features: items.filter((i) => !isEmpty(i.geometry)).map((i) => ({ type: 'Feature', properties: { [KEY]: i.key }, geometry: i.geometry })),
+    features: items.flatMap((i) => i.geometry.coordinates.map((rings) => ({ type: 'Feature' as const, properties: { [KEY]: i.key }, geometry: { type: 'Polygon' as const, coordinates: rings } }))),
   };
 }
 
@@ -48,7 +56,8 @@ function byKey(features: Feature[], keys: string[]): Map<string, MultiPolygon> {
     if (!list) throw new Error(`mapshaper returned an unknown key ${key}`);
     list.push(toMultiPolygon(f.geometry, `mapshaper output for ${key}`));
   }
-  return new Map([...parts].map(([k, gs]) => [k, gs.length === 0 ? EMPTY : concat(gs)]));
+  // mapshaper groups holes with outer rings by bbox only; regroupHoles fixes the grouping.
+  return new Map([...parts].map(([k, gs]) => [k, gs.length === 0 ? EMPTY : regroupHoles(concat(gs)).geometry]));
 }
 
 function uniqueKeys(items: Keyed[]): string[] {
@@ -97,5 +106,5 @@ export async function mosaic(items: Keyed[]): Promise<{ keys: string[]; geometry
   // Pieces inside holes of the input belong to no item: mapshaper gives them keys = null.
   return pieces
     .filter((f) => f.geometry !== null)
-    .map((f) => ({ keys: ((f.properties?.['keys'] as unknown[] | null) ?? []).map(String), geometry: toMultiPolygon(f.geometry, 'mosaic piece') }));
+    .map((f) => ({ keys: ((f.properties?.['keys'] as unknown[] | null) ?? []).map(String), geometry: regroupHoles(toMultiPolygon(f.geometry, 'mosaic piece')).geometry }));
 }

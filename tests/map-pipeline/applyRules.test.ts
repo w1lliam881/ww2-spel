@@ -703,15 +703,64 @@ describe('applyRules: rounding, gap reuse and review m-items', () => {
     expect(unresolved.length).toBeGreaterThan(0);
   });
 
-  it('leaves pieces under 0.01 km² as slivers: logged, not reported as gaps', async () => {
-    // A 2e-6° (22 cm) wide, 0.2° long strip: about 0.005 km².
-    const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 2, 0.2)) };
-    const { gaps, log } = await applyRules([ohmFeature(1, polygon(square(0, 0, 1, 0.2))), ohmFeature(2, polygon(square(1.000002, 0, 2, 0.2)))], [assign(1, 'AAA'), assign(2, 'BBB')], land, []);
-    expect(gaps).toEqual([]);
-    const sliver = log.find((e) => /sliver/.test(e.detail))!;
-    expect(sliver.detail).toBe('1 sliver(s) under 0.01 km² left as they are (rounding noise, not gaps)');
-    expect(sliver.areaKm2).toBeGreaterThan(0.004);
-    expect(sliver.areaKm2).toBeLessThan(0.01);
+  describe('slivers versus gaps (ruling R29)', () => {
+    const M = 180 / (Math.PI * 6371008.8); // 1 m in degrees at the equator
+    const H = 200 * M; // every strip here is 200 m long
+
+    it('a genuine sub-metre seam between two regions is a sliver: logged with count, area and widest, not a gap', async () => {
+      // A 0.2 m wide, 0.2° long seam: about 0.0045 km², far under 0.01 km².
+      const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 2, 0.2)) };
+      const { gaps, log } = await applyRules([ohmFeature(1, polygon(square(0, 0, 1, 0.2))), ohmFeature(2, polygon(square(1 + 0.2 * M, 0, 2, 0.2)))], [assign(1, 'AAA'), assign(2, 'BBB')], land, []);
+      expect(gaps).toEqual([]);
+      const sliver = log.find((e) => /sliver/.test(e.detail))!;
+      expect(sliver.detail).toMatch(/^1 sliver\(s\) left as they are \(under 0\.01 km², at most 1 m wide by 2·area\/perimeter, touching a region\); widest 0\.2\d m near \[1\.0000\d+, 0\.1\]$/);
+      expect(sliver.areaKm2).toBeGreaterThan(0.004);
+      expect(sliver.areaKm2).toBeLessThan(0.005);
+    });
+
+    it('a 40 m wide strip under 0.01 km² between two regions is an unresolved gap, not a sliver', async () => {
+      const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 1, H)) };
+      const { gaps, log } = await applyRules([ohmFeature(1, polygon(square(0, 0, 0.5, H))), ohmFeature(2, polygon(square(0.5 + 40 * M, 0, 1, H)))], [assign(1, 'AAA'), assign(2, 'BBB')], land, []);
+      expect(gaps).toHaveLength(1);
+      expect(gaps[0]!.resolved).toBe('unresolved');
+      expect(gaps[0]!.areaKm2).toBeLessThan(0.01);
+      expect(log.some((e) => /sliver/.test(e.detail))).toBe(false);
+    });
+
+    it('a 40 m wide strip under 0.01 km² touching one region is auto-merged into it', async () => {
+      const land: Feature = { type: 'Feature', properties: {}, geometry: polygon(square(0, 0, 0.5 + 40 * M, H)) };
+      const { gaps, regions } = await applyRules([ohmFeature(1, polygon(square(0, 0, 0.5, H)))], [assign(1, 'AAA')], land, []);
+      expect(gaps.map((g) => g.resolved)).toEqual(['auto']);
+      // Equal up to the output grid (the land edge at 0.5° + 40 m is rounded to 1e-6°).
+      expect(planarArea(region(regions, 'R_AAA').geometry)).toBeCloseTo(planarArea(land.geometry as ReturnType<typeof polygon>), 6);
+    });
+
+    it('an isolated small island that touches no region is an unresolved gap', async () => {
+      const islet = square(5, 5, 5 + 50 * M, 5 + 50 * M); // 50 m × 50 m = 0.0025 km²
+      const land: Feature = { type: 'Feature', properties: {}, geometry: multi([square(0, 0, 2, 2)], [islet]) };
+      const { gaps } = await applyRules([ohmFeature(1, A)], [assign(1, 'AAA')], land, []);
+      expect(gaps).toHaveLength(1);
+      expect(gaps[0]!.resolved).toBe('unresolved');
+      expect(gaps[0]!.areaKm2).toBeLessThan(0.01);
+    });
+  });
+
+  it('assignGap of a gap whose bbox holds an island covered by another region writes a valid region (P-1)', async () => {
+    // C-shaped land open to the east with an island in its mouth; R_III covers the island exactly.
+    const C: Ring = [[0, 0], [10, 0], [10, 2], [2, 2], [2, 8], [10, 8], [10, 10], [0, 10], [0, 0]];
+    const island = square(5, 4, 6, 5);
+    const land: Feature = { type: 'Feature', properties: {}, geometry: multi([C], [island], [square(20, 0, 21, 1)]) };
+    const lake = polygon(square(0.5, 0.5, 1, 1));
+    const lakes: Feature[] = [{ type: 'Feature', properties: {}, geometry: lake }];
+    const out = await applyRules([ohmFeature(1, polygon(island)), ohmFeature(2, polygon(square(19, -1, 20.5, 2)))], [assign(1, 'III'), assign(2, 'BBB'), { op: 'assignGap', near: [1, 5], polity: 'PPP', sources: S, note: 'n' }], land, lakes);
+    const ppp = region(out.regions, 'R_PPP').geometry;
+    expect(ppp.coordinates).toHaveLength(1);
+    expect(ppp.coordinates[0]).toHaveLength(2); // the C and the lake hole, not the island
+    expect(planarArea(ppp)).toBeCloseTo(52 - 0.25, 6);
+    const recomputed = (await findGaps(out.regions.map((r) => ({ id: r.properties.id, geometry: r.geometry })), multi([C], [island], [square(20, 0, 21, 1)]), [multi([square(0.5, 0.5, 1, 1)])])).filter((p) => !isSliver(p));
+    const unresolved = out.gaps.filter((g) => g.resolved === 'unresolved');
+    expect(recomputed.map((p) => p.near)).toEqual(unresolved.map((g) => g.near));
+    expect(unresolved).toHaveLength(1); // the part of the far island outside R_BBB
   });
 
   it('does not log a clip when mapshaper only inserts a vertex on an edge (m2)', async () => {

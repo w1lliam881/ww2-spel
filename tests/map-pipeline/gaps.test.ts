@@ -1,9 +1,10 @@
 // @vitest-environment node
 import type { MultiPolygon } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { AUTO_GAP_MAX_KM2, autoResolution, findGaps, GAP_EPSILON_KM2, isSliver } from '../../tools/map-pipeline/curate/gaps';
+import { AUTO_GAP_MAX_KM2, autoResolution, findGaps, isSliver, meanWidthM, SLIVER_MAX_AREA_KM2, SLIVER_MAX_WIDTH_M } from '../../tools/map-pipeline/curate/gaps';
 import { pointInPolygon } from '../../tools/map-pipeline/curate/planar';
-import { inside, multi, rectKm2, relDiff, square } from './fixtures/curation';
+import { areaKm2 } from '../../tools/map-pipeline/curate/area';
+import { inside, multi, polygon, rectKm2, relDiff, square, type Ring } from './fixtures/curation';
 
 const LAND: MultiPolygon = multi([square(-10, -10, 10, 10)]);
 const region = (id: string, geometry: MultiPolygon) => ({ id, geometry });
@@ -87,9 +88,40 @@ describe('findGaps (synthetic squares, land covering everything)', () => {
     expect(autoResolution({ areaKm2: 1, touches: ['R_A', 'R_B'] })).toBe('unresolved');
   });
 
-  it('pieces under 0.01 km² are slivers (rounding noise), not gaps', () => {
-    expect(GAP_EPSILON_KM2).toBe(0.01);
-    expect(isSliver({ areaKm2: 0.00999 })).toBe(true);
-    expect(isSliver({ areaKm2: 0.01 })).toBe(false);
+  it('a sliver (ruling R29) touches a region, is at most 1 m wide and is under 0.01 km²', () => {
+    expect(SLIVER_MAX_AREA_KM2).toBe(0.01);
+    expect(SLIVER_MAX_WIDTH_M).toBe(1);
+    const seam = { areaKm2: 0.005, widthM: 0.2, touches: ['R_A', 'R_B'] };
+    expect(isSliver(seam)).toBe(true);
+    expect(isSliver({ ...seam, widthM: 1 })).toBe(true);
+    expect(isSliver({ ...seam, widthM: 1.01 })).toBe(false);
+    expect(isSliver({ ...seam, areaKm2: 0.01 })).toBe(false);
+    expect(isSliver({ ...seam, touches: [] })).toBe(false);
+  });
+
+  it('meanWidthM is 2·area/perimeter in metres: the width of a long strip', () => {
+    const M = 180 / (Math.PI * 6371008.8); // 1 m in degrees at the equator
+    const strip = square(0, 0, 200 * M, 40 * M);
+    expect(meanWidthM([strip])).toBeCloseTo((2 * 200 * 40) / (2 * 240), 3);
+  });
+
+  it('each piece carries its mean width', async () => {
+    const M = 180 / (Math.PI * 6371008.8);
+    const a = region('R_A', multi([square(0, 0, 1, 1)]));
+    const b = region('R_B', multi([square(1 + 40 * M, 0, 2, 1)]));
+    const gaps = await findGaps([a, b], multi([square(0, 0, 2, 1)]), []);
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0]!.widthM).toBeGreaterThan(39.9);
+    expect(gaps[0]!.widthM).toBeLessThan(40.1);
+  });
+
+  it('a hole of land covered by another region inside a gap\'s bbox is not a hole of the gap (P-1)', async () => {
+    // C-shaped land open to the east, with an island in its mouth; R_I covers exactly the island.
+    const C: Ring = [[0, 0], [10, 0], [10, 2], [2, 2], [2, 8], [10, 8], [10, 10], [0, 10], [0, 0]];
+    const island = square(5, 4, 6, 5);
+    const gaps = await findGaps([region('R_I', multi([island]))], multi([C], [island]), []);
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0]!.geometry.coordinates).toHaveLength(1);
+    expect(relDiff(gaps[0]!.areaKm2, areaKm2(polygon(C)))).toBeLessThan(1e-12);
   });
 });

@@ -230,3 +230,65 @@ export function assertLonLat(g: Geometry | null, what: string): void {
     }
   }
 }
+
+/** A point strictly inside a ring, or null for a ring with no area. */
+function ringInteriorPoint(ring: Position[]): Pt | null {
+  if (signedArea(ring) === 0) return null;
+  try {
+    return interiorPoint([ring]);
+  } catch {
+    return null;
+  }
+}
+
+/** True if `hole` lies inside `outer`: smaller, and a point strictly inside it is inside `outer`. */
+function holeInside(hole: Position[], outer: Position[]): boolean {
+  const p = ringInteriorPoint(hole);
+  return p !== null && Math.abs(signedArea(hole)) < Math.abs(signedArea(outer)) && pointInRing(p, outer);
+}
+
+/**
+ * Gives every hole to the outer ring that contains it (the smallest one, among outer rings larger
+ * than the hole) and drops holes that lie inside no outer ring, counting them as `orphans`.
+ *
+ * mapshaper groups the rings of its output by bbox: a hole goes to an outer ring whose bbox contains
+ * it, without a ring-in-ring test. A gap with a huge bbox (inner Arabia, Antarctica) then collects
+ * "holes" that are islands covered by other regions and lie outside it. Under the planar point-set
+ * reading those rings bound nothing of the polygon, so dropping them keeps the same area of land.
+ */
+export function regroupHoles(g: MultiPolygon): { geometry: MultiPolygon; orphans: number } {
+  const outers = g.coordinates.map((p) => ({ ring: p[0]!, bbox: bboxOf({ type: 'MultiPolygon', coordinates: [[p[0]!]] }), area: Math.abs(signedArea(p[0]!)) }));
+  const holes: Position[][][] = outers.map(() => []);
+  let orphans = 0;
+  let moved = false;
+  g.coordinates.forEach((poly, k) => {
+    for (const hole of poly.slice(1)) {
+      if (holeInside(hole, outers[k]!.ring)) {
+        holes[k]!.push(hole);
+        continue;
+      }
+      moved = true;
+      const hb = bboxOf({ type: 'MultiPolygon', coordinates: [[hole]] });
+      const p = ringInteriorPoint(hole);
+      const area = Math.abs(signedArea(hole));
+      let best = -1;
+      outers.forEach((o, j) => {
+        const inBox = o.bbox[0] <= hb[0] && o.bbox[1] <= hb[1] && o.bbox[2] >= hb[2] && o.bbox[3] >= hb[3];
+        if (p !== null && inBox && o.area > area && pointInRing(p, o.ring) && (best < 0 || o.area < outers[best]!.area)) best = j;
+      });
+      if (best < 0) orphans++;
+      else holes[best]!.push(hole);
+    }
+  });
+  if (!moved) return { geometry: g, orphans: 0 };
+  return { geometry: { type: 'MultiPolygon', coordinates: outers.map((o, k) => [o.ring, ...holes[k]!]) }, orphans };
+}
+
+/** Throws unless every hole lies inside its own outer ring (see {@link regroupHoles}). */
+export function assertHolesInside(g: MultiPolygon, what: string): void {
+  g.coordinates.forEach((poly, k) => {
+    poly.slice(1).forEach((hole, h) => {
+      if (!holeInside(hole, poly[0]!)) throw new Error(`${what}: hole ${h + 1} of polygon ${k} lies outside its outer ring`);
+    });
+  });
+}

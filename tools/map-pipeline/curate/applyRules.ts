@@ -12,8 +12,8 @@
  *
  * Region ids: `R_<POLITY>` for territories, the rule's id for zones. Output regions are sorted by id
  * and canonical (see planar.ts `canonicalize`: 6 decimals, outer rings clockwise).
- * Gaps (steps 5, 7, 8) are computed once and reused until coverage changes; pieces under
- * GAP_EPSILON_KM2 are slivers, not gaps. Every input must be valid lon/lat with no edge spanning
+ * Gaps (steps 5, 7, 8) are computed once and reused until coverage changes; slivers (gaps.ts
+ * `isSliver`, ruling R29) are not gaps. Every input must be valid lon/lat with no edge spanning
  * more than 180° of longitude (planar.ts `assertLonLat`).
  * Log entries carry the index of the rule in the input list, or {@link NOT_A_RULE} for steps that
  * are not rules (clip, rounding, slivers, auto gaps).
@@ -25,10 +25,10 @@ import { regionDataSchema, type RegionData, type RegionId } from '../../../src/c
 import { parseRules, type Rule } from '../rules/schema';
 import { areaKm2 } from './area';
 import { closeRings } from './closeRings';
-import { autoResolution, findGaps, GAP_EPSILON_KM2, isSliver, type Gap, type GapPiece } from './gaps';
+import { autoResolution, findGaps, isSliver, SLIVER_MAX_AREA_KM2, SLIVER_MAX_WIDTH_M, type Gap, type GapPiece } from './gaps';
 import { clipAndErase, clipEach, eraseEach, unionByKey } from './geometry';
 import { findOverlaps, type Overlap } from './overlaps';
-import { assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
+import { assertHolesInside, assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
 
 export type { Gap } from './gaps';
 export type { Overlap } from './overlaps';
@@ -62,7 +62,7 @@ type Work = {
 
 type RuleOf<K extends Rule['op']> = Extract<Rule, { op: K }>;
 /** Gap pieces (slivers left out), the ones rules have taken, and the slivers. */
-type GapCache = { pieces: GapPiece[]; taken: Set<GapPiece>; slivers: { count: number; areaKm2: number } };
+type GapCache = { pieces: GapPiece[]; taken: Set<GapPiece>; slivers: GapPiece[] };
 
 const territoryId = (polity: PolityId): RegionId => `R_${polity}`;
 const fmtPt = (p: readonly number[]): string => `[${p[0]}, ${p[1]}]`;
@@ -231,8 +231,7 @@ class Curation {
   private async currentGaps(): Promise<GapCache> {
     if (!this.gapCache) {
       const all = await findGaps(this.regionGeometries(), this.land, this.lakes);
-      const slivers = all.filter(isSliver);
-      this.gapCache = { pieces: all.filter((p) => !isSliver(p)), taken: new Set(), slivers: { count: slivers.length, areaKm2: slivers.reduce((a, p) => a + p.areaKm2, 0) } };
+      this.gapCache = { pieces: all.filter((p) => !isSliver(p)), taken: new Set(), slivers: all.filter(isSliver) };
     }
     return this.gapCache;
   }
@@ -495,7 +494,16 @@ class Curation {
   private async autoGaps(): Promise<void> {
     const gaps = await this.currentGaps();
     const pieces = gaps.pieces.filter((p) => !gaps.taken.has(p));
-    if (gaps.slivers.count > 0) this.record(NOT_A_RULE, 'gap', `${gaps.slivers.count} sliver(s) under ${GAP_EPSILON_KM2} km² left as they are (rounding noise, not gaps)`, gaps.slivers.areaKm2);
+    if (gaps.slivers.length > 0) {
+      const widest = gaps.slivers.reduce((a, b) => (b.widthM > a.widthM ? b : a));
+      const total = gaps.slivers.reduce((a, p) => a + p.areaKm2, 0);
+      this.record(
+        NOT_A_RULE,
+        'gap',
+        `${gaps.slivers.length} sliver(s) left as they are (under ${SLIVER_MAX_AREA_KM2} km², at most ${SLIVER_MAX_WIDTH_M} m wide by 2·area/perimeter, touching a region); widest ${widest.widthM.toFixed(2)} m near ${fmtPt(widest.near)}`,
+        total,
+      );
+    }
     const merges: { key: RegionId; geometry: MultiPolygon }[] = [];
     for (const p of pieces) {
       const resolved = autoResolution(p);
@@ -523,6 +531,8 @@ class Curation {
       this.round(r);
       const geometry = r.geometry;
       if (isEmpty(geometry)) throw new Error(`applyRules: region ${r.id} vanished when rounded to the output precision`);
+      // Every hole must lie inside its own outer ring (review P-1).
+      assertHolesInside(geometry, `applyRules: region ${r.id}`);
       const data: RegionData = {
         id: r.id,
         kind: r.kind,

@@ -7,24 +7,37 @@
  * one region is merged into it; every other gap is unresolved unless a rule resolves it.
  */
 import type { MultiPolygon, Polygon, Position } from 'geojson';
+import { geoDistance } from 'd3-geo';
 import type { RegionId } from '../../../src/content/schema/region';
+import { EARTH_RADIUS_KM } from '../naturalearth';
 import { areaKm2 } from './area';
 import { eraseEach, type RegionGeometry } from './geometry';
 import { interiorPoint, pointSegmentDistance, signedArea, type Pt } from './planar';
 
 export const AUTO_GAP_MAX_KM2 = 1000;
 /**
- * Pieces smaller than this are slivers, not gaps: rounding to the output grid (planar.ts) moves
- * edges by up to 0.5e-6° (about 5 cm), which opens slivers of at most a few hundred m² along
- * coasts and borders. The same floor as overlaps (overlaps.ts OVERLAP_EPSILON_KM2).
+ * Slivers (ruling R29). Rounding to the output grid (planar.ts, 1e-6°) moves each vertex by at most
+ * 0.5e-6° per axis (under 8 cm), which opens thin seams along coasts and borders. A piece is a
+ * sliver, not a gap, only when ALL of these hold:
+ * - it touches at least one region (an uncovered island is always a gap);
+ * - it is thin: its mean width 2·area/perimeter is at most {@link SLIVER_MAX_WIDTH_M}
+ *   (for a long strip of width w this is w);
+ * - its area is under {@link SLIVER_MAX_AREA_KM2} (the overlap epsilon).
+ * On the 1936 snapshot, 451 of the 566 pieces under 0.01 km² are at most 0.05 m wide; the rest
+ * spread from 0.05 m to over 50 m with no gap in between. 1 m is over ten times the widest rounding
+ * seam and keeps every piece of real width a gap.
  */
-export const GAP_EPSILON_KM2 = 0.01;
+export const SLIVER_MAX_WIDTH_M = 1;
+export const SLIVER_MAX_AREA_KM2 = 0.01;
 /** Gap edges come from region edges (mapshaper only snaps within ~1e-13°), so 1e-9° (0.1 mm) is ample. */
 export const TOUCH_TOLERANCE_DEG = 1e-9;
 
 export type Gap = { near: [number, number]; areaKm2: number; resolved: 'auto' | 'rule' | 'unresolved' };
-/** One connected gap; `near` is a point inside it, `touches` the sorted ids of regions it touches. */
-export type GapPiece = { geometry: Polygon; near: Pt; areaKm2: number; touches: RegionId[] };
+/**
+ * One connected gap; `near` is a point inside it, `touches` the sorted ids of regions it touches,
+ * `widthM` its mean width 2·area/perimeter in metres.
+ */
+export type GapPiece = { geometry: Polygon; near: Pt; areaKm2: number; widthM: number; touches: RegionId[] };
 
 const CELL_DEG = 1;
 const cellKey = (cx: number, cy: number): string => `${cx},${cy}`;
@@ -70,6 +83,13 @@ class EdgeIndex {
   }
 }
 
+/** Mean width 2·area/perimeter of a polygon, in metres (perimeter of all rings, great-circle edges). */
+export function meanWidthM(rings: Position[][]): number {
+  let perimeterKm = 0;
+  for (const ring of rings) for (let i = 0; i + 1 < ring.length; i++) perimeterKm += geoDistance(ring[i] as Pt, ring[i + 1] as Pt) * EARTH_RADIUS_KM;
+  return perimeterKm === 0 ? 0 : ((2 * areaKm2({ type: 'Polygon', coordinates: rings })) / perimeterKm) * 1000;
+}
+
 /** The gaps between `regions` on land outside lakes, sorted by `near` (longitude, then latitude). */
 export async function findGaps(regions: RegionGeometry[], land: MultiPolygon, lakes: MultiPolygon[]): Promise<GapPiece[]> {
   const uncovered = (await eraseEach([{ key: 'land', geometry: land }], [...lakes, ...regions.map((r) => r.geometry)])).get('land')!;
@@ -78,13 +98,14 @@ export async function findGaps(regions: RegionGeometry[], land: MultiPolygon, la
     .filter((rings) => rings[0] !== undefined && signedArea(rings[0]) !== 0)
     .map((rings) => {
       const geometry: Polygon = { type: 'Polygon', coordinates: rings };
-      return { geometry, near: interiorPoint(rings), areaKm2: areaKm2(geometry), touches: index.touching(rings) };
+      return { geometry, near: interiorPoint(rings), areaKm2: areaKm2(geometry), widthM: meanWidthM(rings), touches: index.touching(rings) };
     })
     .sort((a, b) => a.near[0] - b.near[0] || a.near[1] - b.near[1]);
 }
 
-/** True for a piece below {@link GAP_EPSILON_KM2}: noise, not a gap. */
-export const isSliver = (p: Pick<GapPiece, 'areaKm2'>): boolean => p.areaKm2 < GAP_EPSILON_KM2;
+/** Ruling R29: a sliver touches a region, is at most 1 m wide and is under 0.01 km² (see above). */
+export const isSliver = (p: Pick<GapPiece, 'areaKm2' | 'widthM' | 'touches'>): boolean =>
+  p.touches.length > 0 && p.widthM <= SLIVER_MAX_WIDTH_M && p.areaKm2 < SLIVER_MAX_AREA_KM2;
 
 /** The brief's auto-gap rule. */
 export function autoResolution(gap: Pick<GapPiece, 'areaKm2' | 'touches'>): 'auto' | 'unresolved' {
