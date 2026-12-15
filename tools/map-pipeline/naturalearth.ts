@@ -21,6 +21,12 @@ export function filterLakes(fc: FeatureCollection, minKm2: number): FeatureColle
   return { ...fc, features: fc.features.filter((f) => sphericalAreaKm2(f) >= minKm2) };
 }
 
+/** Keeps admin-0 features whose `ADM0_A3` (Natural Earth's admin-0 code; upper-case key in that layer) is in `codes`. */
+export function filterAdmin0(fc: FeatureCollection, codes: readonly string[]): FeatureCollection {
+  const keep = new Set(codes);
+  return { ...fc, features: fc.features.filter((f) => keep.has(String(f.properties?.['ADM0_A3']))) };
+}
+
 /** Keeps admin-1 features whose `adm0_a3` (Natural Earth's ISO-like country code) is in `codes`. */
 export function filterAdmin1(fc: FeatureCollection, codes: readonly string[]): FeatureCollection {
   const keep = new Set(codes);

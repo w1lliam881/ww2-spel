@@ -29,7 +29,7 @@ describe('Fact schema shape', () => {
     const base = { id: 'wp-x', title: 'X', kind: 'wikimedia', redistributed: false };
     expect(sourceSchema.safeParse({ ...base, accessed: '2026-12-15' }).success).toBe(true);
     expect(sourceSchema.safeParse(base).success).toBe(true);
-    for (const bad of ['15 December 2026', '2026-12-5', '']) expect(sourceSchema.safeParse({ ...base, accessed: bad }).success).toBe(false);
+    for (const bad of ['15 December 2026', '2026-12-5', '', '2026-13-45', '2026-02-30', '2026-00-10']) expect(sourceSchema.safeParse({ ...base, accessed: bad }).success).toBe(false);
   });
 
   it('LocalizedText needs an en string and allows sv', () => {

@@ -28,7 +28,7 @@ import { closeRings } from './closeRings';
 import { autoResolution, findGaps, isSliver, SLIVER_MAX_AREA_KM2, SLIVER_MAX_WIDTH_M, type Gap, type GapPiece } from './gaps';
 import { clipAndErase, clipEach, eraseEach, unionByKey } from './geometry';
 import { findOverlaps, type Overlap } from './overlaps';
-import { assertHolesInside, assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
+import { assertHolesInside, assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, interiorPoint, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
 
 export type { Gap } from './gaps';
 export type { Overlap } from './overlaps';
@@ -39,6 +39,8 @@ export type CurationResult = { regions: CuratedRegion[]; log: CurationLog; gaps:
 export type ApplyRulesOptions = {
   /** Returns the GeoJSON of a file named by a rule (`zone` geometry.file, `carve` extraFile). */
   loadFile?: (file: string) => GeoJSON;
+  /** Natural Earth admin-0 features, matched on `ADM0_A3`; needed only by rules that name admin0 codes. */
+  admin0?: Feature[];
 };
 
 /** The `rule` of log entries written by pipeline steps rather than rules (clip, auto gaps). */
@@ -67,6 +69,10 @@ type GapCache = { pieces: GapPiece[]; taken: Set<GapPiece>; slivers: GapPiece[] 
 const territoryId = (polity: PolityId): RegionId => `R_${polity}`;
 const fmtPt = (p: readonly number[]): string => `[${p[0]}, ${p[1]}]`;
 const label = (i: Input): string => `relation ${i.id} (${i.name})`;
+type AdminRef = { admin0?: string[] | undefined; admin1?: string[] | undefined };
+/** `admin-0 NAM, admin-1 PNG-1248` style label of the admin areas a rule names. */
+const fmtAdmin = (r: AdminRef): string =>
+  [r.admin0 ? `admin-0 ${r.admin0.join(', ')}` : '', r.admin1 ? `admin-1 ${r.admin1.join(', ')}` : ''].filter(Boolean).join(', ');
 
 function readInputs(features: Feature[]): Input[] {
   const byId = new Map<number, Input>();
@@ -219,6 +225,33 @@ class Curation {
     return polys;
   }
 
+  /** The polygons of the Natural Earth admin areas a rule names (admin-0 by ADM0_A3, admin-1 by adm1_code). */
+  private adminMasks(i: number, r: AdminRef): MultiPolygon[] {
+    const op = this.rules[i]!.op;
+    const levels: [codes: string[] | undefined, features: Feature[] | undefined, key: string, what: string, missing: string][] = [
+      [r.admin0, this.options.admin0, 'ADM0_A3', 'admin-0', `${op} needs admin0 features (options.admin0), but none were given`],
+      [r.admin1, this.admin1, 'adm1_code', 'admin-1', `${op} needs admin1 features, but none were given`],
+    ];
+    const masks: MultiPolygon[] = [];
+    for (const [codes, features, key, what, missing] of levels) {
+      if (!codes) continue;
+      if (!features) this.fail(i, missing);
+      for (const code of codes) {
+        const matches = features.filter((f) => f.properties?.[key] === code);
+        if (matches.length === 0) this.fail(i, `${what} ${code} not found (matched on ${key})`);
+        if (matches.length > 1) this.fail(i, `${what} ${code} matches ${matches.length} features`);
+        const g = matches[0]!.geometry;
+        masks.push(
+          this.attempt(i, () => {
+            assertLonLat(g, `${what} ${code}`);
+            return toMultiPolygon(g, `${what} ${code}`);
+          }),
+        );
+      }
+    }
+    return masks;
+  }
+
   private regionGeometries(): { id: RegionId; geometry: MultiPolygon }[] {
     return [...this.regions.values()].map((r) => ({ id: r.id, geometry: r.geometry }));
   }
@@ -240,11 +273,16 @@ class Curation {
     this.gapCache = null;
   }
 
+  /** The current gap that contains `near` (not taken). */
+  private async findGap(i: number, near: Pt): Promise<GapPiece> {
+    const gaps = await this.currentGaps();
+    return gaps.pieces.find((p) => !gaps.taken.has(p) && pointInPolygon(near, p.geometry.coordinates)) ?? this.fail(i, `no gap contains ${fmtPt(near)}`);
+  }
+
   /** The current gap that contains `near`, taken and recorded as resolved by rule. */
   private async gapAt(i: number, near: Pt): Promise<GapPiece> {
-    const gaps = await this.currentGaps();
-    const piece = gaps.pieces.find((p) => !gaps.taken.has(p) && pointInPolygon(near, p.geometry.coordinates)) ?? this.fail(i, `no gap contains ${fmtPt(near)}`);
-    gaps.taken.add(piece);
+    const piece = await this.findGap(i, near);
+    (await this.currentGaps()).taken.add(piece);
     this.gaps.push({ near: piece.near, areaKm2: piece.areaKm2, resolved: 'rule' });
     return piece;
   }
@@ -359,7 +397,7 @@ class Curation {
     if (moved.length === 0) this.fail(i, `no part of ${r.polity} has its centroid inside bbox ${JSON.stringify(r.bbox)}`);
     const movedGeometry: MultiPolygon = { type: 'MultiPolygon', coordinates: moved };
     this.setGeometry(i, src, { type: 'MultiPolygon', coordinates: kept }, 'splitParts');
-    await this.addToTerritory(i, r.newPolity, movedGeometry, { sources: [...src.sources, ...r.sources], approximate: src.approximate });
+    await this.addToTerritory(i, r.newPolity, movedGeometry, { sources: [...src.sources, ...r.sources], note: r.note, approximate: src.approximate });
     this.record(i, 'splitParts', `moved ${moved.length} part(s) of ${r.polity} to ${r.newPolity}`, areaKm2(movedGeometry));
   }
 
@@ -367,20 +405,7 @@ class Curation {
 
   private async carve(i: number, r: RuleOf<'carve'>): Promise<void> {
     const from = this.requireTerritory(i, r.from);
-    if (!this.admin1) this.fail(i, 'carve needs admin1 features, but none were given');
-    const masks: MultiPolygon[] = [];
-    for (const code of r.admin1) {
-      const matches = this.admin1.filter((f) => f.properties?.['adm1_code'] === code);
-      if (matches.length === 0) this.fail(i, `admin-1 ${code} not found (matched on adm1_code)`);
-      if (matches.length > 1) this.fail(i, `admin-1 ${code} matches ${matches.length} features`);
-      const g = matches[0]!.geometry;
-      masks.push(
-        this.attempt(i, () => {
-          assertLonLat(g, `admin-1 ${code}`);
-          return toMultiPolygon(g, `admin-1 ${code}`);
-        }),
-      );
-    }
+    const masks = this.adminMasks(i, r);
     if (r.extraFile) masks.push(...this.loadPolygons(i, r.extraFile));
     const carved = (await clipEach([{ key: from.id, geometry: from.geometry }], masks)).get(from.id)!;
     if (isEmpty(carved)) this.fail(i, `the carve area does not intersect ${r.from}`);
@@ -389,7 +414,7 @@ class Curation {
     // The carve line is an approximate boundary of both regions.
     from.approximate = true;
     await this.addToTerritory(i, r.polity, carved, { sources: [...from.sources, ...r.sources], note: r.note, approximate: true });
-    this.record(i, 'carve', `carved ${r.polity} out of ${r.from} (admin-1 ${r.admin1.join(', ')}${r.extraFile ? ` + ${r.extraFile}` : ''})`, areaKm2(carved));
+    this.record(i, 'carve', `carved ${r.polity} out of ${r.from} (${[fmtAdmin(r), r.extraFile ?? ''].filter(Boolean).join(' + ')})`, areaKm2(carved));
   }
 
   // ---- 4. subtract ----
@@ -400,6 +425,7 @@ class Curation {
     const before = areaKm2(from.geometry);
     const rest = (await eraseEach([{ key: from.id, geometry: from.geometry }], minus)).get(from.id)!;
     this.setGeometry(i, from, rest, 'subtract');
+    for (const s of r.sources ?? []) from.sources.add(s);
     this.record(i, 'subtract', `${r.from} minus ${r.minus.join(', ')}: ${r.reason}`, before - areaKm2(rest));
   }
 
@@ -422,10 +448,35 @@ class Curation {
       this.setGeometry(i, b, rest.get(b.id)!, 'zone');
       this.invalidateGaps();
       this.record(i, 'zone', `${r.id}: overlap of ${g.overlapOf.join(' and ')} removed from both`, areaKm2(geometry));
+    } else if ('gapNear' in g && (g.admin0 || g.admin1)) {
+      // Only the part of the gap inside the admin areas; the rest stays a gap for later rules.
+      const piece = await this.findGap(i, g.gapNear);
+      const whole: MultiPolygon = { type: 'MultiPolygon', coordinates: [piece.geometry.coordinates] };
+      geometry = (await clipEach([{ key: r.id, geometry: whole }], this.adminMasks(i, g))).get(r.id)!;
+      if (isEmpty(geometry)) this.fail(i, `the gap near ${fmtPt(g.gapNear)} does not intersect ${fmtAdmin(g)}`);
+      approximate = true; // the admin line is a modern boundary
+      const km2 = areaKm2(geometry);
+      // Recorded at a point of the part taken (its largest polygon), with the area taken.
+      const largest = geometry.coordinates.reduce((a, b) => (areaKm2({ type: 'MultiPolygon', coordinates: [b] }) > areaKm2({ type: 'MultiPolygon', coordinates: [a] }) ? b : a));
+      const near = interiorPoint(largest);
+      this.gaps.push({ near, areaKm2: km2, resolved: 'rule' });
+      this.invalidateGaps();
+      this.record(i, 'zone', `${r.id}: gap near ${fmtPt(near)} within ${fmtAdmin(g)}`, km2);
     } else if ('gapNear' in g) {
       const piece = await this.gapAt(i, g.gapNear);
       geometry = { type: 'MultiPolygon', coordinates: [piece.geometry.coordinates] };
       this.record(i, 'zone', `${r.id}: gap near ${fmtPt(piece.near)}`, piece.areaKm2);
+    } else if ('from' in g) {
+      // The part of one polity inside the admin areas; region coverage is unchanged, so are the gaps.
+      const from = this.requireTerritory(i, g.from);
+      const masks = this.adminMasks(i, g);
+      geometry = (await clipEach([{ key: from.id, geometry: from.geometry }], masks)).get(from.id)!;
+      if (isEmpty(geometry)) this.fail(i, `the admin area does not intersect ${g.from}`);
+      const rest = (await eraseEach([{ key: from.id, geometry: from.geometry }], masks)).get(from.id)!;
+      this.setGeometry(i, from, rest, 'zone');
+      approximate = true;
+      from.approximate = true; // the zone line is an approximate boundary of both
+      this.record(i, 'zone', `${r.id}: ${fmtAdmin(g)} taken out of ${from.id}`, areaKm2(geometry));
     } else {
       const polys = this.loadPolygons(i, g.file);
       geometry = (await unionByKey(polys.map((p) => ({ key: r.id, geometry: p })))).get(r.id)!;
@@ -554,7 +605,9 @@ class Curation {
 /**
  * Applies `rules` (validated with the zod schema in rules/schema.ts) to the snapshot `features`.
  * `land` is clipped to and `lakes` cut out in step 6; `admin1` (Natural Earth admin-1, matched on
- * `adm1_code`) is needed only by `carve`. Throws on any invalid rule or reference.
+ * `adm1_code`) and `options.admin0` (admin-0, matched on `ADM0_A3`) are needed only by rules that
+ * name admin areas (`carve`, and zones `from` a polity or `gapNear` with admin codes). Throws on any
+ * invalid rule or reference.
  */
 export async function applyRules(
   features: Feature[],

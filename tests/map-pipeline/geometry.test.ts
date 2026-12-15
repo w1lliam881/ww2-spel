@@ -1,6 +1,8 @@
 // @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { clipAndErase, mosaic, unionByKey } from '../../tools/map-pipeline/curate/geometry';
+import { clipAndErase, mosaic, partKey, unionByKey } from '../../tools/map-pipeline/curate/geometry';
 import { multi, planarArea, square } from './fixtures/curation';
 
 describe('geometry (mapshaper wrapper)', () => {
@@ -68,5 +70,32 @@ describe('geometry (mapshaper wrapper)', () => {
     expect(planarArea(out.get('b')!)).toBeCloseTo(8, 9);
     expect(planarArea(out.get('a')!)).toBeCloseTo(8 + 2 - 0.16, 9);
   });
-});
 
+  it('clip does not fill a hole that is exactly an island of the mask (carving by Natural Earth admin areas left PNG islands in AUS)', async () => {
+    // A box of sea round a Natural Earth island, with the island as its hole: what is left of a territory
+    // once an admin area is carved out of it. mapshaper 0.8 -clip returns the island for it.
+    const island = (JSON.parse(readFileSync(join(__dirname, 'fixtures', 'ne-island-kiriwina.json'), 'utf8')) as { ring: [number, number][] }).ring;
+    const box: [number, number][] = [[149.9, -9.1], [151.3, -9.1], [151.3, -8.2], [149.9, -8.2], [149.9, -9.1]];
+    const out = await clipAndErase([{ key: 'rest', geometry: multi([box, island]) }, { key: 'kept', geometry: multi([square(152, -9, 152.5, -8.5)]) }], [multi([island], [square(152, -9, 152.5, -8.5)])], []);
+    expect(out.get('rest')!.coordinates).toEqual([]);
+    expect(planarArea(out.get('kept')!)).toBeCloseTo(0.25, 9);
+  });
+
+  it('partKey is the same for every rotation and direction of a ring that touches itself at its smallest vertex (review m-3)', () => {
+    // A ring through (0,0) twice: its smallest vertex occurs at two positions.
+    const open: [number, number][] = [
+      [0, 0],
+      [2, 1],
+      [2, 2],
+      [0, 0],
+      [1, 3],
+      [0, 3],
+    ];
+    const keys = new Set<string>();
+    for (let r = 0; r < open.length; r++) {
+      const rotated = [...open.slice(r), ...open.slice(0, r)];
+      for (const ring of [rotated, [...rotated].reverse()]) keys.add(partKey([[...ring, ring[0]!]]));
+    }
+    expect(keys.size).toBe(1);
+  });
+});

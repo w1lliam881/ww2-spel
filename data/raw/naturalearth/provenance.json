@@ -3,7 +3,7 @@
   "repository": "https://github.com/nvkelso/natural-earth-vector",
   "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
   "commitDate": "2022-06-02T00:25:00-07:00",
-  "fetchedAt": "2026-12-14T21:26:41.360Z",
+  "fetchedAt": "2026-12-15T12:43:56.352Z",
   "downloads": {
     "ne_10m_land": {
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
@@ -31,13 +31,21 @@
         "Vilyuy Reservoir"
       ]
     },
+    "ne_10m_admin_0_countries": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "bytes": 13287234,
+      "output": "ne_10m_admin_0_nam_png_sau_tgo.geojson.gz",
+      "filter": "features with ADM0_A3 in {NAM, PNG, SAU, TGO}; re-serialised with sorted keys",
+      "kept": "4 features"
+    },
     "ne_10m_admin_1_states_provinces": {
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
       "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
       "bytes": 40726851,
-      "output": "ne_10m_admin_1_chn_mng_twn.geojson.gz",
-      "filter": "features with adm0_a3 in {CHN, MNG, TWN}; re-serialised with sorted keys",
-      "kept": "75 features"
+      "output": "ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz",
+      "filter": "features with adm0_a3 in {CHN, MNG, OMN, PNG, TWN}; re-serialised with sorted keys",
+      "kept": "106 features"
     }
   },
   "files": {
@@ -51,10 +59,15 @@
       "bytes": 53864,
       "contentSha256": "a027d3a468e57e18d2c9f44624dc469fb3490ddfd8b4d54336dd94949c12a332"
     },
-    "ne_10m_admin_1_chn_mng_twn.geojson.gz": {
-      "sha256": "df45a547a74ba3291ee9f8a16edde37aa06f09f18fa3e991fe935aba8d7c8f5a",
-      "bytes": 545159,
-      "contentSha256": "79d97510caefb764cf10ef34000c8038bffe7f7fc561888e24ae0cc211308f89"
+    "ne_10m_admin_0_nam_png_sau_tgo.geojson.gz": {
+      "sha256": "2d9e8b134f552b3fda328716c7fbbf9bbd4c74870b96804c944dbf5fd18e9a92",
+      "bytes": 76782,
+      "contentSha256": "c53a154bab29b4f13f6068414e01d33df95eeb4067043270be7b7189aa357753"
+    },
+    "ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz": {
+      "sha256": "8bb1e60b72105ca88db382223bf1f12138d7a9eca4780c6f0370f4b1b915075f",
+      "bytes": 621833,
+      "contentSha256": "29040d857da9811a2ce36985714fb5f36446cee5e77e00270006d30ba5b1d9ee"
     }
   }
 }

@@ -86,19 +86,41 @@ export async function clipAndErase(targets: Keyed[], clip: MultiPolygon[] | null
     const cut = inputs['in.json']!.features.length === 0 ? new Map(batchKeys.map((k) => [k, EMPTY])) : byKey(await run(`-i in.json ${steps}`, inputs), batchKeys);
     for (const [k, g] of cut) out.set(k, g);
   }
-  return new Map(keys.map((k) => [k, out.get(k)!]));
+  return new Map(targets.map((t) => [t.key, dropFilledHoles(t.geometry, out.get(t.key)!)]));
 }
 
-/** The outer ring of a part, independent of its start vertex and direction. */
-function partKey(rings: Position[][]): string {
+/**
+ * mapshaper 0.8 -clip can return a hole of the target as a part of the result when the hole is exactly
+ * a part of the clip mask: what is left of a territory once a Natural Earth admin area is carved out
+ * of it has the area's islands as holes, and clipping it to Natural Earth land gave them back. A part
+ * of the result that is exactly a hole of the target lies outside the target, so it is dropped (unless
+ * the target also has that part, filling its own hole).
+ */
+function dropFilledHoles(target: MultiPolygon, result: MultiPolygon): MultiPolygon {
+  const holes = new Set(target.coordinates.flatMap((p) => p.slice(1).map((h) => partKey([h]))));
+  if (holes.size === 0) return result;
+  for (const p of target.coordinates) holes.delete(partKey(p));
+  const kept = result.coordinates.filter((p) => !holes.has(partKey(p)));
+  return kept.length === result.coordinates.length ? result : kept.length === 0 ? EMPTY : { type: 'MultiPolygon', coordinates: kept };
+}
+
+/**
+ * The outer ring of a part, independent of its start vertex and direction: the smallest of the walks
+ * that start at an occurrence of the ring's smallest vertex, in either direction. A ring that touches
+ * itself there has several such occurrences, and each must be tried (review m-3).
+ */
+export function partKey(rings: Position[][]): string {
   const ring = rings[0]!.slice(0, -1).map((p) => `${p[0]},${p[1]}`);
   const n = ring.length;
-  let start = 0;
-  for (let i = 1; i < n; i++) if (ring[i]! < ring[start]!) start = i;
-  const walk = (step: number): string => Array.from({ length: n }, (_, k) => ring[(((start + step * k) % n) + n) % n]).join(' ');
-  const forward = walk(1);
-  const backward = walk(-1);
-  return forward < backward ? forward : backward;
+  let min = ring[0]!;
+  for (const v of ring) if (v < min) min = v;
+  const walk = (start: number, step: number): string => Array.from({ length: n }, (_, k) => ring[(((start + step * k) % n) + n) % n]).join(' ');
+  let best: string | undefined;
+  for (let i = 0; i < n; i++) {
+    if (ring[i] !== min) continue;
+    for (const w of [walk(i, 1), walk(i, -1)]) if (best === undefined || w < best) best = w;
+  }
+  return best ?? '';
 }
 
 /**

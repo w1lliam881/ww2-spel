@@ -24,7 +24,7 @@ import { gunzipSync } from 'node:zlib';
 import type { Feature, FeatureCollection, GeoJSON } from 'geojson';
 import mapshaper from 'mapshaper';
 import type { Topology } from 'topojson-specification';
-import type { PolityData, PolityId } from '../../../src/content/schema/polity';
+import { polityDataSchema, type PolityData, type PolityId } from '../../../src/content/schema/polity';
 import type { RegionData, RegionId } from '../../../src/content/schema/region';
 import { applyRules, NOT_A_RULE, type CurationResult } from '../curate/applyRules';
 import { snapshotFeatures } from '../ohm/snapshot';
@@ -51,12 +51,13 @@ export const TOPOLOGY_QUANTIZATION = 100000;
 const OHM_SNAPSHOT = 'snapshot.topo.json.gz';
 const NE_LAND = 'ne_10m_land.geojson.gz';
 const NE_LAKES = 'ne_50m_lakes_min5000km2.geojson.gz';
-const NE_ADMIN1 = 'ne_10m_admin_1_chn_mng_twn.geojson.gz';
+const NE_ADMIN0 = 'ne_10m_admin_0_nam_png_sau_tgo.geojson.gz';
+const NE_ADMIN1 = 'ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz';
 
 export type MapPaths = {
   /** data/raw/ohm/<date>: the pinned snapshot and its provenance.json. */
   ohmDir: string;
-  /** data/raw/naturalearth: land, lakes, admin-1 and provenance.json. */
+  /** data/raw/naturalearth: land, lakes, admin-0, admin-1 and provenance.json. */
   naturalEarthDir: string;
   /** The license policy the snapshot must have been fetched under. */
   licensePolicy: string;
@@ -138,11 +139,48 @@ export function deriveClaims(regions: Record<RegionId, RegionData>, polities: Re
   return out;
 }
 
-function readPolities(dir: string): Record<PolityId, ClaimSource> {
+/**
+ * The relationships of every polity file in `dir`, each file checked against the polity schema, so a
+ * malformed file stops the build instead of silently giving its territory no claims (review m-5).
+ */
+export function readPolities(dir: string): Record<PolityId, ClaimSource> {
   const out: Record<PolityId, ClaimSource> = {};
   for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
-    const p = JSON.parse(readFileSync(join(dir, name), 'utf8')) as { relationships?: unknown };
-    out[name.replace(/\.json$/, '')] = { relationships: Array.isArray(p.relationships) ? (p.relationships as PolityData['relationships']) : [] };
+    const file = join(dir, name);
+    let json: unknown;
+    try {
+      json = JSON.parse(readFileSync(file, 'utf8'));
+    } catch (e) {
+      throw new Error(`map:build: ${file} is not valid JSON: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    const parsed = polityDataSchema.safeParse(json);
+    if (!parsed.success) {
+      const problems = parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ');
+      throw new Error(`map:build: ${file} is not a valid polity: ${problems}`);
+    }
+    out[name.replace(/\.json$/, '')] = { relationships: parsed.data.relationships };
+  }
+  return out;
+}
+
+/**
+ * Removes the arcs no geometry references (mapshaper's simplification can leave some, review m-2) and
+ * renumbers the references; a reversed reference `~i` stays reversed. Arc order is kept.
+ */
+export function pruneUnusedArcs(topology: Topology): Topology {
+  const used = new Set<number>();
+  const visit = (x: unknown, fn: (i: number) => number): unknown => (typeof x === 'number' ? fn(x) : Array.isArray(x) ? x.map((y) => visit(y, fn)) : x);
+  const objects = Object.values(topology.objects) as unknown as { geometries?: { arcs?: unknown }[] }[];
+  for (const o of objects) for (const g of o.geometries ?? []) visit(g.arcs, (i) => (used.add(i < 0 ? ~i : i), i));
+  if (used.size === topology.arcs.length) return topology;
+  const index = new Map<number, number>();
+  const arcs = topology.arcs.filter((_, i) => used.has(i));
+  [...used].sort((a, b) => a - b).forEach((old, n) => index.set(old, n));
+  const remap = (i: number): number => (i < 0 ? ~index.get(~i)! : index.get(i)!);
+  const out = structuredClone(topology);
+  out.arcs = arcs;
+  for (const o of Object.values(out.objects) as unknown as { geometries?: { arcs?: unknown }[] }[]) {
+    for (const g of o.geometries ?? []) if (g.arcs !== undefined) g.arcs = visit(g.arcs, remap);
   }
   return out;
 }
@@ -160,7 +198,7 @@ async function toTopology(result: CurationResult): Promise<string> {
   const topology = JSON.parse(content.toString()) as Topology;
   const names = Object.keys(topology.objects);
   if (names.length !== 1 || names[0] !== TOPOLOGY_OBJECT) throw new Error(`map:build: expected one topology object "${TOPOLOGY_OBJECT}", got ${names.join(', ')}`);
-  return stableStringify(topology);
+  return stableStringify(pruneUnusedArcs(topology));
 }
 
 /** Runs the whole build and returns the output files' contents, keyed by file name. */
@@ -169,12 +207,13 @@ export async function buildMap(paths: MapPaths): Promise<Record<MapOutputFile, s
   const snapshot = snapshotFeatures(readGzJson<Topology>(join(paths.ohmDir, OHM_SNAPSHOT)));
   const land = await prepareLand(readGzJson<FeatureCollection>(join(paths.naturalEarthDir, NE_LAND)));
   const lakes = readGzJson<FeatureCollection>(join(paths.naturalEarthDir, NE_LAKES)).features;
+  const admin0 = readGzJson<FeatureCollection>(join(paths.naturalEarthDir, NE_ADMIN0)).features;
   const admin1 = readGzJson<FeatureCollection>(join(paths.naturalEarthDir, NE_ADMIN1)).features;
   const rules = parseRules(JSON.parse(readFileSync(paths.rules, 'utf8')) as unknown);
   const rulesDir = dirname(resolve(paths.rules));
   const loadFile = (file: string): GeoJSON => JSON.parse(readFileSync(resolve(rulesDir, file), 'utf8')) as GeoJSON;
 
-  const result = await applyRules(snapshot, rules, land, lakes, admin1, { loadFile });
+  const result = await applyRules(snapshot, rules, land, lakes, admin1, { loadFile, admin0 });
 
   const curated: Record<RegionId, RegionData> = {};
   for (const r of result.regions) curated[r.properties.id] = r.properties;

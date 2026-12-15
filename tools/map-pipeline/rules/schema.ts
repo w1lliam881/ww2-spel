@@ -42,20 +42,39 @@ const splitParts = z
     bbox: z.tuple([lon, lat, lon, lat]),
     newPolity: polityIdSchema,
     sources,
+    /** Goes to the receiving region's note, e.g. why the part belongs there. */
+    note: text.optional(),
   })
   .refine((r) => r.bbox[0] < r.bbox[2] && r.bbox[1] < r.bbox[3], { message: 'bbox must be [minLon, minLat, maxLon, maxLat] with min < max', path: ['bbox'] })
   .refine((r) => r.polity !== r.newPolity, { message: 'newPolity must differ from polity', path: ['newPolity'] });
 
 const subtract = z
-  .strictObject({ op: z.literal('subtract'), from: polityIdSchema, minus: z.array(polityIdSchema).min(1), reason: text })
+  .strictObject({
+    op: z.literal('subtract'),
+    from: polityIdSchema,
+    minus: z.array(polityIdSchema).min(1),
+    reason: text,
+    /** Optional: a subtract that encodes a historical claim cites it; added to the `from` region's sources. */
+    sources: sources.optional(),
+  })
   .refine((r) => !r.minus.includes(r.from), { message: 'a polity cannot be subtracted from itself', path: ['minus'] });
+
+/**
+ * Natural Earth admin areas: admin-0 matched on `ADM0_A3` (e.g. `NAM`), admin-1 on `adm1_code`
+ * (e.g. `CHN-1756`, Xinjiang). Boundaries drawn from them are modern, so always approximate.
+ */
+const adminCodes = z.array(text).min(1);
+const hasAdmin = (r: { admin0?: string[] | undefined; admin1?: string[] | undefined }): boolean => r.admin0 !== undefined || r.admin1 !== undefined;
 
 const zoneGeometry = z.union([
   z.strictObject({
     overlapOf: z.tuple([polityIdSchema, polityIdSchema]).refine(([a, b]) => a !== b, { message: 'overlapOf needs two different polities' }),
   }),
-  z.strictObject({ gapNear: lonLat }),
+  /** The gap at this point; with admin codes, only the part of it inside those admin areas. */
+  z.strictObject({ gapNear: lonLat, admin0: adminCodes.optional(), admin1: adminCodes.optional() }),
   z.strictObject({ file: text }),
+  /** The part of one polity's territory inside the admin areas, taken out of that polity. */
+  z.strictObject({ from: polityIdSchema, admin0: adminCodes.optional(), admin1: adminCodes.optional() }).refine(hasAdmin, { message: 'a zone from a polity needs admin0 or admin1 codes' }),
 ]);
 
 const zone = z.strictObject({
@@ -77,14 +96,18 @@ const carve = z
     op: z.literal('carve'),
     from: polityIdSchema,
     polity: polityIdSchema,
+    /** Natural Earth admin-0 `ADM0_A3` values, e.g. `NAM` (Namibia). */
+    admin0: adminCodes.optional(),
     /** Natural Earth admin-1 `adm1_code` values, e.g. `CHN-1756` (Xinjiang). */
-    admin1: z.array(text).min(1),
+    admin1: adminCodes.optional(),
+    /** A drawn area (GeoJSON polygons, relative to the rules file), added to the admin areas or used alone. */
     extraFile: text.optional(),
     boundaryBasis: z.literal('approximate'),
     sources,
     note: text,
   })
-  .refine((r) => r.from !== r.polity, { message: 'polity must differ from from', path: ['polity'] });
+  .refine((r) => r.from !== r.polity, { message: 'polity must differ from from', path: ['polity'] })
+  .refine((r) => hasAdmin(r) || r.extraFile !== undefined, { message: 'carve needs admin0 or admin1 codes, or an extraFile', path: ['admin1'] });
 
 export const ruleSchema = z.discriminatedUnion('op', [assign, drop, closeRings, splitParts, subtract, zone, assignGap, carve]);
 export const rulesSchema = z.array(ruleSchema);

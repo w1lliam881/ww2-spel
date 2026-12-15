@@ -1,10 +1,15 @@
 // @vitest-environment node
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
-import { describe, expect, it } from 'vitest';
+import type { Topology } from 'topojson-specification';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { PolityData, RegionData } from '../../src/content/schema';
-import { deriveClaims, LAND_MIN_LAT, prepareLand } from '../../tools/map-pipeline/build/buildMap';
+import { deriveClaims, LAND_MIN_LAT, prepareLand, pruneUnusedArcs, readPolities } from '../../tools/map-pipeline/build/buildMap';
 import { applyRules } from '../../tools/map-pipeline/curate/applyRules';
 import { areaKm2 } from '../../tools/map-pipeline/curate/area';
+import { minimalBundle, pol } from '../content/fixtures/minimalBundle';
 
 const square = (x0: number, y0: number, x1: number, y1: number): Polygon => ({
   type: 'Polygon',
@@ -86,5 +91,71 @@ describe('deriveClaims (ruling R32)', () => {
 
   it('throws for a territory whose owner is not a polity', () => {
     expect(() => deriveClaims({ R_NOPE: region('R_NOPE', 'NOPE') }, {})).toThrow(/R_NOPE.*NOPE/);
+  });
+});
+
+describe('readPolities (review m-5)', () => {
+  const dirs: string[] = [];
+  afterEach(() => {
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
+  const dirWith = (files: Record<string, unknown>): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'ww2-polities-'));
+    dirs.push(dir);
+    for (const [name, value] of Object.entries(files)) writeFileSync(join(dir, name), typeof value === 'string' ? value : JSON.stringify(value));
+    return dir;
+  };
+
+  it('reads the relationships of every valid polity file', () => {
+    const bundle = minimalBundle();
+    const out = readPolities(dirWith({ 'AAA.json': pol(bundle, 'AAA'), 'BBB.json': pol(bundle, 'BBB') }));
+    expect(Object.keys(out)).toEqual(['AAA', 'BBB']);
+    expect(out['BBB']!.relationships).toEqual(pol(bundle, 'BBB').relationships);
+  });
+
+  it('throws, naming the file, for a polity whose relationships are malformed instead of reading them as none', () => {
+    const bundle = minimalBundle();
+    const broken = { ...pol(bundle, 'BBB'), relationships: 'none' };
+    expect(() => readPolities(dirWith({ 'AAA.json': pol(bundle, 'AAA'), 'BBB.json': broken }))).toThrow(/BBB\.json.*relationships/);
+  });
+
+  it('throws for a file that is not JSON', () => {
+    expect(() => readPolities(dirWith({ 'AAA.json': '{ nope' }))).toThrow(/AAA\.json/);
+  });
+});
+
+describe('pruneUnusedArcs (review m-2)', () => {
+  it('drops arcs no geometry references and renumbers the rest, keeping reversed references reversed', () => {
+    const topology = {
+      type: 'Topology',
+      arcs: [
+        [[0, 0], [1, 0]],
+        [[5, 5], [1, 1]],
+        [[1, 0], [0, 1]],
+        [[9, 9], [1, 1]],
+      ],
+      objects: {
+        regions: {
+          type: 'GeometryCollection',
+          geometries: [
+            { type: 'Polygon', id: 'R_A', arcs: [[0, 2, ~0]] },
+            { type: 'MultiPolygon', id: 'R_B', arcs: [[[~2]], [[2]]] },
+          ],
+        },
+      },
+    } as unknown as Topology;
+    const out = pruneUnusedArcs(topology);
+    expect(out.arcs).toEqual([
+      [[0, 0], [1, 0]],
+      [[1, 0], [0, 1]],
+    ]);
+    const [a, b] = (out.objects['regions'] as unknown as { geometries: { arcs: unknown }[] }).geometries;
+    expect(a!.arcs).toEqual([[0, 1, ~0]]);
+    expect(b!.arcs).toEqual([[[~1]], [[1]]]);
+  });
+
+  it('returns a topology whose arcs are all referenced unchanged', () => {
+    const topology = { type: 'Topology', arcs: [[[0, 0], [1, 0]]], objects: { regions: { type: 'GeometryCollection', geometries: [{ type: 'Polygon', id: 'R_A', arcs: [[0]] }] } } } as unknown as Topology;
+    expect(pruneUnusedArcs(topology)).toEqual(topology);
   });
 });
