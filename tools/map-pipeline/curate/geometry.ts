@@ -13,7 +13,7 @@
  * bbox alone, so every result goes through planar.ts `regroupHoles`: each hole is given to the outer
  * ring that contains it, and holes inside no outer ring are dropped.
  */
-import type { Feature, FeatureCollection, MultiPolygon } from 'geojson';
+import type { Feature, FeatureCollection, MultiPolygon, Position } from 'geojson';
 import mapshaper from 'mapshaper';
 import { concat, EMPTY, isEmpty, regroupHoles, toMultiPolygon } from './planar';
 
@@ -77,11 +77,47 @@ export async function clipAndErase(targets: Keyed[], clip: MultiPolygon[] | null
   if (clipMasks !== null && clipMasks.length === 0) return new Map(keys.map((k) => [k, EMPTY]));
   if (clipMasks === null && eraseMasks.length === 0) return new Map(targets.map((t) => [t.key, t.geometry]));
   const steps = [clipMasks ? '-clip clip.json' : '', eraseMasks.length > 0 ? '-erase erase.json' : ''].filter(Boolean).join(' ');
-  const inputs: Record<string, FeatureCollection> = { 'in.json': collection(targets) };
-  if (clipMasks) inputs['clip.json'] = masks(clipMasks);
-  if (eraseMasks.length > 0) inputs['erase.json'] = masks(eraseMasks);
-  if (inputs['in.json']!.features.length === 0) return new Map(keys.map((k) => [k, EMPTY]));
-  return byKey(await run(`-i in.json ${steps}`, inputs), keys);
+  const out = new Map<string, MultiPolygon>();
+  for (const batch of batches(targets, [...(clipMasks ?? []), ...eraseMasks])) {
+    const inputs: Record<string, FeatureCollection> = { 'in.json': collection(batch) };
+    if (clipMasks) inputs['clip.json'] = masks(clipMasks);
+    if (eraseMasks.length > 0) inputs['erase.json'] = masks(eraseMasks);
+    const batchKeys = batch.map((t) => t.key);
+    const cut = inputs['in.json']!.features.length === 0 ? new Map(batchKeys.map((k) => [k, EMPTY])) : byKey(await run(`-i in.json ${steps}`, inputs), batchKeys);
+    for (const [k, g] of cut) out.set(k, g);
+  }
+  return new Map(keys.map((k) => [k, out.get(k)!]));
+}
+
+/** The outer ring of a part, independent of its start vertex and direction. */
+function partKey(rings: Position[][]): string {
+  const ring = rings[0]!.slice(0, -1).map((p) => `${p[0]},${p[1]}`);
+  const n = ring.length;
+  let start = 0;
+  for (let i = 1; i < n; i++) if (ring[i]! < ring[start]!) start = i;
+  const walk = (step: number): string => Array.from({ length: n }, (_, k) => ring[(((start + step * k) % n) + n) % n]).join(' ');
+  const forward = walk(1);
+  const backward = walk(-1);
+  return forward < backward ? forward : backward;
+}
+
+/**
+ * Splits the targets into mapshaper runs. mapshaper 0.8 leaves a part uncut when it is identical to
+ * a part of another target or of a mask and other polygons of the same run overlap it: an island
+ * that two OHM relations both include, or the Nahwa enclave inside Madha, survive erasing the
+ * overlap that holds them. Such targets are cut alone, one run each; the rest share one run. Real
+ * data has few: those of a zone's overlap and the odd duplicated islet.
+ */
+function batches(targets: Keyed[], maskGeometries: MultiPolygon[]): Keyed[][] {
+  const seen = new Map<string, number>();
+  const count = (k: string): void => void seen.set(k, (seen.get(k) ?? 0) + 1);
+  for (const g of maskGeometries) for (const k of new Set(g.coordinates.map(partKey))) count(k);
+  const partKeys = targets.map((t) => new Set(t.geometry.coordinates.map(partKey)));
+  for (const keys of partKeys) for (const k of keys) count(k);
+  const alone: Keyed[][] = [];
+  const shared: Keyed[] = [];
+  targets.forEach((t, i) => ([...partKeys[i]!].some((k) => seen.get(k)! > 1) ? alone.push([t]) : shared.push(t)));
+  return shared.length > 0 ? [shared, ...alone] : alone;
 }
 
 export const eraseEach = (targets: Keyed[], erase: MultiPolygon[]): Promise<Map<string, MultiPolygon>> => clipAndErase(targets, null, erase);

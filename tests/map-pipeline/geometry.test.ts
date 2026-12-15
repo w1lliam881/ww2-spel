@@ -40,5 +40,33 @@ describe('geometry (mapshaper wrapper)', () => {
     const rest = (await clipAndErase([{ key: 'land', geometry: three }], null, [multi([square(0, 0, 2, 2)], [square(10, 0, 11, 2)])])).get('land')!;
     expect(planarArea(rest)).toBeCloseTo(2 + 0.0025, 9);
   });
+  it('erases a part that two targets share exactly from both (mapshaper keeps both when they are cut in one layer)', async () => {
+    const island = square(5, 5, 6, 6);
+    const out = await clipAndErase(
+      [
+        { key: 'a', geometry: multi([square(0, 0, 2, 2)], [island]) },
+        { key: 'b', geometry: multi([island], [square(10, 10, 11, 11)]) },
+      ],
+      null,
+      [multi([island])],
+    );
+    expect(out.get('a')!.coordinates).toEqual([[square(0, 0, 2, 2)]]);
+    expect(planarArea(out.get('b')!)).toBeCloseTo(1, 9);
+    expect(planarArea(out.get('a')!)).toBeCloseTo(4, 9);
+    const clipped = await clipAndErase([{ key: 'a', geometry: multi([island]) }, { key: 'b', geometry: multi([island]) }], [multi([square(0, 0, 20, 20)])], [multi([island])]);
+    expect(clipped.get('a')!.coordinates).toEqual([]);
+    expect(clipped.get('b')!.coordinates).toEqual([]);
+  });
+  it('erases a mask part equal to an island of one target while another target covers it (Nahwa inside Madha)', async () => {
+    // B has a hole with its own island inside; A covers the whole hole. The overlap A ∩ B holds
+    // the island as a part, and erasing that overlap must take the island out of B.
+    const island = square(2.8, 1.8, 3.2, 2.2);
+    const a = multi([square(0, 0, 4, 4)]);
+    const b = multi([square(2, 0, 6, 4), [...square(2.5, 1, 3.5, 3)].reverse()], [island]);
+    const overlap = (await clipAndErase([{ key: 'a', geometry: a }], [b], [])).get('a')!;
+    const out = await clipAndErase([{ key: 'a', geometry: a }, { key: 'b', geometry: b }], null, [overlap]);
+    expect(planarArea(out.get('b')!)).toBeCloseTo(8, 9);
+    expect(planarArea(out.get('a')!)).toBeCloseTo(8 + 2 - 0.16, 9);
+  });
 });
 
