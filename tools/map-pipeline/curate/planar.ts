@@ -113,6 +113,48 @@ export function pointSegmentDistance(p: Pt, a: Position, b: Position): number {
   return Math.hypot(p[0] - (ax + t * dx), p[1] - (ay + t * dy));
 }
 
+/** Kilometres per degree of latitude (R = 6371.0088 km). */
+const KM_PER_DEG = (6371.0088 * Math.PI) / 180;
+
+/**
+ * Distance in km from a polygon to the nearest of some areas: 0 when a point inside the polygon lies
+ * in an area, else the smallest vertex-to-segment distance between the polygon's outer ring and the
+ * areas' rings, both ways. Degrees are scaled to km at the polygon's mean latitude (equirectangular;
+ * good to a few per cent within the window). Only area segments within `maxKm` of the polygon's bbox
+ * are looked at: farther than that gives Infinity.
+ */
+export function polygonDistanceKm(rings: Position[][], areas: MultiPolygon[], maxKm: number): number {
+  const outer = rings[0]!;
+  const lat = outer.reduce((s, p) => s + p[1]!, 0) / outer.length;
+  const kx = KM_PER_DEG * Math.cos((lat * Math.PI) / 180);
+  const ky = KM_PER_DEG;
+  const box = bboxOf({ type: 'MultiPolygon', coordinates: [rings] });
+  const ex = maxKm / kx;
+  const ey = maxKm / ky;
+  const win: Bbox = [box[0] - ex, box[1] - ey, box[2] + ex, box[3] + ey];
+  const km = (p: Position): Pt => [p[0]! * kx, p[1]! * ky];
+  const part = outer.map(km);
+  const inside = interiorPoint(rings);
+  let best = Infinity;
+  for (const area of areas) {
+    for (const poly of area.coordinates) {
+      if (pointInPolygon(inside, poly)) return 0;
+      for (const ring of poly) {
+        for (let i = 0; i + 1 < ring.length; i++) {
+          const a = ring[i]!;
+          const b = ring[i + 1]!;
+          if (Math.max(a[0]!, b[0]!) < win[0] || Math.min(a[0]!, b[0]!) > win[2] || Math.max(a[1]!, b[1]!) < win[1] || Math.min(a[1]!, b[1]!) > win[3]) continue;
+          const ak = km(a);
+          const bk = km(b);
+          for (const v of part) best = Math.min(best, pointSegmentDistance(v, ak, bk));
+          for (let j = 0; j + 1 < part.length; j++) best = Math.min(best, pointSegmentDistance(ak, part[j]!, part[j + 1]!));
+        }
+      }
+    }
+  }
+  return best <= maxKm ? best : Infinity;
+}
+
 export function bboxOf(g: MultiPolygon): Bbox {
   const b: Bbox = [Infinity, Infinity, -Infinity, -Infinity];
   for (const poly of g.coordinates) {

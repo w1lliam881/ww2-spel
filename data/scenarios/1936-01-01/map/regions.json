@@ -90,7 +90,7 @@
     "controller": "AOF",
     "id": "R_AOF",
     "kind": "territory",
-    "note": "OHM relation \"French West Africa\".",
+    "note": "OHM relation \"French West Africa\".; FTG carved out (admin-0 TGO); the line is approximate",
     "owner": "AOF",
     "sources": [
       "openhistoricalmap"
@@ -126,7 +126,7 @@
     "controller": "AUS",
     "id": "R_AUS",
     "kind": "territory",
-    "note": "OHM relation \"Australia\".",
+    "note": "OHM relation \"Australia\".; PAP carved out (admin-1 PNG-1248, PNG-1244, PNG-1249, PNG-1254, PNG-1252, PNG-1256); the line is approximate; NGU carved out (admin-0 PNG); the line is approximate",
     "owner": "AUS",
     "sources": [
       "openhistoricalmap"
@@ -599,7 +599,7 @@
     "controller": null,
     "id": "R_DISPUTED_CHACO",
     "kind": "disputed_zone",
-    "note": "Chaco Boreal, claimed by both Bolivia and Paraguay; the Chaco War was fought 1932-1935 and the 1938 treaty gave about three quarters to Paraguay. The 1935 ceasefire positions are not sourced yet, so the controller is null. The OHM overlap reaches beyond the front: it also holds Villa Montes, against which a new Paraguayan attack was proposed and turned down, so it was in Bolivian hands (data review M11).",
+    "note": "Chaco Boreal, claimed by both Bolivia and Paraguay; the Chaco War was fought 1932-1935 and the 1938 treaty gave about three quarters to Paraguay. The 1935 ceasefire positions are not sourced yet, so the controller is null. The OHM overlap reaches beyond the front: it also holds Villa Montes, which stayed in Bolivian hands (the Paraguayan attack on the fortified Bolivian lines near it on 7 February 1935 was beaten back) (data review M11).",
     "owner": null,
     "sources": [
       "openhistoricalmap",
@@ -909,7 +909,7 @@
     "controller": "FTG",
     "id": "R_FTG",
     "kind": "territory",
-    "note": "French Togoland, approximated by modern Togo (Natural Earth admin-0 TGO): the French-ruled part of Togoland became the Republic of Togo in 1960, while British Togoland joined Ghana in 1957. Known difference: the 1936 line between French and British Togoland is taken as the modern Togo–Ghana border.",
+    "note": "French Togoland, approximated by modern Togo (Natural Earth admin-0 TGO): the French-ruled part of Togoland became the Republic of Togo in 1960, while British Togoland joined Ghana in 1957. Known difference: the 1936 line between French and British Togoland is taken as the modern Togo–Ghana border, except that strips the OHM outline of French West Africa holds beyond it are given to French Togoland as carve residue (ruling R39).",
     "owner": "FTG",
     "sources": [
       "natural-earth",
@@ -1350,7 +1350,7 @@
     "controller": "KUW",
     "id": "R_KUW",
     "kind": "territory",
-    "note": "OHM relation \"Protectorate of Kuwait\".",
+    "note": "OHM relation \"Protectorate of Kuwait\".; R_DISPUTED_KUW_SAU_NEUTRAL_ZONE taken out (admin-0 SAU); the line is approximate",
     "owner": "KUW",
     "sources": [
       "openhistoricalmap"
@@ -1716,7 +1716,7 @@
     "controller": "NGU",
     "id": "R_NGU",
     "kind": "territory",
-    "note": "Territory of New Guinea, approximated by the rest of modern Papua New Guinea (Natural Earth admin-0 PNG after Papua is carved out): the northeastern part of New Guinea and the nearby islands. Known difference: the line with Papua follows modern provinces (see R_PAP).",
+    "note": "Territory of New Guinea, approximated by modern Papua New Guinea outside the Papua provinces (Natural Earth admin-0 PNG after Papua is carved out), plus the islands nearest to it that Natural Earth admin areas lack (carve residue, ruling R39): the northeastern part of New Guinea and the nearby islands. Known difference: the line with Papua follows modern provinces (see R_PAP).",
     "owner": "NGU",
     "sources": [
       "natural-earth",
@@ -1839,7 +1839,7 @@
     "controller": "OMA",
     "id": "R_OMA",
     "kind": "territory",
-    "note": "OHM relation \"Sultanate of Muscat and Oman\".; Dhofar: in a 1943 account quoted by the source, administered by the Sultan of Muscat himself, more as a private estate than as a province; no OHM relation covers it on the date (ruling R35). The gap given here is what remains of the Oman gap after the central desert zone, so its western edge follows modern admin lines, and it includes about 3,200 km² that Natural Earth puts in modern Yemen.",
+    "note": "OHM relation \"Sultanate of Muscat and Oman\".; R_UNDEF_OMAN_INTERIOR taken out (admin-1 OMN-2404, OMN-2414); the line is approximate; Dhofar: in a 1943 account quoted by the source, administered by the Sultan of Muscat himself, more as a private estate than as a province; no OHM relation covers it on the date (ruling R35). The gap given here is what remains of the Oman gap after the central zone and the zone west of the modern Oman–Yemen line, so its edges follow modern admin lines.",
     "owner": "OMA",
     "sources": [
       "natural-earth",
@@ -1878,7 +1878,7 @@
     "controller": "PAP",
     "id": "R_PAP",
     "kind": "territory",
-    "note": "Territory of Papua, approximated by the six provinces of the modern Southern Region of Papua New Guinea, formerly the Papua Region (Western, Gulf, Central, National Capital District, Milne Bay, Northern/Oro). Known difference: the sources read do not place the highland provinces; Southern Highlands is left with New Guinea although the 1936 line may have run differently.",
+    "note": "Territory of Papua, approximated by the six provinces of the modern Southern Region of Papua New Guinea, formerly the Papua Region (Western, Gulf, Central, National Capital District, Milne Bay, Northern/Oro). Known difference: the sources read do not place the highland provinces; Southern Highlands is left with New Guinea although the 1936 line may have run differently. Islands that Natural Earth land has but its admin areas lack (e.g. Daru, the Trobriand and Louisiade islets) are assigned as carve residue to the nearer of Papua and New Guinea (ruling R39); Torres Strait islands nearer Australia stay with it.",
     "owner": "PAP",
     "sources": [
       "natural-earth",
@@ -2097,7 +2097,7 @@
     "controller": "SAF",
     "id": "R_SAF",
     "kind": "territory",
-    "note": "OHM relation \"Union of South Africa\".",
+    "note": "OHM relation \"Union of South Africa\".; SWA carved out (admin-0 NAM); the line is approximate",
     "owner": "SAF",
     "sources": [
       "openhistoricalmap"
@@ -2363,7 +2363,7 @@
     "controller": "SWA",
     "id": "R_SWA",
     "kind": "territory",
-    "note": "South West Africa, approximated by modern Namibia (Natural Earth admin-0 NAM). Known differences: Walvis Bay is drawn with South West Africa, but it was legally part of the Cape Province of the Union and only administered with South West Africa (from 1922); Namibia's borders are otherwise taken as those of the mandate.",
+    "note": "South West Africa, approximated by modern Namibia (Natural Earth admin-0 NAM). Known differences: Walvis Bay is drawn with South West Africa, but it was legally part of the Cape Province of the Union and only administered with South West Africa (from 1922); Namibia's borders are otherwise taken as those of the mandate; strips that the OHM outline of the Union holds beyond modern Namibia's borders (along the Botswana border and the Caprivi, and at the Kunene mouth) are given to South West Africa as carve residue (ruling R39). No 1936 difference in the Caprivi Strip is sourced.",
     "owner": "SWA",
     "sources": [
       "natural-earth",
@@ -2588,7 +2588,7 @@
     "controller": null,
     "id": "R_UNDEF_OMAN_CENTRAL",
     "kind": "undefined_zone",
-    "note": "Central Oman desert (modern Al Wusta and the desert west of Ad Dakhiliyah and Ad Dhahirah): no OHM relation covers it on the date and the sources read are silent on who held it; the Imamate was bounded in the west by the Rub' al Khali. An undefined zone, approximated by modern governorates (ruling R35).",
+    "note": "Central Oman: the part of the Oman gap (no OHM relation covers it on the date) inside the modern governorates of Al Wusta, Ad Dhahirah, Ad Dakhiliyah and Al Buraymi, mostly desert. The sources read do not say who held it in 1936. The Imamate of Oman reached north to Ibri and was bounded in the west by the Rub' al Khali, so the Ad Dhahirah and Ad Dakhiliyah parts may have been within its reach. An undefined zone, approximated by modern governorates (ruling R35).",
     "owner": null,
     "sources": [
       "natural-earth",
@@ -2612,6 +2612,19 @@
       "wp-imamate-of-oman",
       "wp-nizwa",
       "wp-treaty-of-seeb"
+    ]
+  },
+  "R_UNDEF_OMAN_YEMEN_BORDER": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": null,
+    "id": "R_UNDEF_OMAN_YEMEN_BORDER",
+    "kind": "undefined_zone",
+    "note": "The part of the Oman gap (no OHM relation covers it on the date) west of the modern Oman–Yemen line, inside Natural Earth admin-0 Yemen. No source read places it in 1936, so it is an undefined zone, not Dhofar (ruling R40).",
+    "owner": null,
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap"
     ]
   },
   "R_URU": {
@@ -2716,7 +2729,7 @@
     "controller": "YEM",
     "id": "R_YEM",
     "kind": "territory",
-    "note": "OHM relation \"Kingdom of Yemen\".",
+    "note": "OHM relation \"Kingdom of Yemen\".; IND carved out (areas/kamaran.geojson); the line is approximate",
     "owner": "YEM",
     "sources": [
       "openhistoricalmap",

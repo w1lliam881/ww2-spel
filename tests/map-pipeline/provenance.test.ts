@@ -140,7 +140,7 @@ describe('verifyProvenance', () => {
     for (const dir of found) expect(verifyProvenance(dir), dir).toEqual([]);
     const keys = (dir: string) => Object.keys((JSON.parse(readFileSync(join(raw, dir, 'provenance.json'), 'utf8')) as { files: object }).files).sort();
     expect(keys('ohm/1936-01-01')).toEqual(['snapshot.topo.json.gz']);
-    expect(keys('naturalearth')).toEqual(['ne_10m_admin_0_nam_png_sau_tgo.geojson.gz', 'ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz', 'ne_10m_land.geojson.gz', 'ne_50m_lakes_min5000km2.geojson.gz']);
+    expect(keys('naturalearth')).toEqual(['ne_10m_admin_0_aus_nam_png_sau_tgo_yem.geojson.gz', 'ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz', 'ne_10m_land.geojson.gz', 'ne_50m_lakes_min5000km2.geojson.gz']);
     expect(findUncoveredFiles(raw)).toEqual([]);
   });
 

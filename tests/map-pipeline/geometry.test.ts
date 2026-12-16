@@ -81,6 +81,13 @@ describe('geometry (mapshaper wrapper)', () => {
     expect(planarArea(out.get('kept')!)).toBeCloseTo(0.25, 9);
   });
 
+  it('keeps a part of the result that is exactly a hole of the target when the target also has that part (an island in its own lake)', async () => {
+    const lake = square(4, 4, 6, 6);
+    const target = multi([square(0, 0, 10, 10), lake], [lake]);
+    const out = (await clipAndErase([{ key: 't', geometry: target }], [multi([square(-1, -1, 11, 11)])], [])).get('t')!;
+    expect(planarArea(out)).toBeCloseTo(100, 9);
+  });
+
   it('partKey is the same for every rotation and direction of a ring that touches itself at its smallest vertex (review m-3)', () => {
     // A ring through (0,0) twice: its smallest vertex occurs at two positions.
     const open: [number, number][] = [

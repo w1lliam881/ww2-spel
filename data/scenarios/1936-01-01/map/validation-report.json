@@ -7497,6 +7497,14 @@
    "resolved": "auto"
   },
   {
+   "areaKm2": 3209.9338848520324,
+   "near": [
+    52.24300528640006,
+    18.192030000000003
+   ],
+   "resolved": "rule"
+  },
+  {
    "areaKm2": 111.59451407455799,
    "near": [
     52.62701771074656,
@@ -7537,10 +7545,10 @@
    "resolved": "auto"
   },
   {
-   "areaKm2": 131356.3895424102,
+   "areaKm2": 128146.45722958853,
    "near": [
-    54.47416687061677,
-    18.843329500000003
+    54.52774791665729,
+    18.847999
    ],
    "resolved": "rule"
   },
@@ -11362,22 +11370,28 @@
    "rule": 254
   },
   {
+   "areaKm2": 3209.9338848520324,
+   "detail": "R_UNDEF_OMAN_YEMEN_BORDER: gap near [52.24300528640006, 18.192030000000003] within admin-0 YEM",
+   "op": "zone",
+   "rule": 255
+  },
+  {
    "areaKm2": 2365.300727504272,
    "detail": "R_DISPUTED_KUW_SAU_NEUTRAL_ZONE: admin-0 SAU taken out of R_KUW",
    "op": "zone",
-   "rule": 255
+   "rule": 256
   },
   {
    "areaKm2": 42682.1321399161,
    "detail": "R_DISPUTED_ADEN_YEMEN: gap near [46.90419674954693, 14.052469999999996]",
    "op": "zone",
-   "rule": 256
+   "rule": 257
   },
   {
    "areaKm2": 3384.7228770513043,
    "detail": "R_DISPUTED_ILEMI: gap near [35.15431738179697, 4.805700000000002]",
    "op": "zone",
-   "rule": 257
+   "rule": 258
   },
   {
    "areaKm2": 7266.2778952576045,
@@ -12484,40 +12498,64 @@
    "rule": -1
   },
   {
+   "areaKm2": 1349.0809954037961,
+   "detail": "R_SAF: 68 detached part(s) within 0.0 km of the carve area moved to R_SWA",
+   "op": "carveResidue",
+   "rule": 227
+  },
+  {
+   "areaKm2": 93.2143946087837,
+   "detail": "R_AOF: 26 detached part(s) within 0.0 km of the carve area moved to R_FTG",
+   "op": "carveResidue",
+   "rule": 228
+  },
+  {
+   "areaKm2": 454.79253596739744,
+   "detail": "R_AUS: 59 detached part(s) within 58.7 km of the carve area moved to R_PAP",
+   "op": "carveResidue",
+   "rule": 229
+  },
+  {
+   "areaKm2": 84.81224116340357,
+   "detail": "R_AUS: 5 detached part(s) within 40.5 km of the carve area moved to R_NGU",
+   "op": "carveResidue",
+   "rule": 230
+  },
+  {
    "areaKm2": 2018.3772915720917,
    "detail": "gap near [33.685163695889415, 21.8836] → EGY",
    "op": "assignGap",
-   "rule": 258
+   "rule": 259
   },
   {
-   "areaKm2": 131356.3895424102,
-   "detail": "gap near [54.47416687061677, 18.843329500000003] → OMA",
+   "areaKm2": 128146.45722958853,
+   "detail": "gap near [54.52774791665729, 18.847999] → OMA",
    "op": "assignGap",
-   "rule": 259
+   "rule": 260
   },
   {
    "areaKm2": 1101.4421559715774,
    "detail": "gap near [-61.018149192233565, 14.6443345] → MTQ",
    "op": "assignGap",
-   "rule": 260
+   "rule": 261
   },
   {
    "areaKm2": 3593.7256045347344,
    "detail": "gap near [-36.49215382907623, -54.429783] → FLK",
    "op": "assignGap",
-   "rule": 261
+   "rule": 262
   },
   {
    "areaKm2": 8730.078039596186,
    "detail": "gap near [52.99501675798738, 45.74695] → SOV",
    "op": "assignGap",
-   "rule": 262
+   "rule": 263
   },
   {
    "areaKm2": 47.630494889743716,
    "detail": "gap near [16.879259415849454, 42.7553165] → ITA",
    "op": "assignGap",
-   "rule": 263
+   "rule": 264
   },
   {
    "areaKm2": 0.03740552942782246,

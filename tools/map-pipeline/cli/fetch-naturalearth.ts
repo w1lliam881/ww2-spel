@@ -29,9 +29,11 @@ const ADMIN1_COUNTRIES = ['CHN', 'MNG', 'OMN', 'PNG', 'TWN'] as const;
 /**
  * Admin-0 countries used as approximate 1936 boundaries (ruling R34): Namibia (South West Africa),
  * Papua New Guinea (the Territory of New Guinea), Saudi Arabia (the Kuwait–Najd neutral zone) and Togo
- * (French Togoland).
+ * (French Togoland); Australia, so that islands nearer Australia than Papua New Guinea stay with it
+ * when carve residue is assigned (ruling R39); and Yemen, for the land west of the modern Oman–Yemen
+ * line in the Oman gap (ruling R40).
  */
-const ADMIN0_COUNTRIES = ['NAM', 'PNG', 'SAU', 'TGO'] as const;
+const ADMIN0_COUNTRIES = ['AUS', 'NAM', 'PNG', 'SAU', 'TGO', 'YEM'] as const;
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 const OUT_DIR = join(ROOT, 'data', 'raw', 'naturalearth');
@@ -65,7 +67,7 @@ const LAYERS: Layer[] = [
   },
   {
     name: 'ne_10m_admin_0_countries',
-    output: 'ne_10m_admin_0_nam_png_sau_tgo.geojson.gz',
+    output: 'ne_10m_admin_0_aus_nam_png_sau_tgo_yem.geojson.gz',
     filter: `features with ADM0_A3 in {${ADMIN0_COUNTRIES.join(', ')}}; re-serialised with sorted keys`,
     transform: (raw) => ({ out: serialise(filterAdmin0(parse(raw), ADMIN0_COUNTRIES)) }),
     count: (out) => `${featureCount(out)} features`,

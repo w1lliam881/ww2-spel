@@ -35,7 +35,7 @@ All polygon set operations (union, difference, intersection, the overlap mosaic)
 
 ### Conventions
 
-- **Order of operations** is fixed: closeRings → assign/drop → splitParts → carve → subtract → zone → clip to land, remove lakes and round to the output grid → assignGap → auto gaps → overlap check. Rules of one op run in list order. Each adjacent pair has a test whose result changes if the two are swapped.
+- **Order of operations** is fixed: closeRings → assign/drop → splitParts → carve → subtract → zone → clip to land, remove lakes and round to the output grid → carve residue → assignGap → auto gaps → overlap check. Rules of one op run in list order. Each adjacent pair has a test whose result changes if the two are swapped.
 - **Unassigned relations throw.** Every snapshot relation must be assigned or dropped. A relation that failed assembly must also be repaired with `closeRings` or dropped.
 - **Region ids** are `R_<POLITY>` for territories, and the rule's `id` for zones. Several relations assigned to one polity are merged.
 - **boundaryBasis** is `historical` by default. It is `approximate` for:
@@ -66,6 +66,14 @@ All polygon set operations (union, difference, intersection, the overlap mosaic)
 - **Admin areas.** `carve`, and zones `from` a polity or from `gapNear`, name Natural Earth admin areas: admin-1 by `adm1_code` (e.g. `CHN-1756`, Xinjiang), which is unique (names are not), and admin-0 by `ADM0_A3` (e.g. `NAM`). A code that matches no feature, or more than one, throws.
   - **`carve`** cuts the admin areas, plus an optional drawn `extraFile`, or the `extraFile` alone (for an island that is not a separate OHM part, e.g. Kamaran), out of `from` and gives them to `polity`.
   - **A zone `from` a polity** (`geometry: { from, admin0?, admin1? }`) takes the part of that polity's territory inside the admin areas.
+  - The parent of a carve, and the polity a zone is taken `from`, get a note naming the cut ("SWA carved out (admin-0 NAM); the line is approximate").
+- **Carve residue (ruling R39).** Admin lines are not the OHM lines, and Natural Earth admin-0 lacks some islands that Natural Earth land has (Daru, for one), so an admin carve can leave strips and islands of the parent where the carved polity should be. After the clip to land, every part of a carve's parent except its largest one goes to the carved polity when:
+  - it lies within `RESIDUE_MAX_KM` (60 km) of that carve's admin areas; and
+  - it is nearer to them than to the carve's optional `parentAdmin0` areas (the parent's own land, e.g. `AUS`, which keeps the Torres Strait islands Australian).
+
+  With several carves from one parent, the nearest admin areas win, and within `RESIDUE_TIE_KM` (0.5 km) the earlier carve wins. Distances are equirectangular km at the part's latitude (`planar.ts` `polygonDistanceKm`).
+  - **Why 60 km:** the farthest residue island on the 1936 map is 58.7 km from admin-0 PNG, in the Louisiades. The nearest Australian island that Natural Earth leaves out of admin-0 Australia, Erub, is 77 km away.
+  - Carves by a drawn file alone get no residue step. Each move is logged as `carveResidue`, with the carve's rule index.
 - **mapshaper hole bug.** mapshaper 0.8 `-clip` can return a hole of the target as a part of the result when the hole is exactly a part of the clip mask. After a carve by Natural Earth admin areas, the remainder has the areas' islands as holes, and the clip to Natural Earth land gave them back (about 2,400 km² of PNG islands overlapped R_AUS). `clipAndErase` drops any result part that is exactly a hole of its target (`tests/map-pipeline/geometry.test.ts`, with a real Natural Earth island as fixture).
 - **Log** entries carry the index of the rule in the input list, or `-1` for steps that are not rules (clip, rounding, slivers, auto gaps). Rings and polygons that collapse when rounded are logged per region (`op: 'round'`).
 

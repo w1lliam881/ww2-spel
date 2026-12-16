@@ -51,7 +51,7 @@ export const TOPOLOGY_QUANTIZATION = 100000;
 const OHM_SNAPSHOT = 'snapshot.topo.json.gz';
 const NE_LAND = 'ne_10m_land.geojson.gz';
 const NE_LAKES = 'ne_50m_lakes_min5000km2.geojson.gz';
-const NE_ADMIN0 = 'ne_10m_admin_0_nam_png_sau_tgo.geojson.gz';
+const NE_ADMIN0 = 'ne_10m_admin_0_aus_nam_png_sau_tgo_yem.geojson.gz';
 const NE_ADMIN1 = 'ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz';
 
 export type MapPaths = {

@@ -102,12 +102,19 @@ const carve = z
     admin1: adminCodes.optional(),
     /** A drawn area (GeoJSON polygons, relative to the rules file), added to the admin areas or used alone. */
     extraFile: text.optional(),
+    /**
+     * Natural Earth admin-0 areas of the parent's own land (e.g. `AUS`). A detached part of the parent that
+     * is nearer to them than to the carve's admin areas stays with the parent when carve residue is
+     * assigned (ruling R39).
+     */
+    parentAdmin0: adminCodes.optional(),
     boundaryBasis: z.literal('approximate'),
     sources,
     note: text,
   })
   .refine((r) => r.from !== r.polity, { message: 'polity must differ from from', path: ['polity'] })
-  .refine((r) => hasAdmin(r) || r.extraFile !== undefined, { message: 'carve needs admin0 or admin1 codes, or an extraFile', path: ['admin1'] });
+  .refine((r) => hasAdmin(r) || r.extraFile !== undefined, { message: 'carve needs admin0 or admin1 codes, or an extraFile', path: ['admin1'] })
+  .refine((r) => r.parentAdmin0 === undefined || hasAdmin(r), { message: 'parentAdmin0 needs admin0 or admin1 codes (carve residue is assigned only for admin carves)', path: ['parentAdmin0'] });
 
 export const ruleSchema = z.discriminatedUnion('op', [assign, drop, closeRings, splitParts, subtract, zone, assignGap, carve]);
 export const rulesSchema = z.array(ruleSchema);

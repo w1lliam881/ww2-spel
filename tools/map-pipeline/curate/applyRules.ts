@@ -8,6 +8,8 @@
  *   1. assign / drop  — every input relation must be assigned or dropped, else this throws
  *   2. splitParts   3. carve   4. subtract   5. zone
  *   6. clip every region to land, cut out lakes and round to the output grid
+ *   6b. carve residue (ruling R39): detached parts of a carve's parent in or near its admin areas
+ *       go to the carved polity
  *   7. assignGap    8. auto gaps    9. overlap check (on the final, rounded geometry)
  *
  * Region ids: `R_<POLITY>` for territories, the rule's id for zones. Output regions are sorted by id
@@ -28,7 +30,7 @@ import { closeRings } from './closeRings';
 import { autoResolution, findGaps, isSliver, SLIVER_MAX_AREA_KM2, SLIVER_MAX_WIDTH_M, type Gap, type GapPiece } from './gaps';
 import { clipAndErase, clipEach, eraseEach, unionByKey } from './geometry';
 import { findOverlaps, type Overlap } from './overlaps';
-import { assertHolesInside, assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, interiorPoint, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, toMultiPolygon, type Pt } from './planar';
+import { assertHolesInside, assertLonLat, bboxesIntersect, bboxOf, canonicalize, EMPTY, interiorPoint, isEmpty, OUTPUT_DECIMALS, pointInPolygon, polygonCentroid, polygonDistanceKm, toMultiPolygon, type Pt } from './planar';
 
 export type { Gap } from './gaps';
 export type { Overlap } from './overlaps';
@@ -47,6 +49,16 @@ export type ApplyRulesOptions = {
 export const NOT_A_RULE = -1;
 /** Area changes up to this (1 m²) are float noise of the set operations, not changes worth a log entry. */
 export const AREA_NOISE_KM2 = 1e-6;
+/**
+ * Carve residue (ruling R39): a detached part of a carve's parent goes to the carved polity only if it
+ * lies within this distance of the carve's admin areas. Natural Earth admin-0 lacks some islands that
+ * Natural Earth land has; on the 1936 map the farthest such island left in Australia was 58.7 km from
+ * admin-0 Papua New Guinea (in the Louisiade Archipelago), and the nearest Australian island that
+ * Natural Earth leaves out of admin-0 Australia (Erub, in the Torres Strait) is 77 km from it.
+ */
+export const RESIDUE_MAX_KM = 60;
+/** Two carve areas within this distance of a residue part count as equally near: the earlier carve wins. */
+export const RESIDUE_TIE_KM = 0.5;
 
 type Input = { id: number; name: string; failure: string | null; repaired: boolean; geometry: MultiPolygon; lines: Position[][]; omittedWays: number[] };
 
@@ -141,6 +153,7 @@ class Curation {
     for (const [i, r] of this.each('subtract')) await this.subtract(i, r);
     for (const [i, r] of this.each('zone')) await this.zone(i, r);
     await this.clipToLand();
+    await this.carveResidue();
     for (const [i, r] of this.each('assignGap')) await this.assignGap(i, r);
     await this.autoGaps();
     return this.finish();
@@ -413,6 +426,7 @@ class Curation {
     this.setGeometry(i, from, rest, 'carve');
     // The carve line is an approximate boundary of both regions.
     from.approximate = true;
+    from.notes.push(`${r.polity} carved out (${[fmtAdmin(r), r.extraFile ?? ''].filter(Boolean).join(' + ')}); the line is approximate`);
     await this.addToTerritory(i, r.polity, carved, { sources: [...from.sources, ...r.sources], note: r.note, approximate: true });
     this.record(i, 'carve', `carved ${r.polity} out of ${r.from} (${[fmtAdmin(r), r.extraFile ?? ''].filter(Boolean).join(' + ')})`, areaKm2(carved));
   }
@@ -476,6 +490,7 @@ class Curation {
       this.setGeometry(i, from, rest, 'zone');
       approximate = true;
       from.approximate = true; // the zone line is an approximate boundary of both
+      from.notes.push(`${r.id} taken out (${fmtAdmin(g)}); the line is approximate`);
       this.record(i, 'zone', `${r.id}: ${fmtAdmin(g)} taken out of ${from.id}`, areaKm2(geometry));
     } else {
       const polys = this.loadPolygons(i, g.file);
@@ -529,6 +544,59 @@ class Curation {
       if (isEmpty(r.geometry)) throw new Error(`applyRules: region ${r.id} vanished when rounded to the output precision`);
     }
     this.invalidateGaps();
+  }
+
+  // ---- 6b. carve residue ----
+
+  /**
+   * Ruling R39. A carve by admin areas cuts along modern Natural Earth lines, which are not the OHM lines
+   * and lack some islands that Natural Earth land has. After the clip to land, a part of the parent other
+   * than its largest one goes to the carved polity when it lies within {@link RESIDUE_MAX_KM} of that
+   * carve's admin areas and is nearer to them than to the `parentAdmin0` areas of the parent's carves.
+   * With several carves from one parent, the nearest admin areas win (within {@link RESIDUE_TIE_KM}, the
+   * earlier carve). Carves by a drawn file alone are left out.
+   */
+  private async carveResidue(): Promise<void> {
+    const byParent = new Map<PolityId, [number, RuleOf<'carve'>][]>();
+    for (const [i, r] of this.each('carve')) {
+      if (r.admin0 === undefined && r.admin1 === undefined) continue;
+      byParent.set(r.from, [...(byParent.get(r.from) ?? []), [i, r]]);
+    }
+    for (const [from, carves] of byParent) {
+      const parent = this.territory(from);
+      if (!parent || parent.geometry.coordinates.length < 2) continue;
+      const areas = carves.map(([i, r]) => ({ i, polity: r.polity, masks: this.adminMasks(i, r) }));
+      const keep = carves.flatMap(([i, r]) => (r.parentAdmin0 ? this.adminMasks(i, { admin0: r.parentAdmin0 }) : []));
+      const parts = parent.geometry.coordinates;
+      const sizes = parts.map((p) => areaKm2({ type: 'MultiPolygon', coordinates: [p] }));
+      const largest = sizes.indexOf(Math.max(...sizes));
+      const moved = new Map<number, { polity: PolityId; parts: Position[][][]; km: number }>();
+      const kept: Position[][][] = [];
+      parts.forEach((p, k) => {
+        if (k === largest) return void kept.push(p);
+        const d = areas.map((a) => polygonDistanceKm(p, a.masks, RESIDUE_MAX_KM));
+        const min = Math.min(...d);
+        if (min === Infinity || (keep.length > 0 && polygonDistanceKm(p, keep, RESIDUE_MAX_KM) <= min)) return void kept.push(p);
+        const a = areas[d.findIndex((x) => x <= min + RESIDUE_TIE_KM)]!;
+        const m = moved.get(a.i) ?? { polity: a.polity, parts: [], km: 0 };
+        m.parts.push(p);
+        m.km = Math.max(m.km, min);
+        moved.set(a.i, m);
+      });
+      if (moved.size === 0) continue;
+      this.setGeometry(carves[0]![0], parent, { type: 'MultiPolygon', coordinates: kept }, 'carve residue');
+      for (const [i, m] of [...moved].sort((a, b) => a[0] - b[0])) {
+        const target = this.requireTerritory(i, m.polity);
+        const geometry: MultiPolygon = { type: 'MultiPolygon', coordinates: m.parts };
+        target.geometry = (await unionByKey([
+          { key: target.id, geometry: target.geometry },
+          { key: target.id, geometry },
+        ])).get(target.id)!;
+        this.round(target);
+        this.record(i, 'carveResidue', `${parent.id}: ${m.parts.length} detached part(s) within ${m.km.toFixed(1)} km of the carve area moved to ${target.id}`, areaKm2(geometry));
+      }
+      this.invalidateGaps();
+    }
   }
 
   // ---- 7. assignGap ----
