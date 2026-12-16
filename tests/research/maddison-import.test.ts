@@ -1,6 +1,15 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { importMaddison, MADDISON_GDPPC_UNIT, type MaddisonRow } from '../../tools/research/maddison-import';
+import { readFileSync } from 'node:fs';
+import {
+  importMaddison,
+  MADDISON_FILE,
+  MADDISON_GDPPC_UNIT,
+  MADDISON_MAP_FILE,
+  readMaddisonFile,
+  type MaddisonMap,
+  type MaddisonRow,
+} from '../../tools/research/maddison-import';
 
 const map = {
   GER: { code: 'DEU', borderNote: 'MPD series for Germany; borders as defined by MPD' },
@@ -32,4 +41,14 @@ describe('importMaddison', () => {
     expect(gap['GER']?.gdpPerCapita).toMatchObject({ value: null, confidence: 'unknown' });
     expect(gap['GER']?.population.value).toBe(65_000_000);
   });
+});
+
+describe('the pinned MPD 2023 file', () => {
+  it('has a 1936 row for Germany and every mapped code', async () => {
+    const rows = await readMaddisonFile(MADDISON_FILE);
+    expect(rows.find((r) => r.countrycode === 'DEU' && r.year === 1936)).toMatchObject({ gdppc: 7095, pop: 67349 });
+    const codes = new Set(rows.map((r) => r.countrycode));
+    const map = JSON.parse(readFileSync(MADDISON_MAP_FILE, 'utf8')) as MaddisonMap;
+    expect(Object.values(map).filter((v) => !codes.has(v.code))).toEqual([]);
+  }, 60_000);
 });

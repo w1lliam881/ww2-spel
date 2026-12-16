@@ -109,12 +109,12 @@
     "value": null,
     "confidence": "unknown",
     "sources": [],
-    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
+    "note": "no MPD 2023 value for LVA in 1936; not interpolated"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
     "sources": [],
-    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
+    "note": "no MPD 2023 value for LVA in 1936; not interpolated"
   }
 }

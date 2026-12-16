@@ -52,6 +52,8 @@ Verification date for all entries: **2026-12-14**.
 - Quote: "Maddison Project Database, version 2023 by Jutta Bolt and Jan Luiten van Zanden is licensed under a Creative Commons Attribution 4.0 International License."
 - Required citation (from the same page): Bolt, Jutta and Jan Luiten van Zanden (2024), "Maddison style estimates of the evolution of the world economy: A new 2023 update", *Journal of Economic Surveys*, 1–41. DOI: 10.1111/joes.12618
 - Commercial use: **allowed with attribution**, which is shown on the in-game credits screen.
+- Re-checked 2026-12-16 when the file was pinned: the dataverse.nl metadata for the dataset (https://doi.org/10.34894/INZBF2, version 1) gives `license: CC-BY-4.0` (http://creativecommons.org/licenses/by/4.0). The xlsx "Notes" sheet adds a citation policy: the original papers must be cited when data are shown in graphical form or when fewer than 12 countries are used; otherwise citing the MPD as a whole is enough. The game shows figures for single countries, so the credits screen must also cite the original country sources listed in the file's "Sources" sheet (to be done with the credits screen).
+- Pinned copy: `data/raw/maddison/mpd2023.xlsx` (sha256 and download URL in its provenance.json).
 
 ## Deferred
 

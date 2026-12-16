@@ -136,9 +136,10 @@ describe('verifyProvenance', () => {
   it('the committed data/raw snapshots verify, and pin exactly the expected files', () => {
     const raw = join(ROOT, 'data', 'raw');
     const found = findProvenanceDirs(raw);
-    expect(found.map((d) => d.slice(raw.length + 1).replaceAll('\\', '/'))).toEqual(['naturalearth', 'ohm/1936-01-01']);
+    expect(found.map((d) => d.slice(raw.length + 1).replaceAll('\\', '/'))).toEqual(['maddison', 'naturalearth', 'ohm/1936-01-01']);
     for (const dir of found) expect(verifyProvenance(dir), dir).toEqual([]);
     const keys = (dir: string) => Object.keys((JSON.parse(readFileSync(join(raw, dir, 'provenance.json'), 'utf8')) as { files: object }).files).sort();
+    expect(keys('maddison')).toEqual(['mpd2023.xlsx']);
     expect(keys('ohm/1936-01-01')).toEqual(['snapshot.topo.json.gz']);
     expect(keys('naturalearth')).toEqual(['ne_10m_admin_0_aus_nam_png_sau_tgo_yem.geojson.gz', 'ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz', 'ne_10m_land.geojson.gz', 'ne_50m_lakes_min5000km2.geojson.gz']);
     expect(findUncoveredFiles(raw)).toEqual([]);
@@ -148,7 +149,7 @@ describe('verifyProvenance', () => {
     const raw = join(ROOT, 'data', 'raw');
     for (const dir of findProvenanceDirs(raw)) {
       const files = (JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, { contentSha256: string }> }).files;
-      for (const [name, entry] of Object.entries(files)) {
+      for (const [name, entry] of Object.entries(files).filter(([n]) => n.endsWith('.gz'))) {
         expect(entry.contentSha256, name).toBe(digest(gunzipSync(readFileSync(join(dir, name)))).sha256);
       }
     }

@@ -59,6 +59,7 @@
     "jsdom": "^31.3.0",
     "mapshaper": "^0.8.23",
     "osmtogeojson": "^3.0.0-beta.5",
+    "read-excel-file": "^9.3.29",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
