@@ -7,7 +7,11 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh"
+    ],
+    "note": "conflict: WorldStatesmen gives \"Hungarian State\" for this period, Rulers.org gives \"Hungarian Kingdom\""
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +43,78 @@
   "color": "#a0b851",
   "wikidata": "Q600018",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Budapest"
+      },
+      "lon": 19.040833333,
+      "lat": 47.498333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-hungary"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Miklós Horthy",
+      "title": {
+        "en": "Regent"
+      },
+      "wikidata": "Q117144"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh",
+      "wikidata"
+    ],
+    "note": "Hungary was a kingdom without a king; the regent acted as head of state"
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Gyula Gömbös",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q381868"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom without a king, governed by Regent Miklós Horthy with a parliament elected on a restricted franchise."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

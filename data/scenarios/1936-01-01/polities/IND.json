@@ -10,7 +10,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-india"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -55,9 +58,19 @@
   "color": "#d6aaa4",
   "wikidata": "Q129286",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "New Delhi"
+      },
+      "lon": 77.208888888,
+      "lat": 28.613888888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-india"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
@@ -75,9 +88,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

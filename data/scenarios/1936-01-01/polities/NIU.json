@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-niue"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -53,9 +56,19 @@
   "area": "oceania",
   "color": "#d6a4a5",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Alofi"
+      },
+      "lon": -169.921,
+      "lat": -19.056
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-niue",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q30966"
   },
   "headOfState": {
     "value": null,
@@ -73,9 +86,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

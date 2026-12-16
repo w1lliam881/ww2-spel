@@ -7,7 +7,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-malaysia"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -18,9 +21,12 @@
     "note": "single source; not cross-checked. Unfederated Malay State: nominally independent, each functioned as a British protectorate."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-unfederated-malay-states"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -50,7 +56,11 @@
   "capital": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-malaysia",
+      "wikidata"
+    ],
+    "note": "no capital statement found in Wikidata or on the WorldStatesmen Malaysia page"
   },
   "headOfState": {
     "value": null,
@@ -68,9 +78,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

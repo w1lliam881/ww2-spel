@@ -7,9 +7,14 @@
     "Tanganyika Territory"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Tanganyika Territory"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-tanzania"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "mandate",
@@ -20,9 +25,12 @@
     "note": "single source; not cross-checked"
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tanganyika-territory"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (mandate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -51,9 +59,19 @@
   "color": "#d6ada4",
   "wikidata": "Q158725",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Dar es Salaam"
+      },
+      "lon": 39.280277777,
+      "lat": -6.816111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-tanzania"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +89,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

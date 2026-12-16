@@ -7,7 +7,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-congo-kinshasa"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -52,9 +55,19 @@
   "color": "#d6a4ca",
   "wikidata": "Q213510",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Léopoldville"
+      },
+      "lon": 15.311944444,
+      "lat": -4.321944444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-congo-kinshasa"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; present-day Kinshasa; WorldStatesmen gives Boma as capital until 1 Nov 1929"
   },
   "headOfState": {
     "value": null,
@@ -72,9 +85,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

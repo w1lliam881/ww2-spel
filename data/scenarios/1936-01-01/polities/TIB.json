@@ -7,7 +7,11 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "both sources give only \"Tibet\"; no formal long-form name for 1936 was established"
   },
   "legalStatus": {
     "value": "unrecognised_state",
@@ -52,38 +56,74 @@
   "color": "#b8a551",
   "wikidata": "Q2444884",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Lhasa"
+      },
+      "lon": 91.1408186,
+      "lat": 29.6457567
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-china"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Thubten Jampel Yeshe Gyaltsen (Reting Rinpoche)",
+      "title": {
+        "en": "Regent"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "regent for the not-yet-identified 14th Dalai Lama"
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Yapshi Langdun Kunga Wangchuk",
+      "title": {
+        "en": "Silön (Prime Minister)"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "rulers-rulc2"
+    ],
+    "note": "single source; not cross-checked; Rulers.org only"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Theocratic government of the Dalai Lama's administration in Lhasa, led by a regent after the 13th Dalai Lama died in 1933."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

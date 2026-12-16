@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-korea-south"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +57,18 @@
   "color": "#d0a4d6",
   "wikidata": "Q503585",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Keijō"
+      },
+      "lon": 126.977,
+      "lat": 37.5769
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; Wikidata capital statement (Keijō) only; present-day Seoul"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +86,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

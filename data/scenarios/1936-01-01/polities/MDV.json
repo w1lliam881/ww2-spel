@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-maldives"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. British protectorate confirmed by an 1887 agreement."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-sultanate-of-the-maldive-islands"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -51,9 +57,19 @@
   "color": "#d6aaa4",
   "wikidata": "Q11344632",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Malé"
+      },
+      "lon": 73.508333333,
+      "lat": 4.175
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-maldives",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q9347"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +87,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

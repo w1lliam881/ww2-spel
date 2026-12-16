@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Vatican City State"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-vatican",
+      "rulers-rulvw"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,76 @@
   "color": "#70b851",
   "wikidata": "Q237",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Vatican City"
+      },
+      "lon": 12.453,
+      "lat": 41.904
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-vatican"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Pius XI",
+      "title": {
+        "en": "Pope"
+      },
+      "wikidata": "Q42323"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-vatican",
+      "rulers-rulvw",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Eugenio Pacelli",
+      "title": {
+        "en": "Cardinal Secretary of State"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-vatican",
+      "rulers-rulvw"
+    ],
+    "note": "the cardinal secretary of state is recorded here as head of government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Elective absolute monarchy of the Pope, created by the 1929 Lateran Treaty."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-vatican",
+      "rulers-rulvw"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

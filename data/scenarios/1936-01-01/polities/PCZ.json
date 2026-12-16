@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-panama"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "leased_territory",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. Our classification: a US concession (use, occupation and control in perpetuity under the 1903 treaty); the schema has no such category."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-panama-canal-zone"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (leased_territory): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -51,9 +57,19 @@
   "color": "#a9a4d6",
   "wikidata": "Q498979",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Balboa Heights"
+      },
+      "lon": -79.55,
+      "lat": 8.95
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-panama",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q4850203; WorldStatesmen gives Culebra as seat only for 1904-1915"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +87,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

@@ -7,9 +7,14 @@
     "Republic of China"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of China"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -40,38 +45,78 @@
   "area": "asia",
   "color": "#7b51b8",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Nanjing"
+      },
+      "lon": 118.77864,
+      "lat": 32.04316
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-china"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Nanking, seat of the Nationalist government"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Lin Sen",
+      "title": {
+        "en": "Chairman of the National Government"
+      },
+      "wikidata": "Q705872"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Chiang Kai-shek",
+      "title": {
+        "en": "President of the Executive Yuan"
+      },
+      "wikidata": "Q16574"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2",
+      "wikidata"
+    ],
+    "note": "start date given as 7 December (Rulers.org) or 16 December 1935 (WorldStatesmen); both precede 1 January 1936"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "One-party state of the Nationalist Party (Kuomintang) with a five-branch (Yuan) government; large areas were outside the Nanjing government's effective control."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

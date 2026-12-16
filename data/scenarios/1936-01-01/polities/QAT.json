@@ -7,7 +7,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-qatar"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -18,9 +21,12 @@
     "note": "single source; not cross-checked. British protectorate from 1916; a 1934 treaty extended the protection."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-history-of-qatar"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -48,9 +54,19 @@
   "area": "middle_east",
   "color": "#d6a4aa",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Doha"
+      },
+      "lon": 51.529444444,
+      "lat": 25.286111111
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-qatar",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q3861"
   },
   "headOfState": {
     "value": null,
@@ -68,9 +84,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

@@ -7,9 +7,14 @@
     "British Leeward Islands"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal Colony of the Leeward Islands"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-antigua-and-barbuda"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +59,19 @@
   "color": "#d6a4aa",
   "wikidata": "Q1796551",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "St. John's"
+      },
+      "lon": -61.844722222,
+      "lat": 17.121111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-antigua-and-barbuda"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Saint John's, Antigua"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +89,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

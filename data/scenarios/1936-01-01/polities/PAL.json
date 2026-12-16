@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-israel"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "mandate",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. British mandate of the League of Nations."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-mandatory-palestine"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (mandate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -51,9 +57,19 @@
   "color": "#d6ada4",
   "wikidata": "Q193714",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Jerusalem"
+      },
+      "lon": 35.234156,
+      "lat": 31.776679
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-israel"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +87,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

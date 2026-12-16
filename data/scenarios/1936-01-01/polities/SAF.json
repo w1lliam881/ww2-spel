@@ -7,9 +7,14 @@
     "Union of South Africa"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Union of South Africa"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-south-africa",
+      "rulers-ruls2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -41,38 +46,74 @@
   "color": "#a8b851",
   "wikidata": "Q193619",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Pretoria"
+      },
+      "lon": 28.188055555,
+      "lat": -25.746388888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-south-africa"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; administrative capital; legislative capital Cape Town, judicial capital Bloemfontein"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "George V",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-south-africa",
+      "rulers-rulu"
+    ],
+    "note": "WorldStatesmen lists the British monarch as sovereign of this dominion; Rulers.org (United Kingdom) gives George V's reign as 6 May 1910 - 20 Jan 1936; represented by a Governor-General"
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "J. B. M. Hertzog",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-south-africa",
+      "rulers-ruls2"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Self-governing dominion of the British Commonwealth with a parliamentary system in which the franchise was largely restricted to white citizens."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-south-africa",
+      "rulers-ruls2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

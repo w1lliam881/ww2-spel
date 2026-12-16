@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom of Sweden"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,73 @@
   "color": "#b85194",
   "wikidata": "Q34",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Stockholm"
+      },
+      "lon": 18.068611111,
+      "lat": 59.329444444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-sweden"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Gustaf V",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Per Albin Hansson",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

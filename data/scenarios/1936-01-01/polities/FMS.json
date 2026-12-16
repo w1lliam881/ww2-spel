@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federated Malay States"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-malaysia"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -18,9 +23,12 @@
     "note": "single source; not cross-checked"
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-federated-malay-states"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -49,9 +57,19 @@
   "color": "#d6a4a5",
   "wikidata": "Q1400154",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Kuala Lumpur"
+      },
+      "lon": 101.695277777,
+      "lat": 3.147777777
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-malaysia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
@@ -69,9 +87,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

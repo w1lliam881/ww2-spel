@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Honduras"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-honduras",
+      "rulers-rulh"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,74 @@
   "color": "#aa51b8",
   "wikidata": "Q783",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Tegucigalpa"
+      },
+      "lon": -87.204705555,
+      "lat": 14.105783333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-honduras"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Tiburcio Carías Andino",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-honduras",
+      "rulers-rulh"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Tiburcio Carías Andino",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-honduras",
+      "rulers-rulh"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic under the increasingly personal rule of Tiburcio Carías Andino."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-honduras",
+      "rulers-rulh"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

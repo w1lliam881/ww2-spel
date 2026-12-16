@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-papua-new-guinea"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "mandate",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. League of Nations mandate governed by Australia from 17 December 1920 (former German New Guinea and the Bismarck Archipelago); it kept a legal status distinct from Papua."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-territory-of-new-guinea"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (mandate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -50,9 +56,19 @@
   "area": "oceania",
   "color": "#add6a4",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Rabaul"
+      },
+      "lon": 152.168055555,
+      "lat": -4.198055555
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-papua-new-guinea",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q218768"
   },
   "headOfState": {
     "value": null,
@@ -70,9 +86,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

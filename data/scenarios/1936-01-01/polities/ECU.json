@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Ecuador"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#51b8a9",
   "wikidata": "Q736",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Quito"
+      },
+      "lon": -78.5125,
+      "lat": -0.22
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-ecuador"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Federico Páez",
+      "title": {
+        "en": "Head of State (de facto)"
+      },
+      "wikidata": "Q440137"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Federico Páez",
+      "title": {
+        "en": "Head of State (de facto)"
+      },
+      "wikidata": "Q440137"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule",
+      "wikidata"
+    ],
+    "note": "the de facto head of state also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "De facto government: Federico Páez was installed by the military in September 1935 and ruled without a congress."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

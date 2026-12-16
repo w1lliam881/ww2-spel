@@ -7,9 +7,14 @@
     "United States of America"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "United States of America"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-united-states",
+      "rulers-rulu"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -41,38 +46,78 @@
   "color": "#5152b8",
   "wikidata": "Q30",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Washington, D.C."
+      },
+      "lon": -77.036666666,
+      "lat": 38.895
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-united-states"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Franklin D. Roosevelt",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q8007"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-united-states",
+      "rulers-rulu",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Franklin D. Roosevelt",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q8007"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-united-states",
+      "rulers-rulu",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal presidential republic."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-united-states",
+      "rulers-rulu"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

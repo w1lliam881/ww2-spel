@@ -7,7 +7,11 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2"
+    ],
+    "note": "the sources consulted attest \"Principality of Andorra\" as the formal style only from the 1993 constitution; the 1936 formal name was not established"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +43,77 @@
   "color": "#7f51b8",
   "wikidata": "Q228",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Andorra la Vella"
+      },
+      "lon": 1.522222222,
+      "lat": 42.507222222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-andorra"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Justí Guitart i Vilardebò",
+      "title": {
+        "en": "Episcopal Co-Prince (Bishop of Urgell)"
+      },
+      "wikidata": "Q2402274"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2",
+      "wikidata"
+    ],
+    "note": "Andorra had two co-princes; the other was the President of France (Albert Lebrun). Only one person fits this field."
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Pere Torres i Riba",
+      "title": {
+        "en": "Syndic General"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2"
+    ],
+    "note": "the syndic general is recorded here as head of government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Co-principality under the Bishop of Urgell and the French head of state, with a General Council of the Valleys and a syndic handling local administration."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

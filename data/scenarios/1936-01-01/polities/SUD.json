@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-sudan"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "condominium",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. Condominium of Britain and Egypt from 1899."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-anglo-egyptian-sudan"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (condominium): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -63,9 +69,19 @@
   "color": "#d6a9a4",
   "wikidata": "Q541455",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Khartoum"
+      },
+      "lon": 32.52654,
+      "lat": 15.60308
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-sudan"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
@@ -83,9 +99,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

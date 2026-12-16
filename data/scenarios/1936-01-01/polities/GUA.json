@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Guatemala"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#518cb8",
   "wikidata": "Q774",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Guatemala City"
+      },
+      "lon": -90.513333333,
+      "lat": 14.641666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-guatemala"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Jorge Ubico",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q549431"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Jorge Ubico",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q549431"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Personal dictatorship of Jorge Ubico behind the forms of a presidential republic."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

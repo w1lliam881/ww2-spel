@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Mutawakkilite Kingdom of Yemen"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-yemen",
+      "rulers-rulyz"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,71 @@
   "color": "#8751b8",
   "wikidata": "Q580188",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Sanaa"
+      },
+      "lon": 44.2,
+      "lat": 15.35
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-yemen"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Yahya Muhammad Hamid ed-Din",
+      "title": {
+        "en": "Imam and King"
+      },
+      "wikidata": "Q163945"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-yemen",
+      "rulers-rulyz",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-yemen",
+      "rulers-rulyz"
+    ],
+    "note": "no separate head of government listed in the sources consulted"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Theocratic monarchy of the Zaydi imam."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-yemen",
+      "rulers-rulyz"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

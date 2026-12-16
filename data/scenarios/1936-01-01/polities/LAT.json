@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Latvia"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,77 @@
   "color": "#9651b8",
   "wikidata": "Q211",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Riga"
+      },
+      "lon": 24.106944444,
+      "lat": 56.9475
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-latvia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Alberts Kviesis",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q382253"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Kārlis Ulmanis",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q298041"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Authoritarian rule by Kārlis Ulmanis after the 1934 coup; parliament and parties were dissolved."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

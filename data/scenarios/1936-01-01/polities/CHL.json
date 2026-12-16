@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Chile"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-chile",
+      "rulers-rulc2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#51b8a6",
   "wikidata": "Q298",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Santiago"
+      },
+      "lon": -70.65,
+      "lat": -33.4375
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-chile"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Arturo Alessandri",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q848"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-chile",
+      "rulers-rulc2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Arturo Alessandri",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q848"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-chile",
+      "rulers-rulc2",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic under the 1925 constitution."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-chile",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

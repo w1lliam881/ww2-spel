@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Costa Rica"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#b8b351",
   "wikidata": "Q800",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "San José"
+      },
+      "lon": -84.079613888,
+      "lat": 9.932738888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-costa-rica"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Ricardo Jiménez Oreamuno",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q629991"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Ricardo Jiménez Oreamuno",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q629991"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic with regular elections."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

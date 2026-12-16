@@ -7,9 +7,14 @@
     "The Gambia"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Gambia Colony and Protectorate"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-gambia"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +59,19 @@
   "color": "#d6a4a4",
   "wikidata": "Q3557236",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Bathurst"
+      },
+      "lon": -16.5775,
+      "lat": 13.453055555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-gambia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; present-day Banjul"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +89,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

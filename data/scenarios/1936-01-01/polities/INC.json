@@ -7,9 +7,14 @@
     "Indochina"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Union of French Indochina"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-vietnam"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +59,19 @@
   "color": "#a4b0d6",
   "wikidata": "Q185682",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Hanoi"
+      },
+      "lon": 105.84117,
+      "lat": 21.0245
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-vietnam"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +89,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

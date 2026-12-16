@@ -8,9 +8,14 @@
     "Éire"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Irish Free State"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ireland",
+      "rulers-ruli"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -42,38 +47,75 @@
   "color": "#51b871",
   "wikidata": "Q31747",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Dublin"
+      },
+      "lon": -6.260277777,
+      "lat": 53.349722222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-ireland"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "George V",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q269412"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ireland",
+      "rulers-rulu"
+    ],
+    "note": "WorldStatesmen lists the British monarch as sovereign of this dominion; Rulers.org (United Kingdom) gives George V's reign as 6 May 1910 - 20 Jan 1936; represented by a Governor-General (Domhnall Ua Buachalla)"
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Éamon de Valera",
+      "title": {
+        "en": "President of the Executive Council"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ireland",
+      "rulers-ruli"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Self-governing dominion of the British Commonwealth with a parliamentary system."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-ireland",
+      "rulers-ruli"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Portuguese Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-portugal",
+      "rulers-rulp2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,77 @@
   "color": "#b87851",
   "wikidata": "Q824489",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Lisbon"
+      },
+      "lon": -9.139016,
+      "lat": 38.708042
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-portugal"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Óscar Carmona",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q314022"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-portugal",
+      "rulers-rulp2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "António de Oliveira Salazar",
+      "title": {
+        "en": "President of the Council of Ministers"
+      },
+      "wikidata": "Q151394"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-portugal",
+      "rulers-rulp2",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Corporatist one-party state (Estado Novo) under the 1933 constitution, led by António de Oliveira Salazar."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-portugal",
+      "rulers-rulp2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

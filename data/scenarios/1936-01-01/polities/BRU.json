@@ -7,7 +7,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-brunei"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -18,9 +21,12 @@
     "note": "single source; not cross-checked. Protectorate agreement of 1888: Britain took over foreign affairs."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-protectorate-agreement-of-brunei-1888"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -48,9 +54,19 @@
   "area": "asia",
   "color": "#d6aea4",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Brunei Town"
+      },
+      "lon": 114.916666666,
+      "lat": 4.916666666
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-brunei",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q9279; present-day Bandar Seri Begawan; WorldStatesmen gives Bandar Brunei (Brunei Town) from 1920"
   },
   "headOfState": {
     "value": null,
@@ -68,9 +84,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

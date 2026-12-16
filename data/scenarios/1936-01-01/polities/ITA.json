@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom of Italy"
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "rulers-ruli"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -40,38 +45,75 @@
   "color": "#6ab851",
   "wikidata": "Q172579",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Rome"
+      },
+      "lon": 12.482777777,
+      "lat": 41.893055555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-italy"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Victor Emmanuel III",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q150642"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-italy",
+      "rulers-ruli",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Benito Mussolini",
+      "title": {
+        "en": "Head of Government and Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-italy",
+      "rulers-ruli"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Monarchy under the one-party Fascist dictatorship of Benito Mussolini."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-italy",
+      "rulers-ruli"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "fascist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

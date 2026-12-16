@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Principality of Liechtenstein"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -53,38 +58,77 @@
   "color": "#5152b8",
   "wikidata": "Q347",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Vaduz"
+      },
+      "lon": 9.522222222,
+      "lat": 47.140555555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-liechtenstein"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Franz I",
+      "title": {
+        "en": "Prince"
+      },
+      "wikidata": "Q455890"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Josef Hoop",
+      "title": {
+        "en": "Head of Government"
+      },
+      "wikidata": "Q345112"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy under the 1921 constitution, in customs union with Switzerland."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

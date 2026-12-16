@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Swiss Confederation"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-switzerland",
+      "rulers-ruls3"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,79 @@
   "color": "#b8ae51",
   "wikidata": "Q39",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Bern"
+      },
+      "lon": 7.44743,
+      "lat": 46.94798
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-switzerland"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; federal city"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Albert Meyer",
+      "title": {
+        "en": "President of the Confederation"
+      },
+      "wikidata": "Q115584"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-switzerland",
+      "rulers-ruls3",
+      "wikidata"
+    ],
+    "note": "the presidency rotates yearly within the seven-member Federal Council"
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Albert Meyer",
+      "title": {
+        "en": "President of the Confederation"
+      },
+      "wikidata": "Q115584"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-switzerland",
+      "rulers-ruls3",
+      "wikidata"
+    ],
+    "note": "the Federal Council governs collectively; its president is recorded here"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal republic governed collectively by the seven-member Federal Council, with direct democracy."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-switzerland",
+      "rulers-ruls3"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

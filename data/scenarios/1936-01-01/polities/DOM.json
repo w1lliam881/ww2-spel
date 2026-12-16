@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Dominican Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,74 @@
   "color": "#5eb851",
   "wikidata": "Q786",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Santo Domingo"
+      },
+      "lon": -69.936111111,
+      "lat": 18.4625
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-dominican-republic"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; renamed Ciudad Trujillo on 8 January 1936 according to WorldStatesmen"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Rafael Trujillo",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Rafael Trujillo",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Personal dictatorship of Rafael Trujillo behind the forms of a presidential republic."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

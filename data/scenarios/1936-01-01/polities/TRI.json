@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Colony of Trinidad and Tobago"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-trinidad"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "colony",
@@ -52,9 +57,19 @@
   "color": "#d6a4a5",
   "wikidata": "Q2562971",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Port of Spain"
+      },
+      "lon": -61.516666666,
+      "lat": 10.666666666
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-trinidad",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q39178"
   },
   "headOfState": {
     "value": null,
@@ -72,9 +87,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

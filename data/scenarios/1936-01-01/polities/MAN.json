@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Manchukuo"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "partially_recognised_state",
@@ -65,38 +70,75 @@
   "color": "#a051b8",
   "wikidata": "Q30623",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Hsinking"
+      },
+      "lon": 125.286387,
+      "lat": 43.831597
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-china"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Xinjing (present-day Changchun)"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Puyi",
+      "title": {
+        "en": "Emperor"
+      },
+      "wikidata": "Q185152"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Zhang Jinghui",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Monarchy established by Japan in Manchuria; real power lay with the Japanese Kwantung Army."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

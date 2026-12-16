@@ -7,9 +7,14 @@
     "British Windward Islands"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal Colony of the Windward Islands"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-grenada"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +59,19 @@
   "color": "#d6a4a4",
   "wikidata": "Q2660774",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "St. George's"
+      },
+      "lon": -61.753055555,
+      "lat": 12.0525
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-grenada"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Saint George's, Grenada"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +89,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Haiti"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#51a5b8",
   "wikidata": "Q790",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Port-au-Prince"
+      },
+      "lon": -72.340277777,
+      "lat": 18.546944444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-haiti"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Sténio Vincent",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q886213"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Sténio Vincent",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q886213"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic; the United States occupation ended in 1934, and the president ruled with increasing personal power."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

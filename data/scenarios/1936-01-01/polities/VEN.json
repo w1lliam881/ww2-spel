@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "United States of Venezuela"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#9ab851",
   "wikidata": "Q717",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Caracas"
+      },
+      "lon": -66.914444444,
+      "lat": 10.506111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-venezuela"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Eleazar López Contreras",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q878504"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Eleazar López Contreras",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q878504"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic in transition after the death of the dictator Juan Vicente Gómez in December 1935."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

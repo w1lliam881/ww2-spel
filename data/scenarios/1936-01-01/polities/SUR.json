@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-suriname"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +57,19 @@
   "color": "#d6b9a4",
   "wikidata": "Q7646305",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Paramaribo"
+      },
+      "lon": -55.166666666,
+      "lat": 5.866666666
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-suriname",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q3001; Wikidata's capital statement is Fort Zeelandia, which WorldStatesmen gives as the seat only for 1739-1815"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +87,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

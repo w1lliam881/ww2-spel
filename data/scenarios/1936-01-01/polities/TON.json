@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom of Tonga"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-tonga",
+      "rulers-rult"
+    ]
   },
   "legalStatus": {
     "value": "protected_state",
@@ -18,9 +23,12 @@
     "note": "single source; not cross-checked. British protected state from 1900 (Treaty of Friendship); Tonga never gave up its sovereignty."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tonga"
+    ],
+    "note": "single source; not cross-checked; internally self-governing under British protection; treated like Bhutan (protected_state / independent)"
   },
   "recognition": {
     "value": null,
@@ -50,38 +58,73 @@
   "color": "#b89051",
   "wikidata": "Q678",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Nukuʻalofa"
+      },
+      "lon": -175.201808,
+      "lat": -21.1343401
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-tonga"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Sālote Tupou III",
+      "title": {
+        "en": "Queen"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-tonga",
+      "rulers-rult"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Viliami Tungī Mailefihi",
+      "title": {
+        "en": "Premier"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-tonga",
+      "rulers-rult"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy under British protection."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-tonga",
+      "rulers-rult"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

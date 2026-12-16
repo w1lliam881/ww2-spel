@@ -7,9 +7,14 @@
     "German Reich"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "German Reich"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-germany"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -41,38 +46,77 @@
   "color": "#51b85a",
   "wikidata": "Q7318",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Berlin"
+      },
+      "lon": 13.383333333,
+      "lat": 52.516666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-germany"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Adolf Hitler",
+      "title": {
+        "en": "Führer and Reich Chancellor"
+      },
+      "wikidata": "Q352"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-germany",
+      "rulers-rulg1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Adolf Hitler",
+      "title": {
+        "en": "Führer and Reich Chancellor"
+      },
+      "wikidata": "Q352"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-germany",
+      "rulers-rulg1"
+    ],
+    "note": "one person held both offices from August 1934"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "One-party dictatorship of the National Socialist German Workers' Party (NSDAP) under Adolf Hitler."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-germany",
+      "rulers-rulg1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "fascist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

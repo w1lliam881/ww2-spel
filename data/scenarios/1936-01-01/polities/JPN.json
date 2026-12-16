@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Great Japanese Empire"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-japan"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,77 @@
   "color": "#b551b8",
   "wikidata": "Q188712",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Tokyo"
+      },
+      "lon": 139.76472222,
+      "lat": 35.67666667
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-japan"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Tokyo City"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Hirohito",
+      "title": {
+        "en": "Emperor"
+      },
+      "wikidata": "Q34479"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-japan",
+      "rulers-ruljk",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Keisuke Okada",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q714951"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-japan",
+      "rulers-ruljk",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy under the 1889 Meiji constitution, with strong military influence on government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-japan",
+      "rulers-ruljk"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

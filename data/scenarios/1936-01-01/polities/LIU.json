@@ -10,7 +10,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-china"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "leased_territory",
@@ -21,9 +24,12 @@
     "note": "single source; not cross-checked. After Weihaiwei returned to China in 1930, the Chinese government leased Liugong Island (Liu-kung Tao) to the Royal Navy for ten years; effective British control ended with a Japanese landing on 1 October 1940."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-british-weihaiwei"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (leased_territory): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -53,7 +59,11 @@
   "capital": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-china",
+      "wikidata"
+    ],
+    "note": "no capital statement found in Wikidata or on the WorldStatesmen China page"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +81,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

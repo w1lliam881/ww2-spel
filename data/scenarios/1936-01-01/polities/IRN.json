@@ -9,7 +9,11 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ],
+    "note": "no long-form official name for 1936 found in the sources consulted"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -41,38 +45,73 @@
   "color": "#7eb851",
   "wikidata": "Q107258515",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Tehran"
+      },
+      "lon": 51.389722222,
+      "lat": 35.688888888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-iran"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Reza Shah Pahlavi",
+      "title": {
+        "en": "Shah"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Mahmud Jam",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Monarchy under Reza Shah, who ruled with near-absolute power despite the 1906 constitution."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Argentine Nation"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-argentina",
+      "rulers-rula2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -38,38 +43,78 @@
   "area": "south_america",
   "color": "#b89f51",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Buenos Aires"
+      },
+      "lon": -58.381944444,
+      "lat": -34.599722222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-argentina"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Agustín P. Justo",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q365352"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-argentina",
+      "rulers-rula2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Agustín P. Justo",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q365352"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-argentina",
+      "rulers-rula2",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal presidential republic governed by the conservative coalition known as the Concordancia, whose elections were widely marked by fraud."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-argentina",
+      "rulers-rula2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

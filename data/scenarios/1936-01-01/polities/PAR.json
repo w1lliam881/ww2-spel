@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Paraguay"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-paraguay",
+      "rulers-rulp1"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#51b85b",
   "wikidata": "Q733",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Asunción"
+      },
+      "lon": -57.634444444,
+      "lat": -25.28
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-paraguay"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Eusebio Ayala",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q559950"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-paraguay",
+      "rulers-rulp1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Eusebio Ayala",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q559950"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-paraguay",
+      "rulers-rulp1",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic governed by the Liberal Party, just after the Chaco War."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-paraguay",
+      "rulers-rulp1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

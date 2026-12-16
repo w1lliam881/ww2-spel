@@ -7,9 +7,14 @@
     "Territory of Papua"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Territory of Papua"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-papua-new-guinea"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "colony",
@@ -53,9 +58,19 @@
   "area": "oceania",
   "color": "#a5d6a4",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Port Moresby"
+      },
+      "lon": 147.149444444,
+      "lat": -9.478888888
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-papua-new-guinea",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q36526"
   },
   "headOfState": {
     "value": null,
@@ -73,9 +88,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

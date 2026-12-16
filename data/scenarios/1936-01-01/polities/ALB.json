@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Albanian Kingdom"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,75 @@
   "color": "#7bb851",
   "wikidata": "Q1048340",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Tirana"
+      },
+      "lon": 19.818055555,
+      "lat": 41.328333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-albania"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Zog I",
+      "title": {
+        "en": "King of the Albanians"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Mehdi Frashëri",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q223435"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Monarchy proclaimed in 1928 by the former president Ahmet Zogu; power was concentrated in the king."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

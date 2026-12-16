@@ -8,9 +8,14 @@
     "Tuva"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Tuvinian People's Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ]
   },
   "legalStatus": {
     "value": "partially_recognised_state",
@@ -56,38 +61,65 @@
   "color": "#8a51b8",
   "wikidata": "Q816709",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Kyzyl"
+      },
+      "lon": 94.45,
+      "lat": 51.716666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-russia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "conflict: WorldStatesmen gives Khemchik-ool (1933 - Feb 1938) as head of state; Rulers.org shows the office vacant from 6 Oct 1933 to 6 Nov 1936"
   },
   "headOfGovernment": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "conflict: WorldStatesmen gives Churmit-Dazhy (1929 - 1938) as head of government; Rulers.org gives Khemchik-ool (Jan 1929 - 6 Nov 1936)"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "One-party communist state of the Tuvan People's Revolutionary Party, closely controlled by the Soviet Union."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "communist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

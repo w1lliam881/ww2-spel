@@ -7,9 +7,14 @@
     "Oman"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Sultanate of Muscat and Oman"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-oman",
+      "rulers-ruln2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -42,38 +47,74 @@
   "color": "#b85183",
   "wikidata": "Q157734",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Muscat"
+      },
+      "lon": 58.592222222,
+      "lat": 23.613888888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-oman"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Said bin Taimur",
+      "title": {
+        "en": "Sultan"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-oman",
+      "rulers-ruln2"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Said bin Taimur",
+      "title": {
+        "en": "Sultan"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-oman",
+      "rulers-ruln2"
+    ],
+    "note": "the sources list no separate head of government; the sultan is recorded here as head of government (our inference)"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Hereditary sultanate with close treaty ties to Britain; the interior was largely under the autonomous Imamate."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-oman",
+      "rulers-ruln2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

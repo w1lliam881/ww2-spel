@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Turkey"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-turkey",
+      "rulers-rult"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,76 @@
   "color": "#51b89c",
   "wikidata": "Q43",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Ankara"
+      },
+      "lon": 32.83869,
+      "lat": 39.93576
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-turkey"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Mustafa Kemal Atatürk",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q5152"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-turkey",
+      "rulers-rult",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "İsmet İnönü",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-turkey",
+      "rulers-rult"
+    ],
+    "note": "WorldStatesmen and Rulers.org both give İsmet İnönü as prime minister; Wikidata lists Mustafa Kemal Atatürk as head of government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "One-party republic of the Republican People's Party under President Mustafa Kemal Atatürk."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-turkey",
+      "rulers-rult"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

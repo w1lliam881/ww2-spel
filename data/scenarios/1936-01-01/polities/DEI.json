@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-indonesia"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,9 +57,18 @@
   "color": "#d6b7a4",
   "wikidata": "Q188161",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Batavia"
+      },
+      "lon": 106.813222,
+      "lat": -6.134836
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; Wikidata capital statement (Batavia) only; present-day Jakarta"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +86,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

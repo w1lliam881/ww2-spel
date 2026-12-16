@@ -7,9 +7,14 @@
     "Bechuanaland Protectorate"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Bechuanaland Protectorate"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-botswana"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -20,9 +25,12 @@
     "note": "single source; not cross-checked"
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-bechuanaland-protectorate"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -51,9 +59,19 @@
   "color": "#d6a4a4",
   "wikidata": "Q747314",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Mafeking"
+      },
+      "lon": 25.644166666,
+      "lat": -25.865277777
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-botswana"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; present-day Mahikeng; WorldStatesmen gives Mafeking for 1885 - Feb 1965"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +89,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

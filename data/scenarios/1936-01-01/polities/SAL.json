@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of El Salvador"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#5183b8",
   "wikidata": "Q792",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "San Salvador"
+      },
+      "lon": -89.191155555,
+      "lat": 13.697597222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-el-salvador"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Maximiliano Hernández Martínez",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q319419"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Maximiliano Hernández Martínez",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q319419"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Military dictatorship of General Maximiliano Hernández Martínez."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

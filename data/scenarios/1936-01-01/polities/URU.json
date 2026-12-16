@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Oriental Republic of Uruguay"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#b88051",
   "wikidata": "Q77",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Montevideo"
+      },
+      "lon": -56.191311111,
+      "lat": -34.905916666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-uruguay"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Gabriel Terra",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q277922"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Gabriel Terra",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q277922"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic under Gabriel Terra, who dissolved parliament in a 1933 self-coup and ruled under a new 1934 constitution."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

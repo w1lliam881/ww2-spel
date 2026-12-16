@@ -8,9 +8,14 @@
     "Union of Soviet Socialist Republics"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Union of Soviet Socialist Republics"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-russia"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -42,38 +47,78 @@
   "color": "#8db851",
   "wikidata": "Q15180",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Moscow"
+      },
+      "lon": 37.6175,
+      "lat": 55.750555555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-russia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Mikhail Kalinin",
+      "title": {
+        "en": "Chairman of the Central Executive Committee"
+      },
+      "wikidata": "Q229828"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Vyacheslav Molotov",
+      "title": {
+        "en": "Chairman of the Council of People's Commissars"
+      },
+      "wikidata": "Q132899"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr",
+      "wikidata"
+    ],
+    "note": "real power lay with Joseph Stalin, General Secretary of the Communist Party"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "One-party communist state under the Communist Party, dominated by Joseph Stalin."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "communist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

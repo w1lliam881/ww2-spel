@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Colombia"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-colombia",
+      "rulers-rulc3"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,74 @@
   "color": "#51b8b6",
   "wikidata": "Q739",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Bogotá"
+      },
+      "lon": -74.08175,
+      "lat": 4.60971
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-colombia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Alfonso López Pumarejo",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-colombia",
+      "rulers-rulc3"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Alfonso López Pumarejo",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-colombia",
+      "rulers-rulc3"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic governed by the Liberal Party."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-colombia",
+      "rulers-rulc3"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

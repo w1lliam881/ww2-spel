@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Nicaragua"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-nicaragua",
+      "rulers-ruln2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,74 @@
   "color": "#51b879",
   "wikidata": "Q811",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Managua"
+      },
+      "lon": -86.273725,
+      "lat": 12.154680555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-nicaragua"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Juan Bautista Sacasa",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-nicaragua",
+      "rulers-ruln2"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Juan Bautista Sacasa",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-nicaragua",
+      "rulers-ruln2"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic; the National Guard under Anastasio Somoza García was a rival centre of power."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-nicaragua",
+      "rulers-ruln2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

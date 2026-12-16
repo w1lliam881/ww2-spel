@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-angola"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "protectorate",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. Protectorate of the Portuguese Crown (Treaty of Simulambuco, 1885); the 1933 constitution distinguished it from the colony of Angola, and its administration passed to Angola only in 1956."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-cabinda-province"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -52,7 +58,11 @@
   "capital": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-angola",
+      "wikidata"
+    ],
+    "note": "WorldStatesmen gives \"Cabinda City (... Maquela do Zambo 1917-1946)\" for the district; the 1936 seat could not be established"
   },
   "headOfState": {
     "value": null,
@@ -70,9 +80,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

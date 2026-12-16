@@ -8,9 +8,14 @@
     "Great Britain"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "United Kingdom of Great Britain and Northern Ireland"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-united-kingdom",
+      "rulers-rulu"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -42,38 +47,77 @@
   "color": "#b85451",
   "wikidata": "Q145",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "London"
+      },
+      "lon": -0.1275,
+      "lat": 51.507222222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-united-kingdom"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "George V",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q269412"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-united-kingdom",
+      "rulers-rulu",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Stanley Baldwin",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q166635"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-united-kingdom",
+      "rulers-rulu",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government; centre of the British Empire."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-united-kingdom",
+      "rulers-rulu"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

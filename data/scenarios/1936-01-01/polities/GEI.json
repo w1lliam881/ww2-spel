@@ -7,7 +7,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-kiribati"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -54,7 +57,11 @@
   "capital": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-kiribati",
+      "wikidata"
+    ],
+    "note": "conflict: WorldStatesmen gives Tapiri as seat for 1916-1945; Wikidata gives South Tarawa without dates"
   },
   "headOfState": {
     "value": null,
@@ -72,9 +79,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

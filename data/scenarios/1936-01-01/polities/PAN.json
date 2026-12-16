@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Panama"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-panama"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#b85190",
   "wikidata": "Q804",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Panama City"
+      },
+      "lon": -79.534722222,
+      "lat": 8.971111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-panama"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Harmodio Arias Madrid",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q708351"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-panama",
+      "rulers-rulp1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Harmodio Arias Madrid",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q708351"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-panama",
+      "rulers-rulp1",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic, with the United States holding the Canal Zone and treaty rights of intervention."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-panama",
+      "rulers-rulp1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

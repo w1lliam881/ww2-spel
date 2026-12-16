@@ -10,7 +10,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-tokelau"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "colony",
@@ -56,7 +59,11 @@
   "capital": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-tokelau",
+      "wikidata"
+    ],
+    "note": "WorldStatesmen: officially none; each atoll has its own administrative centre"
   },
   "headOfState": {
     "value": null,
@@ -74,9 +81,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

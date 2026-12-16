@@ -7,9 +7,14 @@
     "Kingdom of Egypt"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Egyptian Kingdom"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "rulers-rule"
+    ],
+    "note": "single source; not cross-checked; Rulers.org only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -41,38 +46,75 @@
   "color": "#516db8",
   "wikidata": "Q124943",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Cairo"
+      },
+      "lon": 31.235833333,
+      "lat": 30.044444444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-egypt"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Fuad I",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-egypt",
+      "rulers-rule"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Muhammad Tawfiq Nasim Pasha",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q4115732"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-egypt",
+      "rulers-rule",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy, nominally independent since 1922, with continuing British military presence and influence."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-egypt",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

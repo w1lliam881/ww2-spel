@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic of Cuba"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,79 @@
   "color": "#b8517e",
   "wikidata": "Q241",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Havana"
+      },
+      "lon": -82.358888888,
+      "lat": 23.136666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-cuba"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "José Agripino Barnet",
+      "title": {
+        "en": "President (provisional)"
+      },
+      "wikidata": "Q888658"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4",
+      "wikidata"
+    ],
+    "note": "Colonel Fulgencio Batista, the army chief, was widely regarded as the real power"
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "José Agripino Barnet",
+      "title": {
+        "en": "President (provisional)"
+      },
+      "wikidata": "Q888658"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic under provisional governments dominated by the army chief Fulgencio Batista."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Peruvian Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,75 @@
   "color": "#51b878",
   "wikidata": "Q419",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Lima"
+      },
+      "lon": -77.0375,
+      "lat": -12.06
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-peru"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Óscar R. Benavides",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q129005"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Manuel Esteban Rodríguez",
+      "title": {
+        "en": "President of the Council of Ministers"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Presidential republic under General Óscar Benavides, appointed by congress in 1933."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

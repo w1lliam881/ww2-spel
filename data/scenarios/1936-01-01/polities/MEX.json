@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "United Mexican States"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,78 @@
   "color": "#9c51b8",
   "wikidata": "Q96",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Mexico City"
+      },
+      "lon": -99.13589,
+      "lat": 19.353773
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-mexico"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Lázaro Cárdenas",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q296718"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Lázaro Cárdenas",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q296718"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal presidential republic dominated by the ruling National Revolutionary Party (PNR)."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

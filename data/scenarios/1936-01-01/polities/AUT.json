@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Federal State of Austria"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-austria",
+      "rulers-rula2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,77 @@
   "color": "#b851b1",
   "wikidata": "Q176495",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Vienna"
+      },
+      "lon": 16.3725,
+      "lat": 48.208333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-austria"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Wilhelm Miklas",
+      "title": {
+        "en": "Federal President"
+      },
+      "wikidata": "Q84263"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-austria",
+      "rulers-rula2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Kurt Schuschnigg",
+      "title": {
+        "en": "Federal Chancellor"
+      },
+      "wikidata": "Q738635"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-austria",
+      "rulers-rula2",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Corporative one-party state under the Fatherland Front, established by the 1934 constitution after parliament was suspended."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-austria",
+      "rulers-rula2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

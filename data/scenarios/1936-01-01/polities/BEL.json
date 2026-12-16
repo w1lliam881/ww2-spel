@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom of Belgium"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,77 @@
   "color": "#b851aa",
   "wikidata": "Q31",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Brussels"
+      },
+      "lon": 4.351666666,
+      "lat": 50.846666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-belgium"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Leopold III",
+      "title": {
+        "en": "King of the Belgians"
+      },
+      "wikidata": "Q12973"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Paul van Zeeland",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q14996"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

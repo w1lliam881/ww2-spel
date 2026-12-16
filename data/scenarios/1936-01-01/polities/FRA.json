@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "French Republic"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-france"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,75 @@
   "color": "#5179b8",
   "wikidata": "Q70802",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Paris"
+      },
+      "lon": 2.352222222,
+      "lat": 48.856666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-france"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Albert Lebrun",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q158749"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-france",
+      "rulers-rulf",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Pierre Laval",
+      "title": {
+        "en": "President of the Council of Ministers"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-france",
+      "rulers-rulf"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Parliamentary republic (Third Republic)."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-france",
+      "rulers-rulf"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

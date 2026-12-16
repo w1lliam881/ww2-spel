@@ -7,9 +7,14 @@
     "Holland"
   ],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom of the Netherlands"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-netherlands"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -41,38 +46,77 @@
   "color": "#b86f51",
   "wikidata": "Q55",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Amsterdam"
+      },
+      "lon": 4.883333333,
+      "lat": 52.366666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-netherlands"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; constitutional capital; the seat of government was The Hague"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Wilhelmina",
+      "title": {
+        "en": "Queen"
+      },
+      "wikidata": "Q150747"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-netherlands",
+      "rulers-ruln1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Hendrikus Colijn",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q686476"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-netherlands",
+      "rulers-ruln1",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government; centre of a colonial empire."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-netherlands",
+      "rulers-ruln1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

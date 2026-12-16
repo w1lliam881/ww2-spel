@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Most Serene Republic of San Marino"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-san-marino",
+      "rulers-ruls1"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,70 @@
   "color": "#b85168",
   "wikidata": "Q238",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "San Marino"
+      },
+      "lon": 12.44845,
+      "lat": 43.932011111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-san-marino"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Pompeo Righi",
+      "title": {
+        "en": "Captain Regent"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-san-marino",
+      "rulers-ruls1"
+    ],
+    "note": "San Marino had two Captains Regent; the other was Marino Morri. Only one person fits this field."
   },
   "headOfGovernment": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-san-marino",
+      "rulers-ruls1"
+    ],
+    "note": "no separate head of government; the two Captains Regent headed the state"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Republic headed jointly by two Captains Regent elected for six-month terms."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-san-marino",
+      "rulers-ruls1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

@@ -9,7 +9,10 @@
   "officialName": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-china"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
   },
   "legalStatus": {
     "value": "leased_territory",
@@ -20,9 +23,12 @@
     "note": "single source; not cross-checked. Leased to France and administered by French Indochina."
   },
   "deFactoStatus": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-guangzhouwan"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (leased_territory): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
   },
   "recognition": {
     "value": null,
@@ -51,9 +57,18 @@
   "color": "#a4bed6",
   "wikidata": "Q1506615",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Fort-Bayard"
+      },
+      "lon": 110.403056,
+      "lat": 21.196667
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; Wikidata capital statement (Zhanjiang) only; present-day Zhanjiang"
   },
   "headOfState": {
     "value": null,
@@ -71,9 +86,10 @@
     "sources": []
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
   },
   "population": {
     "value": null,

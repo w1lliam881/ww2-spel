@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Tsardom of Bulgaria"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2"
+    ]
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -39,38 +44,77 @@
   "color": "#51b88b",
   "wikidata": "Q147909",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Sofia"
+      },
+      "lon": 23.321726,
+      "lat": 42.697886
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-bulgaria"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Boris III",
+      "title": {
+        "en": "Tsar"
+      },
+      "wikidata": "Q159585"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Georgi Kyoseivanov",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q534299"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2",
+      "wikidata"
+    ]
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Monarchy in which the tsar ruled through appointed governments after the 1934 coup; political parties were banned."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

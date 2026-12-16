@@ -5,9 +5,14 @@
   },
   "aliases": [],
   "officialName": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Kingdom of Bhutan"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bhutan",
+      "rulers-rulb1"
+    ]
   },
   "legalStatus": {
     "value": "protected_state",
@@ -52,38 +57,71 @@
   "area": "asia",
   "color": "#51b6b8",
   "capital": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": {
+        "en": "Thimphu"
+      },
+      "lon": 89.63367,
+      "lat": 27.47135
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-bhutan"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; summer capital; the winter seat was Punakha"
   },
   "headOfState": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "name": "Jigme Wangchuck",
+      "title": {
+        "en": "King (Druk Gyalpo)"
+      },
+      "wikidata": "Q318177"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bhutan",
+      "rulers-rulb1",
+      "wikidata"
+    ]
   },
   "headOfGovernment": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [
+      "ws-bhutan",
+      "rulers-rulb1"
+    ],
+    "note": "no separate head-of-government office found in the sources consulted"
   },
   "governmentDescription": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": {
+      "en": "Hereditary monarchy under the Wangchuck dynasty; under the 1910 Treaty of Punakha it accepted British guidance in external relations."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-bhutan",
+      "rulers-rulb1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
   },
   "regimeCategory": {
-    "value": null,
-    "confidence": "unknown",
-    "sources": []
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
   },
   "population": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   },
   "gdpPerCapita": {
     "value": null,
     "confidence": "unknown",
-    "sources": []
+    "sources": [],
+    "note": "Maddison Project Database 2023 not imported: its file host (dataverse.nl) is not reachable from the build environment"
   }
 }

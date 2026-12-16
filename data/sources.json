@@ -2180,5 +2180,1850 @@
     "url": "https://en.wikipedia.org/wiki/Yuzhno-Sakhalinsk",
     "redistributed": false,
     "accessed": "2026-12-15"
+  },
+  "rulers-rula1": {
+    "id": "rulers-rula1",
+    "title": "Rulers.org: Countries Ab-Am",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rula1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rula2": {
+    "id": "rulers-rula2",
+    "title": "Rulers.org: Countries An-Az",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rula2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulb1": {
+    "id": "rulers-rulb1",
+    "title": "Rulers.org: Countries Ba-Bo",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulb1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulb2": {
+    "id": "rulers-rulb2",
+    "title": "Rulers.org: Countries Br-Bu",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulb2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulc1": {
+    "id": "rulers-rulc1",
+    "title": "Rulers.org: Countries Ca-Ce",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulc1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulc2": {
+    "id": "rulers-rulc2",
+    "title": "Rulers.org: Countries Ch",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulc2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulc3": {
+    "id": "rulers-rulc3",
+    "title": "Rulers.org: Countries Ci-Co",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulc3.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulc4": {
+    "id": "rulers-rulc4",
+    "title": "Rulers.org: Countries Cr-Cz",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulc4.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruld": {
+    "id": "rulers-ruld",
+    "title": "Rulers.org: Countries D",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruld.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rule": {
+    "id": "rulers-rule",
+    "title": "Rulers.org: Countries E",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rule.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulf": {
+    "id": "rulers-rulf",
+    "title": "Rulers.org: Countries F",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulf.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulg1": {
+    "id": "rulers-rulg1",
+    "title": "Rulers.org: Countries Ga-Gi",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulg1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulg2": {
+    "id": "rulers-rulg2",
+    "title": "Rulers.org: Countries Go-Gu",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulg2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulh": {
+    "id": "rulers-rulh",
+    "title": "Rulers.org: Countries H",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulh.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruli": {
+    "id": "rulers-ruli",
+    "title": "Rulers.org: Countries I",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruli.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruljk": {
+    "id": "rulers-ruljk",
+    "title": "Rulers.org: Countries JK",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruljk.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rull": {
+    "id": "rulers-rull",
+    "title": "Rulers.org: Countries L",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rull.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulm2": {
+    "id": "rulers-rulm2",
+    "title": "Rulers.org: Countries Me-My",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulm2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruln1": {
+    "id": "rulers-ruln1",
+    "title": "Rulers.org: Countries Na-Ne",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruln1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruln2": {
+    "id": "rulers-ruln2",
+    "title": "Rulers.org: Countries Ni-O",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruln2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulp1": {
+    "id": "rulers-rulp1",
+    "title": "Rulers.org: Countries Pa-Pe",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulp1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulp2": {
+    "id": "rulers-rulp2",
+    "title": "Rulers.org: Countries Ph-Pu",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulp2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulqr": {
+    "id": "rulers-rulqr",
+    "title": "Rulers.org: Countries QR",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulqr.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruls1": {
+    "id": "rulers-ruls1",
+    "title": "Rulers.org: Countries Sa",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruls1.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruls2": {
+    "id": "rulers-ruls2",
+    "title": "Rulers.org: Countries Se-So",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruls2.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-ruls3": {
+    "id": "rulers-ruls3",
+    "title": "Rulers.org: Countries Sp-Sy",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/ruls3.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rult": {
+    "id": "rulers-rult",
+    "title": "Rulers.org: Countries T",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rult.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulu": {
+    "id": "rulers-rulu",
+    "title": "Rulers.org: Countries U",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulu.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulvw": {
+    "id": "rulers-rulvw",
+    "title": "Rulers.org: Countries VW",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulvw.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "rulers-rulyz": {
+    "id": "rulers-rulyz",
+    "title": "Rulers.org: Countries YZ",
+    "publisher": "Rulers.org",
+    "kind": "reference",
+    "url": "https://www.rulers.org/rulyz.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-afghanistan": {
+    "id": "ws-afghanistan",
+    "title": "WorldStatesmen: Afghanistan",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Afghanistan.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-albania": {
+    "id": "ws-albania",
+    "title": "WorldStatesmen: Albania",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Albania.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-algeria": {
+    "id": "ws-algeria",
+    "title": "WorldStatesmen: Algeria",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Algeria.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-amsamoa": {
+    "id": "ws-amsamoa",
+    "title": "WorldStatesmen: American Samoa",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/AmSamoa.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-andorra": {
+    "id": "ws-andorra",
+    "title": "WorldStatesmen: Andorra",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Andorra.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-angola": {
+    "id": "ws-angola",
+    "title": "WorldStatesmen: Angola",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Angola.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-antigua-and-barbuda": {
+    "id": "ws-antigua-and-barbuda",
+    "title": "WorldStatesmen: Antigua and Barbuda",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Antigua_and_Barbuda.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-argentina": {
+    "id": "ws-argentina",
+    "title": "WorldStatesmen: Argentina",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Argentina.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-australia": {
+    "id": "ws-australia",
+    "title": "WorldStatesmen: Australia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Australia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-austria": {
+    "id": "ws-austria",
+    "title": "WorldStatesmen: Austria",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Austria.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-bahamas": {
+    "id": "ws-bahamas",
+    "title": "WorldStatesmen: Bahamas",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Bahamas.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-bahrain": {
+    "id": "ws-bahrain",
+    "title": "WorldStatesmen: Bahrain",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Bahrain.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-barbados": {
+    "id": "ws-barbados",
+    "title": "WorldStatesmen: Barbados",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Barbados.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-belgium": {
+    "id": "ws-belgium",
+    "title": "WorldStatesmen: Belgium",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Belgium.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-belize": {
+    "id": "ws-belize",
+    "title": "WorldStatesmen: Belize",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Belize.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-bermuda": {
+    "id": "ws-bermuda",
+    "title": "WorldStatesmen: Bermuda",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Bermuda.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-bhutan": {
+    "id": "ws-bhutan",
+    "title": "WorldStatesmen: Bhutan",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Bhutan.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-bolivia": {
+    "id": "ws-bolivia",
+    "title": "WorldStatesmen: Bolivia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Bolivia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-botswana": {
+    "id": "ws-botswana",
+    "title": "WorldStatesmen: Botswana",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Botswana.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-brazil": {
+    "id": "ws-brazil",
+    "title": "WorldStatesmen: Brazil",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Brazil.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-brunei": {
+    "id": "ws-brunei",
+    "title": "WorldStatesmen: Brunei Darussalam",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Brunei.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-bulgaria": {
+    "id": "ws-bulgaria",
+    "title": "WorldStatesmen: Bulgaria",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Bulgaria.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-cameroon": {
+    "id": "ws-cameroon",
+    "title": "WorldStatesmen: Cameroon",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Cameroon.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-canada": {
+    "id": "ws-canada",
+    "title": "WorldStatesmen: Canada",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Canada.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-cape-verde": {
+    "id": "ws-cape-verde",
+    "title": "WorldStatesmen: Cabo Verde (Cape Verde)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Cape_Verde.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-chile": {
+    "id": "ws-chile",
+    "title": "WorldStatesmen: Chile",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Chile.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-china": {
+    "id": "ws-china",
+    "title": "WorldStatesmen: China",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/China.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-colombia": {
+    "id": "ws-colombia",
+    "title": "WorldStatesmen: Colombia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Colombia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-congo-brazzaville": {
+    "id": "ws-congo-brazzaville",
+    "title": "WorldStatesmen: Congo (Brazzaville)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Congo-Brazzaville.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-congo-kinshasa": {
+    "id": "ws-congo-kinshasa",
+    "title": "WorldStatesmen: Congo (Kinshasa)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Congo-Kinshasa.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-cook-islands": {
+    "id": "ws-cook-islands",
+    "title": "WorldStatesmen: Cook Islands",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Cook_Islands.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-costa-rica": {
+    "id": "ws-costa-rica",
+    "title": "WorldStatesmen: Costa Rica",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Costa_Rica.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-cuba": {
+    "id": "ws-cuba",
+    "title": "WorldStatesmen: Cuba",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Cuba.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-curacao": {
+    "id": "ws-curacao",
+    "title": "WorldStatesmen: Cura�ao",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Curacao.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-cyprus": {
+    "id": "ws-cyprus",
+    "title": "WorldStatesmen: Cyprus",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Cyprus.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-czech-republic": {
+    "id": "ws-czech-republic",
+    "title": "WorldStatesmen: Czech Republic",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Czech_Republic.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-denmark": {
+    "id": "ws-denmark",
+    "title": "WorldStatesmen: Denmark",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Denmark.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-djibouti": {
+    "id": "ws-djibouti",
+    "title": "WorldStatesmen: Djibouti",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Djibouti.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-dominican-republic": {
+    "id": "ws-dominican-republic",
+    "title": "WorldStatesmen: Dominican Republic",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Dominican_Republic.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-east-timor": {
+    "id": "ws-east-timor",
+    "title": "WorldStatesmen: Timor-Leste (East Timor)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/East_Timor.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-ecuador": {
+    "id": "ws-ecuador",
+    "title": "WorldStatesmen: Ecuador",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Ecuador.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-egypt": {
+    "id": "ws-egypt",
+    "title": "WorldStatesmen: Egypt",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Egypt.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-el-salvador": {
+    "id": "ws-el-salvador",
+    "title": "WorldStatesmen: El Salvador",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/El_Salvador.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-equatorial-guinea": {
+    "id": "ws-equatorial-guinea",
+    "title": "WorldStatesmen: Equatorial Guinea",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Equatorial_Guinea.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-eritrea": {
+    "id": "ws-eritrea",
+    "title": "WorldStatesmen: Eritrea",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Eritrea.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-estonia": {
+    "id": "ws-estonia",
+    "title": "WorldStatesmen: Estonia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Estonia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-ethiopia": {
+    "id": "ws-ethiopia",
+    "title": "WorldStatesmen: Ethiopia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Ethiopia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-falklands": {
+    "id": "ws-falklands",
+    "title": "WorldStatesmen: Falkland Islands",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Falklands.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-fiji": {
+    "id": "ws-fiji",
+    "title": "WorldStatesmen: Fiji",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Fiji.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-finland": {
+    "id": "ws-finland",
+    "title": "WorldStatesmen: Finland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Finland.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-fr-guiana": {
+    "id": "ws-fr-guiana",
+    "title": "WorldStatesmen: French Guiana",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Fr_Guiana.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-fr-polynesia": {
+    "id": "ws-fr-polynesia",
+    "title": "WorldStatesmen: French Polynesia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Fr_Polynesia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-france": {
+    "id": "ws-france",
+    "title": "WorldStatesmen: France",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/France.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-gambia": {
+    "id": "ws-gambia",
+    "title": "WorldStatesmen: The Gambia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Gambia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-germany": {
+    "id": "ws-germany",
+    "title": "WorldStatesmen: Germany",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Germany.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-ghana": {
+    "id": "ws-ghana",
+    "title": "WorldStatesmen: Ghana",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Ghana.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-gibraltar": {
+    "id": "ws-gibraltar",
+    "title": "WorldStatesmen: Gibraltar",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Gibraltar.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-greece": {
+    "id": "ws-greece",
+    "title": "WorldStatesmen: Greece",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Greece.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-greenland": {
+    "id": "ws-greenland",
+    "title": "WorldStatesmen: Greenland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Greenland.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-grenada": {
+    "id": "ws-grenada",
+    "title": "WorldStatesmen: Grenada",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Grenada.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-guadeloupe": {
+    "id": "ws-guadeloupe",
+    "title": "WorldStatesmen: Guadeloupe",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Guadeloupe.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-guam": {
+    "id": "ws-guam",
+    "title": "WorldStatesmen: Guam",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Guam.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-guatemala": {
+    "id": "ws-guatemala",
+    "title": "WorldStatesmen: Guatemala",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Guatemala.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-guinea-bissau": {
+    "id": "ws-guinea-bissau",
+    "title": "WorldStatesmen: Guinea-Bissau",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Guinea-Bissau.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-guyana": {
+    "id": "ws-guyana",
+    "title": "WorldStatesmen: Guyana",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Guyana.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-haiti": {
+    "id": "ws-haiti",
+    "title": "WorldStatesmen: Haiti",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Haiti.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-honduras": {
+    "id": "ws-honduras",
+    "title": "WorldStatesmen: Honduras",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Honduras.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-hungary": {
+    "id": "ws-hungary",
+    "title": "WorldStatesmen: Hungary",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Hungary.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-iceland": {
+    "id": "ws-iceland",
+    "title": "WorldStatesmen: Iceland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Iceland.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-india": {
+    "id": "ws-india",
+    "title": "WorldStatesmen: India",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/India.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-indonesia": {
+    "id": "ws-indonesia",
+    "title": "WorldStatesmen: Indonesia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Indonesia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-iran": {
+    "id": "ws-iran",
+    "title": "WorldStatesmen: Iran",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Iran.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-iraq": {
+    "id": "ws-iraq",
+    "title": "WorldStatesmen: Iraq",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Iraq.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-ireland": {
+    "id": "ws-ireland",
+    "title": "WorldStatesmen: Ireland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Ireland.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-israel": {
+    "id": "ws-israel",
+    "title": "WorldStatesmen: Israel",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Israel.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-italy": {
+    "id": "ws-italy",
+    "title": "WorldStatesmen: Italy",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Italy.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-jamaica": {
+    "id": "ws-jamaica",
+    "title": "WorldStatesmen: Jamaica",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Jamaica.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-japan": {
+    "id": "ws-japan",
+    "title": "WorldStatesmen: Japan",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Japan.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-jordan": {
+    "id": "ws-jordan",
+    "title": "WorldStatesmen: Jordan",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Jordan.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-kenya": {
+    "id": "ws-kenya",
+    "title": "WorldStatesmen: Kenya",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Kenya.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-kiribati": {
+    "id": "ws-kiribati",
+    "title": "WorldStatesmen: Kiribati",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Kiribati.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-korea-south": {
+    "id": "ws-korea-south",
+    "title": "WorldStatesmen: Republic of Korea (South Korea)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Korea_South.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-kuwait": {
+    "id": "ws-kuwait",
+    "title": "WorldStatesmen: Kuwait",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Kuwait.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-latvia": {
+    "id": "ws-latvia",
+    "title": "WorldStatesmen: Latvia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Latvia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-lebanon": {
+    "id": "ws-lebanon",
+    "title": "WorldStatesmen: Lebanon",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Lebanon.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-lesotho": {
+    "id": "ws-lesotho",
+    "title": "WorldStatesmen: Lesotho",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Lesotho.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-liberia": {
+    "id": "ws-liberia",
+    "title": "WorldStatesmen: Liberia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Liberia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-libya": {
+    "id": "ws-libya",
+    "title": "WorldStatesmen: Libya",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Libya.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-liechtenstein": {
+    "id": "ws-liechtenstein",
+    "title": "WorldStatesmen: Liechtenstein",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Liechtenstein.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-lithuania": {
+    "id": "ws-lithuania",
+    "title": "WorldStatesmen: Lithuania",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Lithuania.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-luxembourg": {
+    "id": "ws-luxembourg",
+    "title": "WorldStatesmen: Luxembourg",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Luxembourg.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-madagascar": {
+    "id": "ws-madagascar",
+    "title": "WorldStatesmen: Madagascar",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Madagascar.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-malawi": {
+    "id": "ws-malawi",
+    "title": "WorldStatesmen: Malawi",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Malawi.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-malaysia": {
+    "id": "ws-malaysia",
+    "title": "WorldStatesmen: Malaysia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Malaysia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-maldives": {
+    "id": "ws-maldives",
+    "title": "WorldStatesmen: Maldives",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Maldives.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-malta": {
+    "id": "ws-malta",
+    "title": "WorldStatesmen: Malta",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Malta.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-martinique": {
+    "id": "ws-martinique",
+    "title": "WorldStatesmen: Martinique",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Martinique.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-mauritius": {
+    "id": "ws-mauritius",
+    "title": "WorldStatesmen: Mauritius",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Mauritius.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-mexico": {
+    "id": "ws-mexico",
+    "title": "WorldStatesmen: Mexico",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Mexico.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-micronesia": {
+    "id": "ws-micronesia",
+    "title": "WorldStatesmen: Micronesia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Micronesia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-monaco": {
+    "id": "ws-monaco",
+    "title": "WorldStatesmen: Monaco",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Monaco.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-mongolia": {
+    "id": "ws-mongolia",
+    "title": "WorldStatesmen: Mongolia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Mongolia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-morocco": {
+    "id": "ws-morocco",
+    "title": "WorldStatesmen: Morocco",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Morocco.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-mozambique": {
+    "id": "ws-mozambique",
+    "title": "WorldStatesmen: Mozambique",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Mozambique.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-namibia": {
+    "id": "ws-namibia",
+    "title": "WorldStatesmen: Namibia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Namibia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-nauru": {
+    "id": "ws-nauru",
+    "title": "WorldStatesmen: Naoero (Nauru)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Nauru.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-nepal": {
+    "id": "ws-nepal",
+    "title": "WorldStatesmen: Nepal",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Nepal.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-netherlands": {
+    "id": "ws-netherlands",
+    "title": "WorldStatesmen: The Netherlands",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Netherlands.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-new-caledonia": {
+    "id": "ws-new-caledonia",
+    "title": "WorldStatesmen: New Caledonia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/New_Caledonia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-new-zealand": {
+    "id": "ws-new-zealand",
+    "title": "WorldStatesmen: New Zealand",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/New_Zealand.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-nicaragua": {
+    "id": "ws-nicaragua",
+    "title": "WorldStatesmen: Nicaragua",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Nicaragua.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-nigeria": {
+    "id": "ws-nigeria",
+    "title": "WorldStatesmen: Nigeria",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Nigeria.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-niue": {
+    "id": "ws-niue",
+    "title": "WorldStatesmen: Niue",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Niue.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-norway": {
+    "id": "ws-norway",
+    "title": "WorldStatesmen: Norway",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Norway.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-oman": {
+    "id": "ws-oman",
+    "title": "WorldStatesmen: Oman",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Oman.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-panama": {
+    "id": "ws-panama",
+    "title": "WorldStatesmen: Panama",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Panama.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-papua-new-guinea": {
+    "id": "ws-papua-new-guinea",
+    "title": "WorldStatesmen: Papua New Guinea",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Papua_New_Guinea.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-paraguay": {
+    "id": "ws-paraguay",
+    "title": "WorldStatesmen: Paraguay",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Paraguay.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-peru": {
+    "id": "ws-peru",
+    "title": "WorldStatesmen: Peru",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Peru.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-philippines": {
+    "id": "ws-philippines",
+    "title": "WorldStatesmen: Philippines",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Philippines.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-pitcairn": {
+    "id": "ws-pitcairn",
+    "title": "WorldStatesmen: Pitcairn Island",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Pitcairn.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-poland": {
+    "id": "ws-poland",
+    "title": "WorldStatesmen: Poland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Poland.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-portugal": {
+    "id": "ws-portugal",
+    "title": "WorldStatesmen: Portugal",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Portugal.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-puerto-rico": {
+    "id": "ws-puerto-rico",
+    "title": "WorldStatesmen: Puerto Rico",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Puerto_Rico.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-qatar": {
+    "id": "ws-qatar",
+    "title": "WorldStatesmen: Qatar",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Qatar.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-reunion": {
+    "id": "ws-reunion",
+    "title": "WorldStatesmen: R�union",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Reunion.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-romania": {
+    "id": "ws-romania",
+    "title": "WorldStatesmen: Romania",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Romania.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-russia": {
+    "id": "ws-russia",
+    "title": "WorldStatesmen: Russia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Russia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-rwanda": {
+    "id": "ws-rwanda",
+    "title": "WorldStatesmen: Rwanda",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Rwanda.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-saint-helena": {
+    "id": "ws-saint-helena",
+    "title": "WorldStatesmen: Saint Helena, Ascension and Tristan da Cunha",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Saint_Helena.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-saint-pierre": {
+    "id": "ws-saint-pierre",
+    "title": "WorldStatesmen: Saint-Pierre and Miquelon",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Saint_Pierre.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-samoa": {
+    "id": "ws-samoa",
+    "title": "WorldStatesmen: Samoa",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Samoa.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-san-marino": {
+    "id": "ws-san-marino",
+    "title": "WorldStatesmen: San Marino",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/San_Marino.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-sao-tome": {
+    "id": "ws-sao-tome",
+    "title": "WorldStatesmen: S�o Tom� and Pr�ncipe",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Sao_Tome.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-saudi-arabia": {
+    "id": "ws-saudi-arabia",
+    "title": "WorldStatesmen: Saudi Arabia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Saudi_Arabia.htm",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-senegal": {
+    "id": "ws-senegal",
+    "title": "WorldStatesmen: Senegal",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Senegal.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-serbia": {
+    "id": "ws-serbia",
+    "title": "WorldStatesmen: Serbia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Serbia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-seychelles": {
+    "id": "ws-seychelles",
+    "title": "WorldStatesmen: Seychelles",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Seychelles.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-sierra-leone": {
+    "id": "ws-sierra-leone",
+    "title": "WorldStatesmen: Sierra Leone",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Sierra_Leone.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-singapore": {
+    "id": "ws-singapore",
+    "title": "WorldStatesmen: Singapore",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Singapore.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-solomon-islands": {
+    "id": "ws-solomon-islands",
+    "title": "WorldStatesmen: Solomon Islands",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Solomon_Islands.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-somalia": {
+    "id": "ws-somalia",
+    "title": "WorldStatesmen: Somalia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Somalia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-south-africa": {
+    "id": "ws-south-africa",
+    "title": "WorldStatesmen: South Africa",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/South_Africa.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-spain": {
+    "id": "ws-spain",
+    "title": "WorldStatesmen: Spain",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Spain.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-sri-lanka": {
+    "id": "ws-sri-lanka",
+    "title": "WorldStatesmen: Sri Lanka",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Sri_Lanka.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-sudan": {
+    "id": "ws-sudan",
+    "title": "WorldStatesmen: The Sudan",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Sudan.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-suriname": {
+    "id": "ws-suriname",
+    "title": "WorldStatesmen: Suriname",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Suriname.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-swaziland": {
+    "id": "ws-swaziland",
+    "title": "WorldStatesmen: Eswatini",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Swaziland.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-sweden": {
+    "id": "ws-sweden",
+    "title": "WorldStatesmen: Sweden",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Sweden.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-switzerland": {
+    "id": "ws-switzerland",
+    "title": "WorldStatesmen: Switzerland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Switzerland.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-syria": {
+    "id": "ws-syria",
+    "title": "WorldStatesmen: Syria",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Syria.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-taiwan": {
+    "id": "ws-taiwan",
+    "title": "WorldStatesmen: Taiwan",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Taiwan.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-tanzania": {
+    "id": "ws-tanzania",
+    "title": "WorldStatesmen: Tanzania",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Tanzania.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-thailand": {
+    "id": "ws-thailand",
+    "title": "WorldStatesmen: Thailand",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Thailand.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-togo": {
+    "id": "ws-togo",
+    "title": "WorldStatesmen: Togo",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Togo.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-tokelau": {
+    "id": "ws-tokelau",
+    "title": "WorldStatesmen: Tokelau",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Tokelau.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-tonga": {
+    "id": "ws-tonga",
+    "title": "WorldStatesmen: Tonga",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Tonga.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-trinidad": {
+    "id": "ws-trinidad",
+    "title": "WorldStatesmen: Trinidad and Tobago",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Trinidad.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-tunisia": {
+    "id": "ws-tunisia",
+    "title": "WorldStatesmen: Tunisia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Tunisia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-turkey": {
+    "id": "ws-turkey",
+    "title": "WorldStatesmen: T�rkiye (Turkey)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Turkey.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-uganda": {
+    "id": "ws-uganda",
+    "title": "WorldStatesmen: Uganda",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Uganda.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-united-arab-emirates": {
+    "id": "ws-united-arab-emirates",
+    "title": "WorldStatesmen: United Arab Emirates",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/United_Arab_Emirates.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-united-kingdom": {
+    "id": "ws-united-kingdom",
+    "title": "WorldStatesmen: United Kingdom of Great Britain and Northern Ireland",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/United_Kingdom.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-united-states": {
+    "id": "ws-united-states",
+    "title": "WorldStatesmen: United States of America",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/United_States.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-uruguay": {
+    "id": "ws-uruguay",
+    "title": "WorldStatesmen: Uruguay",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Uruguay.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-vanuatu": {
+    "id": "ws-vanuatu",
+    "title": "WorldStatesmen: Vanuatu",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Vanuatu.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-vatican": {
+    "id": "ws-vatican",
+    "title": "WorldStatesmen: Vatican City (Holy See)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Vatican.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-venezuela": {
+    "id": "ws-venezuela",
+    "title": "WorldStatesmen: Venezuela",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Venezuela.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-vietnam": {
+    "id": "ws-vietnam",
+    "title": "WorldStatesmen: Vietnam",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Vietnam.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-virgin-islands": {
+    "id": "ws-virgin-islands",
+    "title": "WorldStatesmen: U.S. Virgin Islands",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Virgin_Islands.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-wallis-futuna": {
+    "id": "ws-wallis-futuna",
+    "title": "WorldStatesmen: Wallis and Futuna",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Wallis_Futuna.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-western-sahara": {
+    "id": "ws-western-sahara",
+    "title": "WorldStatesmen: Western Sahara (Saharan Arab Democratic Republic)",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Western_Sahara.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-yemen": {
+    "id": "ws-yemen",
+    "title": "WorldStatesmen: Yemen",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Yemen.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-zambia": {
+    "id": "ws-zambia",
+    "title": "WorldStatesmen: Zambia",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Zambia.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "ws-zimbabwe": {
+    "id": "ws-zimbabwe",
+    "title": "WorldStatesmen: Zimbabwe",
+    "publisher": "WorldStatesmen.org",
+    "kind": "reference",
+    "url": "https://www.worldstatesmen.org/Zimbabwe.html",
+    "redistributed": false,
+    "accessed": "2026-12-16"
   }
 }
