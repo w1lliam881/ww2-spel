@@ -1,7 +1,7 @@
 import type { LocalizedText } from '../content/schema';
 
 export function localize(text: LocalizedText, lang: string): string {
-  return (lang === 'sv' ? text.sv : undefined) ?? text.en;
+  return (text as Record<string, string | undefined>)[lang] ?? text.en;
 }
 
 const INTL_LOCALE: Record<string, string> = { en: 'en-GB', sv: 'sv-SE' };

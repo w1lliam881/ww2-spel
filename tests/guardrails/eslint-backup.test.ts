@@ -85,3 +85,17 @@ describe('ruleIds helper', () => {
     await expect(ruleIds('const a = 1;', 'docs/sample.xyz')).rejects.toThrow();
   }, LINT_TIMEOUT);
 });
+
+describe('i18n lint rules', () => {
+  it('flags literal UI strings in attributes and expressions, but not class names', async () => {
+    const ids = await ruleIds("function A() { return <button aria-label=\"Close\" className=\"x\">{'Hi there'}</button>; }\nconsole.log(A);", 'src/ui/Probe.tsx');
+    expect(ids).toContain('i18next/no-literal-string');
+    const clean = await ruleIds('function B() { return <div className="x y" data-testid="some-id" />; }\nconsole.log(B);', 'src/ui/Probe.tsx');
+    expect(clean).not.toContain('i18next/no-literal-string');
+  });
+
+  it('forbids i18n imports in the engine', async () => {
+    const ids = await ruleIds("import i18n from 'i18next';\nexport const x = i18n;", 'src/engine/probe.ts');
+    expect(ids).toContain('no-restricted-imports');
+  });
+});

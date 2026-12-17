@@ -12,4 +12,6 @@ void initI18n().then(() => {
       <App />
     </StrictMode>,
   );
+}).catch(() => {
+  container.textContent = 'Failed to start the game.';
 });

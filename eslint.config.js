@@ -27,7 +27,15 @@ export default tseslint.config(
   {
     files: ['src/ui/**/*.{ts,tsx}'],
     plugins: { i18next },
-    rules: { 'i18next/no-literal-string': ['error', { mode: 'jsx-text-only' }] },
+    rules: {
+      'i18next/no-literal-string': [
+        'error',
+        {
+          mode: 'jsx-only',
+          'jsx-attributes': { exclude: ['className', 'data-testid', 'id', 'key', 'type', 'role', 'href', 'src', 'viewBox', 'd', 'fill', 'stroke', 'transform', 'width', 'height', 'xmlns'] },
+        },
+      ],
+    },
   },
   {
     // Engine purity: pure, deterministic TypeScript with no UI, storage or browser dependencies.
@@ -40,8 +48,8 @@ export default tseslint.config(
           patterns: [
             { group: ['react', 'react/*', 'react-*', 'react-*/*', 'zustand', 'zustand/*'], message: 'Engine must not depend on React or the store library.' },
             {
-              group: ['**/ui', '**/ui/*', '**/store', '**/store/*', '**/content', '**/content/*', '**/persistence', '**/persistence/*'],
-              message: 'Engine must not import ui, store, content or persistence.',
+              group: ['i18next', 'i18next/*', '**/i18n', '**/i18n/*', '**/ui', '**/ui/*', '**/store', '**/store/*', '**/content', '**/content/*', '**/persistence', '**/persistence/*'],
+              message: 'Engine must not import ui, store, content, persistence or i18n.',
             },
           ],
         },
