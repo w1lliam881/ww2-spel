@@ -91,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy, independent since 1932, bound to Britain by the 1930 treaty of alliance."
+      "en": "Unitary constitutional monarchy; formal British administration ended in 1932 under the Anglo-Iraqi Treaty of 1930."
     },
     "confidence": "estimated",
     "sources": [
       "ws-iraq",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-kingdom-of-iraq"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

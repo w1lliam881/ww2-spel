@@ -91,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Authoritarian presidential rule by Antanas Smetona since the 1926 coup."
+      "en": "Authoritarian regime led by Antanas Smetona since the 1926 coup."
     },
     "confidence": "estimated",
     "sources": [
       "ws-lithuania",
-      "rulers-rull"
+      "rulers-rull",
+      "wp-1926-lithuanian-coup"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

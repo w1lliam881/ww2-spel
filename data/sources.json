@@ -4143,5 +4143,221 @@
     "url": "https://en.wikipedia.org/wiki/Kingdom_of_Romania",
     "redistributed": false,
     "accessed": "2026-12-16"
+  },
+  "wp-kingdom-of-afghanistan": {
+    "id": "wp-kingdom-of-afghanistan",
+    "title": "Kingdom of Afghanistan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Afghanistan",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-albanian-kingdom-1928-1939": {
+    "id": "wp-albanian-kingdom-1928-1939",
+    "title": "Albanian Kingdom (1928–1939)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Albanian_Kingdom_(1928–1939)",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-kingdom-of-bulgaria": {
+    "id": "wp-kingdom-of-bulgaria",
+    "title": "Kingdom of Bulgaria",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Bulgaria",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-nationalist-government": {
+    "id": "wp-nationalist-government",
+    "title": "Nationalist government",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Nationalist_government",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-first-czechoslovak-republic": {
+    "id": "wp-first-czechoslovak-republic",
+    "title": "First Czechoslovak Republic",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/First_Czechoslovak_Republic",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-republic-of-cuba-1902-1959": {
+    "id": "wp-republic-of-cuba-1902-1959",
+    "title": "Republic of Cuba (1902–1959)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_Cuba_(1902–1959)",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-kingdom-of-egypt": {
+    "id": "wp-kingdom-of-egypt",
+    "title": "Kingdom of Egypt",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Egypt",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-second-spanish-republic": {
+    "id": "wp-second-spanish-republic",
+    "title": "Second Spanish Republic",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Second_Spanish_Republic",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-1934-estonian-coup": {
+    "id": "wp-1934-estonian-coup",
+    "title": "1934 Estonian coup d'état",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/1934_Estonian_coup_d'état",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-ethiopian-empire": {
+    "id": "wp-ethiopian-empire",
+    "title": "Ethiopian Empire",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ethiopian_Empire",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-french-third-republic": {
+    "id": "wp-french-third-republic",
+    "title": "French Third Republic",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/French_Third_Republic",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-nazi-germany": {
+    "id": "wp-nazi-germany",
+    "title": "Nazi Germany",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Nazi_Germany",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-kingdom-of-hungary-1920-1946": {
+    "id": "wp-kingdom-of-hungary-1920-1946",
+    "title": "Kingdom of Hungary (1920–1946)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Hungary_(1920–1946)",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-pahlavi-iran": {
+    "id": "wp-pahlavi-iran",
+    "title": "Pahlavi Iran",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Pahlavi_Iran",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-kingdom-of-iraq": {
+    "id": "wp-kingdom-of-iraq",
+    "title": "Kingdom of Iraq",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Iraq",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-kingdom-of-italy": {
+    "id": "wp-kingdom-of-italy",
+    "title": "Kingdom of Italy",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Italy",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-empire-of-japan": {
+    "id": "wp-empire-of-japan",
+    "title": "Empire of Japan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Empire_of_Japan",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-1934-latvian-coup": {
+    "id": "wp-1934-latvian-coup",
+    "title": "1934 Latvian coup d'état",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/1934_Latvian_coup_d'état",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-1926-lithuanian-coup": {
+    "id": "wp-1926-lithuanian-coup",
+    "title": "1926 Lithuanian coup d'état",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/1926_Lithuanian_coup_d'état",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-second-polish-republic": {
+    "id": "wp-second-polish-republic",
+    "title": "Second Polish Republic",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Second_Polish_Republic",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-estado-novo-portugal": {
+    "id": "wp-estado-novo-portugal",
+    "title": "Estado Novo (Portugal)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Estado_Novo_(Portugal)",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-soviet-union": {
+    "id": "wp-soviet-union",
+    "title": "Soviet Union",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Soviet_Union",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-one-party-period-of-turkey": {
+    "id": "wp-one-party-period-of-turkey",
+    "title": "One-party period of the Republic of Turkey",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/One-party_period_of_the_Republic_of_Turkey",
+    "redistributed": false,
+    "accessed": "2026-12-17"
+  },
+  "wp-kingdom-of-yugoslavia": {
+    "id": "wp-kingdom-of-yugoslavia",
+    "title": "Kingdom of Yugoslavia",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Yugoslavia",
+    "redistributed": false,
+    "accessed": "2026-12-17"
   }
 }

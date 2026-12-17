@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy under the 1889 Meiji constitution."
+      "en": "Semi-constitutional monarchy under the 1889 Meiji constitution."
     },
     "confidence": "estimated",
     "sources": [
       "ws-japan",
-      "rulers-ruljk"
+      "rulers-ruljk",
+      "wp-empire-of-japan"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

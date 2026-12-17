@@ -98,9 +98,10 @@
     "confidence": "estimated",
     "sources": [
       "ws-cuba",
-      "rulers-rulc4"
+      "rulers-rulc4",
+      "wp-republic-of-cuba-1902-1959"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "military_regime",

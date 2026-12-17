@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic in transition after the death of the dictator Juan Vicente Gómez in December 1935."
+      "en": "Republic under President Eleazar López Contreras, in office since Juan Vicente Gómez died in December 1935."
     },
     "confidence": "estimated",
     "sources": [
       "ws-venezuela",
       "rulers-rulvw"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

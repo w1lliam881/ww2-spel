@@ -92,14 +92,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy with a parliamentary government; centre of a colonial empire."
+      "en": "Monarchy under Queen Wilhelmina, with a government led by a prime minister; it held three colonies."
     },
     "confidence": "estimated",
     "sources": [
       "ws-netherlands",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

@@ -89,14 +89,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Co-principality under the Bishop of Urgell and the French head of state, with a General Council of the Valleys and a syndic handling local administration."
+      "en": "Co-principality under two co-princes, one of them the Bishop of Urgell, with a General Council of the Valleys and a general syndic."
     },
     "confidence": "estimated",
     "sources": [
       "ws-andorra",
       "rulers-rula2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "other",

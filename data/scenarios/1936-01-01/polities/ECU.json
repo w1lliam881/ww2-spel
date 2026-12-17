@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "De facto government: Federico Páez was installed by the military in September 1935 and ruled without a congress."
+      "en": "Republic under Federico Páez, who took power in September 1935."
     },
     "confidence": "estimated",
     "sources": [
       "ws-ecuador",
       "rulers-rule"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "military_regime",

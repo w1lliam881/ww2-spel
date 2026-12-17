@@ -90,14 +90,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic governed by the Liberal Party."
+      "en": "Republic under President Alfonso López Pumarejo of the Liberal Party."
     },
     "confidence": "estimated",
     "sources": [
       "ws-colombia",
       "rulers-rulc3"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

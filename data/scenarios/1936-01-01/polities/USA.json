@@ -94,14 +94,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Federal presidential republic."
+      "en": "Republic under President Franklin D. Roosevelt."
     },
     "confidence": "estimated",
     "sources": [
       "ws-united-states",
       "rulers-rulu"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

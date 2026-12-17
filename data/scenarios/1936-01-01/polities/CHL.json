@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under the 1925 constitution."
+      "en": "Republic under President Arturo Alessandri, with the 1925 constitution in force."
     },
     "confidence": "estimated",
     "sources": [
       "ws-chile",
       "rulers-rulc2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

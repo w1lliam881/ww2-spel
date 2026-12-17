@@ -93,14 +93,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Federal republic governed collectively by the seven-member Federal Council, with direct democracy."
+      "en": "Federal republic governed collectively by the Federal Council."
     },
     "confidence": "estimated",
     "sources": [
       "ws-switzerland",
       "rulers-ruls3"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

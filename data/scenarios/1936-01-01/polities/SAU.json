@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Absolute monarchy of the Saud dynasty, proclaimed as a unified kingdom in 1932."
+      "en": "Monarchy under King Ibn Saud (Abd al-Aziz), proclaimed as the Kingdom of Saudi Arabia in 1932."
     },
     "confidence": "estimated",
     "sources": [
       "ws-saudi-arabia",
       "rulers-ruls1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",

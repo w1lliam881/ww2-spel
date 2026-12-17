@@ -91,14 +91,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy with a parliamentary government."
+      "en": "Monarchy under King Leopold III, with a government led by a prime minister."
     },
     "confidence": "estimated",
     "sources": [
       "ws-belgium",
       "rulers-rulb1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

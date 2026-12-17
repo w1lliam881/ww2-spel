@@ -93,14 +93,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "One-party state of the Nationalist Party (Kuomintang) with a five-branch (Yuan) government; large areas were outside the Nanjing government's effective control."
+      "en": "One-party state of the Nationalist Party (Kuomintang) with a government of five branches (Yuan)."
     },
     "confidence": "estimated",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-nationalist-government"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

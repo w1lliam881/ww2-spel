@@ -89,14 +89,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy under Reza Shah Pahlavi, shah since 1925."
+      "en": "Semi-constitutional monarchy under Reza Shah Pahlavi, shah since 1925."
     },
     "confidence": "estimated",
     "sources": [
       "ws-iran",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-pahlavi-iran"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

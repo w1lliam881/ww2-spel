@@ -94,14 +94,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy with a parliamentary government; centre of the British Empire."
+      "en": "Monarchy under King George V and a Commonwealth realm, with a government led by a prime minister."
     },
     "confidence": "estimated",
     "sources": [
       "ws-united-kingdom",
-      "rulers-rulu"
+      "rulers-rulu",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

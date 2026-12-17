@@ -91,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy in which the tsar ruled through appointed governments after the 1934 coup; political parties were banned."
+      "en": "Monarchy under Tsar Boris III; the government installed by the 1934 coup dissolved all political parties."
     },
     "confidence": "estimated",
     "sources": [
       "ws-bulgaria",
-      "rulers-rulb2"
+      "rulers-rulb2",
+      "wp-kingdom-of-bulgaria"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

@@ -91,14 +91,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic, with the United States holding the Canal Zone and treaty rights of intervention."
+      "en": "Republic under President Harmodio Arias Madrid; the United States held the Panama Canal Zone."
     },
     "confidence": "estimated",
     "sources": [
       "ws-panama",
       "rulers-rulp1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

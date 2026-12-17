@@ -88,14 +88,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Parliamentary republic under the 1931 constitution."
+      "en": "Unitary semi-presidential republic (Second Republic)."
     },
     "confidence": "estimated",
     "sources": [
       "ws-spain",
-      "rulers-ruls3"
+      "rulers-ruls3",
+      "wp-second-spanish-republic"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

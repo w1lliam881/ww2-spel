@@ -91,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Corporative one-party state under the Fatherland Front, established by the 1934 constitution after parliament was suspended."
+      "en": "Federal authoritarian, corporative one-party state led by the Fatherland Front, under the May 1934 constitution."
     },
     "confidence": "estimated",
     "sources": [
       "ws-austria",
-      "rulers-rula2"
+      "rulers-rula2",
+      "wp-federal-state-of-austria"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

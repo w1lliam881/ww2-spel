@@ -105,14 +105,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy under the 1921 constitution, in customs union with Switzerland."
+      "en": "Principality under Prince Franz I, in customs union with Switzerland since 1924."
     },
     "confidence": "estimated",
     "sources": [
       "ws-liechtenstein",
       "rulers-rull"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

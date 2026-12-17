@@ -91,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Corporatist one-party state (Estado Novo) under the 1933 constitution, led by António de Oliveira Salazar."
+      "en": "Corporative single-party state (Estado Novo) under the 1933 constitution, led by Prime Minister António de Oliveira Salazar."
     },
     "confidence": "estimated",
     "sources": [
       "ws-portugal",
-      "rulers-rulp2"
+      "rulers-rulp2",
+      "wp-estado-novo-portugal"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

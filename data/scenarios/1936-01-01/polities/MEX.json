@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Federal presidential republic dominated by the ruling National Revolutionary Party (PNR)."
+      "en": "Republic under President Lázaro Cárdenas, of the PNR party."
     },
     "confidence": "estimated",
     "sources": [
       "ws-mexico",
       "rulers-rulm2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

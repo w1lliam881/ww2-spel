@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy under King Carol II with a parliamentary government."
+      "en": "Constitutional monarchy under King Carol II, with a government led by a prime minister."
     },
     "confidence": "estimated",
     "sources": [
       "ws-romania",
-      "rulers-rulqr"
+      "rulers-rulqr",
+      "wp-kingdom-of-romania"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

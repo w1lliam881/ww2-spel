@@ -115,14 +115,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy established by Japan in Manchuria; real power lay with the Japanese Kwantung Army."
+      "en": "Monarchy established by Japan in Manchuria, a puppet state of Japan; WorldStatesmen lists the Kwantung Army commanders alongside its government."
     },
     "confidence": "estimated",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

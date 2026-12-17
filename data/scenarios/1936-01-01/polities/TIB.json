@@ -101,14 +101,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Theocratic government of the Dalai Lama's administration in Lhasa, led by a regent after the 13th Dalai Lama died in 1933."
+      "en": "Dual religious and secular government in Lhasa, led by a regent after the 13th Dalai Lama died in 1933."
     },
     "confidence": "estimated",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-tibet-1912-1951",
+      "wp-jamphel-yeshe-gyaltsen"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "other",

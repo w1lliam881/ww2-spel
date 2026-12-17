@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under President Jorge Ubico, in office since 1931."
+      "en": "Republic under President Jorge Ubico, in office since 1931."
     },
     "confidence": "estimated",
     "sources": [
       "ws-guatemala",
       "rulers-rulg2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

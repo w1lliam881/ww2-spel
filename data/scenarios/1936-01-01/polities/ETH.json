@@ -87,14 +87,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Imperial monarchy under a 1931 constitution that left power with the emperor; at war with Italy since October 1935."
+      "en": "Unitary constitutional monarchy under Emperor Haile Selassie I since 1931; at war with Italy since October 1935."
     },
     "confidence": "estimated",
     "sources": [
       "ws-ethiopia",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-ethiopian-empire",
+      "wp-second-italo-ethiopian-war"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",

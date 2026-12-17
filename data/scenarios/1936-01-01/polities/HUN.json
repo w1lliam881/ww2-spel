@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Kingdom without a king, governed by Regent Miklós Horthy with a parliament elected on a restricted franchise."
+      "en": "Kingdom under the authoritarian regency of Miklós Horthy."
     },
     "confidence": "estimated",
     "sources": [
       "ws-hungary",
-      "rulers-rulh"
+      "rulers-rulh",
+      "wp-kingdom-of-hungary-1920-1946"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

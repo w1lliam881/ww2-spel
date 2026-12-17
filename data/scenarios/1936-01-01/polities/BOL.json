@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic; the president took office in 1934 after the army removed his predecessor during the Chaco War."
+      "en": "Republic under President José Luis Tejada Sorzano, in office since November 1934."
     },
     "confidence": "estimated",
     "sources": [
       "ws-bolivia",
       "rulers-rulb1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Military dictatorship of General Maximiliano Hernández Martínez."
+      "en": "Republic under President Maximiliano Hernández Martínez, a general."
     },
     "confidence": "estimated",
     "sources": [
       "ws-el-salvador",
       "rulers-rule"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "military_regime",

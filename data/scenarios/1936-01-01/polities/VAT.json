@@ -91,14 +91,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Elective absolute monarchy of the Pope, created by the 1929 Lateran Treaty."
+      "en": "Sovereign state of the Pope, created by the 1929 Lateran Treaty."
     },
     "confidence": "estimated",
     "sources": [
       "ws-vatican",
       "rulers-rulvw"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",

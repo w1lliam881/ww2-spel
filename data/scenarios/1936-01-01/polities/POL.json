@@ -92,14 +92,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Republic under the authoritarian Sanation (Sanacja) camp; the April 1935 constitution strengthened the presidency."
+      "en": "Semi-presidential republic under the Sanation (Sanacja) camp, with an authoritarian constitution approved in 1935."
     },
     "confidence": "estimated",
     "sources": [
       "ws-poland",
-      "rulers-rulp2"
+      "rulers-rulp2",
+      "wp-second-polish-republic"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

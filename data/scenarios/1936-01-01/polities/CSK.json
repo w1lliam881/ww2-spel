@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Parliamentary republic under the 1920 constitution."
+      "en": "Unitary parliamentary republic."
     },
     "confidence": "estimated",
     "sources": [
       "ws-czech-republic",
-      "rulers-rulc4"
+      "rulers-rulc4",
+      "wp-first-czechoslovak-republic"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",

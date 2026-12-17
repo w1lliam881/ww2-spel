@@ -91,14 +91,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Federal presidential republic under the 1934 constitution, led by Getúlio Vargas, who had come to power in the 1930 revolution."
+      "en": "Republic under President Getúlio Vargas, in power since November 1930, with a constitution adopted in 1934."
     },
     "confidence": "estimated",
     "sources": [
       "ws-brazil",
       "rulers-rulb2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

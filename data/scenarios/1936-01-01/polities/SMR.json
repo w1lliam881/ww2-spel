@@ -86,14 +86,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Republic headed jointly by two Captains Regent elected for six-month terms."
+      "en": "Republic headed by Captains Regent."
     },
     "confidence": "estimated",
     "sources": [
       "ws-san-marino",
       "rulers-ruls1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "other",

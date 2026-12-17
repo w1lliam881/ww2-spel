@@ -131,14 +131,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "One-party communist state of the Mongolian People's Revolutionary Party, closely controlled by the Soviet Union."
+      "en": "One-party communist state of the Mongolian People's Revolutionary Party and a satellite state of the Soviet Union."
     },
     "confidence": "estimated",
     "sources": [
       "ws-mongolia",
-      "rulers-rulm2"
+      "rulers-rulm2",
+      "wp-mongolian-people-s-republic",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "communist",

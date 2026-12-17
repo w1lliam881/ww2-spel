@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy under the one-party Fascist dictatorship of Benito Mussolini."
+      "en": "Constitutional monarchy under the fascist dictatorship of Benito Mussolini."
     },
     "confidence": "estimated",
     "sources": [
       "ws-italy",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-kingdom-of-italy"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "fascist",

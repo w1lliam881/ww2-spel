@@ -93,14 +93,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under Gabriel Terra, who dissolved parliament in a 1933 self-coup and ruled under a new 1934 constitution."
+      "en": "Republic under President Gabriel Terra, with a constitution adopted in 1934."
     },
     "confidence": "estimated",
     "sources": [
       "ws-uruguay",
       "rulers-rulu"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

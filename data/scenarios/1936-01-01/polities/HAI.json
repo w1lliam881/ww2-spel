@@ -92,14 +92,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic; the United States occupation ended in 1934."
+      "en": "Republic under President Sténio Vincent; the United States occupation ended in August 1934."
     },
     "confidence": "estimated",
     "sources": [
       "ws-haiti",
-      "rulers-rulh"
+      "rulers-rulh",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

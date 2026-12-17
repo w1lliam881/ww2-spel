@@ -103,9 +103,10 @@
     "confidence": "estimated",
     "sources": [
       "ws-bhutan",
-      "rulers-rulb1"
+      "rulers-rulb1",
+      "wp-treaty-of-punakha"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",

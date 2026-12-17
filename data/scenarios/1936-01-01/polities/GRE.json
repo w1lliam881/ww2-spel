@@ -91,14 +91,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy restored in November 1935, with a caretaker government."
+      "en": "Parliamentary monarchy, restored in November 1935, with a caretaker government."
     },
     "confidence": "estimated",
     "sources": [
       "ws-greece",
-      "rulers-rulg2"
+      "rulers-rulg2",
+      "wp-kingdom-of-greece",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

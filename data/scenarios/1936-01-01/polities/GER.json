@@ -93,14 +93,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "One-party dictatorship of the National Socialist German Workers' Party (NSDAP) under Adolf Hitler."
+      "en": "Totalitarian dictatorship under Adolf Hitler; the NSDAP was the only legal party."
     },
     "confidence": "estimated",
     "sources": [
       "ws-germany",
-      "rulers-rulg1"
+      "rulers-rulg1",
+      "wp-nazi-germany"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "fascist",

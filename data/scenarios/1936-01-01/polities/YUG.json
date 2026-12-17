@@ -91,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy governed by a regency for the minor King Peter II, with a restricted parliament under the 1931 constitution."
+      "en": "Constitutional monarchy under a regency for the minor King Peter II."
     },
     "confidence": "estimated",
     "sources": [
       "ws-serbia",
-      "rulers-ruls2"
+      "rulers-ruls2",
+      "wp-kingdom-of-yugoslavia"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

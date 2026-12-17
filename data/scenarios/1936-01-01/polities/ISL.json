@@ -118,14 +118,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Sovereign kingdom in personal union with Denmark under the 1918 Act of Union, with its own parliamentary government."
+      "en": "Parliamentary constitutional monarchy in personal union with Denmark under the 1918 Act of Union."
     },
     "confidence": "estimated",
     "sources": [
       "ws-iceland",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-kingdom-of-iceland",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

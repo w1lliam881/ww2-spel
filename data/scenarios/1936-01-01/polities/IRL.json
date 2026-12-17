@@ -94,14 +94,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Self-governing dominion of the British Commonwealth with a parliamentary system."
+      "en": "Unitary parliamentary constitutional monarchy and British dominion."
     },
     "confidence": "estimated",
     "sources": [
       "ws-ireland",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-irish-free-state"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

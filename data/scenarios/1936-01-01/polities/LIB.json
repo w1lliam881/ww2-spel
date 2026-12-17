@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic dominated by the True Whig Party."
+      "en": "Republic under President Edwin Barclay of the True Whig Party."
     },
     "confidence": "estimated",
     "sources": [
       "ws-liberia",
       "rulers-rull"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

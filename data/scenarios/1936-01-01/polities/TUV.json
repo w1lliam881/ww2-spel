@@ -97,14 +97,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "One-party communist state of the Tuvan People's Revolutionary Party, closely controlled by the Soviet Union."
+      "en": "Communist state of the Tuvan People's Revolutionary Party, its only party, and a satellite state of the Soviet Union."
     },
     "confidence": "estimated",
     "sources": [
       "ws-russia",
-      "rulers-rulqr"
+      "rulers-rulqr",
+      "wp-tuvan-people-s-republic",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "communist",

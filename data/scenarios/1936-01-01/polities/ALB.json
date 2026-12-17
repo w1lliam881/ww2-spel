@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy proclaimed in 1928 by the former president Ahmet Zogu; power was concentrated in the king."
+      "en": "Monarchy under King Zog I, proclaimed in 1928; constitutional in law, absolute in practice."
     },
     "confidence": "estimated",
     "sources": [
       "ws-albania",
-      "rulers-rula1"
+      "rulers-rula1",
+      "wp-albanian-kingdom-1928-1939"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",

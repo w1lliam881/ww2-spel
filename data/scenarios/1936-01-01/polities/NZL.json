@@ -93,14 +93,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Self-governing dominion of the British Commonwealth with a parliamentary system; the British monarch was represented by a governor-general."
+      "en": "British dominion and Commonwealth realm; the monarch was represented by a governor-general, and the government was led by a prime minister."
     },
     "confidence": "estimated",
     "sources": [
       "ws-new-zealand",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",

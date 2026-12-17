@@ -92,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic; the National Guard under Anastasio Somoza García was a rival centre of power."
+      "en": "Republic under President Juan Bautista Sacasa; Anastasio Somoza García commanded the National Guard."
     },
     "confidence": "estimated",
     "sources": [
       "ws-nicaragua",
       "rulers-ruln2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
