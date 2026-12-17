@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-guatemala",
-      "rulers-rulg2"
+      "rulers-rulg2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -91,7 +92,7 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Personal dictatorship of Jorge Ubico behind the forms of a presidential republic."
+      "en": "Presidential republic under President Jorge Ubico, in office since 1931."
     },
     "confidence": "estimated",
     "sources": [
@@ -112,7 +113,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series GTM (\"Guatemala\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series GTM (\"Guatemala\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -123,6 +124,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series GTM (\"Guatemala\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series GTM (\"Guatemala\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

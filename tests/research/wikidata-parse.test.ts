@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { parseWikidataResults } from '../../tools/research/wikidata-1936';
+import { buildQuery, parseWikidataResults } from '../../tools/research/wikidata-1936';
 
 const WD = 'http://www.wikidata.org/entity/';
 const lit = (value: string) => ({ type: 'literal', value });
@@ -55,5 +55,37 @@ describe('parseWikidataResults', () => {
     expect(out['Q7318']?.capitals).toEqual([
       { qid: 'Q64', label: 'Berlin', start: null, end: null, refs: ['https://example.org/1', 'https://example.org/2'], lon: 13.383333, lat: 52.516667 },
     ]);
+  });
+
+  it('reads a year-precision end as the end of that year (conservative, ruling R50)', () => {
+    const year = { endPrecision: lit('9') };
+    const out = parseWikidataResults(
+      results([
+        row('hos', 'Q10', 'Ends In 1936', '1930-01-01T00:00:00Z', '1936-01-01T00:00:00Z', undefined, year),
+        row('hos', 'Q11', 'Ends In 1935', '1930-01-01T00:00:00Z', '1935-01-01T00:00:00Z', undefined, year),
+      ]),
+      '1936-01-01',
+    );
+    expect(out['Q7318']?.headsOfState).toEqual([{ qid: 'Q10', label: 'Ends In 1936', start: '1930-01-01', end: '1937-01-01', refs: [] }]);
+  });
+
+  it('reads a month-precision end as the end of that month', () => {
+    const month = { endPrecision: lit('10') };
+    const out = parseWikidataResults(
+      results([
+        row('hog', 'Q12', 'Ends Jan 1936', '1930-01-01T00:00:00Z', '1936-01-01T00:00:00Z', undefined, month),
+        row('hog', 'Q13', 'Ends Dec 1935', '1930-01-01T00:00:00Z', '1935-12-01T00:00:00Z', undefined, month),
+        row('hog', 'Q14', 'Ends Dec 1936', '1930-01-01T00:00:00Z', '1936-12-01T00:00:00Z', undefined, month),
+      ]),
+      '1936-01-01',
+    );
+    expect(out['Q7318']?.headsOfGovernment.map((p) => [p.qid, p.end])).toEqual([
+      ['Q12', '1936-02-01'],
+      ['Q14', '1937-01-01'],
+    ]);
+  });
+
+  it('asks the query for the precision of every end date', () => {
+    expect(buildQuery(['Q7318'])).toContain('wikibase:timePrecision ?endPrecision');
   });
 });

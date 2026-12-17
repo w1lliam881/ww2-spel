@@ -86,7 +86,8 @@
     "confidence": "verified",
     "sources": [
       "ws-germany",
-      "rulers-rulg1"
+      "rulers-rulg1",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "one person held both offices from August 1934"
   },
@@ -113,7 +114,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series DEU (\"Germany\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series DEU (\"Germany\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -124,6 +125,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series DEU (\"Germany\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series DEU (\"Germany\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

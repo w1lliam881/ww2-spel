@@ -8,11 +8,12 @@
     "value": {
       "en": "Principality of Liechtenstein"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-liechtenstein",
       "rulers-rull"
-    ]
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "legalStatus": {
     "value": "sovereign_state",

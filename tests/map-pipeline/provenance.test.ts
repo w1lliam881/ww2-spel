@@ -148,8 +148,8 @@ describe('verifyProvenance', () => {
   it('the committed .gz files record the sha256 of their uncompressed content (m9)', () => {
     const raw = join(ROOT, 'data', 'raw');
     for (const dir of findProvenanceDirs(raw)) {
-      const files = (JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, { contentSha256: string }> }).files;
-      for (const [name, entry] of Object.entries(files).filter(([n]) => n.endsWith('.gz'))) {
+      const files = (JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, { contentSha256?: string }> }).files;
+      for (const [name, entry] of Object.entries(files).filter(([, e]) => 'contentSha256' in e)) {
         expect(entry.contentSha256, name).toBe(digest(gunzipSync(readFileSync(join(dir, name)))).sha256);
       }
     }

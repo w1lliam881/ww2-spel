@@ -8,11 +8,12 @@
     "value": {
       "en": "Kingdom of Tonga"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-tonga",
       "rulers-rult"
-    ]
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "legalStatus": {
     "value": "protected_state",
@@ -77,12 +78,14 @@
       "name": "Sālote Tupou III",
       "title": {
         "en": "Queen"
-      }
+      },
+      "wikidata": "Q541570"
     },
     "confidence": "verified",
     "sources": [
       "ws-tonga",
-      "rulers-rult"
+      "rulers-rult",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -90,12 +93,14 @@
       "name": "Viliami Tungī Mailefihi",
       "title": {
         "en": "Premier"
-      }
+      },
+      "wikidata": "Q10948952"
     },
     "confidence": "verified",
     "sources": [
       "ws-tonga",
-      "rulers-rult"
+      "rulers-rult",
+      "wikidata"
     ]
   },
   "governmentDescription": {

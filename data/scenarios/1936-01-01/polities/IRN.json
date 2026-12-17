@@ -69,7 +69,8 @@
     "confidence": "verified",
     "sources": [
       "ws-iran",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -82,12 +83,13 @@
     "confidence": "verified",
     "sources": [
       "ws-iran",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-mahmoud-djam"
     ]
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy under Reza Shah, who ruled with near-absolute power despite the 1906 constitution."
+      "en": "Monarchy under Reza Shah Pahlavi, shah since 1925."
     },
     "confidence": "estimated",
     "sources": [

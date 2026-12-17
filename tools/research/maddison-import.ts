@@ -20,7 +20,8 @@ import { verifyProvenance } from '../map-pipeline/provenance';
 /** One row of the MPD 2023 "Full data" sheet. `pop` is in thousands of persons. */
 export type MaddisonRow = { countrycode: string; country: string; year: number; gdppc: number | null; pop: number | null };
 
-export type MaddisonMap = Record<PolityId, { code: string; borderNote: string }>;
+/** `extraSources` are sources the border note cites (e.g. a census used to show the series is not in 1936 borders). */
+export type MaddisonMap = Record<PolityId, { code: string; borderNote: string; extraSources?: string[] }>;
 
 /** The unit of `gdppc` as the MPD 2023 file's Notes sheet states it ("Real GDP per capita in 2011$"). */
 export const MADDISON_GDPPC_UNIT = '2011$ (MPD 2023 real GDP per capita)';
@@ -35,10 +36,10 @@ export function importMaddison(rows: MaddisonRow[], map: MaddisonMap, year: 1936
   for (const r of rows) if (r.year === year) byCode.set(r.countrycode, r);
 
   const out: Record<PolityId, MaddisonFacts> = {};
-  for (const [polity, { code, borderNote }] of Object.entries(map)) {
+  for (const [polity, { code, borderNote, extraSources = [] }] of Object.entries(map)) {
     const row = byCode.get(code);
     const missing = `no MPD 2023 value for ${code} in ${year}; not interpolated`;
-    const known = <T>(value: T): Fact<T> => ({ value, confidence: 'estimated', sources: [MADDISON_SOURCE], note: borderNote });
+    const known = <T>(value: T): Fact<T> => ({ value, confidence: 'estimated', sources: [MADDISON_SOURCE, ...extraSources], note: borderNote });
     out[polity] = {
       population: row && typeof row.pop === 'number' && Number.isFinite(row.pop) ? known(Math.round(row.pop * 1000)) : unknown(missing),
       gdpPerCapita:

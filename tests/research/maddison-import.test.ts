@@ -41,6 +41,18 @@ describe('importMaddison', () => {
     expect(gap['GER']?.gdpPerCapita).toMatchObject({ value: null, confidence: 'unknown' });
     expect(gap['GER']?.population.value).toBe(65_000_000);
   });
+
+  it('appends extraSources (cited in a border note) after the MPD source', () => {
+    const withExtra: MaddisonMap = { GER: { code: 'DEU', borderNote: 'see census', extraSources: ['wp-census'] } };
+    const out = importMaddison(rows, withExtra, 1936);
+    expect(out['GER']?.population.sources).toEqual(['maddison-2023', 'wp-census']);
+    expect(out['GER']?.gdpPerCapita.sources).toEqual(['maddison-2023', 'wp-census']);
+  });
+
+  it('every border note in the real map starts with "single source; not cross-checked"', () => {
+    const real = JSON.parse(readFileSync(MADDISON_MAP_FILE, 'utf8')) as MaddisonMap;
+    for (const [id, entry] of Object.entries(real)) expect(entry.borderNote, id).toMatch(/^single source; not cross-checked/);
+  });
 });
 
 describe('the pinned MPD 2023 file', () => {

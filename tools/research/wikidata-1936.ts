@@ -13,6 +13,13 @@
  * - official names (P1448, monolingual text),
  * keeping only statements valid on that day (P580 ≤ day < P582; a missing P580 or P582 is open) and
  * preserving every reference URL (P854).
+ *
+ * Date precision (ruling R50): the query asks for the precision of every P582 end date. An end with
+ * year precision (9) is read as the end of that year and one with month precision (10) as the end of
+ * that month, so a statement that ended "in 1936" still counts as valid on 1 January 1936. Candidate
+ * `end` dates are exclusive: for such ends they are the first day of the next year or month. Start
+ * dates (P580) are compared at the day the literal gives; a year-precision start of 1936 therefore
+ * counts as valid on 1 January 1936. A missing start is open-ended (an undated statement is kept).
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -46,6 +53,23 @@ function dayOf(v: { value: string } | undefined): string | null {
   return m ? `${m[1]!.replace(/^\+/, '')}-${m[2]}-${m[3]}` : null;
 }
 
+/**
+ * The exclusive end day of a P582 literal, widened by its precision (ruling R50): year precision
+ * (9) → 1 January of the next year; month precision (10) → the first day of the next month.
+ */
+function endOf(v: { value: string } | undefined, precision: { value: string } | undefined): string | null {
+  const day = dayOf(v);
+  if (day === null) return null;
+  const p = precision ? Number(precision.value) : 11;
+  const m = /^(-?\d+)-(\d{2})-\d{2}$/.exec(day)!;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const pad = (n: number, w: number) => String(n).padStart(w, '0');
+  if (p <= 9) return `${pad(year + 1, 4)}-01-01`;
+  if (p === 10) return month === 12 ? `${pad(year + 1, 4)}-01-01` : `${pad(year, 4)}-${pad(month + 1, 2)}-01`;
+  return day;
+}
+
 function bindingsOf(json: unknown): Binding[] {
   const results = (json as { results?: { bindings?: unknown } } | null)?.results;
   if (!results || !Array.isArray(results.bindings)) throw new Error('parseWikidataResults: expected SPARQL JSON results with results.bindings');
@@ -59,7 +83,8 @@ function point(v: { value: string } | undefined): { lon: number; lat: number } |
 
 /**
  * Candidates per polity item valid on `isoDay` (YYYY-MM-DD). Statements are kept when
- * start ≤ day < end; a missing start or end is open-ended. Rows repeating one statement (one per
+ * start ≤ day < end; a missing start or end is open-ended, and a year- or month-precision end is
+ * widened to the end of that year or month. Rows repeating one statement (one per
  * reference) are merged, keeping every reference URL once, in order.
  */
 export function parseWikidataResults(json: unknown, isoDay: string): Record<string, WikidataCandidates> {
@@ -69,7 +94,7 @@ export function parseWikidataResults(json: unknown, isoDay: string): Record<stri
     const polity = qidOf(b['polity']);
     const role = b['role']?.value;
     const start = dayOf(b['start']);
-    const end = dayOf(b['end']);
+    const end = endOf(b['end'], b['endPrecision']);
     if (!polity || (start !== null && start > isoDay) || (end !== null && end <= isoDay)) continue;
     const ref = b['ref']?.value;
     const entry = (out[polity] ??= { headsOfState: [], headsOfGovernment: [], capitals: [], officialNames: [] });
@@ -105,9 +130,9 @@ export function parseWikidataResults(json: unknown, isoDay: string): Record<stri
 export function buildQuery(qids: string[]): string {
   const values = qids.map((q) => `wd:${q}`).join(' ');
   const tail = () => `?st wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank)
-      OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end } OPTIONAL { ?st prov:wasDerivedFrom/pr:P854 ?ref }
+      OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end . ?st pqv:P582 ?endV . ?endV wikibase:timePrecision ?endPrecision } OPTIONAL { ?st prov:wasDerivedFrom/pr:P854 ?ref }
       FILTER(!BOUND(?end) || STR(?end) >= "1900") FILTER(!BOUND(?start) || STR(?start) <= "1960")`;
-  return `SELECT ?polity ?role ?item ?itemLabel ?start ?end ?ref ?coord WHERE {
+  return `SELECT ?polity ?role ?item ?itemLabel ?start ?end ?endPrecision ?ref ?coord WHERE {
   VALUES ?polity { ${values} }
   {
     { ?polity p:P35 ?st . ?st ps:P35 ?item . BIND("hos" AS ?role) ${tail()} }

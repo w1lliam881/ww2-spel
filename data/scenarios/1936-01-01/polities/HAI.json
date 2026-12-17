@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-haiti",
-      "rulers-rulh"
+      "rulers-rulh",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -85,13 +86,13 @@
     "sources": [
       "ws-haiti",
       "rulers-rulh",
-      "wikidata"
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic; the United States occupation ended in 1934, and the president ruled with increasing personal power."
+      "en": "Presidential republic; the United States occupation ended in 1934."
     },
     "confidence": "estimated",
     "sources": [
@@ -112,7 +113,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series HTI (\"Haiti\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series HTI (\"Haiti\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": null,

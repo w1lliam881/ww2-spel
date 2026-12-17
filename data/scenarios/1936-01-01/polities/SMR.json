@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-san-marino",
-      "rulers-ruls1"
+      "rulers-ruls1",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -63,12 +64,14 @@
       "name": "Pompeo Righi",
       "title": {
         "en": "Captain Regent"
-      }
+      },
+      "wikidata": "Q98105559"
     },
     "confidence": "verified",
     "sources": [
       "ws-san-marino",
-      "rulers-ruls1"
+      "rulers-ruls1",
+      "wikidata"
     ],
     "note": "San Marino had two Captains Regent; the other was Marino Morri. Only one person fits this field."
   },

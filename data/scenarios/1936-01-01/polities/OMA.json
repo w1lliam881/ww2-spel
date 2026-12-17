@@ -13,7 +13,8 @@
     "confidence": "verified",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wp-muscat-and-oman"
     ]
   },
   "legalStatus": {
@@ -66,12 +67,14 @@
       "name": "Said bin Taimur",
       "title": {
         "en": "Sultan"
-      }
+      },
+      "wikidata": "Q879869"
     },
     "confidence": "verified",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -79,14 +82,16 @@
       "name": "Said bin Taimur",
       "title": {
         "en": "Sultan"
-      }
+      },
+      "wikidata": "Q879869"
     },
-    "confidence": "estimated",
+    "confidence": "verified",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wikidata"
     ],
-    "note": "the sources list no separate head of government; the sultan is recorded here as head of government (our inference)"
+    "note": "Wikidata records him as head of government (P6) from 1932-02-10; WorldStatesmen and Rulers.org list no separate head of government"
   },
   "governmentDescription": {
     "value": {

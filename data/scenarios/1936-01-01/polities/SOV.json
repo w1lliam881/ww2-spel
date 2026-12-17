@@ -74,7 +74,8 @@
       "ws-russia",
       "rulers-rulqr",
       "wikidata"
-    ]
+    ],
+    "note": "Kalinin was one of several joint chairmen of the Central Executive Committee; he is recorded here as head of state"
   },
   "headOfGovernment": {
     "value": {
@@ -113,9 +114,11 @@
     "value": 181502000,
     "confidence": "estimated",
     "sources": [
-      "maddison-2023"
+      "maddison-2023",
+      "wp-1937-soviet-census",
+      "wp-1939-soviet-census"
     ],
-    "note": "MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The series appears to be in post-1945 borders: it gives 181,502k for 1936, while Wikipedia gives about 162 million for the 1937 Soviet census and 170,467,186 for the 1939 census, so the value is probably about 11–13% above the 1936 polity"
   },
   "gdpPerCapita": {
     "value": {
@@ -124,8 +127,10 @@
     },
     "confidence": "estimated",
     "sources": [
-      "maddison-2023"
+      "maddison-2023",
+      "wp-1937-soviet-census",
+      "wp-1939-soviet-census"
     ],
-    "note": "MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The series appears to be in post-1945 borders: it gives 181,502k for 1936, while Wikipedia gives about 162 million for the 1937 Soviet census and 170,467,186 for the 1939 census, so the value is probably about 11–13% above the 1936 polity"
   }
 }

@@ -11,11 +11,13 @@
     "value": {
       "en": "Tuvinian People's Republic"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-russia",
-      "rulers-rulqr"
-    ]
+      "rulers-rulqr",
+      "wp-tuvan-people-s-republic"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); Wikipedia gives the spelling \"Tuvan People's Republic\""
   },
   "legalStatus": {
     "value": "partially_recognised_state",

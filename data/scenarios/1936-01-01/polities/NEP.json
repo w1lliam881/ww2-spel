@@ -63,12 +63,14 @@
       "name": "Tribhuvan",
       "title": {
         "en": "King"
-      }
+      },
+      "wikidata": "Q381928"
     },
     "confidence": "verified",
     "sources": [
       "ws-nepal",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -81,7 +83,8 @@
     "confidence": "verified",
     "sources": [
       "ws-nepal",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wp-juddha-shumsher-jung-bahadur-rana"
     ]
   },
   "governmentDescription": {
@@ -91,7 +94,8 @@
     "confidence": "estimated",
     "sources": [
       "ws-nepal",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wp-rana-dynasty"
     ],
     "note": "our own summary of the cited references, not a quotation"
   },

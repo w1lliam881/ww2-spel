@@ -80,12 +80,12 @@
         "en": "Syndic General"
       }
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-andorra",
       "rulers-rula2"
     ],
-    "note": "the syndic general is recorded here as head of government"
+    "note": "the syndic general is recorded here as head of government; WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "governmentDescription": {
     "value": {

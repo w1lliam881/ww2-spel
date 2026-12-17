@@ -8,11 +8,12 @@
     "value": {
       "en": "Republic of Honduras"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-honduras",
       "rulers-rulh"
-    ]
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -68,7 +69,8 @@
     "confidence": "verified",
     "sources": [
       "ws-honduras",
-      "rulers-rulh"
+      "rulers-rulh",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -81,13 +83,14 @@
     "confidence": "verified",
     "sources": [
       "ws-honduras",
-      "rulers-rulh"
+      "rulers-rulh",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under the increasingly personal rule of Tiburcio Carías Andino."
+      "en": "Presidential republic under President Tiburcio Carías Andino, in office since 1933."
     },
     "confidence": "estimated",
     "sources": [
@@ -108,7 +111,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series HND (\"Honduras\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series HND (\"Honduras\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -119,6 +122,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series HND (\"Honduras\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series HND (\"Honduras\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

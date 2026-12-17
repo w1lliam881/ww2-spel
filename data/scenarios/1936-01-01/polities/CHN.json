@@ -13,7 +13,8 @@
     "confidence": "verified",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -113,7 +114,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series CHN (\"China\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series CHN (\"China\"), year 1936; population is the mid-year figure. The file does not state the territory; the value probably includes Manchuria and Tibet, which are separate polities here (MAN, TIB), so it likely overstates this polity"
   },
   "gdpPerCapita": {
     "value": {
@@ -124,6 +125,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series CHN (\"China\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series CHN (\"China\"), year 1936; population is the mid-year figure. The file does not state the territory; the value probably includes Manchuria and Tibet, which are separate polities here (MAN, TIB), so it likely overstates this polity"
   }
 }

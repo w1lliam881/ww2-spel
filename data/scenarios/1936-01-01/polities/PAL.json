@@ -67,9 +67,10 @@
     "confidence": "verified",
     "sources": [
       "wikidata",
-      "ws-israel"
+      "ws-israel",
+      "wp-mandatory-palestine"
     ],
-    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+    "note": "Wikidata and the Wikipedia article Mandatory Palestine give Jerusalem as capital; the WorldStatesmen line used is from its Israel page"
   },
   "headOfState": {
     "value": null,

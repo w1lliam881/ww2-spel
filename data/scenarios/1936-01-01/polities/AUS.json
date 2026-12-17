@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-australia",
-      "rulers-rula2"
+      "rulers-rula2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -69,7 +70,8 @@
     "confidence": "verified",
     "sources": [
       "ws-australia",
-      "rulers-rulu"
+      "rulers-rulu",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "WorldStatesmen lists the British monarch as sovereign of this dominion; Rulers.org (United Kingdom) gives George V's reign as 6 May 1910 - 20 Jan 1936; represented by a Governor-General (Sir Isaac Isaacs until 23 January 1936)"
   },
@@ -111,7 +113,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series AUS (\"Australia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series AUS (\"Australia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -122,6 +124,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series AUS (\"Australia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series AUS (\"Australia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

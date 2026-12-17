@@ -96,7 +96,8 @@
     "confidence": "verified",
     "sources": [
       "ws-iceland",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "personal union with Denmark"
   },
@@ -147,6 +148,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series ISL (\"Iceland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ISL (\"Iceland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

@@ -1,10 +1,29 @@
 import type { Fact, LocalizedText, Source, SourceId } from '../schema';
 import { hasKey, type Issues } from './issues';
 
-/** Number of independent sources: all Wikimedia sources together count as one. */
+/**
+ * Publishers whose works share lineage and so count as one source group (ruling R46: the
+ * WorldStatesmen and Rulers.org office-holder lists have parallel text and conventions).
+ */
+export const SHARED_LINEAGE_GROUPS: Readonly<Record<string, string>> = {
+  'WorldStatesmen.org': 'worldstatesmen-rulers',
+  'Rulers.org': 'worldstatesmen-rulers',
+};
+
+/**
+ * The independence group of a source (ruling R46): all Wikimedia sources form one group;
+ * publishers with shared lineage share a group; other sources group by publisher, or by id when
+ * they name no publisher.
+ */
+export function sourceGroup(source: Source): string {
+  if (source.kind === 'wikimedia') return 'wikimedia';
+  if (source.publisher !== undefined) return SHARED_LINEAGE_GROUPS[source.publisher] ?? `publisher:${source.publisher}`;
+  return `id:${source.id}`;
+}
+
+/** Number of independent sources: the number of distinct source groups (see `sourceGroup`). */
 export function independentSourceCount(sources: Source[]): number {
-  const wikimedia = sources.some((s) => s.kind === 'wikimedia');
-  return sources.filter((s) => s.kind !== 'wikimedia').length + (wikimedia ? 1 : 0);
+  return new Set(sources.map(sourceGroup)).size;
 }
 
 /**
@@ -37,7 +56,7 @@ export function checkFact<T>(
     out.error(path, "'gameplay' confidence is only allowed for regimeCategory; historical facts must be verified, estimated or unknown");
   }
   if (fact.confidence === 'verified' && independentSourceCount(known) < 2) {
-    out.error(path, "'verified' needs at least 2 independent sources (Wikidata and Wikipedia count as one)");
+    out.error(path, "'verified' needs at least 2 independent source groups (all Wikimedia sources count as one; WorldStatesmen and Rulers.org count as one)");
   }
   if (fact.confidence === 'estimated') {
     if (distinct.length < 1) out.error(path, "'estimated' needs at least 1 source");

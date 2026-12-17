@@ -90,7 +90,7 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy in which King Carol II exercised growing personal influence over government."
+      "en": "Constitutional monarchy under King Carol II with a parliamentary government."
     },
     "confidence": "estimated",
     "sources": [
@@ -109,9 +109,10 @@
     "value": 15256000,
     "confidence": "estimated",
     "sources": [
-      "maddison-2023"
+      "maddison-2023",
+      "wp-kingdom-of-romania"
     ],
-    "note": "MPD 2023 series ROU (\"Romania\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ROU (\"Romania\"), year 1936; population is the mid-year figure. The series appears to be in post-war borders: it gives 14,141k for 1930, while Wikipedia (Kingdom of Romania) gives 18,057,028 for the 1930 census, so the value is probably about 22% below Greater Romania"
   },
   "gdpPerCapita": {
     "value": {
@@ -120,8 +121,9 @@
     },
     "confidence": "estimated",
     "sources": [
-      "maddison-2023"
+      "maddison-2023",
+      "wp-kingdom-of-romania"
     ],
-    "note": "MPD 2023 series ROU (\"Romania\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ROU (\"Romania\"), year 1936; population is the mid-year figure. The series appears to be in post-war borders: it gives 14,141k for 1930, while Wikipedia (Kingdom of Romania) gives 18,057,028 for the 1930 census, so the value is probably about 22% below Greater Romania"
   }
 }

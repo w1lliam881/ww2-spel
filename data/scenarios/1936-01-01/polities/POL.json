@@ -8,11 +8,13 @@
     "value": {
       "en": "Polish Republic"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-poland",
-      "rulers-rulp2"
-    ]
+      "rulers-rulp2",
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); Wikipedia (Second Polish Republic) gives \"Republic of Poland\", another rendering of Rzeczpospolita Polska"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -111,7 +113,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series POL (\"Poland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series POL (\"Poland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -122,6 +124,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series POL (\"Poland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series POL (\"Poland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

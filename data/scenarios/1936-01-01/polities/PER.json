@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-peru",
-      "rulers-rulp1"
+      "rulers-rulp1",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -80,11 +81,13 @@
         "en": "President of the Council of Ministers"
       }
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-peru",
-      "rulers-rulp1"
-    ]
+      "rulers-rulp1",
+      "wikidata"
+    ],
+    "note": "WorldStatesmen and Rulers.org list Manuel Esteban Rodríguez as President of the Council of Ministers; Wikidata instead gives President Óscar R. Benavides as head of government (P6, 1933-04-30 to 1939-12-08). Kept as Rodríguez; the two sources disagree on what the office means"
   },
   "governmentDescription": {
     "value": {
@@ -109,7 +112,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -120,6 +123,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

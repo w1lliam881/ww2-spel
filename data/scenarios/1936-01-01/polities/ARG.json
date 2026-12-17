@@ -8,11 +8,13 @@
     "value": {
       "en": "Argentine Nation"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-argentina",
-      "rulers-rula2"
-    ]
+      "rulers-rula2",
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); the Wikipedia list of sovereign states in the 1930s gives \"Argentine Republic\""
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -90,12 +92,13 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Federal presidential republic governed by the conservative coalition known as the Concordancia, whose elections were widely marked by fraud."
+      "en": "Federal presidential republic under President Agustín P. Justo."
     },
     "confidence": "estimated",
     "sources": [
       "ws-argentina",
-      "rulers-rula2"
+      "rulers-rula2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
     "note": "our own summary of the cited references, not a quotation"
   },
@@ -111,7 +114,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -122,6 +125,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }

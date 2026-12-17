@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-cuba",
-      "rulers-rulc4"
+      "rulers-rulc4",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -70,9 +71,9 @@
     "sources": [
       "ws-cuba",
       "rulers-rulc4",
-      "wikidata"
+      "wp-list-of-state-leaders-1901-1950"
     ],
-    "note": "Colonel Fulgencio Batista, the army chief, was widely regarded as the real power"
+    "note": "WorldStatesmen lists Colonel Fulgencio Batista, commander-in-chief of the army, as de facto ruler from 5 Sep 1933 to 6 Dec 1939"
   },
   "headOfGovernment": {
     "value": {
@@ -86,13 +87,13 @@
     "sources": [
       "ws-cuba",
       "rulers-rulc4",
-      "wikidata"
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under provisional governments dominated by the army chief Fulgencio Batista."
+      "en": "Presidential republic under provisional presidents; WorldStatesmen lists the army commander Fulgencio Batista as de facto ruler from September 1933."
     },
     "confidence": "estimated",
     "sources": [
@@ -113,7 +114,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series CUB (\"Cuba\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series CUB (\"Cuba\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -124,6 +125,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series CUB (\"Cuba\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series CUB (\"Cuba\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   }
 }
