@@ -4,9 +4,9 @@ import { pathToFileURL } from 'node:url';
 import { DATA_DIR, loadDataBundle, validateDataDir } from './validate-data';
 import { TOPOLOGY_FILE } from '../map-pipeline/build/files';
 import { PROVENANCE_FILE } from '../map-pipeline/provenance';
+import { SCENARIO_ID } from '../../src/content/scenarioId';
 import type { MapAttribution } from '../../src/content/schema';
 
-const SCENARIO_ID = '1936-01-01';
 const OUT_DIR = resolve(import.meta.dirname, '../../public/generated');
 
 type ProvenanceAttribution = { ruleId: string; licenseId: string; attributionText: string; verified: boolean; displayOnMap: boolean };

@@ -16,6 +16,7 @@ Verification date for all entries: **2026-12-14**.
   - A relation is included only when it and all of its member ways are accepted.
   - A tag value that no rule matches excludes the relation (fail closed).
   - Rules marked *unverified* are accepted, but they are listed in the snapshot's `provenance.json` under `unverifiedLicenses`. `validate:data` prints a warning for each one, and they block a release until verified.
+  - **Release gate:** `npm run validate:release` (`validate:data --release`) turns each unverified licence into an error. It fails today by design (4 groups), so it is not in the regular CI `verify` job. Any deploy or release workflow must run `npm run validate:release` before publishing.
   - Required attributions are listed in `provenance.json` under `attributions`. Those with `displayOnMap: true` must be shown with the map; the others go on the credits page.
 - Before the policy: of the 197 country-level relations valid on 1936-01-01, 27 had member ways tagged with a license other than CC0/PD. All 27 are now accepted under the policy below.
 
@@ -43,6 +44,9 @@ Verification date for all entries: **2026-12-14**.
 - Pipeline filters (recorded in `data/raw/naturalearth/provenance.json`):
   - Lakes must be at least 5,000 km², measured as spherical area.
   - Every `featurecla=Reservoir` is dropped, because most large reservoirs were created after 1936.
+
+### Natural Earth admin-0 and admin-1 subsets
+- The country (admin-0) and province (admin-1) boundary subsets come from the same Natural Earth dataset and fall under the same public-domain statement as above (owner ruling R34). Commercial use: **allowed**; no attribution required.
 
 ### Wikidata (structured data)
 - Checked: https://www.wikidata.org/wiki/Wikidata:Licensing

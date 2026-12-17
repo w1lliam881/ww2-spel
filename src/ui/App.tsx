@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
+import { SCENARIO_ID } from '../content/scenarioId';
 import { CountrySelectScreen } from './select/CountrySelectScreen';
 import { GameScreen } from './game/GameScreen';
 import { CreditsScreen } from './credits/CreditsScreen';
 import './theme.css';
-
-export const SCENARIO_ID = '1936-01-01';
 
 export function App() {
   const { t } = useTranslation();

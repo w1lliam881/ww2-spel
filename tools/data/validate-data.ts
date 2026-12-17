@@ -1,12 +1,13 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { SCENARIO_ID } from '../../src/content/scenarioId';
 import { parseBundle, validateBundle } from '../../src/content/validate';
 import type { ScenarioBundle, ValidationIssue } from '../../src/content/schema';
 import { TOPOLOGY_FILE, TOPOLOGY_OBJECT } from '../map-pipeline/build/files';
 import { findProvenanceDirs, findUncoveredFiles, PROVENANCE_FILE, verifyProvenance } from '../map-pipeline/provenance';
 
-const SCENARIO = join('scenarios', '1936-01-01');
+const SCENARIO = join('scenarios', SCENARIO_ID);
 
 type Loaded = { value?: unknown; issue?: ValidationIssue };
 
@@ -34,14 +35,17 @@ function keyed(issues: ValidationIssue[], prefix: string, items: [string, unknow
   return out;
 }
 
+export type ValidateOptions = { release?: boolean };
+
 /**
  * Verifies the pinned raw inputs under `<dataDir>/raw`. Issue paths are relative to `dataDir`.
  * - Errors: every provenance mismatch (see verifyProvenance), and every file in a directory that has
  *   no provenance.json.
  * - Warnings: each entry of a provenance.json's `unverifiedLicenses` (accepted under the license
- *   policy but not yet verified at its source; the release gate turns these into errors).
+ *   policy but not yet verified at its source). With `{ release: true }` (`validate:data --release`, `npm run
+ *   validate:release`) each of these is an error instead; that is the release gate.
  */
-export function validateRawProvenance(dataDir: string): ValidationIssue[] {
+export function validateRawProvenance(dataDir: string, opts: ValidateOptions = {}): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const raw = join(dataDir, 'raw');
   for (const dir of findProvenanceDirs(raw)) {
@@ -54,9 +58,9 @@ export function validateRawProvenance(dataDir: string): ValidationIssue[] {
       if (Array.isArray(prov.unverifiedLicenses)) {
         for (const u of prov.unverifiedLicenses as { ruleId?: string; licenseId?: string; values?: string[]; ways?: number; relations?: string[] }[]) {
           issues.push({
-            severity: 'warning',
+            severity: opts.release ? 'error' : 'warning',
             path: join(rel, PROVENANCE_FILE),
-            message: `unverified license (rule ${String(u.ruleId)}, ${String(u.licenseId)}; tag values ${JSON.stringify(u.values ?? [])}): ${String(u.ways)} way(s) in ${(u.relations ?? []).join(', ')}; blocks a release until verified`,
+            message: `unverified license (rule ${String(u.ruleId)}, ${String(u.licenseId)}; tag values ${JSON.stringify(u.values ?? [])}): ${String(u.ways)} way(s) in ${(u.relations ?? []).join(', ')}; blocks a release until verified${opts.release ? ' (release mode)' : ''}`,
           });
         }
       }
@@ -77,8 +81,8 @@ export function validateRawProvenance(dataDir: string): ValidationIssue[] {
  * Validates `dataDir`: the pinned raw inputs under `<dataDir>/raw` (see {@link validateRawProvenance})
  * and the content (see {@link validateContent}). Each part reports its issues independently.
  */
-export function validateDataDir(dataDir: string): ValidationIssue[] {
-  return [...validateRawProvenance(dataDir), ...validateContent(dataDir)];
+export function validateDataDir(dataDir: string, opts: ValidateOptions = {}): ValidationIssue[] {
+  return [...validateRawProvenance(dataDir, opts), ...validateContent(dataDir)];
 }
 
 /** The repository's data directory. */
@@ -190,10 +194,11 @@ export function loadDataBundle(dataDir: string = DATA_DIR): ScenarioBundle {
 }
 
 function main(): void {
-  const issues = validateDataDir(DATA_DIR);
+  const release = process.argv.includes('--release');
+  const issues = validateDataDir(DATA_DIR, { release });
   for (const i of issues) console.log(`${i.severity === 'warning' ? 'WARNING' : i.severity} ${i.path}: ${i.message}`);
   const errors = issues.filter((i) => i.severity === 'error').length;
-  console.log(`validate:data: ${errors} error(s), ${issues.length - errors} warning(s)`);
+  console.log(`validate:${release ? 'release' : 'data'}: ${errors} error(s), ${issues.length - errors} warning(s)`);
   process.exit(errors > 0 ? 1 : 0);
 }
 
