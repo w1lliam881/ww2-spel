@@ -61,14 +61,16 @@
 
 .fact-badge__tip {
   position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
+  /* To the left of the badge, vertically centred, so it never covers a neighbouring row's badge. */
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
   z-index: 5;
   display: none;
   flex-direction: column;
   gap: 4px;
   width: max-content;
-  max-width: 290px;
+  max-width: 240px;
   padding: 8px 10px;
   border-radius: 3px;
   background: rgba(24, 26, 23, 0.96);

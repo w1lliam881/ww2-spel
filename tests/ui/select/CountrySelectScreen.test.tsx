@@ -30,6 +30,11 @@ const list = () => screen.getByRole('navigation', { name: 'Countries' });
 
 beforeAll(() => initI18n('en'));
 
+afterEach(() => {
+  // jsdom has no scrollIntoView; remove the stub some tests install.
+  delete (Element.prototype as Partial<Element>).scrollIntoView;
+});
+
 describe('CountrySelectScreen', () => {
   it('shows the title, the start date and a Credits button', () => {
     useBundle(fixture());
@@ -82,6 +87,34 @@ describe('CountrySelectScreen', () => {
     act(() => useGameStore.getState().select('CCC'));
     expect(within(list()).getByRole('button', { name: /Polity CCC/ })).toHaveAttribute('aria-current', 'true');
     expect(within(list()).getByRole('button', { name: 'Polity AAA' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('a map selection in a collapsed group expands it and scrolls the entry into view', () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    useBundle(fixture());
+    render(<CountrySelectScreen />);
+    fireEvent.click(within(list()).getByRole('button', { name: 'Europe (1)' }));
+    expect(within(list()).queryByRole('button', { name: 'Polity AAA' })).toBeNull();
+    act(() => useGameStore.getState().select('AAA'));
+    expect(within(list()).getByRole('button', { name: 'Europe (1)' })).toHaveAttribute('aria-expanded', 'true');
+    const item = within(list()).getByRole('button', { name: 'Polity AAA' });
+    expect(item).toHaveAttribute('aria-current', 'true');
+    expect(scroll.mock.contexts).toContain(item);
+  });
+
+  it('a map selection of a non-playable polity switches on "Show non-playable" and scrolls to it', () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    useBundle(fixture());
+    render(<CountrySelectScreen />);
+    const toggle = screen.getByRole('checkbox', { name: 'Show non-playable' });
+    expect(toggle).not.toBeChecked();
+    act(() => useGameStore.getState().select('CCC'));
+    expect(toggle).toBeChecked();
+    const item = within(list()).getByRole('button', { name: /Polity CCC/ });
+    expect(item).toHaveAttribute('aria-current', 'true');
+    expect(scroll.mock.contexts).toContain(item);
   });
 
   it('filters the list by the search box, across names and aliases, with a no-match message', () => {

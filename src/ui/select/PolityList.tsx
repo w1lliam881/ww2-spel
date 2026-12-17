@@ -25,6 +25,7 @@ export function PolityList({ polities, lang, selected, onSelect }: PolityListPro
   const [showNonPlayable, setShowNonPlayable] = useState(false);
   const [collapsed, setCollapsed] = useState<ReadonlySet<WorldArea>>(new Set());
   const selectedRef = useRef<HTMLButtonElement>(null);
+  const scrollPending = useRef(false);
 
   const groups = useMemo(() => {
     const visible = searchPolities(
@@ -37,9 +38,26 @@ export function PolityList({ polities, lang, selected, onSelect }: PolityListPro
 
   const searching = query.trim() !== '';
 
+  // A selection made elsewhere (the map) must be visible here: open its group and, for a
+  // non-playable polity, switch the toggle on. Scrolling runs after that render.
   useEffect(() => {
-    selectedRef.current?.scrollIntoView?.({ block: 'nearest' });
-  }, [selected]);
+    const p = polities.find((x) => x.id === selected);
+    if (!p) return;
+    scrollPending.current = true;
+    setCollapsed((prev) => {
+      if (!prev.has(p.area)) return prev;
+      const next = new Set(prev);
+      next.delete(p.area);
+      return next;
+    });
+    if (!p.playability.playable) setShowNonPlayable(true);
+  }, [selected, polities]);
+
+  useEffect(() => {
+    if (!scrollPending.current || !selectedRef.current) return;
+    scrollPending.current = false;
+    selectedRef.current.scrollIntoView?.({ block: 'nearest' });
+  }, [selected, showNonPlayable, collapsed]);
 
   const toggle = (area: WorldArea): void =>
     setCollapsed((prev) => {
