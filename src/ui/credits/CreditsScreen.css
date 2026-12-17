@@ -1,0 +1,97 @@
+.credits-screen__body {
+  overflow-y: auto;
+  background: radial-gradient(ellipse at top, #2b2e26 0%, var(--ink) 75%);
+}
+
+.credits-screen__page {
+  max-width: 820px;
+  margin: 28px auto 40px;
+  padding: 28px 40px 36px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.credits-screen__title {
+  margin: 0 0 8px;
+  font: 400 32px/1.1 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.credits-screen__intro {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.credits-screen__heading {
+  margin: 22px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--paper-edge);
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6d5520;
+}
+
+.credits-screen__sources,
+.credits-screen__attributions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit {
+  padding: 10px 0 12px;
+  border-bottom: 1px dotted #d3c7a6;
+}
+
+.credit__title {
+  margin: 0 0 2px;
+  font: 400 19px/1.25 var(--serif);
+}
+
+.credit p {
+  margin: 3px 0 0;
+}
+
+.credit__author {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.credit__text {
+  font: 15px/1.45 var(--serif);
+}
+
+.credit__label {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.credit__note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.attribution {
+  padding: 5px 0;
+  border-bottom: 1px dotted #d3c7a6;
+  font: 15px/1.4 var(--serif);
+}
+
+.attribution__license {
+  font: 12px var(--sans);
+  color: var(--muted);
+}
+
+.attribution__flag {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid #d2b06b;
+  border-radius: 9px;
+  background: #f3e6c3;
+  font: 600 10px/1.5 var(--sans);
+  color: #6b4a12;
+}

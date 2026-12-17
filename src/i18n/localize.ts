@@ -15,3 +15,7 @@ export function formatGameDate(iso: string, lang: string): string {
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(y, m - 1, d)));
 }
+
+export function formatNumber(n: number, lang: string): string {
+  return new Intl.NumberFormat(INTL_LOCALE[lang] ?? INTL_LOCALE.en).format(n);
+}

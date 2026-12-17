@@ -1,0 +1,136 @@
+:root {
+  --ink: #181a17;
+  --ink-2: #23261f;
+  --ink-line: #3a3d33;
+  --paper: #efe8d6;
+  --paper-2: #e5dcc4;
+  --paper-edge: #c8b993;
+  --text: #24211b;
+  --muted: #5f5847;
+  --brass: #b8913a;
+  --brass-light: #dcc07a;
+  --oxblood: #7d2e23;
+  --oxblood-hover: #95392b;
+  --sea: #9db3bd;
+  --focus: #f2c230;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', Georgia, 'DejaVu Serif', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font: 14px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(24, 26, 23, 0.55);
+}
+
+a {
+  color: #2a4f7a;
+}
+
+.screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  min-height: 560px;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 14px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--oxblood);
+  border-color: #5a1f17;
+  color: #f8f0dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--oxblood-hover);
+}
+
+.button--primary:disabled {
+  background: #a59d8a;
+  border-color: #8d8572;
+  color: #ece6d6;
+  cursor: not-allowed;
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: var(--ink-line);
+  color: var(--brass-light);
+}
+
+.button--ghost:hover {
+  border-color: var(--brass);
+  color: #f3e3b5;
+}
+
+/* Loading and error splash */
+.splash {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #2b2e26 0%, var(--ink) 70%);
+}
+
+.splash__card {
+  padding: 40px 56px;
+  border-top: 1px solid var(--brass);
+  border-bottom: 1px solid var(--brass);
+  text-align: center;
+  color: var(--paper);
+}
+
+.splash__title {
+  margin: 0 0 16px;
+  font: 400 34px/1.1 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: #f3e7c6;
+}
+
+.splash__status {
+  margin: 0;
+  color: var(--brass-light);
+  letter-spacing: 0.06em;
+}
+
+.splash__error p {
+  margin: 0 0 16px;
+  color: #f0c9bd;
+}
