@@ -1,0 +1,129 @@
+{
+  "id": "NLD",
+  "name": {
+    "en": "Netherlands"
+  },
+  "aliases": [
+    "Holland"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of the Netherlands"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-netherlands"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b86f51",
+  "wikidata": "Q55",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Amsterdam"
+      },
+      "lon": 4.883333333,
+      "lat": 52.366666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-netherlands"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; constitutional capital; the seat of government was The Hague"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Wilhelmina",
+      "title": {
+        "en": "Queen"
+      },
+      "wikidata": "Q150747"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-netherlands",
+      "rulers-ruln1",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Hendrikus Colijn",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q686476"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-netherlands",
+      "rulers-ruln1",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government; centre of a colonial empire."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-netherlands",
+      "rulers-ruln1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 8516000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series NLD (\"Netherlands\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 8273,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series NLD (\"Netherlands\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

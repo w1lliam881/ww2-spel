@@ -1,0 +1,128 @@
+{
+  "id": "ECU",
+  "name": {
+    "en": "Ecuador"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Ecuador"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "south_america",
+  "color": "#51b8a9",
+  "wikidata": "Q736",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Quito"
+      },
+      "lon": -78.5125,
+      "lat": -0.22
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-ecuador"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Federico Páez",
+      "title": {
+        "en": "Head of State (de facto)"
+      },
+      "wikidata": "Q440137"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Federico Páez",
+      "title": {
+        "en": "Head of State (de facto)"
+      },
+      "wikidata": "Q440137"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule",
+      "wikidata"
+    ],
+    "note": "the de facto head of state also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "De facto government: Federico Páez was installed by the military in September 1935 and ruled without a congress."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-ecuador",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 2249000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series ECU (\"Ecuador\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 1908,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series ECU (\"Ecuador\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

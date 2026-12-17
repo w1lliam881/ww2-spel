@@ -1,0 +1,123 @@
+{
+  "id": "SWE",
+  "name": {
+    "en": "Sweden"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Sweden"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b85194",
+  "wikidata": "Q34",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Stockholm"
+      },
+      "lon": 18.068611111,
+      "lat": 59.329444444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-sweden"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Gustaf V",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Per Albin Hansson",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-sweden",
+      "rulers-ruls3"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 6259000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series SWE (\"Sweden\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 7396,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series SWE (\"Sweden\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "LIE",
+  "name": {
+    "en": "Liechtenstein"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Principality of Liechtenstein"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "external_relations_conducted_by",
+      "with": "SUI",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-liechtenstein"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "partly: Liechtenstein's consular representation has been mostly handled by Switzerland since the Customs Treaty of 1923; its own diplomacy is not covered"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#5152b8",
+  "wikidata": "Q347",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Vaduz"
+      },
+      "lon": 9.522222222,
+      "lat": 47.140555555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-liechtenstein"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Franz I",
+      "title": {
+        "en": "Prince"
+      },
+      "wikidata": "Q455890"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Josef Hoop",
+      "title": {
+        "en": "Head of Government"
+      },
+      "wikidata": "Q345112"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy under the 1921 constitution, in customs union with Switzerland."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-liechtenstein",
+      "rulers-rull"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

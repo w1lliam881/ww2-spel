@@ -1,0 +1,127 @@
+{
+  "id": "JPN",
+  "name": {
+    "en": "Japan"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Great Japanese Empire"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-japan"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#b551b8",
+  "wikidata": "Q188712",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Tokyo"
+      },
+      "lon": 139.76472222,
+      "lat": 35.67666667
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-japan"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Tokyo City"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Hirohito",
+      "title": {
+        "en": "Emperor"
+      },
+      "wikidata": "Q34479"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-japan",
+      "rulers-ruljk",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Keisuke Okada",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q714951"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-japan",
+      "rulers-ruljk",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy under the 1889 Meiji constitution, with strong military influence on government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-japan",
+      "rulers-ruljk"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 70171000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series JPN (\"Japan\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 3985.5455811900006,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series JPN (\"Japan\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "PAN",
+  "name": {
+    "en": "Panama"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Panama"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-panama"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#b85190",
+  "wikidata": "Q804",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Panama City"
+      },
+      "lon": -79.534722222,
+      "lat": 8.971111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-panama"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Harmodio Arias Madrid",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q708351"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-panama",
+      "rulers-rulp1",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Harmodio Arias Madrid",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q708351"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-panama",
+      "rulers-rulp1",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic, with the United States holding the Canal Zone and treaty rights of intervention."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-panama",
+      "rulers-rulp1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 608000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series PAN (\"Panama\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 2507,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series PAN (\"Panama\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "NEP",
+  "name": {
+    "en": "Nepal"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Nepal"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-nepal"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#5d51b8",
+  "wikidata": "Q1078602",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Kathmandu"
+      },
+      "lon": 85.32,
+      "lat": 27.71
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-nepal"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Tribhuvan",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-nepal",
+      "rulers-ruln1"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Juddha Shumsher Jang Bahadur Rana",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-nepal",
+      "rulers-ruln1"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Monarchy in which the hereditary Rana prime ministers held real power and the king was a figurehead."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-nepal",
+      "rulers-ruln1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for NPL in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for NPL in 1936; not interpolated"
+  }
+}

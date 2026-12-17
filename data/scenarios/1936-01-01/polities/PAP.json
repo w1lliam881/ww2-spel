@@ -1,0 +1,108 @@
+{
+  "id": "PAP",
+  "name": {
+    "en": "Papua"
+  },
+  "aliases": [
+    "Territory of Papua"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Territory of Papua"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-papua-new-guinea"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
+  },
+  "legalStatus": {
+    "value": "colony",
+    "confidence": "estimated",
+    "sources": [
+      "wp-territory-of-papua"
+    ],
+    "note": "single source; not cross-checked. Our classification: an Australian external territory (the Crown colony of British New Guinea, ceded to Australia in 1902 and constituted as a territory in 1906); the schema has no external-territory status, so it is recorded as a colony, as the US territories are."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-territory-of-papua"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "AUS",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-territory-of-papua"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "oceania",
+  "color": "#a5d6a4",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Port Moresby"
+      },
+      "lon": 147.149444444,
+      "lat": -9.478888888
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-papua-new-guinea",
+      "wikidata"
+    ],
+    "note": "single source; not cross-checked; capital per WorldStatesmen; coordinates from the Wikidata item Q36526"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "INC",
+  "name": {
+    "en": "French Indochina"
+  },
+  "aliases": [
+    "Indochina"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Union of French Indochina"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-vietnam"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
+  },
+  "legalStatus": {
+    "value": "colony",
+    "confidence": "estimated",
+    "sources": [
+      "wp-french-indochina"
+    ],
+    "note": "single source; not cross-checked. A federation of French colonies (and protectorates) until 1949; our classification is colony."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-french-indochina"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "FRA",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-french-indochina"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "asia",
+  "color": "#a4b0d6",
+  "wikidata": "Q185682",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Hanoi"
+      },
+      "lon": 105.84117,
+      "lat": 21.0245
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-vietnam"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

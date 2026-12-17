@@ -1,0 +1,108 @@
+{
+  "id": "DAN",
+  "name": {
+    "en": "Danzig"
+  },
+  "aliases": [
+    "Free City of Danzig"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-poland"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "free_city",
+    "confidence": "estimated",
+    "sources": [
+      "wp-free-city-of-danzig"
+    ],
+    "note": "single source; not cross-checked. City-state under League of Nations protection."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-free-city-of-danzig"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "external_relations_conducted_by",
+      "with": "POL",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-free-city-of-danzig"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "union with Poland covering foreign policy, defence and customs"
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Not playable per the Stage 1 status table (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b87051",
+  "wikidata": "Q216173",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Danzig"
+      },
+      "lon": 18.6540233,
+      "lat": 54.3482907
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-poland"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; present-day Gdańsk"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

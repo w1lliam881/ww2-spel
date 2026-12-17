@@ -1,0 +1,107 @@
+{
+  "id": "ALG",
+  "name": {
+    "en": "Algeria"
+  },
+  "aliases": [
+    "French Algeria"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-algeria"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "integral_part",
+    "confidence": "estimated",
+    "sources": [
+      "wp-french-algeria"
+    ],
+    "note": "single source; not cross-checked. A colony and later an integral part of France."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-french-algeria"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "FRA",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-french-algeria"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#a4b7d6",
+  "wikidata": "Q218272",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Algiers"
+      },
+      "lon": 3.058611111,
+      "lat": 36.776388888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-algeria"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

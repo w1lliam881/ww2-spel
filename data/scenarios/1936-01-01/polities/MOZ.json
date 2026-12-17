@@ -1,0 +1,105 @@
+{
+  "id": "MOZ",
+  "name": {
+    "en": "Mozambique"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-mozambique"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "colony",
+    "confidence": "estimated",
+    "sources": [
+      "wp-portuguese-mozambique"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-portuguese-mozambique"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "POR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-portuguese-mozambique"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#d6bda4",
+  "wikidata": "Q889394",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Lourenço Marques"
+      },
+      "lon": 32.573333333,
+      "lat": -25.968888888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-mozambique"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; present-day Maputo"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

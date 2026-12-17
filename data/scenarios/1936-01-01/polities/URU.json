@@ -1,0 +1,128 @@
+{
+  "id": "URU",
+  "name": {
+    "en": "Uruguay"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Oriental Republic of Uruguay"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "south_america",
+  "color": "#b88051",
+  "wikidata": "Q77",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Montevideo"
+      },
+      "lon": -56.191311111,
+      "lat": -34.905916666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-uruguay"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Gabriel Terra",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q277922"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Gabriel Terra",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q277922"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic under Gabriel Terra, who dissolved parliament in a 1933 self-coup and ruled under a new 1934 constitution."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-uruguay",
+      "rulers-rulu"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 1889000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series URY (\"Uruguay\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 4790,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series URY (\"Uruguay\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

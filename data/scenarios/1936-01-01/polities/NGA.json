@@ -1,0 +1,107 @@
+{
+  "id": "NGA",
+  "name": {
+    "en": "Nigeria"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Colony and Protectorate of Nigeria"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-nigeria"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
+  },
+  "legalStatus": {
+    "value": "colony",
+    "confidence": "estimated",
+    "sources": [
+      "wp-colonial-nigeria"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-colonial-nigeria"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-colonial-nigeria"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#d6a4ab",
+  "wikidata": "Q2046345",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Lagos"
+      },
+      "lon": 3.393611111,
+      "lat": 6.456111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-nigeria"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "NOR",
+  "name": {
+    "en": "Norway"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Norway"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-norway",
+      "rulers-ruln2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b851b5",
+  "wikidata": "Q20",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Oslo"
+      },
+      "lon": 10.738888888,
+      "lat": 59.913333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-norway"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Haakon VII",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q154927"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-norway",
+      "rulers-ruln2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Johan Nygaardsvold",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q317659"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-norway",
+      "rulers-ruln2",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-norway",
+      "rulers-ruln2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 2904000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series NOR (\"Norway\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 6432,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series NOR (\"Norway\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

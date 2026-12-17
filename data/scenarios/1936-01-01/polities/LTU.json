@@ -1,0 +1,120 @@
+{
+  "id": "LTU",
+  "name": {
+    "en": "Lithuania"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Lithuania"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-lithuania",
+      "rulers-rull"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#80b851",
+  "wikidata": "Q37",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Kaunas"
+      },
+      "lon": 23.933333333,
+      "lat": 54.9
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-lithuania"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; temporary capital; Lithuania claimed Vilnius"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Antanas Smetona",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q296950"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-lithuania",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Juozas Tūbelis",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q720918"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-lithuania",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Authoritarian presidential rule by Antanas Smetona since the 1926 coup."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-lithuania",
+      "rulers-rull"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for LTU in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for LTU in 1936; not interpolated"
+  }
+}

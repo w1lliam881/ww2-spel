@@ -1,0 +1,73 @@
+{
+  "source": "Natural Earth (public domain)",
+  "repository": "https://github.com/nvkelso/natural-earth-vector",
+  "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "commitDate": "2022-06-02T00:25:00-07:00",
+  "fetchedAt": "2026-12-15T13:37:00.665Z",
+  "downloads": {
+    "ne_10m_land": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+      "bytes": 10157965,
+      "output": "ne_10m_land.geojson.gz",
+      "filter": "none: the downloaded bytes, gzipped unchanged",
+      "kept": "11 features"
+    },
+    "ne_50m_lakes": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_lakes.geojson",
+      "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
+      "bytes": 876018,
+      "output": "ne_50m_lakes_min5000km2.geojson.gz",
+      "filter": "features with spherical area >= 5000 km² (d3-geo geoArea × 6371.0088² km², winding-independent: min(a, 4π − a)), then every featurecla=Reservoir dropped (mostly created after 1936; Natural Earth has no fill date); re-serialised with sorted keys",
+      "kept": "28 features",
+      "dropped": [
+        "Bratsk Reservoir",
+        "Lake Volta",
+        "Lake Volta",
+        "Represa de Sobradinho",
+        "Rybinsk Reservoir",
+        "Samara Reservoir",
+        "Smallwood Reservoir",
+        "Vilyuy Reservoir"
+      ]
+    },
+    "ne_10m_admin_0_countries": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "bytes": 13287234,
+      "output": "ne_10m_admin_0_aus_nam_png_sau_tgo_yem.geojson.gz",
+      "filter": "features with ADM0_A3 in {AUS, NAM, PNG, SAU, TGO, YEM}; re-serialised with sorted keys",
+      "kept": "6 features"
+    },
+    "ne_10m_admin_1_states_provinces": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+      "bytes": 40726851,
+      "output": "ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz",
+      "filter": "features with adm0_a3 in {CHN, MNG, OMN, PNG, TWN}; re-serialised with sorted keys",
+      "kept": "106 features"
+    }
+  },
+  "files": {
+    "ne_10m_land.geojson.gz": {
+      "sha256": "a6fcbd10f12306d5b232f4a814a77c1a036a189592e61cc3dcc3f5eb96878eb6",
+      "bytes": 3519273,
+      "contentSha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+    },
+    "ne_50m_lakes_min5000km2.geojson.gz": {
+      "sha256": "dce5a5a0638cb27c48d7a294fc04934d9d51d908ccd7e4f92a22c572d5b1f76e",
+      "bytes": 53864,
+      "contentSha256": "a027d3a468e57e18d2c9f44624dc469fb3490ddfd8b4d54336dd94949c12a332"
+    },
+    "ne_10m_admin_0_aus_nam_png_sau_tgo_yem.geojson.gz": {
+      "sha256": "6a37f1d39223e5b27d640953858036dbbb9d1f5eb7ca5aabe741171c3bd9450a",
+      "bytes": 196080,
+      "contentSha256": "724e05152d27becbfea3e8a4303b841c72cc177e86dcdb3f9c58775ce1f5d8a9"
+    },
+    "ne_10m_admin_1_chn_mng_omn_png_twn.geojson.gz": {
+      "sha256": "8bb1e60b72105ca88db382223bf1f12138d7a9eca4780c6f0370f4b1b915075f",
+      "bytes": 621833,
+      "contentSha256": "29040d857da9811a2ce36985714fb5f36446cee5e77e00270006d30ba5b1d9ee"
+    }
+  }
+}

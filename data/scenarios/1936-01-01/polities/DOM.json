@@ -1,0 +1,117 @@
+{
+  "id": "DOM",
+  "name": {
+    "en": "Dominican Republic"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Dominican Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#5eb851",
+  "wikidata": "Q786",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Santo Domingo"
+      },
+      "lon": -69.936111111,
+      "lat": 18.4625
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-dominican-republic"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; renamed Ciudad Trujillo on 8 January 1936 according to WorldStatesmen"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Rafael Trujillo",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Rafael Trujillo",
+      "title": {
+        "en": "President"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Personal dictatorship of Rafael Trujillo behind the forms of a presidential republic."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-dominican-republic",
+      "rulers-ruld"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for DOM in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for DOM in 1936; not interpolated"
+  }
+}

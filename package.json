@@ -19,11 +19,11 @@
     "check:licenses": "tsx tools/check-dep-licenses.ts",
     "validate:data": "tsx tools/data/validate-data.ts",
     "build:data": "node -e \"console.log('build:data: not implemented until Task 10')\"",
-    "report:data": "node -e \"console.error('report:data: not implemented until Task 8');process.exit(1)\"",
-    "map:fetch": "node -e \"console.error('map:fetch: not implemented until Task 4');process.exit(1)\"",
-    "map:build": "node -e \"console.error('map:build: not implemented until Task 6');process.exit(1)\"",
-    "research:wikidata": "node -e \"console.error('research:wikidata: not implemented until Task 8');process.exit(1)\"",
-    "research:maddison": "node -e \"console.error('research:maddison: not implemented until Task 8');process.exit(1)\""
+    "report:data": "tsx tools/data/review-report.ts",
+    "map:fetch": "tsx tools/map-pipeline/cli/fetch-ohm.ts --date 1936-01-01 && tsx tools/map-pipeline/cli/fetch-naturalearth.ts",
+    "map:build": "tsx tools/map-pipeline/cli/build-map.ts",
+    "research:wikidata": "tsx tools/research/wikidata-1936.ts",
+    "research:maddison": "tsx tools/research/maddison-import.ts"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",
@@ -50,6 +50,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
@@ -58,6 +59,7 @@
     "jsdom": "^31.3.0",
     "mapshaper": "^0.8.23",
     "osmtogeojson": "^3.0.0-beta.5",
+    "read-excel-file": "^9.3.29",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",

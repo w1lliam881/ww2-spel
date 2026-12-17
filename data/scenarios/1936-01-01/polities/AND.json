@@ -1,0 +1,119 @@
+{
+  "id": "AND",
+  "name": {
+    "en": "Andorra"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2"
+    ],
+    "note": "the sources consulted attest \"Principality of Andorra\" as the formal style only from the 1993 constitution; the 1936 formal name was not established"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#7f51b8",
+  "wikidata": "Q228",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Andorra la Vella"
+      },
+      "lon": 1.522222222,
+      "lat": 42.507222222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-andorra"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Justí Guitart i Vilardebò",
+      "title": {
+        "en": "Episcopal Co-Prince (Bishop of Urgell)"
+      },
+      "wikidata": "Q2402274"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2",
+      "wikidata"
+    ],
+    "note": "Andorra had two co-princes; the other was the President of France (Albert Lebrun). Only one person fits this field."
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Pere Torres i Riba",
+      "title": {
+        "en": "Syndic General"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2"
+    ],
+    "note": "the syndic general is recorded here as head of government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Co-principality under the Bishop of Urgell and the French head of state, with a General Council of the Valleys and a syndic handling local administration."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-andorra",
+      "rulers-rula2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "BTG",
+  "name": {
+    "en": "British Togoland"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-ghana"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "mandate",
+    "confidence": "estimated",
+    "sources": [
+      "wp-british-togoland"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-british-togoland"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (mandate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-british-togoland"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#d6aea4",
+  "wikidata": "Q797527",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Ho"
+      },
+      "lon": 0.470277777,
+      "lat": 6.611388888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-ghana"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

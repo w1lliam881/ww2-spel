@@ -1,0 +1,116 @@
+{
+  "id": "ETH",
+  "name": {
+    "en": "Ethiopia"
+  },
+  "aliases": [
+    "Abyssinia"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Empire of Ethiopia"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "rulers-rule"
+    ],
+    "note": "single source; not cross-checked; Rulers.org only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s",
+      "wp-second-italo-ethiopian-war"
+    ],
+    "note": "single source; not cross-checked; at war with Italy since 3 October 1935 (Second Italo-Ethiopian War): Italian forces had taken Adwa (6 October), Aksum (15 October) and Mekelle (8 November 1935) in the north and Gorahai in the Ogaden. Stage 1 does not draw the occupied areas (known limitation, ruling R37)"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "africa",
+  "color": "#b8516d",
+  "wikidata": "Q207521",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Addis Ababa"
+      },
+      "lon": 38.7525,
+      "lat": 9.035833333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-ethiopia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Haile Selassie I",
+      "title": {
+        "en": "Emperor"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-ethiopia",
+      "rulers-rule"
+    ],
+    "note": "Italy had invaded Ethiopia in October 1935; the war was in progress on 1 January 1936"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-ethiopia",
+      "rulers-rule"
+    ],
+    "note": "no prime minister listed for 1 January 1936 in the sources consulted"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Imperial monarchy under a 1931 constitution that left power with the emperor; at war with Italy since October 1935."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-ethiopia",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for ETH in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for ETH in 1936; not interpolated"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "TGR",
+  "name": {
+    "en": "Tangier"
+  },
+  "aliases": [
+    "Tangier International Zone"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-morocco"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "international_zone",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tangier-international-zone"
+    ],
+    "note": "single source; not cross-checked. International zone from 1925; administered by several powers."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tangier-international-zone"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "MAR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-tangier-international-zone"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "under the nominal sovereignty of the Sultan of Morocco, who was himself under the French protectorate (MAR)"
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Not playable per the Stage 1 status table (gameplay choice)."
+  },
+  "area": "africa",
+  "color": "#517db8",
+  "wikidata": "Q3497642",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Tangier"
+      },
+      "lon": -5.8044679,
+      "lat": 35.7694908
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-morocco"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

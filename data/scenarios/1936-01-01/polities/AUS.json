@@ -1,0 +1,127 @@
+{
+  "id": "AUS",
+  "name": {
+    "en": "Australia"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Commonwealth of Australia"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-australia",
+      "rulers-rula2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "oceania",
+  "color": "#56b851",
+  "wikidata": "Q408",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Canberra"
+      },
+      "lon": 149.126944444,
+      "lat": -35.293055555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-australia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "George V",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q269412"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-australia",
+      "rulers-rulu"
+    ],
+    "note": "WorldStatesmen lists the British monarch as sovereign of this dominion; Rulers.org (United Kingdom) gives George V's reign as 6 May 1910 - 20 Jan 1936; represented by a Governor-General (Sir Isaac Isaacs until 23 January 1936)"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Joseph Lyons",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q370966"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-australia",
+      "rulers-rula2",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Self-governing federal dominion of the British Commonwealth with a parliamentary system; the British monarch was represented by a governor-general."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-australia",
+      "rulers-rula2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 6783000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series AUS (\"Australia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 8792,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series AUS (\"Australia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

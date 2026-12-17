@@ -1,0 +1,117 @@
+{
+  "id": "EST",
+  "name": {
+    "en": "Estonia"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Estonia"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-estonia",
+      "rulers-rule"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#8d51b8",
+  "wikidata": "Q191",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Tallinn"
+      },
+      "lon": 24.745,
+      "lat": 59.437222222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-estonia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Konstantin Päts",
+      "title": {
+        "en": "Prime Minister in duties of the State Elder"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-estonia",
+      "rulers-rule"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Konstantin Päts",
+      "title": {
+        "en": "Prime Minister in duties of the State Elder"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-estonia",
+      "rulers-rule"
+    ],
+    "note": "one person held both offices"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Authoritarian rule by Konstantin Päts after the 1934 self-coup; parliament was suspended."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-estonia",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for EST in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for EST in 1936; not interpolated"
+  }
+}

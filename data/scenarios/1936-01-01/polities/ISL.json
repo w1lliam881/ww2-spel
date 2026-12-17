@@ -1,0 +1,152 @@
+{
+  "id": "ISL",
+  "name": {
+    "en": "Iceland"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Iceland"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-iceland"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-danish-icelandic-act-of-union"
+    ],
+    "note": "single source; not cross-checked. Act of Union 1918: sovereign kingdom in personal union with Denmark."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-danish-icelandic-act-of-union"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "personal_union",
+      "with": "DEN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-danish-icelandic-act-of-union"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "shared king (Christian X)"
+    },
+    {
+      "type": "external_relations_conducted_by",
+      "with": "DEN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-kingdom-of-iceland"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Denmark represented Iceland internationally at its request"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#a7b851",
+  "wikidata": "Q62567",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Reykjavík"
+      },
+      "lon": -21.935,
+      "lat": 64.1475
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-iceland"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Christian X",
+      "title": {
+        "en": "King of Iceland"
+      },
+      "wikidata": "Q156617"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iceland",
+      "rulers-ruli"
+    ],
+    "note": "personal union with Denmark"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Hermann Jónasson",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q165477"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iceland",
+      "rulers-ruli",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Sovereign kingdom in personal union with Denmark under the 1918 Act of Union, with its own parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-iceland",
+      "rulers-ruli"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for ISL in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 4312.97492634776,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series ISL (\"Iceland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

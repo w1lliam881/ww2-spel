@@ -1,0 +1,123 @@
+{
+  "id": "HAI",
+  "name": {
+    "en": "Haiti"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Haiti"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#51a5b8",
+  "wikidata": "Q790",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Port-au-Prince"
+      },
+      "lon": -72.340277777,
+      "lat": 18.546944444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-haiti"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Sténio Vincent",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q886213"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Sténio Vincent",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q886213"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic; the United States occupation ended in 1934, and the president ruled with increasing personal power."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-haiti",
+      "rulers-rulh"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 2615000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series HTI (\"Haiti\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for HTI in 1936; not interpolated"
+  }
+}

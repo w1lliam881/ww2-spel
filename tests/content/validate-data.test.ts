@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ROOT } from '../guardrails/root';
-import { validateDataDir } from '../../tools/data/validate-data';
+import { checkTopology, loadDataBundle, validateDataDir } from '../../tools/data/validate-data';
 import { minimalBundle, pol } from './fixtures/minimalBundle';
 
 const dirs: string[] = [];
@@ -102,5 +102,71 @@ describe('validateDataDir', () => {
   it('the real data/ directory has zero errors', () => {
     const errors = validateDataDir(join(ROOT, 'data')).filter((i) => i.severity === 'error');
     expect(errors).toEqual([]);
+  });
+});
+
+/** A TopoJSON-like value with one object holding the given geometry ids (arcs are not needed here). */
+const topo = (ids: string[], object = 'regions'): unknown => ({
+  type: 'Topology',
+  arcs: [],
+  objects: { [object]: { type: 'GeometryCollection', geometries: ids.map((id) => ({ type: 'Polygon', id, arcs: [] })) } },
+});
+const REGIONS = { R_A: {}, R_B: {} };
+
+describe('checkTopology (review I-1)', () => {
+  const table: [string, unknown, { path: RegExp; message: RegExp }[]][] = [
+    ['no topology yet (null)', null, []],
+    ['matching ids', topo(['R_A', 'R_B']), []],
+    ['a wrong object name', topo(['R_A', 'R_B'], 'shapes'), [{ path: /regions\.topo\.json$/, message: /expected exactly one TopoJSON object "regions".*found: shapes/ }]],
+    [
+      'an extra object',
+      { type: 'Topology', arcs: [], objects: { regions: { type: 'GeometryCollection', geometries: [] }, extra: { type: 'GeometryCollection', geometries: [] } } },
+      [{ path: /regions\.topo\.json$/, message: /found: regions, extra/ }],
+    ],
+    ['an object without geometries', { type: 'Topology', arcs: [], objects: { regions: { type: 'GeometryCollection' } } }, [{ path: /regions\.topo\.json$/, message: /with geometries/ }]],
+    ['a duplicate id', topo(['R_A', 'R_B', 'R_A']), [{ path: /regions\.topo\.json$/, message: /region R_A has more than one shape/ }]],
+    ['a shape with no region entry', topo(['R_A', 'R_B', 'R_X']), [{ path: /regions\.topo\.json$/, message: /shape R_X has no entry in regions\.json/ }]],
+    ['a region with no shape', topo(['R_A']), [{ path: /^regions\.R_B$/, message: /region has no shape in regions\.topo\.json/ }]],
+  ];
+  it.each(table)('%s', (_name, topology, expected) => {
+    const issues = checkTopology(topology, REGIONS);
+    expect(issues).toHaveLength(expected.length);
+    expected.forEach((e, i) => {
+      expect(issues[i]!.severity).toBe('error');
+      expect(issues[i]!.path).toMatch(e.path);
+      expect(issues[i]!.message).toMatch(e.message);
+    });
+  });
+
+  it('validateDataDir reports a regions.topo.json that does not match regions.json', () => {
+    const dir = fixtureDir();
+    writeFileSync(join(dir, 'scenarios', '1936-01-01', 'map', 'regions.topo.json'), JSON.stringify(topo(['R_A', 'R_B'])));
+    const issues = validateDataDir(dir);
+    expect(issues.some((i) => i.severity === 'error' && i.path === 'regions.R_C' && /no shape/.test(i.message))).toBe(true);
+  });
+
+  it('validateDataDir accepts a regions.topo.json that matches regions.json', () => {
+    const dir = fixtureDir();
+    writeFileSync(join(dir, 'scenarios', '1936-01-01', 'map', 'regions.topo.json'), JSON.stringify(topo(['R_A', 'R_B', 'R_C'])));
+    expect(validateDataDir(dir)).toEqual([]);
+  });
+});
+
+describe('loadDataBundle (review I-1)', () => {
+  it('loads a valid directory', () => {
+    expect(Object.keys(loadDataBundle(fixtureDir()).polities).sort()).toEqual(['AAA', 'BBB', 'CCC']);
+  });
+
+  it('throws, naming the file, for a malformed polity', () => {
+    const dir = fixtureDir((p) => {
+      p['relationships'] = 'none';
+    });
+    expect(() => loadDataBundle(dir)).toThrow(/loadDataBundle: .*polities\.BBB\.relationships/);
+  });
+
+  it('throws, naming the file, for a polity file that is not JSON', () => {
+    const dir = fixtureDir();
+    writeFileSync(join(dir, 'scenarios', '1936-01-01', 'polities', 'BBB.json'), '{ nope');
+    expect(() => loadDataBundle(dir)).toThrow(/loadDataBundle: .*BBB\.json/);
   });
 });

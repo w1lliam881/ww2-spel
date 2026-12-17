@@ -1,0 +1,107 @@
+{
+  "id": "JDR",
+  "name": {
+    "en": "Jabal Druze"
+  },
+  "aliases": [
+    "Jebel Druze"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-syria"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "mandate",
+    "confidence": "estimated",
+    "sources": [
+      "wp-jabal-druze-state"
+    ],
+    "note": "single source; not cross-checked. Autonomous state within the French mandate of Syria (to 1936)."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-jabal-druze-state"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (mandate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "FRA",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-jabal-druze-state"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "middle_east",
+  "color": "#a4b6d6",
+  "wikidata": "Q146740",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Suwayda"
+      },
+      "lon": 36.566666666,
+      "lat": 32.7
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-syria"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

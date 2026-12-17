@@ -1,0 +1,128 @@
+{
+  "id": "SAL",
+  "name": {
+    "en": "El Salvador"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of El Salvador"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#5183b8",
+  "wikidata": "Q792",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "San Salvador"
+      },
+      "lon": -89.191155555,
+      "lat": 13.697597222
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-el-salvador"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Maximiliano Hernández Martínez",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q319419"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Maximiliano Hernández Martínez",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q319419"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Military dictatorship of General Maximiliano Hernández Martínez."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-el-salvador",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 1550000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series SLV (\"El Salvador\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 1572,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series SLV (\"El Salvador\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

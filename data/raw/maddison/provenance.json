@@ -1,0 +1,19 @@
+{
+  "source": "Maddison Project Database 2023 (Bolt and van Zanden), CC BY 4.0",
+  "landingPage": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+  "dataset": "https://doi.org/10.34894/INZBF2",
+  "url": "https://dataverse.nl/api/access/datafile/421302",
+  "note": "dataverse.nl answers with a 303 redirect to a signed objectstore.surf.nl URL; the file was served as mpd2023_web.xlsx (Dataverse file id 421302, dataset version 1, released 2024-04-26T08:43:37Z) and is stored unchanged under the name below.",
+  "license": {
+    "name": "CC-BY-4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "evidence": "dataverse.nl dataset metadata latestVersion.license = CC-BY-4.0 (checked 2026-12-16)"
+  },
+  "fetchedAt": "2026-12-16T13:33:00Z",
+  "files": {
+    "mpd2023.xlsx": {
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "bytes": 4903804
+    }
+  }
+}

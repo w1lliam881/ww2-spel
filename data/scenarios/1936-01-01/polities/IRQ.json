@@ -1,0 +1,118 @@
+{
+  "id": "IRQ",
+  "name": {
+    "en": "Iraq"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Iraq"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iraq",
+      "rulers-ruli"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "middle_east",
+  "color": "#b85f51",
+  "wikidata": "Q149805",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Baghdad"
+      },
+      "lon": 44.366111111,
+      "lat": 33.315277777
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-iraq"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Ghazi I",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iraq",
+      "rulers-ruli"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Yasin al-Hashimi",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q2462315"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iraq",
+      "rulers-ruli",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy, independent since 1932, bound to Britain by the 1930 treaty of alliance."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-iraq",
+      "rulers-ruli"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for IRQ in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for IRQ in 1936; not interpolated"
+  }
+}

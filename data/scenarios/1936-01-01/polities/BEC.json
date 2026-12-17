@@ -1,0 +1,109 @@
+{
+  "id": "BEC",
+  "name": {
+    "en": "Bechuanaland"
+  },
+  "aliases": [
+    "Bechuanaland Protectorate"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Bechuanaland Protectorate"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-botswana"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
+  },
+  "legalStatus": {
+    "value": "protectorate",
+    "confidence": "estimated",
+    "sources": [
+      "wp-bechuanaland-protectorate"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-bechuanaland-protectorate"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (protectorate): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-bechuanaland-protectorate"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#d6a4a4",
+  "wikidata": "Q747314",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Mafeking"
+      },
+      "lon": 25.644166666,
+      "lat": -25.865277777
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-botswana"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; present-day Mahikeng; WorldStatesmen gives Mafeking for 1885 - Feb 1965"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

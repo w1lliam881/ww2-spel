@@ -1,0 +1,128 @@
+{
+  "id": "VEN",
+  "name": {
+    "en": "Venezuela"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "United States of Venezuela"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "south_america",
+  "color": "#9ab851",
+  "wikidata": "Q717",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Caracas"
+      },
+      "lon": -66.914444444,
+      "lat": 10.506111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-venezuela"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Eleazar López Contreras",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q878504"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Eleazar López Contreras",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q878504"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic in transition after the death of the dictator Juan Vicente Gómez in December 1935."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-venezuela",
+      "rulers-rulvw"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 3510000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series VEN (\"Venezuela (Bolivarian Republic of)\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 3904,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series VEN (\"Venezuela (Bolivarian Republic of)\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

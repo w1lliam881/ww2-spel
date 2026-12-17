@@ -1,0 +1,128 @@
+{
+  "id": "GUA",
+  "name": {
+    "en": "Guatemala"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Guatemala"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#518cb8",
+  "wikidata": "Q774",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Guatemala City"
+      },
+      "lon": -90.513333333,
+      "lat": 14.641666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-guatemala"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Jorge Ubico",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q549431"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Jorge Ubico",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q549431"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Personal dictatorship of Jorge Ubico behind the forms of a presidential republic."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-guatemala",
+      "rulers-rulg2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 2020000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series GTM (\"Guatemala\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 3674,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series GTM (\"Guatemala\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

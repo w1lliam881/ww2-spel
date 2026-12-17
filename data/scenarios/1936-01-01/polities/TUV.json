@@ -1,0 +1,125 @@
+{
+  "id": "TUV",
+  "name": {
+    "en": "Tannu Tuva"
+  },
+  "aliases": [
+    "Tuvan People's Republic",
+    "Tuva"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Tuvinian People's Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ]
+  },
+  "legalStatus": {
+    "value": "partially_recognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tuvan-people-s-republic"
+    ],
+    "note": "single source; not cross-checked. Formally recognised only by the USSR (1924) and Mongolia (1926)."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tuvan-people-s-republic"
+    ],
+    "note": "single source; not cross-checked; de facto"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "client_of",
+      "with": "SOV",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-list-of-sovereign-states-in-the-1930s"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "listed as a satellite state of the Soviet Union"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing on 1 January 1936: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#8a51b8",
+  "wikidata": "Q816709",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Kyzyl"
+      },
+      "lon": 94.45,
+      "lat": 51.716666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-russia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "conflict: WorldStatesmen gives Khemchik-ool (1933 - Feb 1938) as head of state; Rulers.org shows the office vacant from 6 Oct 1933 to 6 Nov 1936"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "conflict: WorldStatesmen gives Churmit-Dazhy (1929 - 1938) as head of government; Rulers.org gives Khemchik-ool (Jan 1929 - 6 Nov 1936)"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "One-party communist state of the Tuvan People's Revolutionary Party, closely controlled by the Soviet Union."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "communist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "ROU",
+  "name": {
+    "en": "Romania"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Romania"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "rulers-rulqr"
+    ],
+    "note": "single source; not cross-checked; Rulers.org only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#5152b8",
+  "wikidata": "Q203493",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Bucharest"
+      },
+      "lon": 26.097777777,
+      "lat": 44.413361111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-romania"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Carol II",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q212897"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-romania",
+      "rulers-rulqr",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Gheorghe Tătărescu",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q1842040"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-romania",
+      "rulers-rulqr",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy in which King Carol II exercised growing personal influence over government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-romania",
+      "rulers-rulqr"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 15256000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series ROU (\"Romania\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 1585.2467071691367,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series ROU (\"Romania\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

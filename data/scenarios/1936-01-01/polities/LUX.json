@@ -1,0 +1,118 @@
+{
+  "id": "LUX",
+  "name": {
+    "en": "Luxembourg"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Grand Duchy of Luxembourg"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-luxembourg",
+      "rulers-rull"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b85163",
+  "wikidata": "Q32",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Luxembourg"
+      },
+      "lon": 6.13,
+      "lat": 49.611388888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-luxembourg"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Charlotte",
+      "title": {
+        "en": "Grand Duchess"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-luxembourg",
+      "rulers-rull"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Joseph Bech",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q315685"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-luxembourg",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-luxembourg",
+      "rulers-rull"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for LUX in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for LUX in 1936; not interpolated"
+  }
+}

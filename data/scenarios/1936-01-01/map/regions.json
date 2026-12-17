@@ -1,0 +1,2763 @@
+{
+  "R_ADP": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ADP",
+    "id": "R_ADP",
+    "kind": "territory",
+    "note": "OHM relation \"Aden Protectorate\".",
+    "owner": "ADP",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_AEF": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "AEF",
+    "id": "R_AEF",
+    "kind": "territory",
+    "note": "OHM relation \"French Equatorial Africa\".",
+    "owner": "AEF",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_AFG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "AFG",
+    "id": "R_AFG",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Afghanistan\".",
+    "owner": "AFG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ALB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ALB",
+    "id": "R_ALB",
+    "kind": "territory",
+    "note": "OHM relation \"Albanian Kingdom\".",
+    "owner": "ALB",
+    "sources": [
+      "openhistoricalmap",
+      "wp-sazan"
+    ]
+  },
+  "R_ALG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ALG",
+    "id": "R_ALG",
+    "kind": "territory",
+    "owner": "ALG",
+    "sources": [
+      "openhistoricalmap",
+      "wp-french-algeria"
+    ]
+  },
+  "R_AND": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "AND",
+    "id": "R_AND",
+    "kind": "territory",
+    "note": "OHM relation \"Andorra\".",
+    "owner": "AND",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ANG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ANG",
+    "id": "R_ANG",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese Angola\".",
+    "owner": "ANG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_AOF": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "AOF",
+    "id": "R_AOF",
+    "kind": "territory",
+    "note": "OHM relation \"French West Africa\".; FTG carved out (admin-0 TGO); the line is approximate",
+    "owner": "AOF",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ARG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ARG",
+    "id": "R_ARG",
+    "kind": "territory",
+    "note": "OHM relation \"Argentina\".",
+    "owner": "ARG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ASM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ASM",
+    "id": "R_ASM",
+    "kind": "territory",
+    "owner": "ASM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-american-samoa"
+    ]
+  },
+  "R_AUS": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "AUS",
+    "id": "R_AUS",
+    "kind": "territory",
+    "note": "OHM relation \"Australia\".; PAP carved out (admin-1 PNG-1248, PNG-1244, PNG-1249, PNG-1254, PNG-1252, PNG-1256); the line is approximate; NGU carved out (admin-0 PNG); the line is approximate",
+    "owner": "AUS",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_AUT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "AUT",
+    "id": "R_AUT",
+    "kind": "territory",
+    "note": "OHM relation \"Austria\".",
+    "owner": "AUT",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BAH": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BAH",
+    "id": "R_BAH",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of the Bahamas\".",
+    "owner": "BAH",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BAR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BAR",
+    "id": "R_BAR",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Barbados\".",
+    "owner": "BAR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BAS": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BAS",
+    "id": "R_BAS",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Basutoland\".",
+    "owner": "BAS",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BCM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BCM",
+    "id": "R_BCM",
+    "kind": "territory",
+    "note": "OHM relation \"British Cameroons\".",
+    "owner": "BCM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BCO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BCO",
+    "id": "R_BCO",
+    "kind": "territory",
+    "note": "OHM relation \"Belgian Congo\".",
+    "owner": "BCO",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BEC": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BEC",
+    "id": "R_BEC",
+    "kind": "territory",
+    "note": "OHM relation \"Bechuanaland Protectorate\".",
+    "owner": "BEC",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BEL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BEL",
+    "id": "R_BEL",
+    "kind": "territory",
+    "note": "OHM relation \"Belgium\".",
+    "owner": "BEL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BER": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BER",
+    "id": "R_BER",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Bermuda\".",
+    "owner": "BER",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BHO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BHO",
+    "id": "R_BHO",
+    "kind": "territory",
+    "note": "OHM relation \"British Honduras Colony\".",
+    "owner": "BHO",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BHR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BHR",
+    "id": "R_BHR",
+    "kind": "territory",
+    "note": "OHM relation \"Protectorate of Bahrain\".",
+    "owner": "BHR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BHU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BHU",
+    "id": "R_BHU",
+    "kind": "territory",
+    "note": "OHM relation \"Bhutan\".",
+    "owner": "BHU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BOL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BOL",
+    "id": "R_BOL",
+    "kind": "territory",
+    "note": "OHM relation \"Bolivia\".",
+    "owner": "BOL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BRA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BRA",
+    "id": "R_BRA",
+    "kind": "territory",
+    "note": "OHM relation \"Brazil\".",
+    "owner": "BRA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BRU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BRU",
+    "id": "R_BRU",
+    "kind": "territory",
+    "note": "OHM relation \"British Protectorate of Brunei\".",
+    "owner": "BRU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BSO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BSO",
+    "id": "R_BSO",
+    "kind": "territory",
+    "note": "OHM relation \"British Somaliland\".",
+    "owner": "BSO",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BTG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BTG",
+    "id": "R_BTG",
+    "kind": "territory",
+    "note": "OHM relation \"British Togoland\".",
+    "owner": "BTG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_BUL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "BUL",
+    "id": "R_BUL",
+    "kind": "territory",
+    "note": "OHM relation \"Tsardom of Bulgaria\".",
+    "owner": "BUL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CAB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CAB",
+    "id": "R_CAB",
+    "kind": "territory",
+    "note": "Cabinda (Protectorate of the Portuguese Congo): distinct from the colony of Angola under the 1933 constitution; administration passed to Angola only in 1956.",
+    "owner": "CAB",
+    "sources": [
+      "openhistoricalmap",
+      "wp-cabinda-province"
+    ]
+  },
+  "R_CAN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CAN",
+    "id": "R_CAN",
+    "kind": "territory",
+    "note": "OHM relation \"Canada\".",
+    "owner": "CAN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CEY": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CEY",
+    "id": "R_CEY",
+    "kind": "territory",
+    "note": "OHM relation \"British Ceylon\".",
+    "owner": "CEY",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CHL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CHL",
+    "id": "R_CHL",
+    "kind": "territory",
+    "note": "OHM relation \"Chile\".",
+    "owner": "CHL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CHN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CHN",
+    "id": "R_CHN",
+    "kind": "territory",
+    "note": "OHM relation \"China\".",
+    "owner": "CHN",
+    "sources": [
+      "openhistoricalmap",
+      "wp-british-weihaiwei",
+      "wp-guangzhouwan"
+    ]
+  },
+  "R_COK": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "COK",
+    "id": "R_COK",
+    "kind": "territory",
+    "note": "OHM relation \"Cook Islands\".",
+    "owner": "COK",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_COL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "COL",
+    "id": "R_COL",
+    "kind": "territory",
+    "note": "OHM relation \"Colombia\".",
+    "owner": "COL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_COS": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "COS",
+    "id": "R_COS",
+    "kind": "territory",
+    "note": "OHM relation \"Costa Rica\".",
+    "owner": "COS",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CPV": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CPV",
+    "id": "R_CPV",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese Cape Verde\".",
+    "owner": "CPV",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CSK": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CSK",
+    "id": "R_CSK",
+    "kind": "territory",
+    "note": "OHM relation \"Czechoslovakia\".",
+    "owner": "CSK",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CUB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CUB",
+    "id": "R_CUB",
+    "kind": "territory",
+    "note": "OHM relation \"Cuba\".",
+    "owner": "CUB",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_CUR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CUR",
+    "id": "R_CUR",
+    "kind": "territory",
+    "owner": "CUR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-colony-of-curacao-and-dependencies"
+    ]
+  },
+  "R_CYP": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "CYP",
+    "id": "R_CYP",
+    "kind": "territory",
+    "note": "OHM relation \"British Cyprus\".",
+    "owner": "CYP",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DAN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "DAN",
+    "id": "R_DAN",
+    "kind": "territory",
+    "note": "OHM relation \"Free City of Danzig\".",
+    "owner": "DAN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DEI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "DEI",
+    "id": "R_DEI",
+    "kind": "territory",
+    "note": "OHM relation \"Dutch East Indies\".",
+    "owner": "DEI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DEN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "DEN",
+    "id": "R_DEN",
+    "kind": "territory",
+    "note": "OHM relation \"Denmark\".",
+    "owner": "DEN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DISPUTED_ADEN_YEMEN": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "ADP",
+      "YEM"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_ADEN_YEMEN",
+    "kind": "disputed_zone",
+    "note": "OHM leaves this area between the Aden Protectorate and Yemen unassigned; Yemen's imam attacked the British-protected area after 1918. Owner to review whether it belongs to the Aden Protectorate.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-aden-protectorate",
+      "wp-kingdom-of-yemen"
+    ]
+  },
+  "R_DISPUTED_ARG_CHL": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "ARG",
+      "CHL"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_ARG_CHL",
+    "kind": "disputed_zone",
+    "note": "Overlap of the OHM relations of Argentina and Chile (southern Patagonian ice field); no source read on this boundary in 1936, so the plan default (disputed zone) applies.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DISPUTED_BHU_TIB": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "BHU",
+      "TIB"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_BHU_TIB",
+    "kind": "disputed_zone",
+    "note": "Overlap of the OHM relations of Bhutan and Tibet; no source read on this boundary in 1936, so the plan default (disputed zone) applies.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DISPUTED_CHACO": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "BOL",
+      "PAR"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_CHACO",
+    "kind": "disputed_zone",
+    "note": "Chaco Boreal, claimed by both Bolivia and Paraguay; the Chaco War was fought 1932-1935 and the 1938 treaty gave about three quarters to Paraguay. The 1935 ceasefire positions are not sourced yet, so the controller is null. The OHM overlap reaches beyond the front: it also holds Villa Montes, which stayed in Bolivian hands (the Paraguayan attack on the fortified Bolivian lines near it on 7 February 1935 was beaten back) (data review M11).",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-chaco-war"
+    ]
+  },
+  "R_DISPUTED_ILEMI": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "KEN",
+      "SUD"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_ILEMI",
+    "kind": "disputed_zone",
+    "note": "Ilemi Triangle: the dispute arose from the 1914 straight-line boundary between Kenya and the Sudan.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-ilemi-triangle"
+    ]
+  },
+  "R_DISPUTED_IND_TIB": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "IND",
+      "TIB"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_IND_TIB",
+    "kind": "disputed_zone",
+    "note": "Overlap of British India and Tibet in OHM. The McMahon Line of 1914 was revived by British India only in 1935. The Tawang district stayed in Tibetan hands until 1951 (a brief British visit in 1938 was protested and Tibetan authority restored), but the zone also holds land in the western sector, so the controller of the whole zone is null.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-mcmahon-line"
+    ]
+  },
+  "R_DISPUTED_IRQ_SAU_NEUTRAL_ZONE": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "IRQ",
+      "SAU"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_IRQ_SAU_NEUTRAL_ZONE",
+    "kind": "disputed_zone",
+    "note": "Saudi-Iraqi Neutral Zone: left undivided by the Uqair Protocol of 1922; the border inside it was not settled.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-saudi-arabian-iraqi-neutral-zone"
+    ]
+  },
+  "R_DISPUTED_KUW_SAU_NEUTRAL_ZONE": {
+    "boundaryBasis": "approximate",
+    "claims": [
+      "KUW",
+      "SAU"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_KUW_SAU_NEUTRAL_ZONE",
+    "kind": "disputed_zone",
+    "note": "Saudi Arabian–Kuwaiti neutral zone (about 5,770 km²), left undefined by the Uqair Convention of 1922, under which Najd and Kuwait shared equal rights; partitioned in 1965 (ratified 1970), when the border took its current place. Approximated by the part of the OHM Kuwait relation inside modern Saudi Arabia, which is the southern part that went to Saudi Arabia in the partition. Known difference: the northern part, which went to Kuwait, cannot be told apart from Kuwait in the admin data and stays in R_KUW (ruling R34).",
+    "owner": null,
+    "sources": [
+      "natural-earth",
+      "wp-kuwait-saudi-arabia-border",
+      "wp-saudi-arabian-kuwaiti-neutral-zone"
+    ]
+  },
+  "R_DISPUTED_MAN_SOV": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "CHN",
+      "SOV"
+    ],
+    "controller": "SOV",
+    "id": "R_DISPUTED_MAN_SOV",
+    "kind": "disputed_zone",
+    "note": "Bolshoy Ussuriysky Island: occupied by the Soviet Union in 1929, which China did not accept. Manchukuo held the adjacent bank in 1936.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-bolshoy-ussuriysky-island"
+    ]
+  },
+  "R_DISPUTED_OMA_TRU": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "OMA",
+      "TRU"
+    ],
+    "controller": null,
+    "id": "R_DISPUTED_OMA_TRU",
+    "kind": "disputed_zone",
+    "note": "The OHM relations of Muscat and Oman and of the Trucial States overlap here (the mountains around Madha); no source read gives a 1936 line, so the plan default (disputed zone) applies.",
+    "owner": null,
+    "sources": [
+      "openhistoricalmap",
+      "wp-muscat-and-oman",
+      "wp-trucial-states"
+    ]
+  },
+  "R_DOD": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "DOD",
+    "id": "R_DOD",
+    "kind": "territory",
+    "note": "OHM relation \"Italian Islands of the Aegean\".",
+    "owner": "DOD",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_DOM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "DOM",
+    "id": "R_DOM",
+    "kind": "territory",
+    "note": "OHM relation \"Dominican Republic\".",
+    "owner": "DOM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ECU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ECU",
+    "id": "R_ECU",
+    "kind": "territory",
+    "note": "OHM relation \"Ecuador\".",
+    "owner": "ECU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_EGY": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "EGY",
+    "id": "R_EGY",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Egypt\".; Bir Tawil: south of the 1899 political line but placed under Egyptian administration from Cairo by the 1902 administrative boundary. The Egypt-Sudan dispute began after Sudanese independence in 1956 (Egyptian troops entered the Halaib area in February 1958), so the plan default (disputed zone) is not applied (see the owner review).",
+    "owner": "EGY",
+    "sources": [
+      "openhistoricalmap",
+      "wp-bir-tawil",
+      "wp-halaib-triangle"
+    ]
+  },
+  "R_ERI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ERI",
+    "id": "R_ERI",
+    "kind": "territory",
+    "note": "OHM relation \"Italian Eritrea\".",
+    "owner": "ERI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ESP": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ESP",
+    "id": "R_ESP",
+    "kind": "territory",
+    "note": "OHM relation \"Spain\".",
+    "owner": "ESP",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_EST": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "EST",
+    "id": "R_EST",
+    "kind": "territory",
+    "note": "OHM relation \"Estonia\".",
+    "owner": "EST",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ETH": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ETH",
+    "id": "R_ETH",
+    "kind": "territory",
+    "note": "OHM relation \"Ethiopian Empire\". On 1 January 1936 Ethiopia was at war with Italy (since 3 October 1935): Italian forces had occupied Adwa, Aksum and Mekelle in the north and Gorahai in the Ogaden. The occupied areas are not drawn in Stage 1, so the whole region is shown under Ethiopian control (ruling R37).",
+    "owner": "ETH",
+    "sources": [
+      "openhistoricalmap",
+      "wp-second-italo-ethiopian-war"
+    ]
+  },
+  "R_FCM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FCM",
+    "id": "R_FCM",
+    "kind": "territory",
+    "note": "OHM relation \"French Cameroon\".",
+    "owner": "FCM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FIJ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FIJ",
+    "id": "R_FIJ",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Fiji\".",
+    "owner": "FIJ",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FIN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FIN",
+    "id": "R_FIN",
+    "kind": "territory",
+    "note": "OHM relation \"Finland\".",
+    "owner": "FIN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FLK": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "ARG"
+    ],
+    "controller": "FLK",
+    "id": "R_FLK",
+    "kind": "territory",
+    "note": "South Georgia: part of the Falkland Islands Dependencies.",
+    "owner": "FLK",
+    "sources": [
+      "openhistoricalmap",
+      "wp-falkland-islands",
+      "wp-falkland-islands-dependencies"
+    ]
+  },
+  "R_FMS": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FMS",
+    "id": "R_FMS",
+    "kind": "territory",
+    "note": "OHM relation \"Federated Malay States\".",
+    "owner": "FMS",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FRA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FRA",
+    "id": "R_FRA",
+    "kind": "territory",
+    "note": "OHM relation \"French Republic\".",
+    "owner": "FRA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FRI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FRI",
+    "id": "R_FRI",
+    "kind": "territory",
+    "note": "OHM relation \"French Settlements in India\".",
+    "owner": "FRI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FSL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "FSL",
+    "id": "R_FSL",
+    "kind": "territory",
+    "note": "OHM relation \"French Somaliland\".",
+    "owner": "FSL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_FTG": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "FTG",
+    "id": "R_FTG",
+    "kind": "territory",
+    "note": "French Togoland, approximated by modern Togo (Natural Earth admin-0 TGO): the French-ruled part of Togoland became the Republic of Togo in 1960, while British Togoland joined Ghana in 1957. Known difference: the 1936 line between French and British Togoland is taken as the modern Togo–Ghana border, except that strips the OHM outline of French West Africa holds beyond it are given to French Togoland as carve residue (ruling R39).",
+    "owner": "FTG",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-french-togoland",
+      "wp-togoland"
+    ]
+  },
+  "R_GAM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GAM",
+    "id": "R_GAM",
+    "kind": "territory",
+    "note": "OHM relation \"Gambia Colony and Protectorate\".",
+    "owner": "GAM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GBR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GBR",
+    "id": "R_GBR",
+    "kind": "territory",
+    "note": "OHM relation \"United Kingdom\".; OHM relation \"Isle of Man\".; OHM relation \"Guernsey\".; OHM relation \"Jersey\".",
+    "owner": "GBR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GCO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GCO",
+    "id": "R_GCO",
+    "kind": "territory",
+    "note": "OHM relation \"Northern Territories\".; OHM relation \"Gold Coast Colony\".; OHM relation \"Ashanti Colony\".",
+    "owner": "GCO",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GEI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GEI",
+    "id": "R_GEI",
+    "kind": "territory",
+    "note": "OHM relation \"Gilbert and Ellice Islands Colony\".",
+    "owner": "GEI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GER": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GER",
+    "id": "R_GER",
+    "kind": "territory",
+    "note": "OHM relation \"German Reich\".",
+    "owner": "GER",
+    "sources": [
+      "openhistoricalmap",
+      "wp-moselle"
+    ]
+  },
+  "R_GIB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GIB",
+    "id": "R_GIB",
+    "kind": "territory",
+    "note": "OHM relation \"Gibraltar\".",
+    "owner": "GIB",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GLP": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GLP",
+    "id": "R_GLP",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Guadelupe\".",
+    "owner": "GLP",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GNE": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GNE",
+    "id": "R_GNE",
+    "kind": "territory",
+    "owner": "GNE",
+    "sources": [
+      "openhistoricalmap",
+      "wp-spanish-guinea"
+    ]
+  },
+  "R_GRE": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GRE",
+    "id": "R_GRE",
+    "kind": "territory",
+    "note": "OHM relation \"Greece\".",
+    "owner": "GRE",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GRL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GRL",
+    "id": "R_GRL",
+    "kind": "territory",
+    "owner": "GRL",
+    "sources": [
+      "openhistoricalmap",
+      "wp-greenland"
+    ]
+  },
+  "R_GUA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GUA",
+    "id": "R_GUA",
+    "kind": "territory",
+    "note": "OHM relation \"Guatemala\".",
+    "owner": "GUA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GUF": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GUF",
+    "id": "R_GUF",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of French Guiana\".",
+    "owner": "GUF",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_GUM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GUM",
+    "id": "R_GUM",
+    "kind": "territory",
+    "owner": "GUM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-guam"
+    ]
+  },
+  "R_GUY": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "GUY",
+    "id": "R_GUY",
+    "kind": "territory",
+    "note": "OHM relation \"British Guiana\".",
+    "owner": "GUY",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_HAI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "HAI",
+    "id": "R_HAI",
+    "kind": "territory",
+    "note": "OHM relation \"Haiti\".",
+    "owner": "HAI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_HKG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "HKG",
+    "id": "R_HKG",
+    "kind": "territory",
+    "note": "OHM relation \"British Hong Kong\".",
+    "owner": "HKG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_HON": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "HON",
+    "id": "R_HON",
+    "kind": "territory",
+    "note": "OHM relation \"Honduras\".",
+    "owner": "HON",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_HUN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "HUN",
+    "id": "R_HUN",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Hungary\".",
+    "owner": "HUN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_IFN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "IFN",
+    "id": "R_IFN",
+    "kind": "territory",
+    "owner": "IFN",
+    "sources": [
+      "openhistoricalmap",
+      "wp-ifni"
+    ]
+  },
+  "R_INC": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "INC",
+    "id": "R_INC",
+    "kind": "territory",
+    "note": "OHM relation \"Indochinese Union\".",
+    "owner": "INC",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_IND": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "IND",
+    "id": "R_IND",
+    "kind": "territory",
+    "note": "OHM relation \"British Raj\".; Kamaran: occupied by Britain on 9 June 1915 and administered from Aden (part of British India until 1937), without a formal declaration of possession; the Treaty of Lausanne (1923) left its future to the parties concerned and Yemen claimed sovereignty (ruling R38). OHM includes the island in the Yemen relation; it is cut out with its Natural Earth outline (areas/kamaran.geojson).",
+    "owner": "IND",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kamaran"
+    ]
+  },
+  "R_IRL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "IRL",
+    "id": "R_IRL",
+    "kind": "territory",
+    "note": "OHM relation \"Irish Free State\".",
+    "owner": "IRL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_IRN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "IRN",
+    "id": "R_IRN",
+    "kind": "territory",
+    "note": "OHM relation \"Iran\". Named Iran: from March 1935 Reza Shah asked foreign delegates to use \"Iran\" instead of \"Persia\".",
+    "owner": "IRN",
+    "sources": [
+      "openhistoricalmap",
+      "wp-name-of-iran"
+    ]
+  },
+  "R_IRQ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "IRQ",
+    "id": "R_IRQ",
+    "kind": "territory",
+    "note": "OHM relation \"Hashemite Kingdom of Iraq\".",
+    "owner": "IRQ",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ISL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ISL",
+    "id": "R_ISL",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Iceland\".",
+    "owner": "ISL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ITA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ITA",
+    "id": "R_ITA",
+    "kind": "territory",
+    "note": "OHM relation \"Italy\".; Lastovo (Lagosta): Italian from the First World War until 1947; no OHM relation covers the island on the date.",
+    "owner": "ITA",
+    "sources": [
+      "openhistoricalmap",
+      "wp-lastovo"
+    ]
+  },
+  "R_JAM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "JAM",
+    "id": "R_JAM",
+    "kind": "territory",
+    "note": "Cayman Islands: a dependency of Jamaica in 1936 (Colony of Jamaica and Dependencies).; OHM relation \"Colony of Jamaica\".",
+    "owner": "JAM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-colony-of-jamaica"
+    ]
+  },
+  "R_JDR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "JDR",
+    "id": "R_JDR",
+    "kind": "territory",
+    "note": "OHM relation \"Jabal al-Druze\".",
+    "owner": "JDR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_JOH": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "JOH",
+    "id": "R_JOH",
+    "kind": "territory",
+    "note": "OHM relation \"Johore Protectorate\".",
+    "owner": "JOH",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_JPN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "JPN",
+    "id": "R_JPN",
+    "kind": "territory",
+    "note": "OHM relation \"Empire of Japan\".",
+    "owner": "JPN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_KAR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KAR",
+    "id": "R_KAR",
+    "kind": "territory",
+    "owner": "KAR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-karafuto-prefecture"
+    ]
+  },
+  "R_KED": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KED",
+    "id": "R_KED",
+    "kind": "territory",
+    "note": "OHM relation \"Kedah Protectorate\".",
+    "owner": "KED",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_KEL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KEL",
+    "id": "R_KEL",
+    "kind": "territory",
+    "note": "OHM relation \"Kelantan Protectorate\".",
+    "owner": "KEL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_KEN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KEN",
+    "id": "R_KEN",
+    "kind": "territory",
+    "note": "OHM relation \"Protectorate of Kenya\".; OHM relation \"British Kenya\".",
+    "owner": "KEN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_KOR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KOR",
+    "id": "R_KOR",
+    "kind": "territory",
+    "owner": "KOR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-korea-under-japanese-rule"
+    ]
+  },
+  "R_KUW": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "KUW",
+    "id": "R_KUW",
+    "kind": "territory",
+    "note": "OHM relation \"Protectorate of Kuwait\".; R_DISPUTED_KUW_SAU_NEUTRAL_ZONE taken out (admin-0 SAU); the line is approximate",
+    "owner": "KUW",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_KWA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KWA",
+    "id": "R_KWA",
+    "kind": "territory",
+    "note": "OHM relation \"Kwangchowan\".",
+    "owner": "KWA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_KWT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "KWT",
+    "id": "R_KWT",
+    "kind": "territory",
+    "owner": "KWT",
+    "sources": [
+      "openhistoricalmap",
+      "wp-kwantung-leased-territory"
+    ]
+  },
+  "R_LAT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LAT",
+    "id": "R_LAT",
+    "kind": "territory",
+    "note": "OHM relation \"Latvia\".",
+    "owner": "LAT",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LBY": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LBY",
+    "id": "R_LBY",
+    "kind": "territory",
+    "note": "OHM relation \"Italian Libya\".",
+    "owner": "LBY",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LEB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LEB",
+    "id": "R_LEB",
+    "kind": "territory",
+    "note": "OHM relation \"Lebanese Republic\".",
+    "owner": "LEB",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LIB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LIB",
+    "id": "R_LIB",
+    "kind": "territory",
+    "note": "OHM relation \"Liberia\".",
+    "owner": "LIB",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LIE": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LIE",
+    "id": "R_LIE",
+    "kind": "territory",
+    "note": "OHM relation \"Liechtenstein\".",
+    "owner": "LIE",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LIU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LIU",
+    "id": "R_LIU",
+    "kind": "territory",
+    "note": "Liugong Island: leased by China to the Royal Navy for ten years after Weihaiwei returned to China in 1930.",
+    "owner": "LIU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-british-weihaiwei"
+    ]
+  },
+  "R_LTK": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LTK",
+    "id": "R_LTK",
+    "kind": "territory",
+    "note": "OHM relation \"Alawite State\".",
+    "owner": "LTK",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LTU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LTU",
+    "id": "R_LTU",
+    "kind": "territory",
+    "note": "OHM relation \"Lithuania\".",
+    "owner": "LTU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LUX": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LUX",
+    "id": "R_LUX",
+    "kind": "territory",
+    "note": "OHM relation \"Luxembourg\".",
+    "owner": "LUX",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_LWI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "LWI",
+    "id": "R_LWI",
+    "kind": "territory",
+    "note": "OHM relation \"British Guiana\".",
+    "owner": "LWI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MAC": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MAC",
+    "id": "R_MAC",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese Macau\".",
+    "owner": "MAC",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MAN": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "CHN"
+    ],
+    "controller": "MAN",
+    "id": "R_MAN",
+    "kind": "territory",
+    "note": "OHM relation \"Manchukuo\".",
+    "owner": "MAN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MAR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MAR",
+    "id": "R_MAR",
+    "kind": "territory",
+    "note": "OHM relation \"French protectorate in Morocco\".",
+    "owner": "MAR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MCO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MCO",
+    "id": "R_MCO",
+    "kind": "territory",
+    "note": "OHM relation \"Monaco\".",
+    "owner": "MCO",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MDG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MDG",
+    "id": "R_MDG",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Madagascar and Dependencies\".",
+    "owner": "MDG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MDV": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MDV",
+    "id": "R_MDV",
+    "kind": "territory",
+    "note": "OHM relation \"Maldives Protectorate\".",
+    "owner": "MDV",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MEX": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MEX",
+    "id": "R_MEX",
+    "kind": "territory",
+    "note": "OHM relation \"Mexico\".",
+    "owner": "MEX",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MLT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MLT",
+    "id": "R_MLT",
+    "kind": "territory",
+    "note": "OHM relation \"Crown Colony of Malta\".",
+    "owner": "MLT",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MNG": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "CHN"
+    ],
+    "controller": "MNG",
+    "id": "R_MNG",
+    "kind": "territory",
+    "note": "OHM relation \"Mongolian People's Republic\".",
+    "owner": "MNG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MOZ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MOZ",
+    "id": "R_MOZ",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Mozambique\".",
+    "owner": "MOZ",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_MTQ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MTQ",
+    "id": "R_MTQ",
+    "kind": "territory",
+    "note": "Martinique has no OHM relation on the date; the island is a French colony (new polity MTQ).",
+    "owner": "MTQ",
+    "sources": [
+      "openhistoricalmap",
+      "wp-martinique"
+    ]
+  },
+  "R_MUS": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "MUS",
+    "id": "R_MUS",
+    "kind": "territory",
+    "note": "OHM relation \"British Mauritius\".",
+    "owner": "MUS",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NBO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NBO",
+    "id": "R_NBO",
+    "kind": "territory",
+    "note": "OHM relation \"North Borneo\".",
+    "owner": "NBO",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NCL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NCL",
+    "id": "R_NCL",
+    "kind": "territory",
+    "note": "OHM relation \"New Caledonia\".",
+    "owner": "NCL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NEP": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NEP",
+    "id": "R_NEP",
+    "kind": "territory",
+    "note": "OHM relation \"Nepal\".",
+    "owner": "NEP",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NFL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NFL",
+    "id": "R_NFL",
+    "kind": "territory",
+    "note": "OHM relation \"Commission Government of Newfoundland\".",
+    "owner": "NFL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NGA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NGA",
+    "id": "R_NGA",
+    "kind": "territory",
+    "note": "OHM relation \"Colony and Protectorate of Nigeria\".",
+    "owner": "NGA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NGU": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "NGU",
+    "id": "R_NGU",
+    "kind": "territory",
+    "note": "Territory of New Guinea, approximated by modern Papua New Guinea outside the Papua provinces (Natural Earth admin-0 PNG after Papua is carved out), plus the islands nearest to it that Natural Earth admin areas lack (carve residue, ruling R39): the northeastern part of New Guinea and the nearby islands. Known difference: the line with Papua follows modern provinces (see R_PAP).",
+    "owner": "NGU",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-territory-of-new-guinea"
+    ]
+  },
+  "R_NHB": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NHB",
+    "id": "R_NHB",
+    "kind": "territory",
+    "note": "OHM relation \"New Hebrides / Nouvelles-Hébrides\".",
+    "owner": "NHB",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NIC": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NIC",
+    "id": "R_NIC",
+    "kind": "territory",
+    "note": "OHM relation \"Nicaragua\".",
+    "owner": "NIC",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NIU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NIU",
+    "id": "R_NIU",
+    "kind": "territory",
+    "owner": "NIU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-niue"
+    ]
+  },
+  "R_NLD": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NLD",
+    "id": "R_NLD",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of the Netherlands\".",
+    "owner": "NLD",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NOR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NOR",
+    "id": "R_NOR",
+    "kind": "territory",
+    "note": "OHM relation \"Norway\".",
+    "owner": "NOR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-victoria-island-russia"
+    ]
+  },
+  "R_NRH": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NRH",
+    "id": "R_NRH",
+    "kind": "territory",
+    "note": "OHM relation \"Northern Rhodesia\".",
+    "owner": "NRH",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NRU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NRU",
+    "id": "R_NRU",
+    "kind": "territory",
+    "note": "OHM relation \"Nauru\".",
+    "owner": "NRU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NYA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NYA",
+    "id": "R_NYA",
+    "kind": "territory",
+    "note": "OHM relation \"Nyasaland Protectorate\".",
+    "owner": "NYA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_NZL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "NZL",
+    "id": "R_NZL",
+    "kind": "territory",
+    "note": "OHM relation \"Dominion of New Zealand\".",
+    "owner": "NZL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_OMA": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "OMA",
+    "id": "R_OMA",
+    "kind": "territory",
+    "note": "OHM relation \"Sultanate of Muscat and Oman\".; R_UNDEF_OMAN_INTERIOR taken out (admin-1 OMN-2404, OMN-2414); the line is approximate; Dhofar: in a 1943 account quoted by the source, administered by the Sultan of Muscat himself, more as a private estate than as a province; no OHM relation covers it on the date (ruling R35). The gap given here is what remains of the Oman gap after the central zone and the zone west of the modern Oman–Yemen line, so its edges follow modern admin lines.",
+    "owner": "OMA",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-dhofar",
+      "wp-muscat-and-oman"
+    ]
+  },
+  "R_PAL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PAL",
+    "id": "R_PAL",
+    "kind": "territory",
+    "note": "OHM relation \"Palestine Mandate\".",
+    "owner": "PAL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PAN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PAN",
+    "id": "R_PAN",
+    "kind": "territory",
+    "note": "OHM relation \"Panama\".",
+    "owner": "PAN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PAP": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "PAP",
+    "id": "R_PAP",
+    "kind": "territory",
+    "note": "Territory of Papua, approximated by the six provinces of the modern Southern Region of Papua New Guinea, formerly the Papua Region (Western, Gulf, Central, National Capital District, Milne Bay, Northern/Oro). Known difference: the sources read do not place the highland provinces; Southern Highlands is left with New Guinea although the 1936 line may have run differently. Islands that Natural Earth land has but its admin areas lack (e.g. Daru, the Trobriand and Louisiade islets) are assigned as carve residue to the nearer of Papua and New Guinea (ruling R39); Torres Strait islands nearer Australia stay with it.",
+    "owner": "PAP",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-southern-region-papua-new-guinea",
+      "wp-territory-of-papua"
+    ]
+  },
+  "R_PAR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PAR",
+    "id": "R_PAR",
+    "kind": "territory",
+    "note": "OHM relation \"Paraguay\".",
+    "owner": "PAR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PCZ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PCZ",
+    "id": "R_PCZ",
+    "kind": "territory",
+    "owner": "PCZ",
+    "sources": [
+      "openhistoricalmap",
+      "wp-panama-canal-zone"
+    ]
+  },
+  "R_PER": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PER",
+    "id": "R_PER",
+    "kind": "territory",
+    "note": "OHM relation \"Peru\".",
+    "owner": "PER",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PGU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PGU",
+    "id": "R_PGU",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese Guinea\".",
+    "owner": "PGU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PHI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PHI",
+    "id": "R_PHI",
+    "kind": "territory",
+    "note": "OHM relation \"Commonwealth of the Philippines\".",
+    "owner": "PHI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PIN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PIN",
+    "id": "R_PIN",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese India\".",
+    "owner": "PIN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PIT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PIT",
+    "id": "R_PIT",
+    "kind": "territory",
+    "note": "OHM relation \"Pitcairn Islands\".",
+    "owner": "PIT",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_POL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "POL",
+    "id": "R_POL",
+    "kind": "territory",
+    "note": "OHM relation \"Poland\".",
+    "owner": "POL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_POR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "POR",
+    "id": "R_POR",
+    "kind": "territory",
+    "note": "OHM relation \"Portugal\".",
+    "owner": "POR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PRI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PRI",
+    "id": "R_PRI",
+    "kind": "territory",
+    "owner": "PRI",
+    "sources": [
+      "openhistoricalmap",
+      "wp-puerto-rico"
+    ]
+  },
+  "R_PRL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PRL",
+    "id": "R_PRL",
+    "kind": "territory",
+    "note": "OHM relation \"Perlis Protectorate\".",
+    "owner": "PRL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PTI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PTI",
+    "id": "R_PTI",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese Timor\".",
+    "owner": "PTI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_PYF": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "PYF",
+    "id": "R_PYF",
+    "kind": "territory",
+    "note": "OHM relation \"French Establishments in Oceania\".",
+    "owner": "PYF",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_QAT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "QAT",
+    "id": "R_QAT",
+    "kind": "territory",
+    "note": "OHM relation \"Protectorate of Qatar\".",
+    "owner": "QAT",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_REU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "REU",
+    "id": "R_REU",
+    "kind": "territory",
+    "note": "OHM relation \"La Réunion\".",
+    "owner": "REU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ROU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ROU",
+    "id": "R_ROU",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Romania\".",
+    "owner": "ROU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_RUA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "RUA",
+    "id": "R_RUA",
+    "kind": "territory",
+    "note": "OHM relation \"Ruanda-Urundi\".",
+    "owner": "RUA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SAF": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "SAF",
+    "id": "R_SAF",
+    "kind": "territory",
+    "note": "OHM relation \"Union of South Africa\".; SWA carved out (admin-0 NAM); the line is approximate",
+    "owner": "SAF",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SAH": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SAH",
+    "id": "R_SAH",
+    "kind": "territory",
+    "owner": "SAH",
+    "sources": [
+      "openhistoricalmap",
+      "wp-spanish-sahara"
+    ]
+  },
+  "R_SAL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SAL",
+    "id": "R_SAL",
+    "kind": "territory",
+    "note": "OHM relation \"El Salvador\".",
+    "owner": "SAL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SAR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SAR",
+    "id": "R_SAR",
+    "kind": "territory",
+    "note": "OHM relation \"British Protectorate of Sarawak\".",
+    "owner": "SAR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SAU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SAU",
+    "id": "R_SAU",
+    "kind": "territory",
+    "note": "OHM relation \"Saudi Arabia\".",
+    "owner": "SAU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SEY": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SEY",
+    "id": "R_SEY",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of Seychelles\".",
+    "owner": "SEY",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SHN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SHN",
+    "id": "R_SHN",
+    "kind": "territory",
+    "note": "OHM relation \"Saint Helena Crown Colony\".",
+    "owner": "SHN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SIA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SIA",
+    "id": "R_SIA",
+    "kind": "territory",
+    "note": "OHM relation \"Siam\".",
+    "owner": "SIA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SLE": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SLE",
+    "id": "R_SLE",
+    "kind": "territory",
+    "note": "OHM relation \"Sierra Leone Protectorate\".",
+    "owner": "SLE",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SMO": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SMO",
+    "id": "R_SMO",
+    "kind": "territory",
+    "owner": "SMO",
+    "sources": [
+      "openhistoricalmap",
+      "wp-spanish-protectorate-in-morocco"
+    ]
+  },
+  "R_SMR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SMR",
+    "id": "R_SMR",
+    "kind": "territory",
+    "note": "OHM relation \"San Marino\".",
+    "owner": "SMR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SOL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SOL",
+    "id": "R_SOL",
+    "kind": "territory",
+    "note": "OHM relation \"British Solomon Islands Protectorate\".",
+    "owner": "SOL",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SOM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SOM",
+    "id": "R_SOM",
+    "kind": "territory",
+    "note": "OHM relation \"Italian Somaliland\".",
+    "owner": "SOM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SOV": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SOV",
+    "id": "R_SOV",
+    "kind": "territory",
+    "note": "OHM relation \"Soviet Union\".; Land on the north Caspian shore that Natural Earth's modern coastline adds where the sea has receded; it touches only the USSR.",
+    "owner": "SOV",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap"
+    ]
+  },
+  "R_SPM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SPM",
+    "id": "R_SPM",
+    "kind": "territory",
+    "note": "OHM relation \"Saint Pierre and Miquelon\".",
+    "owner": "SPM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SRH": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SRH",
+    "id": "R_SRH",
+    "kind": "territory",
+    "note": "OHM relation \"Southern Rhodesia\".",
+    "owner": "SRH",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SSM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SSM",
+    "id": "R_SSM",
+    "kind": "territory",
+    "owner": "SSM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-south-seas-mandate"
+    ]
+  },
+  "R_STP": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "STP",
+    "id": "R_STP",
+    "kind": "territory",
+    "note": "OHM relation \"Portuguese São Tomé and Príncipe\".; Fort of São João Baptista de Ajudá (Ouidah): a Portuguese enclave administered from São Tomé and Príncipe.",
+    "owner": "STP",
+    "sources": [
+      "openhistoricalmap",
+      "wp-portuguese-sao-tome-and-principe"
+    ]
+  },
+  "R_STS": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "STS",
+    "id": "R_STS",
+    "kind": "territory",
+    "note": "OHM relation \"Colony of the Straits Settlement\".",
+    "owner": "STS",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SUD": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SUD",
+    "id": "R_SUD",
+    "kind": "territory",
+    "note": "OHM relation \"Anglo-Egyptian Sudan\".",
+    "owner": "SUD",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SUI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SUI",
+    "id": "R_SUI",
+    "kind": "territory",
+    "note": "OHM relation \"Switzerland\".",
+    "owner": "SUI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SUR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SUR",
+    "id": "R_SUR",
+    "kind": "territory",
+    "owner": "SUR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-surinam-dutch-colony"
+    ]
+  },
+  "R_SWA": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "SWA",
+    "id": "R_SWA",
+    "kind": "territory",
+    "note": "South West Africa, approximated by modern Namibia (Natural Earth admin-0 NAM). Known differences: Walvis Bay is drawn with South West Africa, but it was legally part of the Cape Province of the Union and only administered with South West Africa (from 1922); Namibia's borders are otherwise taken as those of the mandate; strips that the OHM outline of the Union holds beyond modern Namibia's borders (along the Botswana border and the Caprivi, and at the Kunene mouth) are given to South West Africa as carve residue (ruling R39). No 1936 difference in the Caprivi Strip is sourced.",
+    "owner": "SWA",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-south-west-africa",
+      "wp-walvis-bay"
+    ]
+  },
+  "R_SWE": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SWE",
+    "id": "R_SWE",
+    "kind": "territory",
+    "note": "OHM relation \"Sweden\".",
+    "owner": "SWE",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SWZ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SWZ",
+    "id": "R_SWZ",
+    "kind": "territory",
+    "note": "OHM relation \"Swaziland Protectorate\".",
+    "owner": "SWZ",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_SYR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "SYR",
+    "id": "R_SYR",
+    "kind": "territory",
+    "note": "OHM relation \"Syrian Republic\". It includes the Sanjak of Alexandretta, an autonomous sanjak within the State of Syria (organic statute of 14 May 1930).",
+    "owner": "SYR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-sanjak-of-alexandretta"
+    ]
+  },
+  "R_TAN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TAN",
+    "id": "R_TAN",
+    "kind": "territory",
+    "note": "OHM relation \"Tanganyika Territory\".",
+    "owner": "TAN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TGR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TGR",
+    "id": "R_TGR",
+    "kind": "territory",
+    "note": "OHM relation \"Tangier International Zone\".",
+    "owner": "TGR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TIB": {
+    "boundaryBasis": "historical",
+    "claims": [
+      "CHN"
+    ],
+    "controller": "TIB",
+    "id": "R_TIB",
+    "kind": "territory",
+    "note": "OHM relation \"Tibet\".",
+    "owner": "TIB",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TKL": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TKL",
+    "id": "R_TKL",
+    "kind": "territory",
+    "owner": "TKL",
+    "sources": [
+      "openhistoricalmap",
+      "wp-tokelau"
+    ]
+  },
+  "R_TON": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TON",
+    "id": "R_TON",
+    "kind": "territory",
+    "note": "OHM relation \"Protectorate of Tonga\".",
+    "owner": "TON",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TRE": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TRE",
+    "id": "R_TRE",
+    "kind": "territory",
+    "note": "OHM relation \"Trengganu Protectorate\".",
+    "owner": "TRE",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TRI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TRI",
+    "id": "R_TRI",
+    "kind": "territory",
+    "note": "OHM relation \"Trinidad and Tobago Colony\".",
+    "owner": "TRI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TRJ": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TRJ",
+    "id": "R_TRJ",
+    "kind": "territory",
+    "note": "OHM relation \"Emirate of Transjordan\".",
+    "owner": "TRJ",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TRU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TRU",
+    "id": "R_TRU",
+    "kind": "territory",
+    "note": "OHM relation \"Trucial States\".; Abu Musa: Persia withdrew in 1904 and after 1908 the United Kingdom controlled the island with the other British-held islands of the Gulf; Iran disputed it from 1904.; Greater and Lesser Tunbs: Persia withdrew in June 1904 and the sheikh of Sharjah hoisted his flag; Ras al-Khaimah was active on the Tunbs from 1921. Iran disputed this and took the islands only in 1971 (data review M1).",
+    "owner": "TRU",
+    "sources": [
+      "openhistoricalmap",
+      "wp-abu-musa",
+      "wp-greater-and-lesser-tunbs",
+      "wp-name-of-iran"
+    ]
+  },
+  "R_TUN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TUN",
+    "id": "R_TUN",
+    "kind": "territory",
+    "note": "OHM relation \"French protectorate of Tunisia\".",
+    "owner": "TUN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TUR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TUR",
+    "id": "R_TUR",
+    "kind": "territory",
+    "note": "OHM relation \"Turkey\".",
+    "owner": "TUR",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TUV": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TUV",
+    "id": "R_TUV",
+    "kind": "territory",
+    "note": "OHM relation \"Tuvan People's Republic\".",
+    "owner": "TUV",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_TWN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "TWN",
+    "id": "R_TWN",
+    "kind": "territory",
+    "owner": "TWN",
+    "sources": [
+      "openhistoricalmap",
+      "wp-taiwan-under-japanese-rule"
+    ]
+  },
+  "R_UGA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "UGA",
+    "id": "R_UGA",
+    "kind": "territory",
+    "note": "OHM relation \"Protectorate of Uganda\".",
+    "owner": "UGA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_UNDEF_OMAN_CENTRAL": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": null,
+    "id": "R_UNDEF_OMAN_CENTRAL",
+    "kind": "undefined_zone",
+    "note": "Central Oman: the part of the Oman gap (no OHM relation covers it on the date) inside the modern governorates of Al Wusta, Ad Dhahirah, Ad Dakhiliyah and Al Buraymi, mostly desert. The sources read do not say who held it in 1936. The Imamate of Oman reached north to Ibri and was bounded in the west by the Rub' al Khali, so the Ad Dhahirah and Ad Dakhiliyah parts may have been within its reach. An undefined zone, approximated by modern governorates (ruling R35).",
+    "owner": null,
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-imamate-of-oman"
+    ]
+  },
+  "R_UNDEF_OMAN_INTERIOR": {
+    "boundaryBasis": "approximate",
+    "claims": [
+      "OMA"
+    ],
+    "controller": null,
+    "id": "R_UNDEF_OMAN_INTERIOR",
+    "kind": "undefined_zone",
+    "note": "Interior Oman, the core of the Imamate of Oman: the Treaty of Seeb (1920) gave the Imamate autonomy in the interior, with its capital at Nizwa, while recognising the sovereignty of the Sultanate. Approximated by the modern governorates of Ad Dakhiliyah (Nizwa) and Ad Dhahirah (Ibri), as far as OHM gives them to Muscat and Oman (ruling R35). Known differences: the Imamate reached south to the Sharqiyah region and the Sharqiya Sands, which stay with Muscat and Oman here; Rustaq, an earlier Imamate capital, lies in Al Batinah South with the Sultan's coast and is not included, since no source read places it in 1936.",
+    "owner": null,
+    "sources": [
+      "natural-earth",
+      "wp-ibri",
+      "wp-imamate-of-oman",
+      "wp-nizwa",
+      "wp-treaty-of-seeb"
+    ]
+  },
+  "R_UNDEF_OMAN_YEMEN_BORDER": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": null,
+    "id": "R_UNDEF_OMAN_YEMEN_BORDER",
+    "kind": "undefined_zone",
+    "note": "The part of the Oman gap (no OHM relation covers it on the date) west of the modern Oman–Yemen line, inside Natural Earth admin-0 Yemen. No source read places it in 1936, so it is an undefined zone, not Dhofar (ruling R40).",
+    "owner": null,
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap"
+    ]
+  },
+  "R_URU": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "URU",
+    "id": "R_URU",
+    "kind": "territory",
+    "note": "OHM relation \"Uruguay\".",
+    "owner": "URU",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_USA": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "USA",
+    "id": "R_USA",
+    "kind": "territory",
+    "note": "OHM relation \"United States\".",
+    "owner": "USA",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_VAT": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "VAT",
+    "id": "R_VAT",
+    "kind": "territory",
+    "note": "OHM relation \"Vatican City\".",
+    "owner": "VAT",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_VEN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "VEN",
+    "id": "R_VEN",
+    "kind": "territory",
+    "note": "OHM relation \"United States of Venezuela\".",
+    "owner": "VEN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_VIR": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "VIR",
+    "id": "R_VIR",
+    "kind": "territory",
+    "owner": "VIR",
+    "sources": [
+      "openhistoricalmap",
+      "wp-united-states-virgin-islands"
+    ]
+  },
+  "R_WLF": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "WLF",
+    "id": "R_WLF",
+    "kind": "territory",
+    "note": "OHM relation \"Wallis and Futuna Colony\".",
+    "owner": "WLF",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_WSM": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "WSM",
+    "id": "R_WSM",
+    "kind": "territory",
+    "note": "OHM relation \"Territory of Western Samoa\".",
+    "owner": "WSM",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_WWI": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "WWI",
+    "id": "R_WWI",
+    "kind": "territory",
+    "note": "OHM relation \"British Windward Islands\".",
+    "owner": "WWI",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_YEM": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "YEM",
+    "id": "R_YEM",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Yemen\".; IND carved out (areas/kamaran.geojson); the line is approximate",
+    "owner": "YEM",
+    "sources": [
+      "openhistoricalmap",
+      "wp-perim"
+    ]
+  },
+  "R_YUG": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "YUG",
+    "id": "R_YUG",
+    "kind": "territory",
+    "note": "OHM relation \"Kingdom of Yugoslavia\".",
+    "owner": "YUG",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  },
+  "R_ZAN": {
+    "boundaryBasis": "historical",
+    "claims": [],
+    "controller": "ZAN",
+    "id": "R_ZAN",
+    "kind": "territory",
+    "note": "OHM relation \"Zanzibar Protectorate\".",
+    "owner": "ZAN",
+    "sources": [
+      "openhistoricalmap"
+    ]
+  }
+}

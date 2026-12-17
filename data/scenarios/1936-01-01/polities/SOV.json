@@ -1,0 +1,131 @@
+{
+  "id": "SOV",
+  "name": {
+    "en": "Soviet Union"
+  },
+  "aliases": [
+    "USSR",
+    "Union of Soviet Socialist Republics"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Union of Soviet Socialist Republics"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-russia"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#8db851",
+  "wikidata": "Q15180",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Moscow"
+      },
+      "lon": 37.6175,
+      "lat": 55.750555555
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-russia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Mikhail Kalinin",
+      "title": {
+        "en": "Chairman of the Central Executive Committee"
+      },
+      "wikidata": "Q229828"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Vyacheslav Molotov",
+      "title": {
+        "en": "Chairman of the Council of People's Commissars"
+      },
+      "wikidata": "Q132899"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr",
+      "wikidata"
+    ],
+    "note": "real power lay with Joseph Stalin, General Secretary of the Communist Party"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "One-party communist state under the Communist Party, dominated by Joseph Stalin."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-russia",
+      "rulers-rulqr"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "communist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 181502000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 3174,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

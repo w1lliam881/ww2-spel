@@ -1,0 +1,127 @@
+{
+  "id": "BUL",
+  "name": {
+    "en": "Bulgaria"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Tsardom of Bulgaria"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#51b88b",
+  "wikidata": "Q147909",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Sofia"
+      },
+      "lon": 23.321726,
+      "lat": 42.697886
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-bulgaria"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Boris III",
+      "title": {
+        "en": "Tsar"
+      },
+      "wikidata": "Q159585"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Georgi Kyoseivanov",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q534299"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Monarchy in which the tsar ruled through appointed governments after the 1934 coup; political parties were banned."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-bulgaria",
+      "rulers-rulb2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 6469000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series BGR (\"Bulgaria\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 2209,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series BGR (\"Bulgaria\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

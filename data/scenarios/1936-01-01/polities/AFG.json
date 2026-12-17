@@ -1,0 +1,120 @@
+{
+  "id": "AFG",
+  "name": {
+    "en": "Afghanistan"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Afghanistan"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-afghanistan",
+      "rulers-rula1"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#51a4b8",
+  "wikidata": "Q1138904",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Kabul"
+      },
+      "lon": 69.165833333,
+      "lat": 34.532777777
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-afghanistan"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Mohammad Zahir Shah",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q152265"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-afghanistan",
+      "rulers-rula1",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Mohammad Hashim Khan",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q137752"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-afghanistan",
+      "rulers-rula1",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Monarchy in which the king reigned and his uncle, the prime minister, held most executive power; a 1931 constitution created a largely appointed legislature."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-afghanistan",
+      "rulers-rula1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for AFG in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for AFG in 1936; not interpolated"
+  }
+}

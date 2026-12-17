@@ -1,0 +1,120 @@
+{
+  "id": "SAU",
+  "name": {
+    "en": "Saudi Arabia"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Saudi Arabia"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-saudi-arabia",
+      "rulers-ruls1"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "middle_east",
+  "color": "#b8a651",
+  "wikidata": "Q851",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Riyadh"
+      },
+      "lon": 46.715,
+      "lat": 24.638333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-saudi-arabia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Ibn Saud",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q151509"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-saudi-arabia",
+      "rulers-ruls1",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Ibn Saud",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q151509"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-saudi-arabia",
+      "rulers-ruls1"
+    ],
+    "note": "the sources list no separate head of government (the first prime minister was appointed in 1953); the king is recorded here as head of government (our inference)"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Absolute monarchy of the Saud dynasty, proclaimed as a unified kingdom in 1932."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-saudi-arabia",
+      "rulers-ruls1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "absolute_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for SAU in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for SAU in 1936; not interpolated"
+  }
+}

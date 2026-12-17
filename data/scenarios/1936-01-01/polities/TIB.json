@@ -1,0 +1,129 @@
+{
+  "id": "TIB",
+  "name": {
+    "en": "Tibet"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "both sources give only \"Tibet\"; no formal long-form name for 1936 was established"
+  },
+  "legalStatus": {
+    "value": "unrecognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tibet-1912-1951"
+    ],
+    "note": "single source; not cross-checked. De facto independent from 1912; almost no country formally recognised it."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-tibet-1912-1951"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-tibet-1912-1951"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing on 1 January 1936: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#b8a551",
+  "wikidata": "Q2444884",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Lhasa"
+      },
+      "lon": 91.1408186,
+      "lat": 29.6457567
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-china"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Thubten Jampel Yeshe Gyaltsen (Reting Rinpoche)",
+      "title": {
+        "en": "Regent"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "regent for the not-yet-identified 14th Dalai Lama"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Yapshi Langdun Kunga Wangchuk",
+      "title": {
+        "en": "Silön (Prime Minister)"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "rulers-rulc2"
+    ],
+    "note": "single source; not cross-checked; Rulers.org only"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Theocratic government of the Dalai Lama's administration in Lhasa, led by a regent after the 13th Dalai Lama died in 1933."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "other",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

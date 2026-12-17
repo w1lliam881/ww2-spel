@@ -1,0 +1,125 @@
+{
+  "id": "SIA",
+  "name": {
+    "en": "Siam"
+  },
+  "aliases": [
+    "Thailand"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Siam"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-thailand",
+      "rulers-rult"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#51b86c",
+  "wikidata": "Q869",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Bangkok"
+      },
+      "lon": 100.516666666,
+      "lat": 13.75
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-thailand"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Ananda Mahidol",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q248893"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-thailand",
+      "rulers-rult",
+      "wikidata"
+    ],
+    "note": "a minor living abroad; a regency council headed by Prince Aditya Dibabha acted for him"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Phraya Phahonphonphayuhasena",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q301290"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-thailand",
+      "rulers-rult",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy since the 1932 revolution, with the government dominated by the military and the People's Party."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-thailand",
+      "rulers-rult"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 14379000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series THA (\"Thailand\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for THA in 1936; not interpolated"
+  }
+}

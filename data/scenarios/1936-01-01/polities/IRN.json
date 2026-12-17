@@ -1,0 +1,117 @@
+{
+  "id": "IRN",
+  "name": {
+    "en": "Iran"
+  },
+  "aliases": [
+    "Persia"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ],
+    "note": "no long-form official name for 1936 found in the sources consulted"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "middle_east",
+  "color": "#7eb851",
+  "wikidata": "Q107258515",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Tehran"
+      },
+      "lon": 51.389722222,
+      "lat": 35.688888888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-iran"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Reza Shah Pahlavi",
+      "title": {
+        "en": "Shah"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Mahmud Jam",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Monarchy under Reza Shah, who ruled with near-absolute power despite the 1906 constitution."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-iran",
+      "rulers-ruli"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for IRN in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for IRN in 1936; not interpolated"
+  }
+}

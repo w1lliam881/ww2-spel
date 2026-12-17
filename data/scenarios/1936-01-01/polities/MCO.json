@@ -1,0 +1,116 @@
+{
+  "id": "MCO",
+  "name": {
+    "en": "Monaco"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Principality of Monaco"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-monaco",
+      "rulers-rulm2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b89851",
+  "wikidata": "Q235",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Monaco"
+      },
+      "lon": 7.42,
+      "lat": 43.731111111
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-monaco"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Louis II",
+      "title": {
+        "en": "Prince"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-monaco",
+      "rulers-rulm2"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Maurice Bouilloux-Lafont",
+      "title": {
+        "en": "Minister of State"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-monaco",
+      "rulers-rulm2"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Principality under the sovereign prince, closely tied to France by treaty."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-monaco",
+      "rulers-rulm2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

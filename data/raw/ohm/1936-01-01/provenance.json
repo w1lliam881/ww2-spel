@@ -1,0 +1,550 @@
+{
+  "source": "OpenHistoricalMap (CC0 unless a license=* tag says otherwise; see licensePolicy)",
+  "date": "1936-01-01",
+  "fetchedAt": "2026-12-14T21:55:02.385Z",
+  "overpassTimestamp": "2026-12-14T21:53:03Z",
+  "queries": [
+    "[out:json][timeout:300];rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"2\"];out tags;",
+    "[out:json][timeout:300];rel(id:2690839,2690856,2690861,2690947,2690949,2690950,2691478,2691741,2691745,2691746,2692205,2692218,2692233,2692855,2692906,2693259,2693292,2693293,2693418,2694159,2694422,2694430,2694462,2694471,2694575);out geom;",
+    "[out:json][timeout:300];rel(id:2694638,2694890,2695633,2696299,2697727,2698263,2704702,2739874,2745674,2746467,2747831,2748545,2751259,2798802,2800293,2800554,2801012,2801185,2801340,2801347,2801349,2801387,2801981,2802055,2803134);out geom;",
+    "[out:json][timeout:300];rel(id:2803189,2803203,2803204,2803437,2803502,2803504,2806844,2807009,2807603,2807664,2808152,2808161,2808163,2822863,2828270,2828299,2828423,2828425,2828747,2828750,2828769,2828774,2828810,2830878,2831062);out geom;",
+    "[out:json][timeout:300];rel(id:2831077,2831167,2831242,2831312,2831358,2831411,2831414,2831426,2831467,2831731,2831866,2831873,2831964,2831970,2832944,2832972,2834750,2834829,2834850,2834851,2839466,2839750,2841711,2841717,2842571);out geom;",
+    "[out:json][timeout:300];rel(id:2846160,2846170,2846172,2846175,2846179,2846200,2846213,2846236,2846264,2848182,2848194,2848197,2848277,2848286,2848313,2848316,2848317,2848318,2848319,2848320,2848364,2848366,2848458,2848476,2848477);out geom;",
+    "[out:json][timeout:300];rel(id:2848478,2848479,2848480,2848483,2848485,2848686,2848857,2848865,2848878,2848975,2849759,2851104,2851157,2851798,2853735,2855612,2858751,2860484,2860947,2861172,2861194,2861549,2863122,2863620,2863987);out geom;",
+    "[out:json][timeout:300];rel(id:2863990,2864005,2864414,2864434,2865840,2865901,2869937,2870046,2871201,2873306,2874803,2876346,2876367,2876371,2879275,2883430,2885965,2889834,2889894,2889933,2893390,2901216,2901231,2905001,2905974);out geom;",
+    "[out:json][timeout:300];rel(id:2906073,2917850,2920371,2923088,2923091,2923092,2926848,2942671,2959045,2960814,2961066,2961074,2961649,2961758,2962009,2962062,2962074,2962839,2965458,2969588,2979243,2980166);out geom;",
+    "[out:json][timeout:300];rel(id:2690839,2690856,2690861,2690947,2690949,2690950,2691478,2691741,2691745,2691746,2692205,2692218,2692233,2692855,2692906,2693259,2693292,2693293,2693418,2694159,2694422,2694430,2694462,2694471,2694575,2694638,2694890,2695633,2696299,2697727,2698263,2704702,2739874,2745674,2746467,2747831,2748545,2751259,2798802,2800293,2800554,2801012,2801185,2801340,2801347,2801349,2801387,2801981,2802055,2803134,2803189,2803203,2803204,2803437,2803502,2803504,2806844,2807009,2807603,2807664,2808152,2808161,2808163,2822863,2828270,2828299,2828423,2828425,2828747,2828750,2828769,2828774,2828810,2830878,2831062,2831077,2831167,2831242,2831312,2831358,2831411,2831414,2831426,2831467,2831731,2831866,2831873,2831964,2831970,2832944,2832972,2834750,2834829,2834850,2834851,2839466,2839750,2841711,2841717,2842571,2846160,2846170,2846172,2846175,2846179,2846200,2846213,2846236,2846264,2848182,2848194,2848197,2848277,2848286,2848313,2848316,2848317,2848318,2848319,2848320,2848364,2848366,2848458,2848476,2848477,2848478,2848479,2848480,2848483,2848485,2848686,2848857,2848865,2848878,2848975,2849759,2851104,2851157,2851798,2853735,2855612,2858751,2860484,2860947,2861172,2861194,2861549,2863122,2863620,2863987,2863990,2864005,2864414,2864434,2865840,2865901,2869937,2870046,2871201,2873306,2874803,2876346,2876367,2876371,2879275,2883430,2885965,2889834,2889894,2889933,2893390,2901216,2901231,2905001,2905974,2906073,2917850,2920371,2923088,2923091,2923092,2926848,2942671,2959045,2960814,2961066,2961074,2961649,2961758,2962009,2962062,2962074,2962839,2965458,2969588,2979243,2980166);way(r);out tags;"
+  ],
+  "relationIds": [
+    2690839,
+    2690856,
+    2690861,
+    2690947,
+    2690949,
+    2690950,
+    2691478,
+    2691741,
+    2691745,
+    2691746,
+    2692205,
+    2692218,
+    2692233,
+    2692855,
+    2692906,
+    2693259,
+    2693292,
+    2693293,
+    2693418,
+    2694159,
+    2694422,
+    2694430,
+    2694462,
+    2694471,
+    2694575,
+    2694638,
+    2694890,
+    2695633,
+    2696299,
+    2697727,
+    2698263,
+    2704702,
+    2739874,
+    2745674,
+    2746467,
+    2747831,
+    2748545,
+    2751259,
+    2798802,
+    2800293,
+    2800554,
+    2801012,
+    2801185,
+    2801340,
+    2801347,
+    2801349,
+    2801387,
+    2801981,
+    2802055,
+    2803134,
+    2803189,
+    2803203,
+    2803204,
+    2803437,
+    2803502,
+    2803504,
+    2806844,
+    2807009,
+    2807603,
+    2807664,
+    2808152,
+    2808161,
+    2808163,
+    2822863,
+    2828270,
+    2828299,
+    2828423,
+    2828425,
+    2828747,
+    2828750,
+    2828769,
+    2828774,
+    2828810,
+    2830878,
+    2831062,
+    2831077,
+    2831167,
+    2831242,
+    2831312,
+    2831358,
+    2831411,
+    2831414,
+    2831426,
+    2831467,
+    2831731,
+    2831866,
+    2831873,
+    2831964,
+    2831970,
+    2832944,
+    2832972,
+    2834750,
+    2834829,
+    2834850,
+    2834851,
+    2839466,
+    2839750,
+    2841711,
+    2841717,
+    2842571,
+    2846160,
+    2846170,
+    2846172,
+    2846175,
+    2846179,
+    2846200,
+    2846213,
+    2846236,
+    2846264,
+    2848182,
+    2848194,
+    2848197,
+    2848277,
+    2848286,
+    2848313,
+    2848316,
+    2848317,
+    2848318,
+    2848319,
+    2848320,
+    2848364,
+    2848366,
+    2848458,
+    2848476,
+    2848477,
+    2848478,
+    2848479,
+    2848480,
+    2848483,
+    2848485,
+    2848686,
+    2848857,
+    2848865,
+    2848878,
+    2848975,
+    2849759,
+    2851104,
+    2851157,
+    2851798,
+    2853735,
+    2855612,
+    2858751,
+    2860484,
+    2860947,
+    2861172,
+    2861194,
+    2861549,
+    2863122,
+    2863620,
+    2863987,
+    2863990,
+    2864005,
+    2864414,
+    2864434,
+    2865840,
+    2865901,
+    2869937,
+    2870046,
+    2871201,
+    2873306,
+    2874803,
+    2876346,
+    2876367,
+    2876371,
+    2879275,
+    2883430,
+    2885965,
+    2889834,
+    2889894,
+    2889933,
+    2893390,
+    2901216,
+    2901231,
+    2905001,
+    2905974,
+    2906073,
+    2917850,
+    2920371,
+    2923088,
+    2923091,
+    2923092,
+    2926848,
+    2942671,
+    2959045,
+    2960814,
+    2961066,
+    2961074,
+    2961649,
+    2961758,
+    2962009,
+    2962062,
+    2962074,
+    2962839,
+    2965458,
+    2969588,
+    2979243,
+    2980166
+  ],
+  "ambiguousDates": [],
+  "unparseableDates": [
+    {
+      "id": 2694540,
+      "name": "夷",
+      "start_date": "-1095",
+      "end_date": "-771",
+      "couldBeValid": false
+    },
+    {
+      "id": 2694541,
+      "name": "吴城文化",
+      "start_date": "-1095",
+      "end_date": "-967",
+      "couldBeValid": false
+    },
+    {
+      "id": 2694542,
+      "name": "虎方",
+      "start_date": "-1095",
+      "end_date": "-967",
+      "couldBeValid": false
+    },
+    {
+      "id": 2694545,
+      "name": "西周 Western Zhou",
+      "start_date": "-1095",
+      "end_date": "-771",
+      "couldBeValid": false
+    },
+    {
+      "id": 2694548,
+      "name": "孤竹",
+      "start_date": "-1095",
+      "end_date": "-789",
+      "couldBeValid": false
+    },
+    {
+      "id": 2694549,
+      "name": "蜀",
+      "start_date": "-1095",
+      "end_date": "-771",
+      "couldBeValid": false
+    },
+    {
+      "id": 2694550,
+      "name": "越",
+      "start_date": "-1095",
+      "end_date": "-771",
+      "couldBeValid": false
+    },
+    {
+      "id": 2839439,
+      "name": "Principatus Beneventi",
+      "start_date": "899",
+      "end_date": "1053",
+      "couldBeValid": false
+    },
+    {
+      "id": 2861503,
+      "name": "후고구려",
+      "start_date": "909",
+      "end_date": "0918",
+      "couldBeValid": false
+    },
+    {
+      "id": 2861505,
+      "name": "후고구려",
+      "start_date": "905",
+      "end_date": "0908",
+      "couldBeValid": false
+    },
+    {
+      "id": 2861506,
+      "name": "후고구려",
+      "start_date": "901",
+      "end_date": "0904",
+      "couldBeValid": false
+    }
+  ],
+  "licensePolicy": {
+    "path": "tools/map-pipeline/ohm/license-policy.json",
+    "sha256": "94132338022d584a7b9c98b91d349252259e06e6d5bdf10edfec5cf90f5c17e5"
+  },
+  "licenseExclusions": [],
+  "attributions": [
+    {
+      "ruleId": "cc0-public-domain-newberry",
+      "licenseId": "CC0-1.0",
+      "attributionText": "Atlas of Historical County Boundaries, The Newberry Library",
+      "commercialUse": null,
+      "verified": false,
+      "displayOnMap": false,
+      "ways": 7,
+      "relations": [
+        "Canada",
+        "México",
+        "United States"
+      ]
+    },
+    {
+      "ruleId": "cc-by-4.0-ign-es",
+      "licenseId": "CC-BY-4.0",
+      "attributionText": "Obra derivada de Líneas límite municipales (LILIM) CC-BY 4.0 ign.es",
+      "commercialUse": true,
+      "verified": true,
+      "displayOnMap": true,
+      "ways": 196,
+      "relations": [
+        "Andorra",
+        "España",
+        "Portugal",
+        "République française"
+      ]
+    },
+    {
+      "ruleId": "cco-4.0-no-source",
+      "licenseId": "unknown",
+      "attributionText": "OpenHistoricalMap contributors (tagged \"CCO 4.0\"; license not identified)",
+      "commercialUse": null,
+      "verified": false,
+      "displayOnMap": false,
+      "ways": 11,
+      "relations": [
+        "Colombia",
+        "Ecuador",
+        "Perú"
+      ]
+    },
+    {
+      "ruleId": "cc-by-4.0-no-source",
+      "licenseId": "CC-BY-4.0",
+      "attributionText": "OpenHistoricalMap contributors (tagged CC BY 4.0; licensor not identified)",
+      "commercialUse": null,
+      "verified": false,
+      "displayOnMap": false,
+      "ways": 26,
+      "relations": [
+        "Costa Rica",
+        "Nicaragua",
+        "Polska",
+        "Soviet Union"
+      ]
+    },
+    {
+      "ruleId": "cco-4.0-hdx-cod-ab-zaf",
+      "licenseId": "CC-BY-IGO-3.0",
+      "attributionText": "South African Municipal Demarcation Board / OCHA (HDX cod-ab-zaf), CC BY-IGO 3.0, modified",
+      "commercialUse": true,
+      "verified": true,
+      "displayOnMap": false,
+      "ways": 46,
+      "relations": [
+        "Bechuanaland Protectorate",
+        "Colony of Basutoland",
+        "Colónia de Moçambique",
+        "Southern Rhodesia",
+        "Swaziland Protectorate",
+        "Union of South Africa"
+      ]
+    },
+    {
+      "ruleId": "cc-by-4.0-gurs-attribution",
+      "licenseId": "CC-BY-4.0",
+      "attributionText": "Surveying and Mapping Authority of the Republic of Slovenia (GURS), CC BY 4.0",
+      "commercialUse": null,
+      "verified": false,
+      "displayOnMap": false,
+      "ways": 32,
+      "relations": [
+        "Italia",
+        "Kraljevina Jugoslavija / Краљевина Југославија",
+        "Magyar Királyság",
+        "Österreich"
+      ]
+    },
+    {
+      "ruleId": "cc-by-4.0-kartverket",
+      "licenseId": "CC-BY-4.0",
+      "attributionText": "© Kartverket (Norwegian Mapping Authority), CC BY 4.0",
+      "commercialUse": true,
+      "verified": true,
+      "displayOnMap": true,
+      "ways": 41,
+      "relations": [
+        "Norge",
+        "Suomi",
+        "Sverige"
+      ]
+    }
+  ],
+  "unverifiedLicenses": [
+    {
+      "ruleId": "cc-by-4.0-gurs-attribution",
+      "licenseId": "CC-BY-4.0",
+      "values": [
+        "CC-BY 4.0"
+      ],
+      "ways": 32,
+      "relations": [
+        "Italia",
+        "Kraljevina Jugoslavija / Краљевина Југославија",
+        "Magyar Királyság",
+        "Österreich"
+      ],
+      "evidence": {
+        "url": "https://ipi.eprostor.gov.si/jgp/data",
+        "checkedOn": "2026-12-14",
+        "quote": null,
+        "note": "Not verified: ipi.eprostor.gov.si answered HTTP 407 through the session proxy, and the e-prostor terms page shows no license. Release-blocked until verified."
+      }
+    },
+    {
+      "ruleId": "cc-by-4.0-no-source",
+      "licenseId": "CC-BY-4.0",
+      "values": [
+        "Creative Commons Attribution 4.0 International license",
+        "Creative Commons BY 4.0 International"
+      ],
+      "ways": 26,
+      "relations": [
+        "Costa Rica",
+        "Nicaragua",
+        "Polska",
+        "Soviet Union"
+      ],
+      "evidence": {
+        "url": "https://www.openhistoricalmap.org/copyright",
+        "checkedOn": "2026-12-14",
+        "quote": null,
+        "note": "Not verified: the ways carry no source or attribution tag, so the licensor cannot be identified. Release-blocked until verified."
+      }
+    },
+    {
+      "ruleId": "cc0-public-domain-newberry",
+      "licenseId": "CC0-1.0",
+      "values": [
+        "CC0 / public domain"
+      ],
+      "ways": 7,
+      "relations": [
+        "Canada",
+        "México",
+        "United States"
+      ],
+      "evidence": {
+        "url": "https://publications.newberry.org/ahcbp/downloads/united_states.html",
+        "checkedOn": "2026-12-14",
+        "quote": null,
+        "note": "Not verified: digital.newberry.org/ahcb/about answered 403 (bot wall) and publications.newberry.org could not be reached through the session proxy. Release-blocked until verified."
+      }
+    },
+    {
+      "ruleId": "cco-4.0-no-source",
+      "licenseId": "unknown",
+      "values": [
+        "CCO 4.0"
+      ],
+      "ways": 11,
+      "relations": [
+        "Colombia",
+        "Ecuador",
+        "Perú"
+      ],
+      "evidence": {
+        "url": "https://www.openhistoricalmap.org/copyright",
+        "checkedOn": "2026-12-14",
+        "quote": null,
+        "note": "Not verified: \"CCO 4.0\" names no real license (there is no CC0 4.0) and the ways carry no source. Release-blocked until verified."
+      }
+    }
+  ],
+  "assemblyFailures": [
+    {
+      "id": 2694422,
+      "name": "Граница СССР-Финляндия",
+      "reason": "unclosed ring(s): 2 dangling way end(s) among the outer/inner ways"
+    },
+    {
+      "id": 2694430,
+      "name": "Граница СССР-Финляндия",
+      "reason": "unclosed ring(s): 2 dangling way end(s) among the outer/inner ways"
+    },
+    {
+      "id": 2848320,
+      "name": "Trucial States",
+      "reason": "unclosed ring(s): 2 dangling way end(s) among the outer/inner ways"
+    },
+    {
+      "id": 2863990,
+      "name": "République syrienne",
+      "reason": "unclosed ring(s): 2 dangling way end(s) among the outer/inner ways"
+    }
+  ],
+  "assemblyWarnings": [
+    {
+      "id": 2692205,
+      "name": "Polska",
+      "message": "members ignored by assembly: relation:subarea×3"
+    },
+    {
+      "id": 2693259,
+      "name": "Regatul României",
+      "message": "members ignored by assembly: relation:subarea×3"
+    },
+    {
+      "id": 2694422,
+      "name": "Граница СССР-Финляндия",
+      "message": "members ignored by assembly: relation:outer×1"
+    },
+    {
+      "id": 2695633,
+      "name": "Magyar Királyság",
+      "message": "members ignored by assembly: relation:subarea×11"
+    },
+    {
+      "id": 2798802,
+      "name": "Schweiz",
+      "message": "members ignored by assembly: relation:subarea×1"
+    }
+  ],
+  "simplification": "-i ohm.json ohmFailed.json combine-files -simplify dp interval=100 keep-shapes -o snapshot.topo.json format=topojson precision=0.0001",
+  "simplifier": "mapshaper 0.8.23 applyCommands",
+  "assembler": "osmtogeojson 3.0.0-beta.5",
+  "featureCount": 193,
+  "lineworkCount": 4,
+  "files": {
+    "snapshot.topo.json.gz": {
+      "sha256": "7f64a0a87ec361f4b0b02f0ff3cbf1087123e9c23b87e1d1c1d348a3e8c02925",
+      "bytes": 1551004,
+      "contentSha256": "dc6102c59357a9f5b97d1941039228aeded59b0c5380d746a8d4eb32f452f228"
+    }
+  }
+}

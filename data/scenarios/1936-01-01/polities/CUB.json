@@ -1,0 +1,129 @@
+{
+  "id": "CUB",
+  "name": {
+    "en": "Cuba"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Cuba"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#b8517e",
+  "wikidata": "Q241",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Havana"
+      },
+      "lon": -82.358888888,
+      "lat": 23.136666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-cuba"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "José Agripino Barnet",
+      "title": {
+        "en": "President (provisional)"
+      },
+      "wikidata": "Q888658"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4",
+      "wikidata"
+    ],
+    "note": "Colonel Fulgencio Batista, the army chief, was widely regarded as the real power"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "José Agripino Barnet",
+      "title": {
+        "en": "President (provisional)"
+      },
+      "wikidata": "Q888658"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic under provisional governments dominated by the army chief Fulgencio Batista."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-cuba",
+      "rulers-rulc4"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 4289000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CUB (\"Cuba\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 1913,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CUB (\"Cuba\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

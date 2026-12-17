@@ -16,7 +16,8 @@
 ## Global Constraints
 
 - **Branch:** `claude/zen-edison-gjznyv`. Commit after each task, and only after its review has passed. Commit messages carry no model names.
-- **Never merge into `main`, open a pull request, deploy or publish a release without the owner's explicit approval.** The repository is public, so pushes to the work branch are visible.
+- **Never merge into `main`, open a pull request, deploy or publish a release without the owner's explicit approval.**
+- **No pushes without approval (owner decision, 2026-12-14; D16).** The repository is public. Reviewed tasks are committed locally. New commits are pushed to the work branch only after the owner explicitly approves it. `main` is protected by the owner in GitHub settings (no direct pushes, CI required).
 - **Workflow per task:**
   1. implement (test-first)
   2. run the task's tests and the full suite
@@ -37,6 +38,8 @@
 - **Facts vs gameplay:**
   - Historical facts live in `Fact<T>` fields with sources.
   - Gameplay values (`color`, `regimeCategory`, `playability`, `area`) are typed or named so they can never be confused with facts.
+- **Historical baseline, open simulation (D9).** Content describes 1 Jan 1936 only. No code or data may schedule, trigger or steer towards a real post-1936 event, or compare the game date with a historical date. Agreements signed after 1 Jan 1936, such as the 1936 Soviet–Mongolian protocol, are not part of the baseline.
+- **Facts vs simulated outcomes (D15).** `GameState` never carries `Fact` metadata. The UI labels baseline values as "1 January 1936 (historical)" and never labels a simulated value as history.
 - **Never invent a historical fact.** If no source is found, the value is `null` with confidence `unknown`.
 - Confidence rules:
   - `verified`: ≥ 2 independent agreeing sources. Wikidata and Wikipedia together count as **one** (Wikimedia) source.
@@ -503,10 +506,10 @@ Evidence gathered on 2026-12-14 is from English Wikipedia and the primary texts 
 
 | Polity | legalStatus | deFactoStatus | Relationships | Recognition (summary) | Playable | Evidence so far |
 |---|---|---|---|---|---|---|
-| Iceland (ISL) | `sovereign_state` | independent | `personal_union` DEN; `external_relations_conducted_by` DEN | Recognised as a sovereign state by the 1918 Act of Union | yes | Danish–Icelandic Act of Union (1 Dec 1918), as described in Wikipedia "Kingdom of Iceland" and "Danish–Icelandic Act of Union": Denmark represented Iceland's foreign affairs and defence at Iceland's request |
-| Bhutan (BHU) | `protected_state` | independent (internal) | `external_relations_guided_by` GBR | — (research in Task 8) | **yes** (changed from "no") | Treaty of Punakha (1910), revised Art. VIII: Britain "undertakes to exercise no interference in the internal administration of Bhutan"; Bhutan "agrees to be guided by the advice of the British Government in regard to its external relations" |
-| Tibet (TIB) | `unrecognised_state` | independent | `sovereignty_claimed_by` CHN | Almost no formal recognition; the Nationalist government claimed it | yes | Wikipedia "Tibet (1912–1951)": de facto independent 1912–1951; "almost no country formally recognized" the declared independence |
-| Mongolia (MNG) | `partially_recognised_state` | independent (de facto; Soviet-aligned) | `sovereignty_claimed_by` CHN; `client_of` SOV | Internationally recognised as part of China until 1945; ties with the USSR | yes | Wikipedia "Mongolian People's Republic": described as a Soviet satellite; China recognised independence only after the 1945 referendum. *Whether USSR recognition in 1936 was formal de jure recognition must be confirmed in Task 8; until then the recognition text says "disputed; see sources".* |
+| Iceland (ISL) | `sovereign_state` | independent | `personal_union` DEN; `external_relations_conducted_by` DEN | The Act of Union (1918) "recognized Iceland as a fully independent and sovereign state" | yes | Wikipedia "Danish–Icelandic Act of Union": Iceland "asked Denmark to represent on its behalf foreign affairs and defense interests, while maintaining full control of them"; neutrality declared; revision possible from 1940. Shared king Christian X. *Re-verified 2026-12-14; a coast-guard arrangement is not asserted (not in the sources).* |
+| Bhutan (BHU) | `protected_state` (our classification; the sources name no category, so a note is required) | independent (internal) | `external_relations_guided_by` GBR | — (research in Task 8) | **yes** | Treaty of Punakha (1910), revised Art. VIII: Britain "undertakes to exercise no interference in the internal administration of Bhutan"; Bhutan "agrees to be guided by the advice of the British Government in regard to its external relations". Ruler: Jigme Wangchuck (1926–1952). Not a dependency: no `overlord`. |
+| Tibet (TIB) | `unrecognised_state` | independent | `sovereignty_claimed_by` CHN | "Almost no country formally recognized" its independence; a January 1913 treaty with Mongolia proclaimed "mutual recognition" (not third-state recognition) | yes | Wikipedia "Tibet (1912–1951)": "de facto independent" from 1912. China rejected the Simla Convention. A regent (Reting, 1934–1941) governed after the 13th Dalai Lama died in December 1933. **Eastern Kham** (east of the Drichu/Yangtze) was under Chinese warlord control (Liu Wenhui), so the Tibet–China boundary is `approximate` and goes in the CP-B memo. |
+| Mongolia (MNG) | `partially_recognised_state` (provisional) | independent (de facto; Soviet satellite) | `sovereignty_claimed_by` CHN; `client_of` SOV | "Disputed; see sources" until Task 8 | yes | Wikipedia "Mongolian People's Republic": a 1921 treaty with Soviet Russia; a 1934 verbal mutual-aid agreement "followed by a formal agreement in 1936". That agreement is **after** the start date, so it is not in the baseline. The page gives no list of recognising states, and the 1924 Sino-Soviet agreement page was not found. **Task 8 must confirm the recognition status**; if no recognition by a state other than Tuva can be sourced, change it to `unrecognised_state`. The leader on 1 Jan 1936 is unconfirmed: `unknown` until sourced. |
 | Tannu Tuva (TUV) | `partially_recognised_state` | independent (de facto; Soviet-aligned) | `client_of` SOV (to confirm) | Formally recognised only by the USSR (1924) and Mongolia (1926) | yes | Wikipedia "Tuvan People's Republic". A Chinese claim is **not** asserted until sourced |
 | Manchukuo (MAN) | `partially_recognised_state` | dependent (Japanese client) | `client_of` JPN; `sovereignty_claimed_by` CHN | By 1936-01-01: El Salvador (3 Mar 1934), Dominican Republic (1934), Costa Rica (23 Sep 1934); USSR de facto only (23 Mar 1935) | yes | Wikipedia "Manchukuo" |
 | All other independent states, incl. the dominions (Canada, Australia, New Zealand, South Africa, Irish Free State), Egypt, Iraq, Nepal, Muscat and Oman, Yemen, Saudi Arabia, Afghanistan, Ethiopia, Liberia and the microstates (Andorra, Liechtenstein, Luxembourg, Monaco, San Marino, Vatican City) | `sovereign_state` | independent | Treaty relationships recorded where sourced (e.g. Egypt–GBR 1922 reserved points, Iraq–GBR 1930 treaty) as notes; **not** as `overlord` | sourced per polity | yes | Cross-check the roster against Wikipedia "List of sovereign states in the 1930s" plus a second reference in Task 8 |
@@ -673,6 +676,8 @@ it('build fails when a pinned input does not match its provenance sha256', ...);
   - the East Hebei Autonomous Council
   - **Exclude** anything founded after 1936-01-01, e.g. the Mongol Military Government (May 1936); if in doubt, check the date.
 
+  The memo also covers **Tibet's eastern boundary** (Kham/Xikang, under Chinese warlord control in 1936) and Qinghai: who controlled what on 1 Jan 1936, and how the Tibet–China line is approximated.
+
   The memo also states how boundaries will be approximated (modern Natural Earth admin-1 units ± hand-drawn cuts for 1936 provinces such as Chahar and Suiyuan) and that these regions get `boundaryBasis: 'approximate'`.
 - [ ] **Step 2: STOP.** Present the memo to the owner (CP-B) and wait for approval or changes.
 - [ ] **Step 3:** Add a checkpoint test row for each approved faction (its seat, e.g. Taiyuan for Shanxi if approved). Assert that each faction region has `boundaryBasis === 'approximate'`. Expected: FAIL.
@@ -834,6 +839,9 @@ The map:
 
 ---
 
+
+**Attribution on the map (owner decision 2026-12-14, Task 4 license policy):** IGN Spain's CC-BY 4.0 terms require the attribution to be visible with the data, at the foot of the map. Kartverket requires its name in every context. The map therefore shows a compact attribution line, generated from `provenance.json` `attributions`, with a link to the full credits. Test: the line lists every attribution that requires display on the map.
+
 ### Task 12: Country selection, info panel, game placeholder and credits
 
 **Files:**
@@ -882,6 +890,7 @@ Layout:
   - Choosing "Play as" for a playable polity sets `screen` to `'game'`. For a colony the button is disabled.
   - For Manchukuo, the status rows show "Partially recognised state", "Client of Japan" and "Claimed by China" as three distinct rows, and the playability label is separate from them.
   - Credits include the Maddison citation text.
+  - The info panel's fact section is headed "1 January 1936 (historical)" (i18n key, D15), and gameplay values (regime category, playability, colour) appear outside that section with a "Game value" label.
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement.
 - [ ] **Step 4:** Run `npm test && npm run lint && npm run typecheck`. Expected: PASS.
@@ -905,7 +914,9 @@ Layout:
 - [ ] **Step 2:** Run `npm run build && npm run e2e`. Expected: PASS.
 - [ ] **Step 3:** Run `tools/data/screenshots.ts` (Playwright, deviceScaleFactor 2) and `npm run report:data`.
 - [ ] **Step 4:** Run the full gate: `npm run lint && npm run typecheck && npm test && npm run check:licenses && npm run validate:data && npm run build && npm run e2e`. Expected: all pass.
-- [ ] **Step 5:** Commit and push: `Add Stage 1 end-to-end test and review package`.
+- [ ] **Step 5:** Commit: `Add Stage 1 end-to-end test and review package`. Push only with the owner's explicit approval (D16).
+- [ ] **Step 5a: Release gate.** No license entry in any `provenance.json` may be `verified: false`. Unverified OHM sources, e.g. Slovenia GURS, Newberry, or unsourced CC BY ways, must be verified or their geometry replaced before anything is published. List any that remain in the CP-C package.
+- [ ] **Step 5b:** The final review also checks D9 (no scripted or date-triggered history) and D15 (baseline labelled as historical; nothing simulated labelled as history).
 - [ ] **Step 6: STOP (CP-C).** Send the owner the report, the screenshots and the list of flagged items. Stage 1 is done only after their review.
 
 ---
@@ -920,6 +931,7 @@ Layout:
 2. **Polities**
    - Every sovereign entity (no `overlord` relationship) in the approved roster is playable, including partially recognised, unrecognised and protected states (Manchukuo, Tannu Tuva, Mongolia, Tibet, Bhutan, Iceland), plus the CP-B-approved Chinese factions.
    - Legal status, de facto status, relationships, recognition and playability are separate fields; the first four are sourced facts and the last is gameplay.
+   - The info panel is headed "1 January 1936 (historical)" (D15).
    - Every dependency is shown with its legal status and overlord, coloured by its top overlord.
 3. **Facts**
    - Every displayed fact carries one of the four confidence badges and its sources.

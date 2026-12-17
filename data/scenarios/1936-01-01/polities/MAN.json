@@ -1,0 +1,144 @@
+{
+  "id": "MAN",
+  "name": {
+    "en": "Manchukuo"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Manchukuo"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "partially_recognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-manchukuo"
+    ],
+    "note": "single source; not cross-checked. Limited diplomatic recognition; Japanese puppet state."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-manchukuo"
+    ],
+    "note": "single source; not cross-checked; Japanese client"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "client_of",
+      "with": "JPN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-manchukuo"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "puppet state of the Empire of Japan"
+    },
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-manchukuo"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Playable per the Stage 1 status table (gameplay choice), although de facto a Japanese client."
+  },
+  "area": "asia",
+  "color": "#a051b8",
+  "wikidata": "Q30623",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Hsinking"
+      },
+      "lon": 125.286387,
+      "lat": 43.831597
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-china"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Xinjing (present-day Changchun)"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Puyi",
+      "title": {
+        "en": "Emperor"
+      },
+      "wikidata": "Q185152"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Zhang Jinghui",
+      "title": {
+        "en": "Prime Minister"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Monarchy established by Japan in Manchuria; real power lay with the Japanese Kwantung Army."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

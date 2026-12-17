@@ -1,0 +1,127 @@
+{
+  "id": "CSK",
+  "name": {
+    "en": "Czechoslovakia"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Czechoslovak Republic"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-czech-republic"
+    ],
+    "note": "single source; not cross-checked; WorldStatesmen only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#5194b8",
+  "wikidata": "Q140359",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Prague"
+      },
+      "lon": 14.421388888,
+      "lat": 50.0875
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-czech-republic"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Edvard Beneš",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q152274"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-czech-republic",
+      "rulers-rulc4",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Milan Hodža",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q349893"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-czech-republic",
+      "rulers-rulc4",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Parliamentary republic under the 1920 constitution."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-czech-republic",
+      "rulers-rulc4"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 14387000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CSK (\"Czechoslovakia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 4143,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CSK (\"Czechoslovakia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

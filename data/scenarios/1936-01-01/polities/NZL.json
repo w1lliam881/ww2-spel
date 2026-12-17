@@ -1,0 +1,128 @@
+{
+  "id": "NZL",
+  "name": {
+    "en": "New Zealand"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Dominion of New Zealand"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-new-zealand",
+      "rulers-ruln1"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "oceania",
+  "color": "#b85165",
+  "wikidata": "Q2594990",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Wellington"
+      },
+      "lon": 174.777222222,
+      "lat": -41.288888888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-new-zealand"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "George V",
+      "title": {
+        "en": "King"
+      },
+      "wikidata": "Q269412"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-new-zealand",
+      "rulers-rulu"
+    ],
+    "note": "WorldStatesmen lists the British monarch as sovereign of this dominion; Rulers.org (United Kingdom) gives George V's reign as 6 May 1910 - 20 Jan 1936; represented by a Governor-General"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Michael Joseph Savage",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q1371015"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-new-zealand",
+      "rulers-ruln1",
+      "wikidata"
+    ],
+    "note": "in office from 6 December 1935"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Self-governing dominion of the British Commonwealth with a parliamentary system; the British monarch was represented by a governor-general."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-new-zealand",
+      "rulers-ruln1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 1573000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series NZL (\"New Zealand\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 9309,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series NZL (\"New Zealand\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

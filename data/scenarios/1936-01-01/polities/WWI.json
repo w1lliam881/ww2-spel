@@ -1,0 +1,109 @@
+{
+  "id": "WWI",
+  "name": {
+    "en": "Windward Islands"
+  },
+  "aliases": [
+    "British Windward Islands"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Federal Colony of the Windward Islands"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-grenada"
+    ],
+    "note": "single source; not cross-checked; formal style from the WorldStatesmen chronology"
+  },
+  "legalStatus": {
+    "value": "colony",
+    "confidence": "estimated",
+    "sources": [
+      "wp-british-windward-islands"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-british-windward-islands"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-british-windward-islands"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "central_america_caribbean",
+  "color": "#d6a4a4",
+  "wikidata": "Q2660774",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "St. George's"
+      },
+      "lon": -61.753055555,
+      "lat": 12.0525
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-grenada"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Saint George's, Grenada"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

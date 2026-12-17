@@ -1,0 +1,125 @@
+{
+  "id": "PER",
+  "name": {
+    "en": "Peru"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Peruvian Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "south_america",
+  "color": "#51b878",
+  "wikidata": "Q419",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Lima"
+      },
+      "lon": -77.0375,
+      "lat": -12.06
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-peru"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Óscar R. Benavides",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q129005"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Manuel Esteban Rodríguez",
+      "title": {
+        "en": "President of the Council of Ministers"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic under General Óscar Benavides, appointed by congress in 1933."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-peru",
+      "rulers-rulp1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 6038000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 3078,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

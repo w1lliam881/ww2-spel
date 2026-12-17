@@ -1,0 +1,120 @@
+{
+  "id": "EGY",
+  "name": {
+    "en": "Egypt"
+  },
+  "aliases": [
+    "Kingdom of Egypt"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Egyptian Kingdom"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "rulers-rule"
+    ],
+    "note": "single source; not cross-checked; Rulers.org only"
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "middle_east",
+  "color": "#516db8",
+  "wikidata": "Q124943",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Cairo"
+      },
+      "lon": 31.235833333,
+      "lat": 30.044444444
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-egypt"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Fuad I",
+      "title": {
+        "en": "King"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-egypt",
+      "rulers-rule"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Muhammad Tawfiq Nasim Pasha",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q4115732"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-egypt",
+      "rulers-rule",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy, nominally independent since 1922, with continuing British military presence and influence."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-egypt",
+      "rulers-rule"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for EGY in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for EGY in 1936; not interpolated"
+  }
+}

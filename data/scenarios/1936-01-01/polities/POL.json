@@ -1,0 +1,127 @@
+{
+  "id": "POL",
+  "name": {
+    "en": "Poland"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Polish Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-poland",
+      "rulers-rulp2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b851a1",
+  "wikidata": "Q207272",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Warsaw"
+      },
+      "lon": 21.011111111,
+      "lat": 52.23
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-poland"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Ignacy Mościcki",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q310594"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-poland",
+      "rulers-rulp2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Marian Zyndram-Kościałkowski",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q1375583"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-poland",
+      "rulers-rulp2",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Republic under the authoritarian Sanation (Sanacja) camp; the April 1935 constitution strengthened the presidency."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-poland",
+      "rulers-rulp2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 30471000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series POL (\"Poland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 2590,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series POL (\"Poland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

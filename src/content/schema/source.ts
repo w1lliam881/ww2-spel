@@ -23,6 +23,15 @@ export const sourceSchema = z.strictObject({
       commercialUse: z.enum(COMMERCIAL_USE),
     })
     .optional(),
+  /** The date a web source was read, as YYYY-MM-DD (ruling R33); it must be a real calendar date. */
+  accessed: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .refine((v) => {
+      const d = new Date(`${v}T00:00:00Z`);
+      return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+    }, 'not a calendar date')
+    .optional(),
   /** Text for the credits screen. */
   credit: z.string().optional(),
 });

@@ -1,0 +1,119 @@
+{
+  "id": "SUD",
+  "name": {
+    "en": "Sudan"
+  },
+  "aliases": [
+    "Anglo-Egyptian Sudan"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-sudan"
+    ],
+    "note": "no dated formal name valid on 1 January 1936 found in the WorldStatesmen chronology or Wikidata; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "condominium",
+    "confidence": "estimated",
+    "sources": [
+      "wp-anglo-egyptian-sudan"
+    ],
+    "note": "single source; not cross-checked. Condominium of Britain and Egypt from 1899."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-anglo-egyptian-sudan"
+    ],
+    "note": "single source; not cross-checked; derived from the legal status (condominium): governed under an overlord, as for colonies; any internal autonomy of local rulers is not distinguished"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "overlord",
+      "with": "GBR",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-anglo-egyptian-sudan"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    },
+    {
+      "type": "overlord",
+      "with": "EGY",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-anglo-egyptian-sudan"
+        ],
+        "note": "single source; not cross-checked"
+      }
+    }
+  ],
+  "playability": {
+    "playable": false,
+    "rationale": "Dependency: not playable in Stage 1 (gameplay choice); kept as its own polity so it can become independent later."
+  },
+  "area": "africa",
+  "color": "#d6a9a4",
+  "wikidata": "Q541455",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Khartoum"
+      },
+      "lon": 32.52654,
+      "lat": 15.60308
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-sudan"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "governmentDescription": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "regimeCategory": {
+    "value": "colonial_administration",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

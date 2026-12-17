@@ -1,0 +1,591 @@
+[
+  {
+    "place": "Saarbrücken",
+    "lon": 7.0,
+    "lat": 49.23,
+    "expectTop": "GER",
+    "sources": [
+      "wp-saarbrucken"
+    ]
+  },
+  {
+    "place": "Strasbourg",
+    "lon": 7.75,
+    "lat": 48.58,
+    "expectTop": "FRA",
+    "sources": [
+      "wp-strasbourg"
+    ]
+  },
+  {
+    "place": "Eupen",
+    "lon": 6.03,
+    "lat": 50.63,
+    "expectTop": "BEL",
+    "sources": [
+      "wp-eupen"
+    ]
+  },
+  {
+    "place": "Königsberg (Kaliningrad)",
+    "lon": 20.51,
+    "lat": 54.71,
+    "expectTop": "GER",
+    "sources": [
+      "wp-kaliningrad"
+    ]
+  },
+  {
+    "place": "Breslau (Wrocław)",
+    "lon": 17.04,
+    "lat": 51.11,
+    "expectTop": "GER",
+    "sources": [
+      "wp-wroclaw"
+    ]
+  },
+  {
+    "place": "Stettin (Szczecin)",
+    "lon": 14.55,
+    "lat": 53.43,
+    "expectTop": "GER",
+    "sources": [
+      "wp-szczecin"
+    ]
+  },
+  {
+    "place": "Danzig (Gdańsk)",
+    "lon": 18.65,
+    "lat": 54.35,
+    "expectPolity": "DAN",
+    "sources": [
+      "wp-gdansk"
+    ]
+  },
+  {
+    "place": "Memel (Klaipėda)",
+    "lon": 21.13,
+    "lat": 55.71,
+    "expectTop": "LTU",
+    "sources": [
+      "wp-klaipeda"
+    ]
+  },
+  {
+    "place": "Vilnius",
+    "lon": 25.28,
+    "lat": 54.69,
+    "expectTop": "POL",
+    "sources": [
+      "wp-vilnius"
+    ]
+  },
+  {
+    "place": "Lwów (Lviv)",
+    "lon": 24.03,
+    "lat": 49.84,
+    "expectTop": "POL",
+    "sources": [
+      "wp-lviv"
+    ]
+  },
+  {
+    "place": "Kishinev (Chișinău)",
+    "lon": 28.86,
+    "lat": 47.01,
+    "expectTop": "ROU",
+    "sources": [
+      "wp-chisinau"
+    ]
+  },
+  {
+    "place": "Uzhhorod",
+    "lon": 22.29,
+    "lat": 48.62,
+    "expectTop": "CSK",
+    "sources": [
+      "wp-uzhhorod"
+    ]
+  },
+  {
+    "place": "Bolzano",
+    "lon": 11.35,
+    "lat": 46.5,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-bolzano"
+    ]
+  },
+  {
+    "place": "Trieste",
+    "lon": 13.77,
+    "lat": 45.65,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-trieste"
+    ]
+  },
+  {
+    "place": "Fiume (Rijeka)",
+    "lon": 14.44,
+    "lat": 45.33,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-rijeka"
+    ]
+  },
+  {
+    "place": "Rhodes",
+    "lon": 28.22,
+    "lat": 36.43,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-rhodes"
+    ]
+  },
+  {
+    "place": "Tirana",
+    "lon": 19.82,
+    "lat": 41.33,
+    "expectTop": "ALB",
+    "sources": [
+      "wp-tirana"
+    ]
+  },
+  {
+    "place": "Viipuri (Vyborg)",
+    "lon": 28.75,
+    "lat": 60.71,
+    "expectTop": "FIN",
+    "sources": [
+      "wp-vyborg"
+    ]
+  },
+  {
+    "place": "Petsamo (Pechenga)",
+    "lon": 31.17,
+    "lat": 69.55,
+    "expectTop": "FIN",
+    "sources": [
+      "wp-petsamo-province"
+    ]
+  },
+  {
+    "place": "Reykjavík",
+    "lon": -21.94,
+    "lat": 64.15,
+    "expectPolity": "ISL",
+    "sources": [
+      "wp-reykjavik"
+    ]
+  },
+  {
+    "place": "Dublin",
+    "lon": -6.26,
+    "lat": 53.35,
+    "expectTop": "IRL",
+    "sources": [
+      "wp-dublin"
+    ]
+  },
+  {
+    "place": "Antakya",
+    "lon": 36.16,
+    "lat": 36.2,
+    "expectTop": "FRA",
+    "sources": [
+      "wp-antakya"
+    ]
+  },
+  {
+    "place": "Damascus",
+    "lon": 36.29,
+    "lat": 33.51,
+    "expectTop": "FRA",
+    "sources": [
+      "wp-damascus"
+    ]
+  },
+  {
+    "place": "Jerusalem",
+    "lon": 35.22,
+    "lat": 31.78,
+    "expectTop": "GBR",
+    "sources": [
+      "wp-jerusalem"
+    ]
+  },
+  {
+    "place": "Amman",
+    "lon": 35.93,
+    "lat": 31.95,
+    "expectTop": "GBR",
+    "sources": [
+      "wp-amman"
+    ]
+  },
+  {
+    "place": "Baghdad",
+    "lon": 44.37,
+    "lat": 33.31,
+    "expectTop": "IRQ",
+    "sources": [
+      "wp-baghdad"
+    ]
+  },
+  {
+    "place": "Mosul",
+    "lon": 43.13,
+    "lat": 36.34,
+    "expectTop": "IRQ",
+    "sources": [
+      "wp-mosul"
+    ]
+  },
+  {
+    "place": "Aden",
+    "lon": 45.03,
+    "lat": 12.79,
+    "expectTop": "GBR",
+    "sources": [
+      "wp-aden"
+    ]
+  },
+  {
+    "place": "Mukden (Shenyang)",
+    "lon": 123.43,
+    "lat": 41.8,
+    "expectPolity": "MAN",
+    "sources": [
+      "wp-shenyang"
+    ]
+  },
+  {
+    "place": "Chengde",
+    "lon": 117.96,
+    "lat": 40.95,
+    "expectPolity": "MAN",
+    "sources": [
+      "wp-chengde"
+    ]
+  },
+  {
+    "place": "Dairen (Dalian)",
+    "lon": 121.61,
+    "lat": 38.91,
+    "expectTop": "JPN",
+    "sources": [
+      "wp-dalian"
+    ]
+  },
+  {
+    "place": "Keijō (Seoul)",
+    "lon": 126.98,
+    "lat": 37.57,
+    "expectTop": "JPN",
+    "sources": [
+      "wp-seoul"
+    ]
+  },
+  {
+    "place": "Pyongyang",
+    "lon": 125.76,
+    "lat": 39.04,
+    "expectTop": "JPN",
+    "sources": [
+      "wp-pyongyang"
+    ]
+  },
+  {
+    "place": "Taihoku (Taipei)",
+    "lon": 121.56,
+    "lat": 25.03,
+    "expectTop": "JPN",
+    "sources": [
+      "wp-taipei"
+    ]
+  },
+  {
+    "place": "Toyohara (Yuzhno-Sakhalinsk)",
+    "lon": 142.74,
+    "lat": 46.96,
+    "expectTop": "JPN",
+    "sources": [
+      "wp-yuzhno-sakhalinsk"
+    ]
+  },
+  {
+    "place": "Kyzyl",
+    "lon": 94.45,
+    "lat": 51.72,
+    "expectPolity": "TUV",
+    "sources": [
+      "wp-kyzyl"
+    ]
+  },
+  {
+    "place": "Ulaanbaatar",
+    "lon": 106.92,
+    "lat": 47.92,
+    "expectPolity": "MNG",
+    "sources": [
+      "wp-ulaanbaatar"
+    ]
+  },
+  {
+    "place": "Lhasa",
+    "lon": 91.13,
+    "lat": 29.65,
+    "expectPolity": "TIB",
+    "sources": [
+      "wp-lhasa"
+    ]
+  },
+  {
+    "place": "Hong Kong (Victoria)",
+    "lon": 114.16,
+    "lat": 22.28,
+    "expectTop": "GBR",
+    "sources": [
+      "wp-victoria-hong-kong"
+    ]
+  },
+  {
+    "place": "Macau",
+    "lon": 113.54,
+    "lat": 22.19,
+    "expectTop": "POR",
+    "sources": [
+      "wp-macau"
+    ]
+  },
+  {
+    "place": "Panaji (Goa)",
+    "lon": 73.83,
+    "lat": 15.49,
+    "expectTop": "POR",
+    "sources": [
+      "wp-panaji"
+    ]
+  },
+  {
+    "place": "Pondichéry",
+    "lon": 79.83,
+    "lat": 11.93,
+    "expectTop": "FRA",
+    "sources": [
+      "wp-pondicherry"
+    ]
+  },
+  {
+    "place": "Hanoi",
+    "lon": 105.85,
+    "lat": 21.03,
+    "expectTop": "FRA",
+    "sources": [
+      "wp-hanoi"
+    ]
+  },
+  {
+    "place": "Batavia (Jakarta)",
+    "lon": 106.85,
+    "lat": -6.21,
+    "expectTop": "NLD",
+    "sources": [
+      "wp-jakarta"
+    ]
+  },
+  {
+    "place": "Manila",
+    "lon": 120.98,
+    "lat": 14.6,
+    "expectTop": "USA",
+    "sources": [
+      "wp-manila"
+    ]
+  },
+  {
+    "place": "Addis Ababa",
+    "lon": 38.74,
+    "lat": 9.03,
+    "expectPolity": "ETH",
+    "sources": [
+      "wp-addis-ababa"
+    ]
+  },
+  {
+    "place": "Asmara",
+    "lon": 38.93,
+    "lat": 15.32,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-asmara"
+    ]
+  },
+  {
+    "place": "Mogadishu",
+    "lon": 45.34,
+    "lat": 2.05,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-mogadishu"
+    ]
+  },
+  {
+    "place": "Tripoli",
+    "lon": 13.19,
+    "lat": 32.89,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-tripoli-libya"
+    ]
+  },
+  {
+    "place": "Khartoum",
+    "lon": 32.53,
+    "lat": 15.5,
+    "expectPolity": "SUD",
+    "sources": [
+      "wp-khartoum"
+    ]
+  },
+  {
+    "place": "Tangier",
+    "lon": -5.81,
+    "lat": 35.77,
+    "expectPolity": "TGR",
+    "sources": [
+      "wp-tangier"
+    ]
+  },
+  {
+    "place": "Tetuan",
+    "lon": -5.37,
+    "lat": 35.57,
+    "expectTop": "ESP",
+    "sources": [
+      "wp-tetouan"
+    ]
+  },
+  {
+    "place": "Algiers",
+    "lon": 3.06,
+    "lat": 36.75,
+    "expectTop": "FRA",
+    "sources": [
+      "wp-algiers"
+    ]
+  },
+  {
+    "place": "Léopoldville (Kinshasa)",
+    "lon": 15.31,
+    "lat": -4.32,
+    "expectTop": "BEL",
+    "sources": [
+      "wp-kinshasa"
+    ]
+  },
+  {
+    "place": "Luanda",
+    "lon": 13.23,
+    "lat": -8.84,
+    "expectTop": "POR",
+    "sources": [
+      "wp-luanda"
+    ]
+  },
+  {
+    "place": "Windhoek",
+    "lon": 17.08,
+    "lat": -22.56,
+    "expectTop": "SAF",
+    "sources": [
+      "wp-windhoek"
+    ]
+  },
+  {
+    "place": "Dar es Salaam",
+    "lon": 39.28,
+    "lat": -6.79,
+    "expectTop": "GBR",
+    "sources": [
+      "wp-dar-es-salaam"
+    ]
+  },
+  {
+    "place": "St. John's",
+    "lon": -52.71,
+    "lat": 47.56,
+    "expectTop": "GBR",
+    "sources": [
+      "wp-st-john-s-newfoundland-and-labrador"
+    ]
+  },
+  {
+    "place": "Dybbøl (Sønderborg)",
+    "lon": 9.7361,
+    "lat": 54.9111,
+    "expectTop": "DEN",
+    "sources": [
+      "wp-dybbl",
+      "wp-snderborg"
+    ]
+  },
+  {
+    "place": "Krešimir Ćosić Hall (Zara)",
+    "lon": 15.2456,
+    "lat": 44.1195,
+    "expectTop": "ITA",
+    "sources": [
+      "wp-kresimir-cosic-hall",
+      "wp-province-of-zara"
+    ]
+  },
+  {
+    "place": "Lomé",
+    "lon": 1.2153,
+    "lat": 6.1308,
+    "expectPolity": "FTG",
+    "sources": [
+      "wp-lome",
+      "wp-french-togoland"
+    ]
+  },
+  {
+    "place": "Rabaul",
+    "lon": 152.1833,
+    "lat": -4.2,
+    "expectPolity": "NGU",
+    "sources": [
+      "wp-rabaul"
+    ]
+  },
+  {
+    "place": "Port Moresby",
+    "lon": 147.1494,
+    "lat": -9.4789,
+    "expectPolity": "PAP",
+    "sources": [
+      "wp-port-moresby",
+      "wp-southern-region-papua-new-guinea"
+    ]
+  },
+  {
+    "place": "Kamaran",
+    "lon": 42.59,
+    "lat": 15.35,
+    "expectPolity": "IND",
+    "sources": [
+      "wp-kamaran"
+    ]
+  },
+  {
+    "place": "Dhofar",
+    "lon": 54.0,
+    "lat": 18.0,
+    "expectPolity": "OMA",
+    "sources": [
+      "wp-dhofar"
+    ]
+  }
+]

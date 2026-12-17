@@ -1,0 +1,129 @@
+{
+  "id": "CHN",
+  "name": {
+    "en": "China"
+  },
+  "aliases": [
+    "Republic of China"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Republic of China"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#7b51b8",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Nanjing"
+      },
+      "lon": 118.77864,
+      "lat": 32.04316
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-china"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; Nanking, seat of the Nationalist government"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Lin Sen",
+      "title": {
+        "en": "Chairman of the National Government"
+      },
+      "wikidata": "Q705872"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Chiang Kai-shek",
+      "title": {
+        "en": "President of the Executive Yuan"
+      },
+      "wikidata": "Q16574"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2",
+      "wikidata"
+    ],
+    "note": "start date given as 7 December (Rulers.org) or 16 December 1935 (WorldStatesmen); both precede 1 January 1936"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "One-party state of the Nationalist Party (Kuomintang) with a five-branch (Yuan) government; large areas were outside the Nanjing government's effective control."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-china",
+      "rulers-rulc2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 507959000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CHN (\"China\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 1065,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CHN (\"China\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

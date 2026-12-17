@@ -1,0 +1,128 @@
+{
+  "id": "MEX",
+  "name": {
+    "en": "Mexico"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "United Mexican States"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "north_america",
+  "color": "#9c51b8",
+  "wikidata": "Q96",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Mexico City"
+      },
+      "lon": -99.13589,
+      "lat": 19.353773
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-mexico"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Lázaro Cárdenas",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q296718"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Lázaro Cárdenas",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q296718"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Federal presidential republic dominated by the ruling National Revolutionary Party (PNR)."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-mexico",
+      "rulers-rulm2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 19040000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series MEX (\"Mexico\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 2444,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series MEX (\"Mexico\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

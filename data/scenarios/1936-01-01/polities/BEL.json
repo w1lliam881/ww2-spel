@@ -1,0 +1,127 @@
+{
+  "id": "BEL",
+  "name": {
+    "en": "Belgium"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Kingdom of Belgium"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#b851aa",
+  "wikidata": "Q31",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Brussels"
+      },
+      "lon": 4.351666666,
+      "lat": 50.846666666
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-belgium"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Leopold III",
+      "title": {
+        "en": "King of the Belgians"
+      },
+      "wikidata": "Q12973"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Paul van Zeeland",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q14996"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Constitutional monarchy with a parliamentary government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-belgium",
+      "rulers-rulb1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "constitutional_monarchy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 8315000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series BEL (\"Belgium\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 7831,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series BEL (\"Belgium\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

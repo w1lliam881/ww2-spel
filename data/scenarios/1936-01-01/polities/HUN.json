@@ -1,0 +1,127 @@
+{
+  "id": "HUN",
+  "name": {
+    "en": "Hungary"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh"
+    ],
+    "note": "conflict: WorldStatesmen gives \"Hungarian State\" for this period, Rulers.org gives \"Hungarian Kingdom\""
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#a0b851",
+  "wikidata": "Q600018",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Budapest"
+      },
+      "lon": 19.040833333,
+      "lat": 47.498333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-hungary"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Miklós Horthy",
+      "title": {
+        "en": "Regent"
+      },
+      "wikidata": "Q117144"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh",
+      "wikidata"
+    ],
+    "note": "Hungary was a kingdom without a king; the regent acted as head of state"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Gyula Gömbös",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q381868"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Kingdom without a king, governed by Regent Miklós Horthy with a parliament elected on a restricted franchise."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-hungary",
+      "rulers-rulh"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 9046000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series HUN (\"Hungary\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 4173,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series HUN (\"Hungary\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

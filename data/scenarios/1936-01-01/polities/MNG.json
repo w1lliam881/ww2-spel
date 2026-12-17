@@ -1,0 +1,159 @@
+{
+  "id": "MNG",
+  "name": {
+    "en": "Mongolia"
+  },
+  "aliases": [
+    "Mongolian People's Republic",
+    "Outer Mongolia"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Mongolian People's Republic"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mongolia",
+      "rulers-rulm2"
+    ]
+  },
+  "legalStatus": {
+    "value": "unrecognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-mongolian-people-s-republic",
+      "ws-mongolia",
+      "ws-russia"
+    ],
+    "note": "recognised on 1 January 1936 only by the Tuvan People's Republic (1926 treaty of friendship and mutual recognition, per WorldStatesmen); no recognition by any other state was found. China recognised its independence on 5 January 1946 (WorldStatesmen); Wikipedia says it was still internationally recognised as part of China in February 1945. Tuva's recognition is not counted as third-state recognition, as for the 1913 Tibet-Mongolia treaty"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-mongolian-people-s-republic"
+    ],
+    "note": "single source; not cross-checked; de facto; Soviet satellite"
+  },
+  "recognition": {
+    "value": {
+      "en": "Recognised only by the Tuvan People's Republic (mutual recognition, 1926). China claimed Outer Mongolia and recognised its independence only in January 1946."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-mongolian-people-s-republic",
+      "ws-mongolia",
+      "ws-russia"
+    ],
+    "note": "the absence of other recognitions is inferred from the sources, none of which lists another recognising state"
+  },
+  "relationships": [
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-mongolian-people-s-republic"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "China recognised its independence only after 1945"
+    },
+    {
+      "type": "client_of",
+      "with": "SOV",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-mongolian-people-s-republic"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "described as the first Soviet satellite state"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing on 1 January 1936: playable under the owner's rule that de facto self-governing entities are playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#6551b8",
+  "wikidata": "Q212056",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Ulaanbaatar"
+      },
+      "lon": 106.905515,
+      "lat": 47.921357
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-mongolia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree; then usually called Ulan Bator"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Anandyn Amar",
+      "title": {
+        "en": "Chairman of the Presidium of the State Little Khural"
+      },
+      "wikidata": "Q45281"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mongolia",
+      "rulers-rulm2"
+    ],
+    "note": "Wikidata lists him as Agdanbuugyn Amar"
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Peljidiin Genden",
+      "title": {
+        "en": "Chairman of the Council of People's Commissars"
+      },
+      "wikidata": "Q558640"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-mongolia",
+      "rulers-rulm2",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "One-party communist state of the Mongolian People's Revolutionary Party, closely controlled by the Soviet Union."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-mongolia",
+      "rulers-rulm2"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "communist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for MNG in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for MNG in 1936; not interpolated"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "LAT",
+  "name": {
+    "en": "Latvia"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Latvia"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#9651b8",
+  "wikidata": "Q211",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Riga"
+      },
+      "lon": 24.106944444,
+      "lat": 56.9475
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-latvia"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Alberts Kviesis",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q382253"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Kārlis Ulmanis",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q298041"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Authoritarian rule by Kārlis Ulmanis after the 1934 coup; parliament and parties were dissolved."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-latvia",
+      "rulers-rull"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for LVA in 1936; not interpolated"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for LVA in 1936; not interpolated"
+  }
+}

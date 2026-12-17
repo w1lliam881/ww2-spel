@@ -1,0 +1,128 @@
+{
+  "id": "COS",
+  "name": {
+    "en": "Costa Rica"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Republic of Costa Rica"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "central_america_caribbean",
+  "color": "#b8b351",
+  "wikidata": "Q800",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "San José"
+      },
+      "lon": -84.079613888,
+      "lat": 9.932738888
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-costa-rica"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Ricardo Jiménez Oreamuno",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q629991"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3",
+      "wikidata"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Ricardo Jiménez Oreamuno",
+      "title": {
+        "en": "President"
+      },
+      "wikidata": "Q629991"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3",
+      "wikidata"
+    ],
+    "note": "presidential system: the president also headed the government"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Presidential republic with regular elections."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-costa-rica",
+      "rulers-rulc3"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "liberal_democracy",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 560000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CRI (\"Costa Rica\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": {
+      "amount": 2550,
+      "unit": "2011$ (MPD 2023 real GDP per capita)"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series CRI (\"Costa Rica\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  }
+}

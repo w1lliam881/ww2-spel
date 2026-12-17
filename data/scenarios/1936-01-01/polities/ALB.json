@@ -1,0 +1,120 @@
+{
+  "id": "ALB",
+  "name": {
+    "en": "Albania"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": {
+      "en": "Albanian Kingdom"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1"
+    ]
+  },
+  "legalStatus": {
+    "value": "sovereign_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "single source; not cross-checked; per the Stage 1 status table, every sovereign state is de facto independent"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [],
+  "playability": {
+    "playable": true,
+    "rationale": "Sovereign state on 1 January 1936: playable (gameplay choice)."
+  },
+  "area": "europe",
+  "color": "#7bb851",
+  "wikidata": "Q1048340",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Tirana"
+      },
+      "lon": 19.818055555,
+      "lat": 41.328333333
+    },
+    "confidence": "verified",
+    "sources": [
+      "wikidata",
+      "ws-albania"
+    ],
+    "note": "Wikidata capital statement and the WorldStatesmen \"Capital\" line agree"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Zog I",
+      "title": {
+        "en": "King of the Albanians"
+      }
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1"
+    ]
+  },
+  "headOfGovernment": {
+    "value": {
+      "name": "Mehdi Frashëri",
+      "title": {
+        "en": "Prime Minister"
+      },
+      "wikidata": "Q223435"
+    },
+    "confidence": "verified",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1",
+      "wikidata"
+    ]
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Monarchy proclaimed in 1928 by the former president Ahmet Zogu; power was concentrated in the king."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "ws-albania",
+      "rulers-rula1"
+    ],
+    "note": "our own summary of the cited references, not a quotation"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": 1014000,
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "MPD 2023 series ALB (\"Albania\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 value for ALB in 1936; not interpolated"
+  }
+}
