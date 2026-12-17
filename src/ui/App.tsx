@@ -1,7 +1,7 @@
-// Stub translator until Task 9 wires i18next: returns the key unchanged.
-const t = (key: string): string => key;
+import { useTranslation } from 'react-i18next';
 
 export function App() {
+  const { t } = useTranslation();
   return (
     <main>
       <h1>{t('app.title')}</h1>
