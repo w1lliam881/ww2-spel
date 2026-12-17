@@ -2,6 +2,8 @@ import { loadDataBundle } from '../../../tools/data/validate-data';
 import { toScenarioInput } from '../../../src/content/toScenarioInput';
 import { createInitialState } from '../../../src/engine';
 import type { RegionState } from '../../../src/engine/core/types';
+import { parseBundle } from '../../../src/content/validate';
+import { minimalBundle, pol } from '../../content/fixtures/minimalBundle';
 import { fillFor, mixTowardWhite, NO_OWNER_FILL } from '../../../src/ui/map/mapStyle';
 
 const bundle = loadDataBundle();
@@ -45,4 +47,13 @@ describe('fillFor', () => {
     expect(mixTowardWhite('#000000', 0.45)).toBe('#737373');
     expect(mixTowardWhite('#ffffff', 0.45)).toBe('#ffffff');
   });
+});
+
+it('relies on polity colours being #rrggbb, which the schema enforces', () => {
+  for (const bad of ['#abc', 'red', '#12345g']) {
+    const b = minimalBundle();
+    pol(b, 'AAA').color = bad;
+    expect(parseBundle(b).issues.some((i) => i.path.includes('color')), bad).toBe(true);
+  }
+  for (const p of Object.values(bundle.polities)) expect(p.color).toMatch(/^#[0-9a-fA-F]{6}$/);
 });

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { initI18n } from '../../../src/i18n';
 import { useGameStore } from '../../../src/store/gameStore';
 import { toScenarioInput } from '../../../src/content/toScenarioInput';
@@ -112,6 +112,48 @@ describe('WorldMap', () => {
     fireEvent.mouseLeave(container.querySelector('svg')!);
     expect(screen.queryByRole('tooltip')).toBeNull();
     expect(useGameStore.getState().hoveredPolity).toBeNull();
+  });
+
+  it('clears the tooltip and the hovered polity when the pointer moves from a region onto the sea', () => {
+    useBundle(fixture());
+    const { container } = render(<WorldMap onSelect={() => {}} />);
+    fireEvent.mouseOver(regionPath(container, 'R_A'));
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    expect(useGameStore.getState().hoveredPolity).toBe('AAA');
+    fireEvent.mouseOver(screen.getByTestId('map-sea'));
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    expect(useGameStore.getState().hoveredPolity).toBeNull();
+  });
+
+  it('does not select when a click ends a drag (pan)', async () => {
+    useBundle(fixture());
+    const onSelect = vi.fn();
+    const { container } = render(<WorldMap onSelect={onSelect} />);
+    const path = regionPath(container, 'R_A');
+    const view = path.ownerDocument.defaultView!;
+    const mouse = (target: EventTarget, type: string, x: number, y: number): void => {
+      const e = new view.MouseEvent(type, { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y });
+      Object.defineProperty(e, 'view', { value: view });
+      act(() => void target.dispatchEvent(e));
+    };
+    mouse(path, 'mousedown', 10, 10);
+    mouse(view, 'mousemove', 40, 30);
+    mouse(view, 'mouseup', 40, 30);
+    mouse(path, 'click', 40, 30);
+    expect(onSelect).not.toHaveBeenCalled();
+    // d3 lifts the click suppression on the next tick; a later plain click selects
+    await act(() => new Promise((r) => setTimeout(r, 0)));
+    fireEvent.click(path);
+    expect(onSelect).toHaveBeenLastCalledWith('AAA');
+  });
+
+  it('removes its zoom listeners on unmount', () => {
+    useBundle(fixture());
+    const { container, unmount } = render(<WorldMap onSelect={() => {}} />);
+    const svg = container.querySelector('svg') as SVGSVGElement & { __on?: { type: string; name: string }[] };
+    expect((svg.__on ?? []).filter((l) => l.name === 'zoom').length).toBeGreaterThan(0);
+    unmount();
+    expect((svg.__on ?? []).filter((l) => l.name === 'zoom')).toEqual([]);
   });
 
   it('highlights the regions of the highlight prop', () => {

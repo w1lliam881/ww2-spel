@@ -249,7 +249,8 @@ export function WorldMap({ highlight = null, onSelect }: WorldMapProps) {
   );
 
   const onOver = useCallback(
-    (e: MouseEvent<SVGGElement>) => {
+    (e: MouseEvent<SVGSVGElement>) => {
+      // Bound on the svg so that moving onto the sea (no data-region/data-polity) clears the hover.
       const next = targetOf(e.target);
       setTarget((prev) => (prev?.kind === next?.kind && prev?.id === next?.id ? prev : next));
       const polity = polityOf(next);
@@ -294,6 +295,7 @@ export function WorldMap({ highlight = null, onSelect }: WorldMapProps) {
         viewBox={`0 0 ${geometry.width} ${geometry.height}`}
         role="group"
         aria-label={t('map.label')}
+        onMouseOver={onOver}
         onMouseLeave={onLeave}
       >
         <defs>
@@ -304,7 +306,7 @@ export function WorldMap({ highlight = null, onSelect }: WorldMapProps) {
         </defs>
         <rect data-testid={SEA_TEST_ID} className="world-map__sea" width={geometry.width} height={geometry.height} onClick={() => onSelect(null)} />
         <g ref={zoomRef}>
-          <g onMouseOver={onOver} onClick={onClick}>
+          <g onClick={onClick}>
             <RegionLayer regions={geometry.regions} fills={fills} labels={labels} />
             <g className="world-map__markers">
               {markers.map((m) => (
