@@ -25,6 +25,8 @@ export type GameStore = {
   setLang(l: Lang): void;
 };
 
+let loadSeq = 0;
+
 export const useGameStore = create<GameStore>((set, get) => ({
   status: 'idle',
   error: null,
@@ -36,12 +38,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
   hoveredPolity: null,
 
   async load(id) {
-    set({ status: 'loading', error: null });
+    const seq = ++loadSeq;
+    set({ status: 'loading', error: null, screen: 'select', selectedPolity: null, hoveredPolity: null });
     try {
       const bundle = await loadScenario(`${import.meta.env.BASE_URL}generated`, id);
+      if (seq !== loadSeq) return;
       set({ status: 'ready', bundle, state: createInitialState(toScenarioInput(bundle), { playerPolity: null }) });
     } catch (e) {
-      set({ status: 'error', error: e instanceof Error ? e.message : String(e) });
+      if (seq !== loadSeq) return;
+      set({ status: 'error', bundle: null, state: null, error: e instanceof Error ? e.message : String(e) });
     }
   },
 
@@ -49,8 +54,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   hover: (hoveredPolity) => set({ hoveredPolity }),
 
   startGame(id) {
-    const { bundle } = get();
-    if (!bundle) throw new Error('scenario not loaded');
+    const { bundle, status } = get();
+    if (status !== 'ready' || !bundle) throw new Error('scenario not loaded');
     // Throws (leaving the store untouched) for an unknown or non-playable polity.
     const state = createInitialState(toScenarioInput(bundle), { playerPolity: id });
     set({ state, screen: 'game' });

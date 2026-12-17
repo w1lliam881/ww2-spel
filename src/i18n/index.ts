@@ -12,7 +12,7 @@ export async function initI18n(lang: Lang = useGameStore.getState().lang): Promi
   unsubscribe = useGameStore.subscribe((state) => {
     if (i18n.isInitialized && state.lang !== i18n.language) void i18n.changeLanguage(state.lang);
   });
-  useGameStore.setState({ lang: lang });
+  useGameStore.setState({ lang });
   if (i18n.isInitialized) {
     await i18n.changeLanguage(lang);
   } else {

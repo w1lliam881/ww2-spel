@@ -32,6 +32,9 @@ async function fetchJson(fetchFn: typeof fetch, url: string): Promise<unknown> {
 export async function loadScenario(baseUrl: string, id: string, fetchFn: typeof fetch = fetch): Promise<ScenarioBundle> {
   const root = `${baseUrl.replace(/\/+$/, '')}/${id}`;
   const [raw, topology] = await Promise.all([fetchJson(fetchFn, `${root}/bundle.json`), fetchJson(fetchFn, `${root}/regions.topo.json`)]);
+  if (typeof topology !== 'object' || topology === null || (topology as { type?: unknown }).type !== 'Topology') {
+    throw new ScenarioLoadError(`scenario ${id} has no valid topology`, [{ severity: 'error', path: 'topology', message: 'expected a TopoJSON Topology object' }]);
+  }
   const withTopology = typeof raw === 'object' && raw !== null ? { ...raw, topology } : raw;
   const parsed = parseBundle(withTopology);
   if (!parsed.bundle) throw new ScenarioLoadError(`scenario ${id} has an invalid shape`, parsed.issues);

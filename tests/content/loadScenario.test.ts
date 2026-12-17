@@ -34,4 +34,28 @@ describe('loadScenario', () => {
     const f = (async () => new Response('', { status: 404 })) as unknown as typeof fetch;
     await expect(loadScenario('/generated', '1936-01-01', f)).rejects.toBeInstanceOf(ScenarioLoadError);
   });
+
+  it('rejects when only the topology fetch fails', async () => {
+    const f = (async (input: RequestInfo | URL) =>
+      String(input).endsWith('/bundle.json') ? new Response(JSON.stringify(minimalBundle())) : new Response('', { status: 404 })) as typeof fetch;
+    await expect(loadScenario('/generated', '1936-01-01', f)).rejects.toThrow(/regions\.topo\.json/);
+  });
+
+  it('rejects invalid JSON', async () => {
+    const f = (async () => new Response('{not json', { status: 200 })) as unknown as typeof fetch;
+    await expect(loadScenario('/generated', '1936-01-01', f)).rejects.toThrow(/not valid JSON/);
+  });
+
+  it('rejects a network failure', async () => {
+    const f = (async () => {
+      throw new TypeError('offline');
+    }) as unknown as typeof fetch;
+    await expect(loadScenario('/generated', '1936-01-01', f)).rejects.toThrow(/offline/);
+  });
+
+  it.each([null, 42, { type: 'Nope' }])('rejects a malformed topology %j', async (topo) => {
+    const err = await loadScenario('/generated', '1936-01-01', mockFetch(minimalBundle(), topo)).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ScenarioLoadError);
+    expect((err as ScenarioLoadError).issues.map((i) => i.path)).toContain('topology');
+  });
 });
