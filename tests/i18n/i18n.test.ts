@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { ROOT } from '../guardrails/root';
 import i18n from 'i18next';
 import { initI18n } from '../../src/i18n';
-import { useUiStore } from '../../src/ui/store';
+import { useGameStore } from '../../src/store/gameStore';
 import { localize, formatGameDate } from '../../src/i18n/localize';
 import en from '../../src/i18n/locales/en/ui.json';
 import sv from '../../src/i18n/locales/sv/ui.json';
@@ -41,8 +41,8 @@ describe('i18n', () => {
 
   it('initI18n syncs the store and a store change switches language', async () => {
     await initI18n('sv');
-    expect(useUiStore.getState().uiLanguage).toBe('sv');
-    useUiStore.getState().setUiLanguage('en');
+    expect(useGameStore.getState().lang).toBe('sv');
+    useGameStore.getState().setLang('en');
     await vi.waitFor(() => expect(i18n.language).toBe('en'));
   });
 

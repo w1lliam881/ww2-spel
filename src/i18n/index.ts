@@ -2,17 +2,17 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en/ui.json';
 import sv from './locales/sv/ui.json';
-import { useUiStore, type UiLanguage } from '../ui/store';
+import { useGameStore, type Lang } from '../store/gameStore';
 
 let unsubscribe: (() => void) | undefined;
 
-export async function initI18n(lang: UiLanguage = useUiStore.getState().uiLanguage): Promise<void> {
+export async function initI18n(lang: Lang = useGameStore.getState().lang): Promise<void> {
   // Subscribe first so a store change during init is not lost, then make the store authoritative.
   unsubscribe?.();
-  unsubscribe = useUiStore.subscribe((state) => {
-    if (i18n.isInitialized && state.uiLanguage !== i18n.language) void i18n.changeLanguage(state.uiLanguage);
+  unsubscribe = useGameStore.subscribe((state) => {
+    if (i18n.isInitialized && state.lang !== i18n.language) void i18n.changeLanguage(state.lang);
   });
-  useUiStore.setState({ uiLanguage: lang });
+  useGameStore.setState({ lang: lang });
   if (i18n.isInitialized) {
     await i18n.changeLanguage(lang);
   } else {
@@ -25,7 +25,7 @@ export async function initI18n(lang: UiLanguage = useUiStore.getState().uiLangua
     });
   }
   // Sync once after init in case the store changed while init was pending.
-  const current = useUiStore.getState().uiLanguage;
+  const current = useGameStore.getState().lang;
   if (current !== i18n.language) await i18n.changeLanguage(current);
 }
 

@@ -18,7 +18,7 @@
     "e2e": "playwright test",
     "check:licenses": "tsx tools/check-dep-licenses.ts",
     "validate:data": "tsx tools/data/validate-data.ts",
-    "build:data": "node -e \"console.log('build:data: not implemented until Task 10')\"",
+    "build:data": "tsx tools/data/build-bundle.ts",
     "report:data": "tsx tools/data/review-report.ts",
     "map:fetch": "tsx tools/map-pipeline/cli/fetch-ohm.ts --date 1936-01-01 && tsx tools/map-pipeline/cli/fetch-naturalearth.ts",
     "map:build": "tsx tools/map-pipeline/cli/build-map.ts",
