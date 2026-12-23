@@ -147,12 +147,25 @@ describe('1936 Chinese regional regimes (Task 7, owner decision CP-B; docs/resea
     expect(p!.legalStatus.value).toBe(status);
     expect(p!.playability.playable).toBe(true);
     for (const [type, other] of relationships) expect(p!.relationships.some((r) => r.type === type && r.with === other), `${id} ${type} ${other}`).toBe(true);
-    // Owner decision 17: every new fact is single source (Wikipedia), so none may be verified.
-    for (const [field, value] of Object.entries(p!)) {
-      const confidence = (value as { confidence?: unknown } | null)?.confidence;
-      if (confidence !== undefined) expect(confidence, `${id}.${field}`).not.toBe('verified');
+    // Owner decision 17: every new fact is single source (Wikipedia), so none may be verified, and each
+    // estimated fact carries the house single-source note. Relationship facts included.
+    const facts: [string, { confidence?: unknown; note?: unknown }][] = [
+      ...Object.entries(p!).filter(([, v]) => (v as { confidence?: unknown } | null)?.confidence !== undefined),
+      ...p!.relationships.map((r, i): [string, { confidence?: unknown; note?: unknown }] => [`relationships.${i} (${r.type} ${r.with})`, r.fact]),
+    ] as [string, { confidence?: unknown; note?: unknown }][];
+    expect(facts.length).toBeGreaterThan(p!.relationships.length);
+    for (const [field, fact] of facts) {
+      expect(fact.confidence, `${id}.${field}`).not.toBe('verified');
+      if (fact.confidence === 'estimated') expect(String(fact.note), `${id}.${field}`).toContain('single source; not cross-checked');
     }
     expect(regions[`R_${id}`]).toMatchObject({ kind: 'territory', owner: id, boundaryBasis: 'approximate' });
+  });
+
+  it('factions away from the Tibet border do not inherit the sources of the Tibet redraw (review I1)', () => {
+    const tibetSources = ['wp-kham', 'wp-xikang', 'wp-sino-tibetan-war-of-1930-1932', 'wp-qinghai-tibet-war', 'wp-tibet-1912-1951'];
+    for (const id of ['SHX', 'GXI', 'GDG', 'NXA', 'CSR', 'HBC', 'EHB']) {
+      expect(regions[`R_${id}`]?.sources.filter((s) => tibetSources.includes(s)), `R_${id}`).toEqual([]);
+    }
   });
 
   it('China and Tibet, which the factions are carved from, are approximate too (ruling R27; Tibet option A)', () => {

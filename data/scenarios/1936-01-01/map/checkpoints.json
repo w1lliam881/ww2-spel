@@ -785,5 +785,23 @@
     "sources": [
       "wp-chifeng"
     ]
+  },
+  {
+    "place": "Kalgan (Zhangjiakou)",
+    "lon": 114.886,
+    "lat": 40.769,
+    "expectPolity": "HBC",
+    "sources": [
+      "wp-zhangjiakou"
+    ]
+  },
+  {
+    "place": "Chahar Province (article coordinate)",
+    "lon": 115.0,
+    "lat": 43.0,
+    "expectPolity": "HBC",
+    "sources": [
+      "wp-chahar-province"
+    ]
   }
 ]

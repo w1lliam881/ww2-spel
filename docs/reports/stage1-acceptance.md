@@ -14,7 +14,7 @@ Steg 1 är byggt: världskartan för 1 januari 1936 visas, du kan klicka på ett
 
 Gate run for this package (2026-12-17, local): `npm run lint && npm run typecheck && npx vitest run && npm run check:licenses && npm run validate:data && npm run build && npm run e2e`, all green.
 
-- Vitest: 55 files, 839 tests passed (after Task 7 Steps 3–6, 2026-12-23).
+- Vitest: 55 files, 842 tests passed (after Task 7 Steps 3–6, 2026-12-23).
 - Playwright (`tests/e2e/smoke.spec.ts`): 6 tests passed against `vite preview`.
 - `check:licenses`: all production dependency licenses on the allow-list (dev dependencies outside it are reported, not blocked).
 - `validate:data`: 0 errors, 4 warnings (the four unverified OHM license groups, see the release gate below).
@@ -30,7 +30,7 @@ Local note: the pinned Playwright 1.66.0 expects Chromium revision 1259; this sa
 |---|---|---|---|
 | 1a | Every polity of 1 Jan 1936 in the roster is drawn and clickable, microstates via markers | PASS | e2e `every polity is on the map: it owns a drawn region or has a marker` (all 221 polities in the built bundle are covered by a rendered `path[data-region]` or a `circle[data-polity]`); e2e `clicking Danzig's marker selects Danzig`; e2e `clicking Kenya on the map …`; unit `tests/ui/map/markers.test.ts` (4 tests), `tests/ui/map/WorldMap.test.tsx` `calls onSelect with the owner when a region is clicked …`. 234 regions are drawn. |
 | 1b | No overlaps > 1 km²; no unresolved gaps > 1,000 km² | PASS | `tests/data/map-output.test.ts` `has no overlaps above 1 km²` and `has no unresolved gaps above 1,000 km²`. `data/scenarios/1936-01-01/map/validation-report.json`: 2 overlaps (R_GER/R_NLD 0.91 km², R_NBO/R_PHI 0.65 km²); 1,227 gaps, of which 745 auto-resolved, 10 resolved by rule, **472 unresolved**. The largest unresolved gap is **393.2 km²** (near 73.52 E, 53.07 S, the Heard Island area), then 275.3 km² (37.74 E, 46.89 S) and 133.6 km²; all 472 together are about 2,658 km². All are small islands. |
-| 1c | All location checkpoints pass | PASS | `tests/data/map-checkpoints.test.ts`: 87 checkpoint rows in `data/scenarios/1936-01-01/map/checkpoints.json`, one test each, all pass. Two plan rows (Sønderborg, Zara) are withheld under ruling R30 and replaced by sourced on-land rows (Dybbøl, Krešimir Ćosić Hall); the test `every plan row is in checkpoints.json unaltered, or withheld and named in the owner review` checks they are named in `docs/research/owner-review-stage1.md`. The replacement rows are weaker evidence than the plan rows (disclosed there). |
+| 1c | All location checkpoints pass | PASS | `tests/data/map-checkpoints.test.ts`: 89 checkpoint rows in `data/scenarios/1936-01-01/map/checkpoints.json`, one test each, all pass. Two plan rows (Sønderborg, Zara) are withheld under ruling R30 and replaced by sourced on-land rows (Dybbøl, Krešimir Ćosić Hall); the test `every plan row is in checkpoints.json unaltered, or withheld and named in the owner review` checks they are named in `docs/research/owner-review-stage1.md`. The replacement rows are weaker evidence than the plan rows (disclosed there). |
 | 1d | Approximate boundaries are labelled | PASS | 29 of 234 regions have `boundaryBasis: approximate` (0 constructed). The tooltip adds the label: `tests/ui/map/WorldMap.test.tsx` `shows the polity, its legal status and overlord in the tooltip, and labels an approximate boundary`; `labels a constructed region as a game region and a historical one not at all`. |
 
 ### 2. Polities
@@ -48,7 +48,7 @@ Local note: the pinned Playwright 1.66.0 expects Chromium revision 1259; this sa
 |---|---|---|---|
 | 3a | Every displayed fact carries one of the four confidence badges and its sources | PASS | `PolityInfoPanel.test.tsx` `shows the ✓ badge for a verified fact …`, `puts the note of an estimated fact in its tooltip, with the ≈ badge`, `renders "Unknown" for every row …`, `lists the cited sources once each, by title`. |
 | 3b | The validator enforces the confidence rules | PASS | `tests/content/fact.test.ts` (verified needs two independent sources, Wikimedia counts as one, estimated needs a source and a note, unknown ⇔ null, gameplay has no sources); `tests/content/source-independence.test.ts`; `npm run validate:data` 0 errors. |
-| 3c | No fact without a source is shown as anything but Unknown or a game value | PASS | Enforced by the rules in 3b (verified/estimated need sources; a sourceless fact can only be `unknown` or `gameplay`). `npm run report:data`: 354 verified, 904 estimated, 221 gameplay, 1,110 unknown; 0 weak verified (`docs/reports/stage1-data-review.md`, regenerated, unchanged). |
+| 3c | No fact without a source is shown as anything but Unknown or a game value | PASS | Enforced by the rules in 3b (verified/estimated need sources; a sourceless fact can only be `unknown` or `gameplay`). `npm run report:data`: 354 verified, 904 estimated, 221 gameplay, 1,110 unknown; 0 weak verified (`docs/reports/stage1-data-review.md`, regenerated after Task 7 added the Chinese factions). |
 
 ### 4. Licensing
 
@@ -105,7 +105,7 @@ No release may happen until these are cleared. Nothing was changed here.
 
 ## Flagged items and deferred minors for your attention
 
-- **Tibet redrawn (ruling R42, CP-B option A).** R_TIB is now an approximation of modern Xizang; its former Qinghai and Sichuan parts belong to the Qinghai and Xikang factions. The India and Bhutan disputed zones are unchanged; visible in `stage1-map-east-asia.png`.
+- **Tibet redrawn (ruling R42, CP-B option A).** R_TIB is now an approximation of modern Xizang; its former Qinghai part belongs to the Qinghai faction, and its former Sichuan part to the Xikang faction (about 43,500 km²) and the Sichuan faction (about 4,700 km², around modern Ngawa). The India and Bhutan disputed zones are unchanged; visible in `stage1-map-east-asia.png`.
 - **Chinese factions drawn with approximate boundaries**; six polygons are hand-drawn without a source (listed in `docs/research/owner-review-stage1.md`, section 5).
 - **Danzig and Tangier not playable** although they have no overlord (see 2a).
 - **Kuwait–Najd Neutral Zone half drawn.** `R_DISPUTED_KUW_SAU_NEUTRAL_ZONE` covers only the southern part (about 2,400 of 5,770 km²); the northern part (Wafra) stays in Kuwait. Accepted as a disclosed approximation in the Task 6 data review.

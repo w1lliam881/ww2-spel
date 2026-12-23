@@ -2376,20 +2376,6 @@
   },
   {
     "op": "carve",
-    "from": "TIB",
-    "polity": "CHN",
-    "admin1": [
-      "CHN-1150"
-    ],
-    "boundaryBasis": "approximate",
-    "sources": [
-      "natural-earth",
-      "wp-tibet-1912-1951"
-    ],
-    "note": "Gansu: the part of the OHM Tibet relation inside modern Gansu (Natural Earth admin-1 CHN-1150), moved to China under Tibet option A."
-  },
-  {
-    "op": "carve",
     "from": "CHN",
     "polity": "GDG",
     "admin1": [
@@ -2478,7 +2464,7 @@
       "wp-sheng-shicai",
       "wp-tunganistan"
     ],
-    "note": "Xinjiang under Sheng Shicai, approximated by modern Xinjiang (Natural Earth admin-1 CHN-1756). It includes \"Tunganistan\", the southern oases around Khotan administered by Ma Hushan's New 36th Division from 1934 to 1937, where no formal government was set up (owner decision CP-B: kept inside Xinjiang)."
+    "note": "Xinjiang under Sheng Shicai, approximated by modern Xinjiang (Natural Earth admin-1 CHN-1756). It includes \"Tunganistan\", the southern oases around Khotan administered by Ma Hushan's New 36th Division from 1934 to 1937, where no formal government was set up (owner decision CP-B: kept inside Xinjiang). Carve residue (ruling R39) adds about 6,250 km² of detached China strips along the modern Xinjiang border, between the Natural Earth line and the OHM line."
   },
   {
     "op": "carve",
@@ -2508,7 +2494,7 @@
       "wp-ma-hongkui",
       "wp-ningxia"
     ],
-    "note": "Ningxia under Ma Hongkui, approximated by modern Ningxia (Natural Earth admin-1 CHN-1803). The 1936 province also held land now in Inner Mongolia (incorporated in 1947); which land is not stated, so it is left with China."
+    "note": "Ningxia under Ma Hongkui, approximated by modern Ningxia (Natural Earth admin-1 CHN-1803). The 1936 province also held land now in Inner Mongolia (incorporated in 1947); which land is not stated, so it is not drawn. About 870 km² of modern Inner Mongolia next to Ningxia (Ordos), which the carves cut off from the rest of China, is added to Ningxia as carve residue (ruling R39); that is a side effect of the modern lines, not a sourced 1936 extent."
   },
   {
     "op": "carve",
@@ -2573,6 +2559,20 @@
       "wp-wayaobu-subdistrict"
     ],
     "note": "CCP base area in northern Shaanxi, hand-drawn around Wayaobu with an extent that is not sourced: the sources say only that the CCP held a few counties in the countryside (22 counties by Liu Zhidan's account) while the Kuomintang held the major cities. Yan'an, entered in January 1937, is left outside."
+  },
+  {
+    "op": "carve",
+    "from": "TIB",
+    "polity": "CHN",
+    "admin1": [
+      "CHN-1150"
+    ],
+    "boundaryBasis": "approximate",
+    "sources": [
+      "natural-earth",
+      "wp-tibet-1912-1951"
+    ],
+    "note": "Gansu: the part of the OHM Tibet relation inside modern Gansu (Natural Earth admin-1 CHN-1150), moved to China under Tibet option A. Run after the faction carves from China, so that the Tibet sources of this rule stay with China and are not passed on to the factions."
   },
   {
     "op": "subtract",

@@ -4908,5 +4908,14 @@
     "url": "https://en.wikipedia.org/wiki/Tongzhou,_Beijing",
     "redistributed": false,
     "accessed": "2026-12-16"
+  },
+  "wp-zhangjiakou": {
+    "id": "wp-zhangjiakou",
+    "title": "Zhangjiakou",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Zhangjiakou",
+    "redistributed": false,
+    "accessed": "2026-12-16"
   }
 }

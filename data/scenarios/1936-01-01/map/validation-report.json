@@ -11270,80 +11270,80 @@
    "rule": 236
   },
   {
-   "areaKm2": 4278.043285068798,
-   "detail": "carved CHN out of TIB (admin-1 CHN-1150)",
-   "op": "carve",
-   "rule": 237
-  },
-  {
-   "areaKm2": 235413.1152408322,
+   "areaKm2": 235413.11524082904,
    "detail": "carved GDG out of CHN (admin-1 CHN-1180, CHN-1775 + areas/guangxi-coast.geojson)",
    "op": "carve",
-   "rule": 238
+   "rule": 237
   },
   {
    "areaKm2": 215613.50938442285,
    "detail": "carved GXI out of CHN (admin-1 CHN-1152)",
    "op": "carve",
-   "rule": 239
+   "rule": 238
   },
   {
    "areaKm2": 378304.7582509425,
    "detail": "carved YUN out of CHN (admin-1 CHN-1810)",
    "op": "carve",
-   "rule": 240
+   "rule": 239
   },
   {
    "areaKm2": 131076.83046064715,
    "detail": "carved XIK out of CHN (areas/xikang.geojson)",
    "op": "carve",
-   "rule": 241
+   "rule": 240
   },
   {
    "areaKm2": 388507.97728978936,
    "detail": "carved SCH out of CHN (admin-1 CHN-1809, CHN-1154)",
    "op": "carve",
-   "rule": 242
+   "rule": 241
   },
   {
    "areaKm2": 1612892.0087589824,
    "detail": "carved XIN out of CHN (admin-1 CHN-1756)",
    "op": "carve",
-   "rule": 243
+   "rule": 242
   },
   {
    "areaKm2": 99659.28349264913,
    "detail": "carved QIN out of CHN (admin-1 CHN-1151)",
    "op": "carve",
-   "rule": 244
+   "rule": 243
   },
   {
    "areaKm2": 52112.2290696521,
    "detail": "carved NXA out of CHN (admin-1 CHN-1803)",
    "op": "carve",
-   "rule": 245
+   "rule": 244
   },
   {
    "areaKm2": 49139.49505481601,
    "detail": "carved EHB out of CHN (areas/east-hebei.geojson)",
    "op": "carve",
-   "rule": 246
+   "rule": 245
   },
   {
    "areaKm2": 544425.7583952735,
    "detail": "carved HBC out of CHN (admin-1 CHN-1811, CHN-1155, CHN-1816 + areas/chahar.geojson)",
    "op": "carve",
-   "rule": 247
+   "rule": 246
   },
   {
    "areaKm2": 376405.22968689824,
    "detail": "carved SHX out of CHN (admin-1 CHN-1805 + areas/suiyuan.geojson)",
    "op": "carve",
-   "rule": 248
+   "rule": 247
   },
   {
    "areaKm2": 25092.351771120233,
    "detail": "carved CSR out of CHN (areas/ccp-shaanxi.geojson)",
+   "op": "carve",
+   "rule": 248
+  },
+  {
+   "areaKm2": 4278.043285068798,
+   "detail": "carved CHN out of TIB (admin-1 CHN-1150)",
    "op": "carve",
    "rule": 249
   },
@@ -11354,7 +11354,7 @@
    "rule": 250
   },
   {
-   "areaKm2": 1005.7788250162266,
+   "areaKm2": 1005.7788250287995,
    "detail": "CHN minus KWA, LIU: Kwangchowan (leased to France) and Liugong Island (leased to Britain) are not under Chinese administration.",
    "op": "subtract",
    "rule": 251
@@ -11372,7 +11372,7 @@
    "rule": 253
   },
   {
-   "areaKm2": 1170.2817555544607,
+   "areaKm2": 1170.2817555537913,
    "detail": "GDG minus KWA: Kwangchowan, inside modern Guangdong, was leased to France and is not under Guangdong's administration.",
    "op": "subtract",
    "rule": 254
@@ -11678,7 +11678,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 102721.73626330774,
+   "areaKm2": 102721.73626330635,
    "detail": "R_CHN: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12632,7 +12632,7 @@
    "rule": -1
   },
   {
-   "areaKm2": 4215.545000385202,
+   "areaKm2": 4215.545000384387,
    "detail": "R_GDG: sea and lakes removed",
    "op": "clip",
    "rule": -1
@@ -12689,37 +12689,37 @@
    "areaKm2": 277.81290854603446,
    "detail": "R_CHN: 19 detached part(s) within 23.8 km of the carve area moved to R_GDG",
    "op": "carveResidue",
-   "rule": 238
+   "rule": 237
   },
   {
    "areaKm2": 38.425847928169674,
    "detail": "R_CHN: 10 detached part(s) within 0.0 km of the carve area moved to R_GXI",
    "op": "carveResidue",
-   "rule": 239
+   "rule": 238
   },
   {
    "areaKm2": 1207.8857989627875,
    "detail": "R_CHN: 125 detached part(s) within 0.0 km of the carve area moved to R_YUN",
    "op": "carveResidue",
-   "rule": 240
+   "rule": 239
   },
   {
    "areaKm2": 6245.824906769886,
    "detail": "R_CHN: 232 detached part(s) within 0.0 km of the carve area moved to R_XIN",
    "op": "carveResidue",
-   "rule": 243
+   "rule": 242
   },
   {
    "areaKm2": 866.155118801962,
    "detail": "R_CHN: 2 detached part(s) within 0.0 km of the carve area moved to R_NXA",
    "op": "carveResidue",
-   "rule": 245
+   "rule": 244
   },
   {
    "areaKm2": 0.000010715363811822141,
    "detail": "R_CHN: 1 detached part(s) within 0.0 km of the carve area moved to R_SHX",
    "op": "carveResidue",
-   "rule": 248
+   "rule": 247
   },
   {
    "areaKm2": 2018.3772915720917,

@@ -194,5 +194,5 @@ Other known approximations:
 - **Ningxia** is modern Ningxia; the 1936 province's land now in Inner Mongolia is unknown and stays with China (about 870 km² of modern Inner Mongolia next to Ningxia went to R_NXA as carve residue, because the carves cut it off from the rest of China).
 - **Xinjiang** includes "Tunganistan" around Khotan (decision 8).
 - **Carve residue (R39)** moved detached strips of R_CHN along modern provincial and national lines to the factions: 232 strips (about 6,250 km²) to R_XIN, 125 (about 1,210 km²) to R_YUN, 19 islands within 24 km (about 280 km²) to R_GDG, and smaller amounts to R_TIB, R_GXI, R_NXA and R_SHX.
-- **Rehe and Kwangchowan** are removed from the Hebei–Chahar, East Hebei and Guangdong carves by `subtract` rules; the checkpoints Chengde, Chifeng and Zhanjiang guard this.
+- **Rehe and Kwangchowan** are removed from the Hebei–Chahar, East Hebei and Guangdong carves by `subtract` rules; the checkpoints Chengde, Chifeng and Zhanjiang guard this. Points inside the hand-drawn areas are guarded too: Beihai (coast), Garzê and Ya'an (Xikang), Tongzhou (East Hebei), Guisui/Hohhot (Suiyuan), Wayaobu (CCP base) and the Chahar Province article coordinate (115° E 43° N, Chahar); Kalgan (Zhangjiakou) lies in modern Hebei.
 
