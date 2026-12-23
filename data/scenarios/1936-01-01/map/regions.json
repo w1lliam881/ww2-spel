@@ -398,17 +398,23 @@
     ]
   },
   "R_CHN": {
-    "boundaryBasis": "historical",
+    "boundaryBasis": "approximate",
     "claims": [],
     "controller": "CHN",
     "id": "R_CHN",
     "kind": "territory",
-    "note": "OHM relation \"China\".",
+    "note": "OHM relation \"China\".; TIB carved out (admin-1 CHN-1662); the line is approximate; Gansu: the part of the OHM Tibet relation inside modern Gansu (Natural Earth admin-1 CHN-1150), moved to China under Tibet option A.; GDG carved out (admin-1 CHN-1180, CHN-1775 + areas/guangxi-coast.geojson); the line is approximate; GXI carved out (admin-1 CHN-1152); the line is approximate; YUN carved out (admin-1 CHN-1810); the line is approximate; XIK carved out (areas/xikang.geojson); the line is approximate; SCH carved out (admin-1 CHN-1809, CHN-1154); the line is approximate; XIN carved out (admin-1 CHN-1756); the line is approximate; QIN carved out (admin-1 CHN-1151); the line is approximate; NXA carved out (admin-1 CHN-1803); the line is approximate; EHB carved out (areas/east-hebei.geojson); the line is approximate; HBC carved out (admin-1 CHN-1811, CHN-1155, CHN-1816 + areas/chahar.geojson); the line is approximate; SHX carved out (admin-1 CHN-1805 + areas/suiyuan.geojson); the line is approximate; CSR carved out (areas/ccp-shaanxi.geojson); the line is approximate",
     "owner": "CHN",
     "sources": [
+      "natural-earth",
       "openhistoricalmap",
       "wp-british-weihaiwei",
-      "wp-guangzhouwan"
+      "wp-guangzhouwan",
+      "wp-kham",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
     ]
   },
   "R_COK": {
@@ -469,6 +475,29 @@
     "owner": "CSK",
     "sources": [
       "openhistoricalmap"
+    ]
+  },
+  "R_CSR": {
+    "boundaryBasis": "approximate",
+    "claims": [
+      "CHN"
+    ],
+    "controller": "CSR",
+    "id": "R_CSR",
+    "kind": "territory",
+    "note": "CCP base area in northern Shaanxi, hand-drawn around Wayaobu with an extent that is not sourced: the sources say only that the CCP held a few counties in the countryside (22 counties by Liu Zhidan's account) while the Kuomintang held the major cities. Yan'an, entered in January 1937, is left outside.",
+    "owner": "CSR",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-liu-zhidan",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-wayaobu-subdistrict",
+      "wp-xikang",
+      "wp-yanan-soviet"
     ]
   },
   "R_CUB": {
@@ -754,6 +783,28 @@
       "wp-halaib-triangle"
     ]
   },
+  "R_EHB": {
+    "boundaryBasis": "approximate",
+    "claims": [
+      "CHN"
+    ],
+    "controller": "EHB",
+    "id": "R_EHB",
+    "kind": "territory",
+    "note": "East Hebei, hand-drawn: the 22 counties between Beiping, Tianjin and the Great Wall, with Tongzhou as the capital. The county list is not in the sources read, so the line is not sourced. Carved before Hebei–Chahar; the Manchukuo part is removed by a subtract rule.",
+    "owner": "EHB",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-east-hebei-autonomous-government",
+      "wp-kham",
+      "wp-north-china-buffer-state-strategy",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
   "R_ERI": {
     "boundaryBasis": "historical",
     "claims": [],
@@ -954,6 +1005,27 @@
       "openhistoricalmap"
     ]
   },
+  "R_GDG": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "GDG",
+    "id": "R_GDG",
+    "kind": "territory",
+    "note": "Guangdong under Chen Jitang, approximated by modern Guangdong and Hainan (Natural Earth admin-1 CHN-1180, CHN-1775; Hainan was part of Guangdong until 1988) plus the hand-drawn coastal strip of modern Guangxi (Qinzhou, Hepu, Fangchenggang, Beihai), which was Guangdong's in 1936. Kwangchowan, Hong Kong and Macau are not part of it (Kwangchowan is removed by a subtract rule).",
+    "owner": "GDG",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-chen-jitang",
+      "wp-guangdong",
+      "wp-guangzhouwan",
+      "wp-kham",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
   "R_GEI": {
     "boundaryBasis": "historical",
     "claims": [],
@@ -1087,6 +1159,26 @@
       "openhistoricalmap"
     ]
   },
+  "R_GXI": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "GXI",
+    "id": "R_GXI",
+    "kind": "territory",
+    "note": "Guangxi under the New Guangxi clique, approximated by modern Guangxi (Natural Earth admin-1 CHN-1152) without its coastal strip, which is carved to Guangdong first.",
+    "owner": "GXI",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-guangdong",
+      "wp-kham",
+      "wp-new-guangxi-clique",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
   "R_HAI": {
     "boundaryBasis": "historical",
     "claims": [],
@@ -1097,6 +1189,28 @@
     "owner": "HAI",
     "sources": [
       "openhistoricalmap"
+    ]
+  },
+  "R_HBC": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "HBC",
+    "id": "R_HBC",
+    "kind": "territory",
+    "note": "Hebei–Chahar Political Council, approximated by modern Hebei, Beijing and Tianjin (Natural Earth admin-1 CHN-1811, CHN-1155, CHN-1816) without East Hebei, plus a hand-drawn Chahar in modern Inner Mongolia (not sourced). Rehe, in modern Hebei and Inner Mongolia, is Manchukuo's and is removed by a subtract rule. Northern Chahar, overrun by Japanese-backed Mongol forces from 24 December 1935 to an extent unknown on 1 January 1936, is kept with the council (owner decision CP-B).",
+    "owner": "HBC",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-actions-in-inner-mongolia-1933-1936",
+      "wp-chahar-province",
+      "wp-hebei-chahar-political-council",
+      "wp-kham",
+      "wp-north-china-buffer-state-strategy",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
     ]
   },
   "R_HKG": {
@@ -1809,6 +1923,26 @@
       "openhistoricalmap"
     ]
   },
+  "R_NXA": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "NXA",
+    "id": "R_NXA",
+    "kind": "territory",
+    "note": "Ningxia under Ma Hongkui, approximated by modern Ningxia (Natural Earth admin-1 CHN-1803). The 1936 province also held land now in Inner Mongolia (incorporated in 1947); which land is not stated, so it is left with China.",
+    "owner": "NXA",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-ma-hongkui",
+      "wp-ningxia",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
   "R_NYA": {
     "boundaryBasis": "historical",
     "claims": [],
@@ -2055,6 +2189,26 @@
       "openhistoricalmap"
     ]
   },
+  "R_QIN": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "QIN",
+    "id": "R_QIN",
+    "kind": "territory",
+    "note": "Qinghai, approximated by modern Qinghai (Natural Earth admin-1 CHN-1151): the part of the OHM Tibet relation inside it, moved to Qinghai under Tibet option A.; Qinghai under the Ma family, approximated by modern Qinghai (Natural Earth admin-1 CHN-1151).",
+    "owner": "QIN",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-ma-lin-warlord",
+      "wp-qinghai",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
   "R_REU": {
     "boundaryBasis": "historical",
     "claims": [],
@@ -2151,6 +2305,27 @@
       "openhistoricalmap"
     ]
   },
+  "R_SCH": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "SCH",
+    "id": "R_SCH",
+    "kind": "territory",
+    "note": "Sichuan: the part of the OHM Tibet relation inside modern Sichuan (Natural Earth admin-1 CHN-1809) but outside the Xikang area, moved to Sichuan under Tibet option A.; Sichuan under Liu Xiang, approximated by modern Sichuan and Chongqing (Natural Earth admin-1 CHN-1809, CHN-1154; Chongqing was part of Sichuan until 1939) without Xikang, which is carved first. Low confidence: five or six warlords held parts of the province, and which parts on 1 January 1936 is not stated in the sources read.",
+    "owner": "SCH",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-liu-xiang-warlord",
+      "wp-qinghai-tibet-war",
+      "wp-sichuan",
+      "wp-sichuan-clique",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
   "R_SEY": {
     "boundaryBasis": "historical",
     "claims": [],
@@ -2173,6 +2348,27 @@
     "owner": "SHN",
     "sources": [
       "openhistoricalmap"
+    ]
+  },
+  "R_SHX": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "SHX",
+    "id": "R_SHX",
+    "kind": "territory",
+    "note": "Shanxi under Yan Xishan, approximated by modern Shanxi (Natural Earth admin-1 CHN-1805), plus Suiyuan, governed for him by Fu Zuoyi from 1931, as a hand-drawn part of modern Inner Mongolia (not sourced).",
+    "owner": "SHX",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-fu-zuoyi",
+      "wp-kham",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-suiyuan",
+      "wp-tibet-1912-1951",
+      "wp-xikang",
+      "wp-yan-xishan"
     ]
   },
   "R_SIA": {
@@ -2434,17 +2630,23 @@
     ]
   },
   "R_TIB": {
-    "boundaryBasis": "historical",
+    "boundaryBasis": "approximate",
     "claims": [
       "CHN"
     ],
     "controller": "TIB",
     "id": "R_TIB",
     "kind": "territory",
-    "note": "OHM relation \"Tibet\".",
+    "note": "OHM relation \"Tibet\".; Tibet redrawn as modern Xizang (Natural Earth admin-1 CHN-1662; owner decision CP-B, option A): the part of China inside Xizang goes to Tibet, and Tibet's parts outside Xizang go to the Chinese side (the rules that follow). Basis: the 1932 partition of Kham on the upper Yangtze (Jinsha) and the 1933 truces, with the Sichuan–Tibet line still on the Yangtze today; Qinghai, including Yushu, was held by the Ma family's army. Known residual error: the Jinsha is not exactly the modern Xizang–Sichuan line everywhere, and the Changtang line with Qinghai and Xinjiang is not sourced. The southern lines with British India and Bhutan are unchanged (see the disputed zones).; QIN carved out (admin-1 CHN-1151); the line is approximate; XIK carved out (areas/xikang.geojson); the line is approximate; SCH carved out (admin-1 CHN-1809); the line is approximate; XIN carved out (admin-1 CHN-1756); the line is approximate; YUN carved out (admin-1 CHN-1810); the line is approximate; CHN carved out (admin-1 CHN-1150); the line is approximate",
     "owner": "TIB",
     "sources": [
-      "openhistoricalmap"
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
     ]
   },
   "R_TKL": {
@@ -2723,6 +2925,45 @@
       "openhistoricalmap"
     ]
   },
+  "R_XIK": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "XIK",
+    "id": "R_XIK",
+    "kind": "territory",
+    "note": "Xikang: the part of the OHM Tibet relation inside the hand-drawn Xikang area (east of the Jinsha), moved to Xikang under Tibet option A.; Xikang under Liu Wenhui, hand-drawn: modern Garzê prefecture east of the Jinsha plus modern Ya'an, inside modern Sichuan. Its eastern line is not sourced. Ya'an and Xichang were taken from Liu Wenhui in a 1936 reorganisation of unknown month; Ya'an (the seat on 1 January 1936) is drawn with Xikang and Xichang with Sichuan.",
+    "owner": "XIK",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-liu-wenhui",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
+    ]
+  },
+  "R_XIN": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "XIN",
+    "id": "R_XIN",
+    "kind": "territory",
+    "note": "Xinjiang: the part of the OHM Tibet relation inside modern Xinjiang (Natural Earth admin-1 CHN-1756, along the Kunlun), moved to Xinjiang under Tibet option A; the line there is not sourced.; Xinjiang under Sheng Shicai, approximated by modern Xinjiang (Natural Earth admin-1 CHN-1756). It includes \"Tunganistan\", the southern oases around Khotan administered by Ma Hushan's New 36th Division from 1934 to 1937, where no formal government was set up (owner decision CP-B: kept inside Xinjiang).",
+    "owner": "XIN",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-qinghai-tibet-war",
+      "wp-sheng-shicai",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-tunganistan",
+      "wp-xikang"
+    ]
+  },
   "R_YEM": {
     "boundaryBasis": "approximate",
     "claims": [],
@@ -2746,6 +2987,25 @@
     "owner": "YUG",
     "sources": [
       "openhistoricalmap"
+    ]
+  },
+  "R_YUN": {
+    "boundaryBasis": "approximate",
+    "claims": [],
+    "controller": "YUN",
+    "id": "R_YUN",
+    "kind": "territory",
+    "note": "Yunnan: the part of the OHM Tibet relation inside modern Yunnan (Natural Earth admin-1 CHN-1810), moved to Yunnan under Tibet option A.; Yunnan under Long Yun, approximated by modern Yunnan (Natural Earth admin-1 CHN-1810).",
+    "owner": "YUN",
+    "sources": [
+      "natural-earth",
+      "openhistoricalmap",
+      "wp-kham",
+      "wp-long-yun",
+      "wp-qinghai-tibet-war",
+      "wp-sino-tibetan-war-of-1930-1932",
+      "wp-tibet-1912-1951",
+      "wp-xikang"
     ]
   },
   "R_ZAN": {

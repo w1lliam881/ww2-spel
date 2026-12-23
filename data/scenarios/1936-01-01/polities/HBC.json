@@ -1,0 +1,128 @@
+{
+  "id": "HBC",
+  "name": {
+    "en": "Hebei–Chahar"
+  },
+  "aliases": [
+    "Hebei–Chahar Political Council",
+    "Song Zheyuan"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Hebei–Chahar Political Council"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-hebei-chahar-political-council"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-hebei-chahar-political-council",
+      "wp-north-china-buffer-state-strategy"
+    ],
+    "note": "single source; not cross-checked. A political body established under General Song Zheyuan on 18 December 1935 to rule Hebei and Chahar, with Beiping and Tianjin, formed under Japanese pressure."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-hebei-chahar-political-council"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-hebei-chahar-political-council",
+          "wp-north-china-buffer-state-strategy"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "reported directly to the Executive Yuan; the East Hebei regime saw it as effectively under the control of the Nationalist government"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#51b8b8",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Beiping"
+      },
+      "lon": 116.3975,
+      "lat": 39.9067
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-beijing",
+      "wp-north-china-buffer-state-strategy"
+    ],
+    "note": "single source; not cross-checked; the council's seat is not stated in the sources read; Beiping is shown as its seat (low confidence)"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Song Zheyuan",
+      "title": {
+        "en": "Leader"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-hebei-chahar-political-council"
+    ],
+    "note": "single source; not cross-checked; the council was established under General Song Zheyuan; his title in it is not stated, so a neutral title is shown"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Semi-autonomous council under General Song Zheyuan, created on 18 December 1935 under Japanese pressure to rule Hebei and Chahar and reporting to the Executive Yuan; from 24 December 1935 Japanese-backed Mongol forces moved into northern Chahar."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-hebei-chahar-political-council",
+      "wp-north-china-buffer-state-strategy",
+      "wp-actions-in-inner-mongolia-1933-1936"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

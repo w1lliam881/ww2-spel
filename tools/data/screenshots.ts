@@ -19,7 +19,7 @@ const VIEWPORT = { width: 1600, height: 1000 };
 export const VIEWS: { name: string; regions: string[] }[] = [
   { name: 'world', regions: [] },
   { name: 'europe', regions: ['R_IRL', 'R_GBR', 'R_FRA', 'R_SWE', 'R_FIN', 'R_ITA', 'R_GRE', 'R_ROU', 'R_POL'] },
-  { name: 'east-asia', regions: ['R_JPN', 'R_MAN', 'R_CHN', 'R_KOR', 'R_TWN', 'R_MNG', 'R_PHI', 'R_SIA'] },
+  { name: 'east-asia', regions: ['R_JPN', 'R_MAN', 'R_CHN', 'R_XIN', 'R_KOR', 'R_TWN', 'R_MNG', 'R_PHI', 'R_SIA'] },
   { name: 'africa', regions: ['R_MAR', 'R_SWA', 'R_BAS', 'R_SOM', 'R_EGY', 'R_AOF', 'R_MOZ'] },
   { name: 'middle-east', regions: ['R_TUR', 'R_EGY', 'R_IRN', 'R_SAU', 'R_YEM', 'R_OMA', 'R_IRQ'] },
 ];

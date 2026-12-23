@@ -4359,5 +4359,554 @@
     "url": "https://en.wikipedia.org/wiki/Kingdom_of_Yugoslavia",
     "redistributed": false,
     "accessed": "2026-12-17"
+  },
+  "wp-yan-xishan": {
+    "id": "wp-yan-xishan",
+    "title": "Yan Xishan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yan_Xishan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yanan-soviet": {
+    "id": "wp-yanan-soviet",
+    "title": "Yan'an Soviet",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yan%27an_Soviet",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-suiyuan": {
+    "id": "wp-suiyuan",
+    "title": "Suiyuan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Suiyuan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-fu-zuoyi": {
+    "id": "wp-fu-zuoyi",
+    "title": "Fu Zuoyi",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Fu_Zuoyi",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-taiyuan": {
+    "id": "wp-taiyuan",
+    "title": "Taiyuan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Taiyuan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-shanxi": {
+    "id": "wp-shanxi",
+    "title": "Shanxi",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Shanxi",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-hohhot": {
+    "id": "wp-hohhot",
+    "title": "Hohhot",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Hohhot",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-li-zongren": {
+    "id": "wp-li-zongren",
+    "title": "Li Zongren",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Li_Zongren",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-bai-chongxi": {
+    "id": "wp-bai-chongxi",
+    "title": "Bai Chongxi",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Bai_Chongxi",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-new-guangxi-clique": {
+    "id": "wp-new-guangxi-clique",
+    "title": "New Guangxi clique",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/New_Guangxi_clique",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-hu-hanmin": {
+    "id": "wp-hu-hanmin",
+    "title": "Hu Hanmin",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Hu_Hanmin",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-guilin": {
+    "id": "wp-guilin",
+    "title": "Guilin",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Guilin",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-nanning": {
+    "id": "wp-nanning",
+    "title": "Nanning",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Nanning",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-chen-jitang": {
+    "id": "wp-chen-jitang",
+    "title": "Chen Jitang",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Chen_Jitang",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-nanjing-decade": {
+    "id": "wp-nanjing-decade",
+    "title": "Nanjing decade",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Nanjing_decade",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-guangdong": {
+    "id": "wp-guangdong",
+    "title": "Guangdong",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Guangdong",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-guangzhou": {
+    "id": "wp-guangzhou",
+    "title": "Guangzhou",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Guangzhou",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-beihai": {
+    "id": "wp-beihai",
+    "title": "Beihai",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Beihai",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-zhanjiang": {
+    "id": "wp-zhanjiang",
+    "title": "Zhanjiang",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Zhanjiang",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-long-yun": {
+    "id": "wp-long-yun",
+    "title": "Long Yun",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Long_Yun",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yunnan-clique": {
+    "id": "wp-yunnan-clique",
+    "title": "Yunnan clique",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yunnan_clique",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-kunming": {
+    "id": "wp-kunming",
+    "title": "Kunming",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kunming",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-sichuan-clique": {
+    "id": "wp-sichuan-clique",
+    "title": "Sichuan clique",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sichuan_clique",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-liu-xiang-warlord": {
+    "id": "wp-liu-xiang-warlord",
+    "title": "Liu Xiang (warlord)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Liu_Xiang_(warlord)",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-sichuan": {
+    "id": "wp-sichuan",
+    "title": "Sichuan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sichuan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-chongqing": {
+    "id": "wp-chongqing",
+    "title": "Chongqing",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Chongqing",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-liu-wenhui": {
+    "id": "wp-liu-wenhui",
+    "title": "Liu Wenhui",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Liu_Wenhui",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-xikang": {
+    "id": "wp-xikang",
+    "title": "Xikang",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Xikang",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yaan": {
+    "id": "wp-yaan",
+    "title": "Ya'an",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ya%27an",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-garze-county": {
+    "id": "wp-garze-county",
+    "title": "Garzê County",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Garz%C3%AA_County",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-kham": {
+    "id": "wp-kham",
+    "title": "Kham",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Kham",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-sino-tibetan-war-of-1930-1932": {
+    "id": "wp-sino-tibetan-war-of-1930-1932",
+    "title": "Sino-Tibetan War of 1930–1932",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sino-Tibetan_War_of_1930%E2%80%931932",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-qinghai-tibet-war": {
+    "id": "wp-qinghai-tibet-war",
+    "title": "Qinghai–Tibet War",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_War",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-sheng-shicai": {
+    "id": "wp-sheng-shicai",
+    "title": "Sheng Shicai",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Sheng_Shicai",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-tunganistan": {
+    "id": "wp-tunganistan",
+    "title": "Tunganistan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Tunganistan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-urumqi": {
+    "id": "wp-urumqi",
+    "title": "Ürümqi",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/%C3%9Cr%C3%BCmqi",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-hotan": {
+    "id": "wp-hotan",
+    "title": "Hotan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Hotan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-qinghai": {
+    "id": "wp-qinghai",
+    "title": "Qinghai",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Qinghai",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-ma-lin-warlord": {
+    "id": "wp-ma-lin-warlord",
+    "title": "Ma Lin (warlord)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ma_Lin_(warlord)",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-ma-bufang": {
+    "id": "wp-ma-bufang",
+    "title": "Ma Bufang",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ma_Bufang",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-xining": {
+    "id": "wp-xining",
+    "title": "Xining",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Xining",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yushu-city": {
+    "id": "wp-yushu-city",
+    "title": "Yushu City, Qinghai",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yushu_City,_Qinghai",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-golmud": {
+    "id": "wp-golmud",
+    "title": "Golmud",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Golmud",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-chamdo": {
+    "id": "wp-chamdo",
+    "title": "Chamdo",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Chamdo",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-ma-hongkui": {
+    "id": "wp-ma-hongkui",
+    "title": "Ma Hongkui",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ma_Hongkui",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-ningxia": {
+    "id": "wp-ningxia",
+    "title": "Ningxia",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Ningxia",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yinchuan": {
+    "id": "wp-yinchuan",
+    "title": "Yinchuan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yinchuan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-chinese-soviet-republic": {
+    "id": "wp-chinese-soviet-republic",
+    "title": "Chinese Soviet Republic",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Chinese_Soviet_Republic",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-long-march": {
+    "id": "wp-long-march",
+    "title": "Long March",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Long_March",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yanan": {
+    "id": "wp-yanan",
+    "title": "Yan'an",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yan%27an",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-wayaobu-subdistrict": {
+    "id": "wp-wayaobu-subdistrict",
+    "title": "Wayaobu Subdistrict",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Wayaobu_Subdistrict",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-liu-zhidan": {
+    "id": "wp-liu-zhidan",
+    "title": "Liu Zhidan",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Liu_Zhidan",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-hebei-chahar-political-council": {
+    "id": "wp-hebei-chahar-political-council",
+    "title": "Hebei–Chahar Political Council",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Hebei%E2%80%93Chahar_Political_Council",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-north-china-buffer-state-strategy": {
+    "id": "wp-north-china-buffer-state-strategy",
+    "title": "North China Buffer State Strategy",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/North_China_Buffer_State_Strategy",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-actions-in-inner-mongolia-1933-1936": {
+    "id": "wp-actions-in-inner-mongolia-1933-1936",
+    "title": "Actions in Inner Mongolia (1933–1936)",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Actions_in_Inner_Mongolia_(1933%E2%80%931936)",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-chahar-province": {
+    "id": "wp-chahar-province",
+    "title": "Chahar Province",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Chahar_Province",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-beijing": {
+    "id": "wp-beijing",
+    "title": "Beijing",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Beijing",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-chifeng": {
+    "id": "wp-chifeng",
+    "title": "Chifeng",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Chifeng",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-east-hebei-autonomous-government": {
+    "id": "wp-east-hebei-autonomous-government",
+    "title": "East Hebei Autonomous Government",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/East_Hebei_Autonomous_Government",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-yin-ju-keng": {
+    "id": "wp-yin-ju-keng",
+    "title": "Yin Ju-keng",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Yin_Ju-keng",
+    "redistributed": false,
+    "accessed": "2026-12-16"
+  },
+  "wp-tongzhou-beijing": {
+    "id": "wp-tongzhou-beijing",
+    "title": "Tongzhou, Beijing",
+    "publisher": "Wikipedia",
+    "kind": "wikimedia",
+    "url": "https://en.wikipedia.org/wiki/Tongzhou,_Beijing",
+    "redistributed": false,
+    "accessed": "2026-12-16"
   }
 }

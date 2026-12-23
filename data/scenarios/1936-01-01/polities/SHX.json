@@ -1,0 +1,127 @@
+{
+  "id": "SHX",
+  "name": {
+    "en": "Shanxi"
+  },
+  "aliases": [
+    "Shanxi clique",
+    "Suiyuan"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-yan-xishan",
+      "wp-yanan-soviet"
+    ],
+    "note": "single source; not cross-checked. Ruled by the warlord Yan Xishan, who effectively controlled Shanxi from 1911 to 1949 and was \"Nationalist-backed\" in 1936; Suiyuan was governed for him by his officer Fu Zuoyi from 1931."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-yan-xishan",
+      "wp-yanan-soviet"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-yanan-soviet",
+          "wp-nationalist-government"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Nationalist-backed warlord; the Nationalist government relied on warlords such as Yan Xishan to exert control on the provinces"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#a7b851",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Taiyuan"
+      },
+      "lon": 112.5497,
+      "lat": 37.8704
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-taiyuan",
+      "wp-shanxi"
+    ],
+    "note": "single source; not cross-checked; the source places the military governor's mansion, Yan Xishan's seat from 1916, in Taiyuan"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Yan Xishan",
+      "title": {
+        "en": "Leader"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-yan-xishan",
+      "wp-yanan-soviet"
+    ],
+    "note": "single source; not cross-checked; his formal office on 1 January 1936 is not stated in the sources read, so a neutral title is shown. He lost the Central Plains War in 1930; Swedish Wikipedia (same source group) dates his return to Shanxi to autumn 1931 (low)"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Warlord regime of Yan Xishan over Shanxi province, with Suiyuan governed by his officer Fu Zuoyi; it accepted the nominal authority of the Nationalist government."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-yan-xishan",
+      "wp-yanan-soviet",
+      "wp-suiyuan",
+      "wp-fu-zuoyi"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

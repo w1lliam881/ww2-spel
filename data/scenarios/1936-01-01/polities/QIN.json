@@ -1,0 +1,124 @@
+{
+  "id": "QIN",
+  "name": {
+    "en": "Qinghai"
+  },
+  "aliases": [
+    "Ma clique"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-ma-lin-warlord",
+      "wp-ma-bufang"
+    ],
+    "note": "single source; not cross-checked. Governed by Ma Lin (governor 1931–1938), with real military power held by his nephew Ma Bufang."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-ma-lin-warlord",
+      "wp-ma-bufang"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-ma-hongkui",
+          "wp-tibet-1912-1951"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "the Ma warlords were pro-Kuomintang but forced Chiang Kai-shek to revoke an order meant to weaken them (1933)"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#51b896",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Xining"
+      },
+      "lon": 101.7804,
+      "lat": 36.6224
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-qinghai",
+      "wp-xining"
+    ],
+    "note": "single source; not cross-checked; the province was established in 1928 \"with Xining as its capital\""
+  },
+  "headOfState": {
+    "value": {
+      "name": "Ma Lin",
+      "title": {
+        "en": "Governor"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-ma-lin-warlord"
+    ],
+    "note": "single source; not cross-checked; governor from May 1931"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read; Ma Bufang held de facto military power"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Province ruled by the Hui Muslim Ma family: Ma Lin was governor while his nephew Ma Bufang held military power; its army guarded the Yushu and Kham borderlands against Tibet."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-ma-lin-warlord",
+      "wp-ma-bufang",
+      "wp-qinghai-tibet-war"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

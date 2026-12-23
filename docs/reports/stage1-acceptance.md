@@ -2,19 +2,19 @@
 
 ## Sammanfattning på svenska (för ägaren)
 
-Steg 1 är byggt: världskartan för 1 januari 1936 visas, du kan klicka på ett land eller söka efter det, läsa fakta om det och välja att spela som det. Alla automatiska kontroller går igenom på den här datorn, även ett nytt test som öppnar spelet i en riktig webbläsare och klickar sig fram (Polen, Kenya, Danzig, "Spela som Polen"). Av 21 godkännandepunkter är 18 uppfyllda och 3 väntar, ingen har misslyckats. De tre som väntar är: ditt beslut om de kinesiska fraktionerna (CP-B), att samma kontroller också körs på GitHub (kräver att du godkänner en push), och din egen granskning (CP-C, det här dokumentet). Två saker på kartan bör du titta på: Tibet är för stort (det täcker delar av Qinghai och Sichuan som kinesiska generaler höll 1936), och den neutrala zonen mellan Kuwait och Saudiarabien är bara till hälften ritad. Innan något får publiceras måste licensen för 76 kartlinjer från OpenHistoricalMap kontrolleras, IGN-krediten få sitt datum och Maddison-källorna per land listas; det hindrar inte Steg 1 men hindrar en release. Skärmbilderna av kartan ligger i `docs/reports/stage1-map-*.png`.
+Steg 1 är byggt: världskartan för 1 januari 1936 visas, du kan klicka på ett land eller söka efter det, läsa fakta om det och välja att spela som det. Alla automatiska kontroller går igenom på den här datorn, även ett nytt test som öppnar spelet i en riktig webbläsare och klickar sig fram (Polen, Kenya, Danzig, "Spela som Polen"). Av 21 godkännandepunkter är 19 uppfyllda och 2 väntar, ingen har misslyckats. De två som väntar är: att samma kontroller också körs på GitHub (kräver att du godkänner en push), och din egen granskning (CP-C, det här dokumentet). Du godkände de kinesiska fraktionerna (CP-B): tolv nya spelbara länder är nu ritade med ungefärliga gränser, och Tibet är omritat ungefär som dagens tibetanska autonoma region. Sex av de nya gränserna är handritade utan källa och listas i `docs/research/owner-review-stage1.md`. Den neutrala zonen mellan Kuwait och Saudiarabien är bara till hälften ritad. Innan något får publiceras måste licensen för 76 kartlinjer från OpenHistoricalMap kontrolleras, IGN-krediten få sitt datum och Maddison-källorna per land listas; det hindrar inte Steg 1 men hindrar en release. Skärmbilderna av kartan ligger i `docs/reports/stage1-map-*.png`.
 
 ## Tally
 
 | Result | Count |
 |---|---|
-| PASS | 18 |
+| PASS | 19 |
 | FAIL | 0 |
-| PENDING | 3 (criterion 2a: CP-B factions; criterion 7: CI run; criterion 8: owner review) |
+| PENDING | 2 (criterion 7: CI run; criterion 8: owner review) |
 
 Gate run for this package (2026-12-17, local): `npm run lint && npm run typecheck && npx vitest run && npm run check:licenses && npm run validate:data && npm run build && npm run e2e`, all green.
 
-- Vitest: 55 files, 801 tests passed.
+- Vitest: 55 files, 839 tests passed (after Task 7 Steps 3–6, 2026-12-23).
 - Playwright (`tests/e2e/smoke.spec.ts`): 6 tests passed against `vite preview`.
 - `check:licenses`: all production dependency licenses on the allow-list (dev dependencies outside it are reported, not blocked).
 - `validate:data`: 0 errors, 4 warnings (the four unverified OHM license groups, see the release gate below).
@@ -28,16 +28,16 @@ Local note: the pinned Playwright 1.66.0 expects Chromium revision 1259; this sa
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 1a | Every polity of 1 Jan 1936 in the roster is drawn and clickable, microstates via markers | PASS | e2e `every polity is on the map: it owns a drawn region or has a marker` (all 209 polities in the built bundle are covered by a rendered `path[data-region]` or a `circle[data-polity]`); e2e `clicking Danzig's marker selects Danzig`; e2e `clicking Kenya on the map …`; unit `tests/ui/map/markers.test.ts` (4 tests), `tests/ui/map/WorldMap.test.tsx` `calls onSelect with the owner when a region is clicked …`. 222 regions are drawn. |
+| 1a | Every polity of 1 Jan 1936 in the roster is drawn and clickable, microstates via markers | PASS | e2e `every polity is on the map: it owns a drawn region or has a marker` (all 221 polities in the built bundle are covered by a rendered `path[data-region]` or a `circle[data-polity]`); e2e `clicking Danzig's marker selects Danzig`; e2e `clicking Kenya on the map …`; unit `tests/ui/map/markers.test.ts` (4 tests), `tests/ui/map/WorldMap.test.tsx` `calls onSelect with the owner when a region is clicked …`. 234 regions are drawn. |
 | 1b | No overlaps > 1 km²; no unresolved gaps > 1,000 km² | PASS | `tests/data/map-output.test.ts` `has no overlaps above 1 km²` and `has no unresolved gaps above 1,000 km²`. `data/scenarios/1936-01-01/map/validation-report.json`: 2 overlaps (R_GER/R_NLD 0.91 km², R_NBO/R_PHI 0.65 km²); 1,227 gaps, of which 745 auto-resolved, 10 resolved by rule, **472 unresolved**. The largest unresolved gap is **393.2 km²** (near 73.52 E, 53.07 S, the Heard Island area), then 275.3 km² (37.74 E, 46.89 S) and 133.6 km²; all 472 together are about 2,658 km². All are small islands. |
-| 1c | All location checkpoints pass | PASS | `tests/data/map-checkpoints.test.ts`: 65 checkpoint rows in `data/scenarios/1936-01-01/map/checkpoints.json`, one test each, all pass. Two plan rows (Sønderborg, Zara) are withheld under ruling R30 and replaced by sourced on-land rows (Dybbøl, Krešimir Ćosić Hall); the test `every plan row is in checkpoints.json unaltered, or withheld and named in the owner review` checks they are named in `docs/research/owner-review-stage1.md`. The replacement rows are weaker evidence than the plan rows (disclosed there). |
-| 1d | Approximate boundaries are labelled | PASS | 15 of 222 regions have `boundaryBasis: approximate` (0 constructed). The tooltip adds the label: `tests/ui/map/WorldMap.test.tsx` `shows the polity, its legal status and overlord in the tooltip, and labels an approximate boundary`; `labels a constructed region as a game region and a historical one not at all`. |
+| 1c | All location checkpoints pass | PASS | `tests/data/map-checkpoints.test.ts`: 87 checkpoint rows in `data/scenarios/1936-01-01/map/checkpoints.json`, one test each, all pass. Two plan rows (Sønderborg, Zara) are withheld under ruling R30 and replaced by sourced on-land rows (Dybbøl, Krešimir Ćosić Hall); the test `every plan row is in checkpoints.json unaltered, or withheld and named in the owner review` checks they are named in `docs/research/owner-review-stage1.md`. The replacement rows are weaker evidence than the plan rows (disclosed there). |
+| 1d | Approximate boundaries are labelled | PASS | 29 of 234 regions have `boundaryBasis: approximate` (0 constructed). The tooltip adds the label: `tests/ui/map/WorldMap.test.tsx` `shows the polity, its legal status and overlord in the tooltip, and labels an approximate boundary`; `labels a constructed region as a game region and a historical one not at all`. |
 
 ### 2. Polities
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 2a | Every sovereign entity (no `overlord` relationship) is playable, incl. Manchukuo, Tannu Tuva, Mongolia, Tibet, Bhutan, Iceland, plus the CP-B-approved Chinese factions | **PENDING** | Checked against the built bundle: 209 polities, 81 without an `overlord` relationship, 79 playable. All six named polities are playable (MAN, TUV `partially_recognised_state`; MNG, TIB `unrecognised_state`; BHU `protected_state`; ISL `sovereign_state`). **Exceptions**: the two polities without an overlord that are not playable are **Danzig** (`free_city`) and **Tangier** (`international_zone`). Both follow the plan's Stage 1 status table (rationale "Not playable per the Stage 1 status table"), but the literal wording of this criterion would make them playable: please confirm. No playable polity has an overlord. **Pending** because no Chinese faction exists yet: the CP-B memo (`docs/research/china-1936-factions.md`) still awaits your decision, and Task 7 Steps 3–6 are parked (ruling R23). |
+| 2a | Every sovereign entity (no `overlord` relationship) is playable, incl. Manchukuo, Tannu Tuva, Mongolia, Tibet, Bhutan, Iceland, plus the CP-B-approved Chinese factions | PASS | Checked against the built bundle: 221 polities, 93 without an `overlord` relationship, 91 playable. All six named polities are playable (MAN, TUV `partially_recognised_state`; MNG, TIB `unrecognised_state`; BHU `protected_state`; ISL `sovereign_state`). The twelve CP-B factions (SHX, GXI, GDG, YUN, SCH, XIN, QIN, NXA, XIK, HBC `autonomous_regime`; CSR, EHB `unrecognised_state`) are playable: `tests/data/map-output.test.ts` `1936 Chinese regional regimes …`. **Exceptions**: the two polities without an overlord that are not playable are **Danzig** (`free_city`) and **Tangier** (`international_zone`). Both follow the plan's Stage 1 status table (rationale "Not playable per the Stage 1 status table"), but the literal wording of this criterion would make them playable: please confirm. No playable polity has an overlord. |
 | 2b | Legal status, de facto status, relationships, recognition and playability are separate fields; the first four sourced, the last gameplay | PASS | `src/content/schema` (separate Fact fields and `playability`); `tests/content/validate.test.ts` (legal status rules, relationship facts `must be verified or estimated, not gameplay`); `tests/ui/polity/PolityInfoPanel.test.tsx` `shows Manchukuo as a partially recognised state, a client of Japan and claimed by China, in three distinct rows, with playability apart`. |
 | 2c | Info panel headed "1 January 1936 (historical)" (D15) | PASS | `PolityInfoPanel.test.tsx` `heads the facts "1 January 1936 (historical)" and keeps gameplay values outside it, labelled "Game value"`; e2e `searching "poland" …` checks the heading text in the real app. |
 | 2d | Every dependency shown with legal status and overlord, coloured by its top overlord | PASS | `tests/ui/map/mapStyle.test.ts` `fills the colony KEN with the GBR color mixed 45% toward white`; `tests/engine/queries.test.ts` `topOverlord …` (5 tests); tooltip test in 1d; e2e Kenya test shows "Colony". The tooltip names the **direct** overlord, the fill uses the **top** overlord (deferred minor, kept by design). |
@@ -48,7 +48,7 @@ Local note: the pinned Playwright 1.66.0 expects Chromium revision 1259; this sa
 |---|---|---|---|
 | 3a | Every displayed fact carries one of the four confidence badges and its sources | PASS | `PolityInfoPanel.test.tsx` `shows the ✓ badge for a verified fact …`, `puts the note of an estimated fact in its tooltip, with the ≈ badge`, `renders "Unknown" for every row …`, `lists the cited sources once each, by title`. |
 | 3b | The validator enforces the confidence rules | PASS | `tests/content/fact.test.ts` (verified needs two independent sources, Wikimedia counts as one, estimated needs a source and a note, unknown ⇔ null, gameplay has no sources); `tests/content/source-independence.test.ts`; `npm run validate:data` 0 errors. |
-| 3c | No fact without a source is shown as anything but Unknown or a game value | PASS | Enforced by the rules in 3b (verified/estimated need sources; a sourceless fact can only be `unknown` or `gameplay`). `npm run report:data`: 354 verified, 827 estimated, 209 gameplay, 1,053 unknown; 0 weak verified (`docs/reports/stage1-data-review.md`, regenerated, unchanged). |
+| 3c | No fact without a source is shown as anything but Unknown or a game value | PASS | Enforced by the rules in 3b (verified/estimated need sources; a sourceless fact can only be `unknown` or `gameplay`). `npm run report:data`: 354 verified, 904 estimated, 221 gameplay, 1,110 unknown; 0 weak verified (`docs/reports/stage1-data-review.md`, regenerated, unchanged). |
 
 ### 4. Licensing
 
@@ -83,7 +83,7 @@ Local note: the pinned Playwright 1.66.0 expects Chromium revision 1259; this sa
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 8 | CP-B and CP-C completed | **PENDING** | CP-B: the China memo awaits your decision (you said on 2026-12-16 not to put much focus on China; the question that remains is whether to accept the memo's recommendations as they are). CP-C: this package. |
+| 8 | CP-B and CP-C completed | **PENDING** | CP-B: done; you approved all 17 recommendations of the China memo, implemented in Task 7 Steps 3–6. CP-C: this package. |
 
 ## D9 and D15 (Task 13 Step 5b)
 
@@ -105,8 +105,8 @@ No release may happen until these are cleared. Nothing was changed here.
 
 ## Flagged items and deferred minors for your attention
 
-- **Tibet is oversized (ruling R42).** R_TIB follows the OHM line and includes about 615,000 km² of Qinghai and 48,000 km² of Sichuan, held by Chinese generals after the 1932–33 truces. It goes with the CP-B decision (redraw as an approximation of Xizang); visible in `stage1-map-east-asia.png`.
-- **No Chinese factions drawn** until CP-B is decided (see 2a, 8).
+- **Tibet redrawn (ruling R42, CP-B option A).** R_TIB is now an approximation of modern Xizang; its former Qinghai and Sichuan parts belong to the Qinghai and Xikang factions. The India and Bhutan disputed zones are unchanged; visible in `stage1-map-east-asia.png`.
+- **Chinese factions drawn with approximate boundaries**; six polygons are hand-drawn without a source (listed in `docs/research/owner-review-stage1.md`, section 5).
 - **Danzig and Tangier not playable** although they have no overlord (see 2a).
 - **Kuwait–Najd Neutral Zone half drawn.** `R_DISPUTED_KUW_SAU_NEUTRAL_ZONE` covers only the southern part (about 2,400 of 5,770 km²); the northern part (Wafra) stays in Kuwait. Accepted as a disclosed approximation in the Task 6 data review.
 - **regimeCategory borderline list (ruling R45).** These gameplay values are proposals you may want to change: ALB, ARG, AUT, BOL, BRA, JPN, MAN, NEP, PAN, PER, YUG.

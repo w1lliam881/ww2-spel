@@ -587,5 +587,203 @@
     "sources": [
       "wp-dhofar"
     ]
+  },
+  {
+    "place": "Nanjing",
+    "lon": 118.77864,
+    "lat": 32.04316,
+    "expectPolity": "CHN",
+    "sources": [
+      "wikidata"
+    ]
+  },
+  {
+    "place": "Taiyuan",
+    "lon": 112.5497,
+    "lat": 37.8704,
+    "expectPolity": "SHX",
+    "sources": [
+      "wp-taiyuan"
+    ]
+  },
+  {
+    "place": "Guisui (Hohhot)",
+    "lon": 111.749,
+    "lat": 40.842,
+    "expectPolity": "SHX",
+    "sources": [
+      "wp-hohhot"
+    ]
+  },
+  {
+    "place": "Nanning",
+    "lon": 108.3275,
+    "lat": 22.8167,
+    "expectPolity": "GXI",
+    "sources": [
+      "wp-nanning"
+    ]
+  },
+  {
+    "place": "Guangzhou",
+    "lon": 113.26,
+    "lat": 23.13,
+    "expectPolity": "GDG",
+    "sources": [
+      "wp-guangzhou"
+    ]
+  },
+  {
+    "place": "Beihai",
+    "lon": 109.12,
+    "lat": 21.481,
+    "expectPolity": "GDG",
+    "sources": [
+      "wp-beihai"
+    ]
+  },
+  {
+    "place": "Zhanjiang (Fort-Bayard)",
+    "lon": 110.3575,
+    "lat": 21.2701,
+    "expectPolity": "KWA",
+    "sources": [
+      "wp-zhanjiang"
+    ]
+  },
+  {
+    "place": "Kunming",
+    "lon": 102.7094,
+    "lat": 25.0464,
+    "expectPolity": "YUN",
+    "sources": [
+      "wp-kunming"
+    ]
+  },
+  {
+    "place": "Chongqing",
+    "lon": 106.5504,
+    "lat": 29.5637,
+    "expectPolity": "SCH",
+    "sources": [
+      "wp-chongqing"
+    ]
+  },
+  {
+    "place": "Ya'an",
+    "lon": 103.017,
+    "lat": 29.979,
+    "expectPolity": "XIK",
+    "sources": [
+      "wp-yaan"
+    ]
+  },
+  {
+    "place": "Garzê",
+    "lon": 100.001,
+    "lat": 31.623,
+    "expectPolity": "XIK",
+    "sources": [
+      "wp-garze-county"
+    ]
+  },
+  {
+    "place": "Dihua (Ürümqi)",
+    "lon": 87.6125,
+    "lat": 43.8225,
+    "expectPolity": "XIN",
+    "sources": [
+      "wp-urumqi"
+    ]
+  },
+  {
+    "place": "Khotan (Hotan)",
+    "lon": 79.9167,
+    "lat": 37.1167,
+    "expectPolity": "XIN",
+    "sources": [
+      "wp-hotan"
+    ]
+  },
+  {
+    "place": "Xining",
+    "lon": 101.7804,
+    "lat": 36.6224,
+    "expectPolity": "QIN",
+    "sources": [
+      "wp-xining"
+    ]
+  },
+  {
+    "place": "Yushu",
+    "lon": 97.0065,
+    "lat": 33.0004,
+    "expectPolity": "QIN",
+    "sources": [
+      "wp-yushu-city"
+    ]
+  },
+  {
+    "place": "Golmud",
+    "lon": 94.9283,
+    "lat": 36.4072,
+    "expectPolity": "QIN",
+    "sources": [
+      "wp-golmud"
+    ]
+  },
+  {
+    "place": "Chamdo",
+    "lon": 97.17,
+    "lat": 31.143,
+    "expectPolity": "TIB",
+    "sources": [
+      "wp-chamdo"
+    ]
+  },
+  {
+    "place": "Yinchuan",
+    "lon": 106.225,
+    "lat": 38.485,
+    "expectPolity": "NXA",
+    "sources": [
+      "wp-yinchuan"
+    ]
+  },
+  {
+    "place": "Wayaobu",
+    "lon": 109.6656,
+    "lat": 37.1378,
+    "expectPolity": "CSR",
+    "sources": [
+      "wp-wayaobu-subdistrict"
+    ]
+  },
+  {
+    "place": "Beiping (Beijing)",
+    "lon": 116.3975,
+    "lat": 39.9067,
+    "expectPolity": "HBC",
+    "sources": [
+      "wp-beijing"
+    ]
+  },
+  {
+    "place": "Tongzhou",
+    "lon": 116.6564,
+    "lat": 39.91,
+    "expectPolity": "EHB",
+    "sources": [
+      "wp-tongzhou-beijing"
+    ]
+  },
+  {
+    "place": "Chifeng",
+    "lon": 118.8825,
+    "lat": 42.255,
+    "expectPolity": "MAN",
+    "sources": [
+      "wp-chifeng"
+    ]
   }
 ]
