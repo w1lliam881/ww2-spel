@@ -1,14 +1,16 @@
 import { compareIds } from '../core/ids';
 import type { GameState, PolityState, RegionState, ScenarioInput } from '../core/types';
 
+type PolityInput = ScenarioInput['polities'][number];
+
 /** Ids that would reach or shadow `Object.prototype` machinery when used as record keys. */
 const RESERVED_IDS: ReadonlySet<string> = new Set(['__proto__', 'constructor', 'prototype']);
 
 /** Copies items into an id-keyed record in sorted order; throws on reserved or duplicate ids (deterministic message). */
-function indexSorted<T extends { id: string }>(
-  items: readonly T[],
+function indexSorted<I extends { id: string }, T>(
+  items: readonly I[],
   what: string,
-  copy: (item: T) => T,
+  copy: (item: I) => T,
 ): { ids: string[]; byId: Record<string, T> } {
   const sorted = [...items].sort((a, b) => compareIds(a.id, b.id));
   const ids: string[] = [];
@@ -23,6 +25,28 @@ function indexSorted<T extends { id: string }>(
 }
 
 /**
+ * A polity is simulated only when both its population and its growth are known; otherwise both are
+ * `null` in the state. Simulated quantities are integers, so non-integer input fails loudly here.
+ */
+function polityState(p: PolityInput): PolityState {
+  const { population, populationGrowthPpm } = p;
+  const simulated = population !== null && populationGrowthPpm !== null;
+  if (simulated) {
+    if (!Number.isSafeInteger(population) || population < 0) throw new Error(`population must be a non-negative safe integer: ${p.id} ${population}`);
+    if (!Number.isSafeInteger(populationGrowthPpm)) throw new Error(`populationGrowthPpm must be a safe integer: ${p.id} ${populationGrowthPpm}`);
+  }
+  return {
+    id: p.id,
+    legalStatus: p.legalStatus,
+    overlords: [...p.overlords],
+    playable: p.playable,
+    population: simulated ? population : null,
+    populationGrowthPpm: simulated ? populationGrowthPpm : null,
+    populationRemainder: 0,
+  };
+}
+
+/**
  * Precondition: `input` is validated content. Referential integrity (region owners/controllers/claims,
  * overlord targets, overlord cycles) is NOT re-checked here; that is the content validator's job, and
  * `topOverlord` fails loudly if it is violated. Only `opts`, reserved ids and duplicate ids are checked.
@@ -31,8 +55,8 @@ export function createInitialState(input: ScenarioInput, opts: { playerPolity: s
   const { seed } = opts;
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error(`seed must be a uint32: ${seed}`);
 
-  const polities = indexSorted<PolityState>(input.polities, 'polity', (p) => ({ ...p, overlords: [...p.overlords] }));
-  const regions = indexSorted<RegionState>(input.regions, 'region', (r) => ({ ...r, claims: [...r.claims] }));
+  const polities = indexSorted(input.polities, 'polity', polityState);
+  const regions = indexSorted<RegionState, RegionState>(input.regions, 'region', (r) => ({ ...r, claims: [...r.claims] }));
 
   const { playerPolity } = opts;
   if (playerPolity !== null) {

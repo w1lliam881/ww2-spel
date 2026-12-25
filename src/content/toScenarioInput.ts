@@ -14,6 +14,8 @@ export function toScenarioInput(b: ScenarioBundle): ScenarioInput {
         legalStatus: p.legalStatus.value,
         overlords: p.relationships.filter((r) => r.type === 'overlord').map((r) => r.with),
         playable: p.playability.playable,
+        population: p.population.value,
+        populationGrowthPpm: p.populationGrowth.value?.annualPpm ?? null,
       }))
       .sort(byId),
     regions: Object.values(b.regions)

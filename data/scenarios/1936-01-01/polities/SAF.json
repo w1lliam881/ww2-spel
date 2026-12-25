@@ -124,5 +124,11 @@
       "maddison-2023"
     ],
     "note": "single source; not cross-checked; MPD 2023 series ZAF (\"South Africa\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for ZAF in 1930; growth not computed, not interpolated"
   }
 }

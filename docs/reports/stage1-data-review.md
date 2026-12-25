@@ -11,9 +11,9 @@ Every polity fact and every relationship fact is counted.
 | Confidence | Facts |
 | --- | --- |
 | verified | 354 |
-| estimated | 904 |
+| estimated | 955 |
 | gameplay | 221 |
-| unknown | 1110 |
+| unknown | 1280 |
 
 | Field | verified | estimated | gameplay | unknown |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ Every polity fact and every relationship fact is counted.
 | governmentDescription | 0 | 91 | 0 | 130 |
 | regimeCategory | 0 | 0 | 221 | 0 |
 | population | 0 | 51 | 0 | 170 |
+| populationGrowth | 0 | 51 | 0 | 170 |
 | gdpPerCapita | 0 | 50 | 0 | 171 |
 | relationships | 0 | 158 | 0 | 0 |
 
@@ -34,18 +35,20 @@ Verified facts without two independent sources: none.
 
 ## 2. Unresolved items
 
-### 2.1 Unknown facts on playable polities (202)
+### 2.1 Unknown facts on playable polities (242)
 
 | Polity | Field | Note |
 | --- | --- | --- |
 | AFG | recognition |  |
 | AFG | population | no MPD 2023 value for AFG in 1936; not interpolated |
+| AFG | populationGrowth | no usable MPD 2023 population for AFG in 1930; growth not computed, not interpolated |
 | AFG | gdpPerCapita | no MPD 2023 value for AFG in 1936; not interpolated |
 | ALB | recognition |  |
 | ALB | gdpPerCapita | no MPD 2023 value for ALB in 1936; not interpolated |
 | AND | officialName | the sources consulted attest "Principality of Andorra" as the formal style only from the 1993 constitution; the 1936 formal name was not established |
 | AND | recognition |  |
 | AND | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| AND | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | AND | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | ARG | recognition |  |
 | AUS | recognition |  |
@@ -54,6 +57,7 @@ Verified facts without two independent sources: none.
 | BHU | recognition |  |
 | BHU | headOfGovernment | no separate head-of-government office found in the sources consulted |
 | BHU | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| BHU | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | BHU | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | BOL | recognition |  |
 | BRA | recognition |  |
@@ -67,27 +71,33 @@ Verified facts without two independent sources: none.
 | CSR | recognition |  |
 | CSR | headOfGovernment | no head of government is named in the sources read |
 | CSR | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| CSR | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | CSR | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | CUB | recognition |  |
 | DEN | recognition |  |
 | DOM | recognition |  |
 | DOM | population | no MPD 2023 value for DOM in 1936; not interpolated |
+| DOM | populationGrowth | no usable MPD 2023 population for DOM in 1930; growth not computed, not interpolated |
 | DOM | gdpPerCapita | no MPD 2023 value for DOM in 1936; not interpolated |
 | ECU | recognition |  |
 | EGY | recognition |  |
 | EGY | population | no MPD 2023 value for EGY in 1936; not interpolated |
+| EGY | populationGrowth | no usable MPD 2023 population for EGY in 1930; growth not computed, not interpolated |
 | EGY | gdpPerCapita | no MPD 2023 value for EGY in 1936; not interpolated |
 | EHB | recognition |  |
 | EHB | headOfGovernment | no head of government is named in the sources read |
 | EHB | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| EHB | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | EHB | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | ESP | recognition |  |
 | EST | recognition |  |
 | EST | population | no MPD 2023 value for EST in 1936; not interpolated |
+| EST | populationGrowth | no usable MPD 2023 population for EST in 1930; growth not computed, not interpolated |
 | EST | gdpPerCapita | no MPD 2023 value for EST in 1936; not interpolated |
 | ETH | recognition |  |
 | ETH | headOfGovernment | no prime minister listed for 1 January 1936 in the sources consulted |
 | ETH | population | no MPD 2023 value for ETH in 1936; not interpolated |
+| ETH | populationGrowth | no usable MPD 2023 population for ETH in 1930; growth not computed, not interpolated |
 | ETH | gdpPerCapita | no MPD 2023 value for ETH in 1936; not interpolated |
 | FIN | recognition |  |
 | FRA | recognition |  |
@@ -96,6 +106,7 @@ Verified facts without two independent sources: none.
 | GDG | recognition |  |
 | GDG | headOfGovernment | no head of government is named in the sources read |
 | GDG | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| GDG | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | GDG | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | GER | recognition |  |
 | GRE | recognition |  |
@@ -104,12 +115,14 @@ Verified facts without two independent sources: none.
 | GXI | recognition |  |
 | GXI | headOfGovernment | no head of government is named in the sources read; Bai Chongxi was Li Zongren's co-ruler |
 | GXI | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| GXI | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | GXI | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | HAI | recognition |  |
 | HAI | gdpPerCapita | no MPD 2023 value for HTI in 1936; not interpolated |
 | HBC | recognition |  |
 | HBC | headOfGovernment | no head of government is named in the sources read |
 | HBC | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| HBC | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | HBC | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | HON | recognition |  |
 | HUN | officialName | conflict: WorldStatesmen gives "Hungarian State" for this period, Rulers.org gives "Hungarian Kingdom" |
@@ -118,39 +131,51 @@ Verified facts without two independent sources: none.
 | IRN | officialName | no long-form official name for 1936 found in the sources consulted |
 | IRN | recognition |  |
 | IRN | population | no MPD 2023 value for IRN in 1936; not interpolated |
+| IRN | populationGrowth | no usable MPD 2023 population for IRN in 1930; growth not computed, not interpolated |
 | IRN | gdpPerCapita | no MPD 2023 value for IRN in 1936; not interpolated |
 | IRQ | recognition |  |
 | IRQ | population | no MPD 2023 value for IRQ in 1936; not interpolated |
+| IRQ | populationGrowth | no usable MPD 2023 population for IRQ in 1930; growth not computed, not interpolated |
 | IRQ | gdpPerCapita | no MPD 2023 value for IRQ in 1936; not interpolated |
 | ISL | recognition |  |
 | ISL | population | no MPD 2023 value for ISL in 1936; not interpolated |
+| ISL | populationGrowth | no usable MPD 2023 population for ISL in 1930; growth not computed, not interpolated |
 | ITA | recognition |  |
 | JPN | recognition |  |
 | LAT | recognition |  |
 | LAT | population | no MPD 2023 value for LVA in 1936; not interpolated |
+| LAT | populationGrowth | no usable MPD 2023 population for LVA in 1930; growth not computed, not interpolated |
 | LAT | gdpPerCapita | no MPD 2023 value for LVA in 1936; not interpolated |
 | LIB | recognition |  |
 | LIB | population | no MPD 2023 value for LBR in 1936; not interpolated |
+| LIB | populationGrowth | no usable MPD 2023 population for LBR in 1930; growth not computed, not interpolated |
 | LIE | recognition |  |
 | LIE | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| LIE | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | LIE | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | LTU | recognition |  |
 | LTU | population | no MPD 2023 value for LTU in 1936; not interpolated |
+| LTU | populationGrowth | no usable MPD 2023 population for LTU in 1930; growth not computed, not interpolated |
 | LTU | gdpPerCapita | no MPD 2023 value for LTU in 1936; not interpolated |
 | LUX | recognition |  |
 | LUX | population | no MPD 2023 value for LUX in 1936; not interpolated |
+| LUX | populationGrowth | no usable MPD 2023 population for LUX in 1930; growth not computed, not interpolated |
 | LUX | gdpPerCapita | no MPD 2023 value for LUX in 1936; not interpolated |
 | MAN | recognition |  |
 | MAN | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| MAN | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | MAN | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | MCO | recognition |  |
 | MCO | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| MCO | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | MCO | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | MEX | recognition |  |
 | MNG | population | no MPD 2023 value for MNG in 1936; not interpolated |
+| MNG | populationGrowth | no usable MPD 2023 population for MNG in 1930; growth not computed, not interpolated |
 | MNG | gdpPerCapita | no MPD 2023 value for MNG in 1936; not interpolated |
 | NEP | recognition |  |
 | NEP | population | no MPD 2023 value for NPL in 1936; not interpolated |
+| NEP | populationGrowth | no usable MPD 2023 population for NPL in 1930; growth not computed, not interpolated |
 | NEP | gdpPerCapita | no MPD 2023 value for NPL in 1936; not interpolated |
 | NIC | recognition |  |
 | NLD | recognition |  |
@@ -159,10 +184,12 @@ Verified facts without two independent sources: none.
 | NXA | recognition |  |
 | NXA | headOfGovernment | no head of government is named in the sources read |
 | NXA | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| NXA | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | NXA | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | NZL | recognition |  |
 | OMA | recognition |  |
 | OMA | population | no MPD 2023 value for OMN in 1936; not interpolated |
+| OMA | populationGrowth | no usable MPD 2023 population for OMN in 1930; growth not computed, not interpolated |
 | OMA | gdpPerCapita | no MPD 2023 value for OMN in 1936; not interpolated |
 | PAN | recognition |  |
 | PAR | recognition |  |
@@ -174,29 +201,35 @@ Verified facts without two independent sources: none.
 | QIN | recognition |  |
 | QIN | headOfGovernment | no head of government is named in the sources read; Ma Bufang held de facto military power |
 | QIN | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| QIN | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | QIN | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | ROU | recognition |  |
 | SAF | recognition |  |
 | SAF | population | no MPD 2023 value for ZAF in 1936; not interpolated |
+| SAF | populationGrowth | no usable MPD 2023 population for ZAF in 1930; growth not computed, not interpolated |
 | SAL | recognition |  |
 | SAU | recognition |  |
 | SAU | population | no MPD 2023 value for SAU in 1936; not interpolated |
+| SAU | populationGrowth | no usable MPD 2023 population for SAU in 1930; growth not computed, not interpolated |
 | SAU | gdpPerCapita | no MPD 2023 value for SAU in 1936; not interpolated |
 | SCH | officialName | no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display |
 | SCH | recognition |  |
 | SCH | headOfGovernment | no head of government is named in the sources read |
 | SCH | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| SCH | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | SCH | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | SHX | officialName | no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display |
 | SHX | recognition |  |
 | SHX | headOfGovernment | no head of government is named in the sources read |
 | SHX | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| SHX | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | SHX | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | SIA | recognition |  |
 | SIA | gdpPerCapita | no MPD 2023 value for THA in 1936; not interpolated |
 | SMR | recognition |  |
 | SMR | headOfGovernment | no separate head of government; the two Captains Regent headed the state |
 | SMR | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| SMR | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | SMR | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | SOV | recognition |  |
 | SUI | recognition |  |
@@ -204,41 +237,49 @@ Verified facts without two independent sources: none.
 | TIB | officialName | both sources give only "Tibet"; no formal long-form name for 1936 was established |
 | TIB | recognition |  |
 | TIB | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| TIB | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | TIB | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | TON | recognition |  |
 | TON | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| TON | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | TON | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | TUR | recognition |  |
 | TUV | recognition |  |
 | TUV | headOfState | conflict: WorldStatesmen gives Khemchik-ool (1933 - Feb 1938) as head of state; Rulers.org shows the office vacant from 6 Oct 1933 to 6 Nov 1936 |
 | TUV | headOfGovernment | conflict: WorldStatesmen gives Churmit-Dazhy (1929 - 1938) as head of government; Rulers.org gives Khemchik-ool (Jan 1929 - 6 Nov 1936) |
 | TUV | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| TUV | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | TUV | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | URU | recognition |  |
 | USA | recognition |  |
 | VAT | recognition |  |
 | VAT | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| VAT | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | VAT | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | VEN | recognition |  |
 | XIK | officialName | no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display |
 | XIK | recognition |  |
 | XIK | headOfGovernment | no head of government is named in the sources read |
 | XIK | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| XIK | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | XIK | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | XIN | officialName | no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display |
 | XIN | recognition |  |
 | XIN | headOfGovernment | no head of government is named in the sources read |
 | XIN | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| XIN | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | XIN | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | YEM | recognition |  |
 | YEM | headOfGovernment | no separate head of government listed in the sources consulted |
 | YEM | population | no MPD 2023 value for YEM in 1936; not interpolated |
+| YEM | populationGrowth | no usable MPD 2023 population for YEM in 1930; growth not computed, not interpolated |
 | YEM | gdpPerCapita | no MPD 2023 value for YEM in 1936; not interpolated |
 | YUG | recognition |  |
 | YUN | officialName | no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display |
 | YUN | recognition |  |
 | YUN | headOfGovernment | no head of government is named in the sources read |
 | YUN | population | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| YUN | populationGrowth | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | YUN | gdpPerCapita | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 
 ### 2.2 Map gaps and overlaps
@@ -459,6 +500,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-aden-protectorate | single source; not cross-checked |
 
@@ -476,6 +518,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-equatorial-africa | single source; not cross-checked |
 
@@ -493,6 +536,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Absolute monarchy under King Mohammad Zahir Shah; Mohammad Hashim Khan was prime minister. | estimated | ws-afghanistan, rulers-rula1, wp-kingdom-of-afghanistan | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for AFG in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for AFG in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for AFG in 1936; not interpolated |
 
 ### ALB: Albania (sovereign_state, playable)
@@ -509,6 +553,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King Zog I, proclaimed in 1928; constitutional in law, absolute in practice. | estimated | ws-albania, rulers-rula1, wp-albanian-kingdom-1928-1939 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 1014000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ALB ("Albania"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":5359,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ALB (1930: 982 thousand, 1936: 1014 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for ALB in 1936; not interpolated |
 
 ### ALG: Algeria (integral_part)
@@ -525,6 +570,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-algeria | single source; not cross-checked |
 
@@ -542,6 +588,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Co-principality under two co-princes, one of them the Bishop of Urgell, with a General Council of the Valleys and a general syndic. | estimated | ws-andorra, rulers-rula2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | other | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 
 ### ANG: Angola (colony)
@@ -558,6 +605,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-angola | single source; not cross-checked |
 
@@ -575,6 +623,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-west-africa | single source; not cross-checked |
 
@@ -592,6 +641,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Federal republic under President Agustín P. Justo. | estimated | ws-argentina, rulers-rula2, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 13260000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ARG ("Argentina"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":18256,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ARG (1930: 11896 thousand, 1936: 13260 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 6236 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ARG ("Argentina"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### ASM: American Samoa (colony)
@@ -608,6 +658,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:USA | true | estimated | wp-american-samoa | single source; not cross-checked |
 
@@ -625,6 +676,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Federal British dominion and Commonwealth realm; the monarch was represented by a governor-general, and the government was led by a prime minister. | estimated | ws-australia, rulers-rula2, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 6783000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series AUS ("Australia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":7931,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series AUS (1930: 6469 thousand, 1936: 6783 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 8792 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series AUS ("Australia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### AUT: Austria (sovereign_state, playable)
@@ -641,6 +693,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Federal authoritarian, corporative one-party state led by the Fatherland Front, under the May 1934 constitution. | estimated | ws-austria, rulers-rula2, wp-federal-state-of-austria | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 6758000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series AUT ("Austria"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":1837,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series AUT (1930: 6684 thousand, 1936: 6758 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4774 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series AUT ("Austria"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### BAH: Bahamas (colony)
@@ -657,6 +710,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-bahamas | single source; not cross-checked |
 
@@ -674,6 +728,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-history-of-barbados | single source; not cross-checked |
 
@@ -691,6 +746,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-basutoland | single source; not cross-checked |
 
@@ -708,6 +764,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-cameroons | single source; not cross-checked |
 
@@ -725,6 +782,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:BEL | true | estimated | wp-belgian-congo | single source; not cross-checked |
 
@@ -742,6 +800,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-bechuanaland-protectorate | single source; not cross-checked |
 
@@ -759,6 +818,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King Leopold III, with a government led by a prime minister. | estimated | ws-belgium, rulers-rulb1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 8315000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BEL ("Belgium"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":4873,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series BEL (1930: 8076 thousand, 1936: 8315 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 7831 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BEL ("Belgium"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### BER: Bermuda (colony)
@@ -775,6 +835,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-bermuda | single source; not cross-checked |
 
@@ -792,6 +853,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-honduras | single source; not cross-checked |
 
@@ -809,6 +871,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-bahrain-and-its-dependencies | single source; not cross-checked |
 
@@ -826,6 +889,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Hereditary monarchy under the Wangchuck dynasty; under the 1910 Treaty of Punakha it accepted British guidance in external relations. | estimated | ws-bhutan, rulers-rulb1, wp-treaty-of-punakha | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.external_relations_guided_by:GBR | true | estimated | wp-treaty-of-punakha | single source; not cross-checked |
 
@@ -843,6 +907,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President José Luis Tejada Sorzano, in office since November 1934. | estimated | ws-bolivia, rulers-rulb1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 2569000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BOL ("Bolivia (Plurinational State of)"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":11617,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series BOL (1930: 2397 thousand, 1936: 2569 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2230 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BOL ("Bolivia (Plurinational State of)"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### BRA: Brazil (sovereign_state, playable)
@@ -859,6 +924,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Getúlio Vargas, in power since November 1930, with a constitution adopted in 1934. | estimated | ws-brazil, rulers-rulb2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 37911000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BRA ("Brazil"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":20485,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series BRA (1930: 33568 thousand, 1936: 37911 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1591 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BRA ("Brazil"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### BRU: Brunei (protectorate)
@@ -875,6 +941,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-protectorate-agreement-of-brunei-1888 | single source; not cross-checked |
 
@@ -892,6 +959,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-somaliland | single source; not cross-checked |
 
@@ -909,6 +977,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-togoland | single source; not cross-checked |
 
@@ -926,6 +995,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under Tsar Boris III; the government installed by the 1934 coup dissolved all political parties. | estimated | ws-bulgaria, rulers-rulb2, wp-kingdom-of-bulgaria | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 6469000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BGR ("Bulgaria"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":11865,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series BGR (1930: 6027 thousand, 1936: 6469 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2209 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series BGR ("Bulgaria"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### CAB: Cabinda (protectorate)
@@ -942,6 +1012,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-cabinda-province | single source; not cross-checked |
 
@@ -959,6 +1030,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Federal British dominion and Commonwealth realm; the monarch was represented by a governor-general, and the government was led by a prime minister. | estimated | ws-canada, rulers-rulc1, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 11243000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CAN ("Canada"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":11653,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CAN (1930: 10488 thousand, 1936: 11243 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 6574 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CAN ("Canada"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### CEY: Ceylon (colony)
@@ -975,6 +1047,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-ceylon | single source; not cross-checked |
 
@@ -992,6 +1065,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Arturo Alessandri, with the 1925 constitution in force. | estimated | ws-chile, rulers-rulc2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 4706000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CHL ("Chile"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":16495,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CHL (1930: 4266 thousand, 1936: 4706 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4584 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CHL ("Chile"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### CHN: China (sovereign_state, playable)
@@ -1008,6 +1082,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | One-party state of the Nationalist Party (Kuomintang) with a government of five branches (Yuan). | estimated | ws-china, rulers-rulc2, wp-nationalist-government | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 507959000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CHN ("China"), year 1936; population is the mid-year figure. The file does not state the territory; the value probably includes Manchuria and Tibet, which are separate polities here (MAN, TIB), so it likely overstates this polity |
+| populationGrowth | {"annualPpm":6360,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CHN (1930: 489000 thousand, 1936: 507959 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1065 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CHN ("China"), year 1936; population is the mid-year figure. The file does not state the territory; the value probably includes Manchuria and Tibet, which are separate polities here (MAN, TIB), so it likely overstates this polity |
 
 ### COK: Cook Islands (colony)
@@ -1024,6 +1099,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:NZL | true | estimated | wp-cook-islands | single source; not cross-checked |
 
@@ -1041,6 +1117,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Alfonso López Pumarejo of the Liberal Party. | estimated | ws-colombia, rulers-rulc3 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 8498000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series COL ("Colombia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":11937,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series COL (1930: 7914 thousand, 1936: 8498 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2780 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series COL ("Colombia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### COS: Costa Rica (sovereign_state, playable)
@@ -1057,6 +1134,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Ricardo Jiménez Oreamuno. | estimated | ws-costa-rica, rulers-rulc3 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 560000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CRI ("Costa Rica"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":19068,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CRI (1930: 500 thousand, 1936: 560 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2550 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CRI ("Costa Rica"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### CPV: Cape Verde (colony)
@@ -1073,6 +1151,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-cape-verde | single source; not cross-checked |
 
@@ -1090,6 +1169,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Unitary parliamentary republic. | estimated | ws-czech-republic, rulers-rulc4, wp-first-czechoslovak-republic | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 14387000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CSK ("Czechoslovakia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":4986,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CSK (1930: 13964 thousand, 1936: 14387 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4143 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CSK ("Czechoslovakia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### CSR: Chinese Soviet Republic (unrecognised_state, playable)
@@ -1106,6 +1186,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Communist proto-state, moved to northern Shaanxi at the end of the Long March (October 1935); it held only a few counties in the countryside while the Kuomintang held the major cities. | estimated | wp-chinese-soviet-republic, wp-long-march, wp-yanan-soviet, wp-liu-zhidan | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | communist | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.sovereignty_claimed_by:CHN | true | estimated | wp-chinese-soviet-republic, wp-nanjing-decade | single source; not cross-checked |
 
@@ -1123,6 +1204,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Presidential republic under provisional presidents; WorldStatesmen lists the army commander Fulgencio Batista as de facto ruler from September 1933. | estimated | ws-cuba, rulers-rulc4, wp-republic-of-cuba-1902-1959 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 4289000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CUB ("Cuba"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":18734,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CUB (1930: 3837 thousand, 1936: 4289 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1913 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CUB ("Cuba"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### CUR: Curaçao (colony)
@@ -1139,6 +1221,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:NLD | true | estimated | wp-colony-of-curacao-and-dependencies | single source; not cross-checked |
 
@@ -1156,6 +1239,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-cyprus | single source; not cross-checked |
 
@@ -1173,6 +1257,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | other | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.external_relations_conducted_by:POL | true | estimated | wp-free-city-of-danzig | single source; not cross-checked |
 
@@ -1190,6 +1275,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:NLD | true | estimated | wp-dutch-east-indies | single source; not cross-checked |
 
@@ -1207,6 +1293,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King Christian X, with a government led by a prime minister. | estimated | ws-denmark, rulers-ruld | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 3722000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series DNK ("Denmark"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":8296,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series DNK (1930: 3542 thousand, 1936: 3722 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 8886 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series DNK ("Denmark"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### DOD: Italian Aegean Islands (colony)
@@ -1223,6 +1310,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ITA | true | estimated | wp-italian-islands-of-the-aegean | single source; not cross-checked |
 
@@ -1240,6 +1328,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Presidential republic; WorldStatesmen lists Rafael Trujillo as de facto ruler from 1930 and the Dominican Party as the de facto only party. | estimated | ws-dominican-republic, rulers-ruld, wp-third-dominican-republic | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for DOM in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for DOM in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for DOM in 1936; not interpolated |
 
 ### ECU: Ecuador (sovereign_state, playable)
@@ -1256,6 +1345,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under Federico Páez, who took power in September 1935. | estimated | ws-ecuador, rulers-rule | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 2249000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ECU ("Ecuador"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":24587,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ECU (1930: 1944 thousand, 1936: 2249 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1908 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ECU ("Ecuador"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### EGY: Egypt (sovereign_state, playable)
@@ -1272,6 +1362,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Parliamentary constitutional monarchy under King Fuad I. | estimated | ws-egypt, rulers-rule, wp-kingdom-of-egypt | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for EGY in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for EGY in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for EGY in 1936; not interpolated |
 
 ### EHB: East Hebei (unrecognised_state, playable)
@@ -1288,6 +1379,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Japanese-backed regime of Yin Ju-keng over 22 counties of eastern Hebei, in the demilitarised zone of the Tanggu Truce between Beiping, Tianjin and the Great Wall. | estimated | wp-east-hebei-autonomous-government, wp-north-china-buffer-state-strategy, wp-yin-ju-keng | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.client_of:JPN | true | estimated | wp-east-hebei-autonomous-government | single source; not cross-checked |
 | relationships.sovereignty_claimed_by:CHN | true | estimated | wp-north-china-buffer-state-strategy | single source; not cross-checked |
@@ -1306,6 +1398,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ITA | true | estimated | wp-italian-eritrea | single source; not cross-checked |
 
@@ -1323,6 +1416,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Unitary semi-presidential republic (Second Republic). | estimated | ws-spain, rulers-ruls3, wp-second-spanish-republic | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 24810000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ESP ("Spain"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":9476,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ESP (1930: 23445 thousand, 1936: 24810 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2872.119370012172 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ESP ("Spain"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### EST: Estonia (sovereign_state, playable)
@@ -1339,6 +1433,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Authoritarian rule of Konstantin Päts after the 1934 coup, known as the Era of Silence. | estimated | ws-estonia, rulers-rule, wp-1934-estonian-coup | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for EST in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for EST in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for EST in 1936; not interpolated |
 
 ### ETH: Ethiopia (sovereign_state, playable)
@@ -1355,6 +1450,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Unitary constitutional monarchy under Emperor Haile Selassie I since 1931; at war with Italy since October 1935. | estimated | ws-ethiopia, rulers-rule, wp-ethiopian-empire, wp-second-italo-ethiopian-war | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for ETH in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for ETH in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for ETH in 1936; not interpolated |
 
 ### FCM: French Cameroons (mandate)
@@ -1371,6 +1467,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-cameroon | single source; not cross-checked |
 
@@ -1388,6 +1485,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-colony-of-fiji | single source; not cross-checked |
 
@@ -1405,6 +1503,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Pehr Evind Svinhufvud, with a government led by a prime minister. | estimated | ws-finland, rulers-rulf | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 3601000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series FIN ("Finland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":7214,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series FIN (1930: 3449 thousand, 1936: 3601 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 5227 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series FIN ("Finland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### FLK: Falkland Islands (colony)
@@ -1421,6 +1520,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-falkland-islands | single source; not cross-checked |
 | relationships.sovereignty_claimed_by:ARG | true | estimated | wp-falkland-islands | single source; not cross-checked |
@@ -1439,6 +1539,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-federated-malay-states | single source; not cross-checked |
 
@@ -1456,6 +1557,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Unitary parliamentary republic (Third Republic). | estimated | ws-france, rulers-rulf, wp-french-third-republic | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 41910000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series FRA ("France"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":1198,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series FRA (1930: 41610 thousand, 1936: 41910 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 6765 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series FRA ("France"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### FRI: French India (colony)
@@ -1472,6 +1574,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-india | single source; not cross-checked |
 
@@ -1489,6 +1592,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-somaliland | single source; not cross-checked |
 
@@ -1506,6 +1610,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-togoland | single source; not cross-checked |
 
@@ -1523,6 +1628,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-gambia-colony-and-protectorate | single source; not cross-checked |
 
@@ -1540,6 +1646,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King George V and a Commonwealth realm, with a government led by a prime minister. | estimated | ws-united-kingdom, rulers-rulu, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 47081000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series GBR ("United Kingdom"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":4367,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series GBR (1930: 45866 thousand, 1936: 47081 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 9620 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series GBR ("United Kingdom"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### GCO: Gold Coast (colony)
@@ -1556,6 +1663,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-gold-coast-british-colony | single source; not cross-checked |
 
@@ -1573,6 +1681,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Autonomous provincial government of Chen Jitang, formalised through the Southwest Political Council and the Southwest Headquarters of the Kuomintang; territory includes Hainan and the coast that is now in Guangxi. | estimated | wp-chen-jitang, wp-hu-hanmin, wp-guangdong | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-chen-jitang, wp-nanjing-decade | single source; not cross-checked |
 
@@ -1590,6 +1699,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-gilbert-and-ellice-islands | single source; not cross-checked |
 
@@ -1607,6 +1717,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Totalitarian dictatorship under Adolf Hitler; the NSDAP was the only legal party. | estimated | ws-germany, rulers-rulg1, wp-nazi-germany | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | fascist | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 67349000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series DEU ("Germany"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":5718,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series DEU (1930: 65084 thousand, 1936: 67349 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 7095 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series DEU ("Germany"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### GIB: Gibraltar (colony)
@@ -1623,6 +1734,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-gibraltar | single source; not cross-checked |
 
@@ -1640,6 +1752,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-guadeloupe | single source; not cross-checked |
 
@@ -1657,6 +1770,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ESP | true | estimated | wp-spanish-guinea | single source; not cross-checked |
 
@@ -1674,6 +1788,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Parliamentary monarchy, restored in November 1935, with a caretaker government. | estimated | ws-greece, rulers-rulg2, wp-kingdom-of-greece, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 6886000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series GRC ("Greece"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":13571,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series GRC (1930: 6351 thousand, 1936: 6886 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 3913 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series GRC ("Greece"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### GRL: Greenland (colony)
@@ -1690,6 +1805,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:DEN | true | estimated | wp-greenland | single source; not cross-checked |
 
@@ -1707,6 +1823,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Jorge Ubico, in office since 1931. | estimated | ws-guatemala, rulers-rulg2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 2020000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series GTM ("Guatemala"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":22168,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series GTM (1930: 1771 thousand, 1936: 2020 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 3674 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series GTM ("Guatemala"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### GUF: French Guiana (colony)
@@ -1723,6 +1840,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-guiana | single source; not cross-checked |
 
@@ -1740,6 +1858,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:USA | true | estimated | wp-guam | single source; not cross-checked |
 
@@ -1757,6 +1876,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-guiana | single source; not cross-checked |
 
@@ -1774,6 +1894,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Regional warlord rule of the New Guangxi clique under Li Zongren and Bai Chongxi, allied with Guangdong in the Southwest Political Council against Chiang Kai-shek. | estimated | wp-li-zongren, wp-bai-chongxi, wp-new-guangxi-clique, wp-hu-hanmin | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-li-zongren, wp-hu-hanmin | single source; not cross-checked |
 
@@ -1791,6 +1912,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Sténio Vincent; the United States occupation ended in August 1934. | estimated | ws-haiti, rulers-rulh, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 2615000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series HTI ("Haiti"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":12860,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series HTI (1930: 2422 thousand, 1936: 2615 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for HTI in 1936; not interpolated |
 
 ### HBC: Hebei–Chahar (autonomous_regime, playable)
@@ -1807,6 +1929,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Semi-autonomous council under General Song Zheyuan, created on 18 December 1935 under Japanese pressure to rule Hebei and Chahar and reporting to the Executive Yuan; from 24 December 1935 Japanese-backed Mongol forces moved into northern Chahar. | estimated | wp-hebei-chahar-political-council, wp-north-china-buffer-state-strategy, wp-actions-in-inner-mongolia-1933-1936 | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-hebei-chahar-political-council, wp-north-china-buffer-state-strategy | single source; not cross-checked |
 
@@ -1824,6 +1947,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-hong-kong | single source; not cross-checked |
 
@@ -1841,6 +1965,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Tiburcio Carías Andino, in office since 1933. | estimated | ws-honduras, rulers-rulh | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 1060000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series HND ("Honduras"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":18428,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series HND (1930: 950 thousand, 1936: 1060 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1741 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series HND ("Honduras"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### HUN: Hungary (sovereign_state, playable)
@@ -1857,6 +1982,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Kingdom under the authoritarian regency of Miklós Horthy. | estimated | ws-hungary, rulers-rulh, wp-kingdom-of-hungary-1920-1946 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 9046000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series HUN ("Hungary"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":7508,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series HUN (1930: 8649 thousand, 1936: 9046 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4173 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series HUN ("Hungary"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### IFN: Ifni (colony)
@@ -1873,6 +1999,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ESP | true | estimated | wp-ifni | single source; not cross-checked |
 
@@ -1890,6 +2017,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-indochina | single source; not cross-checked |
 
@@ -1907,6 +2035,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-raj | single source; not cross-checked |
 
@@ -1924,6 +2053,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Unitary parliamentary constitutional monarchy and British dominion. | estimated | ws-ireland, rulers-ruli, wp-irish-free-state | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 2967000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series IRL ("Ireland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":2265,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series IRL (1930: 2927 thousand, 1936: 2967 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4865 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series IRL ("Ireland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### IRN: Iran (sovereign_state, playable)
@@ -1940,6 +2070,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Semi-constitutional monarchy under Reza Shah Pahlavi, shah since 1925. | estimated | ws-iran, rulers-ruli, wp-pahlavi-iran | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for IRN in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for IRN in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for IRN in 1936; not interpolated |
 
 ### IRQ: Iraq (sovereign_state, playable)
@@ -1956,6 +2087,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Unitary constitutional monarchy; formal British administration ended in 1932 under the Anglo-Iraqi Treaty of 1930. | estimated | ws-iraq, rulers-ruli, wp-kingdom-of-iraq | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for IRQ in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for IRQ in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for IRQ in 1936; not interpolated |
 
 ### ISL: Iceland (sovereign_state, playable)
@@ -1972,6 +2104,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Parliamentary constitutional monarchy in personal union with Denmark under the 1918 Act of Union. | estimated | ws-iceland, rulers-ruli, wp-kingdom-of-iceland, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for ISL in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for ISL in 1930; growth not computed, not interpolated |
 | gdpPerCapita | 4312.97492634776 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ISL ("Iceland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 | relationships.personal_union:DEN | true | estimated | wp-danish-icelandic-act-of-union | single source; not cross-checked |
 | relationships.external_relations_conducted_by:DEN | true | estimated | wp-kingdom-of-iceland | single source; not cross-checked |
@@ -1990,6 +2123,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Constitutional monarchy under the fascist dictatorship of Benito Mussolini. | estimated | ws-italy, rulers-ruli, wp-kingdom-of-italy | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | fascist | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 42750000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ITA ("Italy"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":7849,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ITA (1930: 40791 thousand, 1936: 42750 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4471 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ITA ("Italy"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### JAM: Jamaica (colony)
@@ -2006,6 +2140,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-colony-of-jamaica | single source; not cross-checked |
 
@@ -2023,6 +2158,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-jabal-druze-state | single source; not cross-checked |
 
@@ -2040,6 +2176,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-unfederated-malay-states | single source; not cross-checked |
 
@@ -2057,6 +2194,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Semi-constitutional monarchy under the 1889 Meiji constitution. | estimated | ws-japan, rulers-ruljk, wp-empire-of-japan | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 70171000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series JPN ("Japan"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":14924,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series JPN (1930: 64203 thousand, 1936: 70171 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 3985.5455811900006 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series JPN ("Japan"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### KAR: Karafuto (colony)
@@ -2073,6 +2211,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:JPN | true | estimated | wp-karafuto-prefecture | single source; not cross-checked |
 
@@ -2090,6 +2229,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-unfederated-malay-states | single source; not cross-checked |
 
@@ -2107,6 +2247,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-unfederated-malay-states | single source; not cross-checked |
 
@@ -2124,6 +2265,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-kenya-colony | single source; not cross-checked |
 
@@ -2141,6 +2283,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:JPN | true | estimated | wp-korea-under-japanese-rule | single source; not cross-checked |
 
@@ -2158,6 +2301,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-emirate-of-kuwait | single source; not cross-checked |
 
@@ -2175,6 +2319,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-guangzhouwan | single source; not cross-checked |
 
@@ -2192,6 +2337,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:JPN | true | estimated | wp-kwantung-leased-territory | single source; not cross-checked |
 
@@ -2209,6 +2355,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Authoritarian rule of Prime Minister Kārlis Ulmanis after his 1934 self-coup, which dissolved the Saeima and all political parties. | estimated | ws-latvia, rulers-rull, wp-1934-latvian-coup | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for LVA in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for LVA in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for LVA in 1936; not interpolated |
 
 ### LBY: Libya (colony)
@@ -2225,6 +2372,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ITA | true | estimated | wp-italian-libya | single source; not cross-checked |
 
@@ -2242,6 +2390,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-greater-lebanon | single source; not cross-checked |
 
@@ -2259,6 +2408,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Edwin Barclay of the True Whig Party. | estimated | ws-liberia, rulers-rull | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for LBR in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for LBR in 1930; growth not computed, not interpolated |
 | gdpPerCapita | 1465.040590405904 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series LBR ("Liberia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### LIE: Liechtenstein (sovereign_state, playable)
@@ -2275,6 +2425,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Principality under Prince Franz I, in customs union with Switzerland since 1924. | estimated | ws-liechtenstein, rulers-rull | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.external_relations_conducted_by:SUI | true | estimated | wp-liechtenstein | single source; not cross-checked |
 
@@ -2292,6 +2443,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-weihaiwei | single source; not cross-checked |
 
@@ -2309,6 +2461,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-alawite-state | single source; not cross-checked |
 
@@ -2326,6 +2479,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Authoritarian regime led by Antanas Smetona since the 1926 coup. | estimated | ws-lithuania, rulers-rull, wp-1926-lithuanian-coup | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for LTU in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for LTU in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for LTU in 1936; not interpolated |
 
 ### LUX: Luxembourg (sovereign_state, playable)
@@ -2342,6 +2496,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Grand duchy under Grand Duchess Charlotte, with a government led by a prime minister. | estimated | ws-luxembourg, rulers-rull | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for LUX in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for LUX in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for LUX in 1936; not interpolated |
 
 ### LWI: Leeward Islands (colony)
@@ -2358,6 +2513,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-leeward-islands | single source; not cross-checked |
 
@@ -2375,6 +2531,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-macau | single source; not cross-checked |
 
@@ -2392,6 +2549,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy established by Japan in Manchuria, a puppet state of Japan; WorldStatesmen lists the Kwantung Army commanders alongside its government. | estimated | ws-china, rulers-rulc2, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.client_of:JPN | true | estimated | wp-manchukuo | single source; not cross-checked |
 | relationships.sovereignty_claimed_by:CHN | true | estimated | wp-manchukuo | single source; not cross-checked |
@@ -2410,6 +2568,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-protectorate-in-morocco | single source; not cross-checked |
 
@@ -2427,6 +2586,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Principality under Prince Louis II, with a government led by a minister of state. | estimated | ws-monaco, rulers-rulm2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 
 ### MDG: Madagascar (colony)
@@ -2443,6 +2603,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-madagascar | single source; not cross-checked |
 
@@ -2460,6 +2621,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-sultanate-of-the-maldive-islands | single source; not cross-checked |
 
@@ -2477,6 +2639,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Lázaro Cárdenas, of the PNR party. | estimated | ws-mexico, rulers-rulm2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 19040000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series MEX ("Mexico"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":17330,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series MEX (1930: 17175 thousand, 1936: 19040 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2444 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series MEX ("Mexico"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### MLT: Malta (colony)
@@ -2493,6 +2656,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-crown-colony-of-malta | single source; not cross-checked |
 
@@ -2510,6 +2674,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | One-party communist state of the Mongolian People's Revolutionary Party and a satellite state of the Soviet Union. | estimated | ws-mongolia, rulers-rulm2, wp-mongolian-people-s-republic, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | communist | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for MNG in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for MNG in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for MNG in 1936; not interpolated |
 | relationships.sovereignty_claimed_by:CHN | true | estimated | wp-mongolian-people-s-republic | single source; not cross-checked |
 | relationships.client_of:SOV | true | estimated | wp-mongolian-people-s-republic | single source; not cross-checked |
@@ -2528,6 +2693,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-mozambique | single source; not cross-checked |
 
@@ -2545,6 +2711,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-martinique | single source; not cross-checked |
 
@@ -2562,6 +2729,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-mauritius | single source; not cross-checked |
 
@@ -2579,6 +2747,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-north-borneo | single source; not cross-checked |
 
@@ -2596,6 +2765,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-new-caledonia | single source; not cross-checked |
 
@@ -2613,6 +2783,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy in which the hereditary Rana prime ministers held real power and the king was a figurehead. | estimated | ws-nepal, rulers-ruln1, wp-rana-dynasty | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for NPL in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for NPL in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for NPL in 1936; not interpolated |
 
 ### NFL: Newfoundland (colony)
@@ -2629,6 +2800,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-dominion-of-newfoundland | single source; not cross-checked |
 
@@ -2646,6 +2818,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-colonial-nigeria | single source; not cross-checked |
 
@@ -2663,6 +2836,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:AUS | true | estimated | wp-territory-of-new-guinea | single source; not cross-checked |
 
@@ -2680,6 +2854,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-new-hebrides | single source; not cross-checked |
 | relationships.overlord:FRA | true | estimated | wp-new-hebrides | single source; not cross-checked |
@@ -2698,6 +2873,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Juan Bautista Sacasa; Anastasio Somoza García commanded the National Guard. | estimated | ws-nicaragua, rulers-ruln2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 750000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NIC ("Nicaragua"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":16464,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series NIC (1930: 680 thousand, 1936: 750 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1583 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NIC ("Nicaragua"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### NIU: Niue (colony)
@@ -2714,6 +2890,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:NZL | true | estimated | wp-niue | single source; not cross-checked |
 
@@ -2731,6 +2908,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under Queen Wilhelmina, with a government led by a prime minister; it held three colonies. | estimated | ws-netherlands, rulers-ruln1, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 8516000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NLD ("Netherlands"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":12935,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series NLD (1930: 7884 thousand, 1936: 8516 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 8273 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NLD ("Netherlands"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### NOR: Norway (sovereign_state, playable)
@@ -2747,6 +2925,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King Haakon VII, with a government led by a prime minister. | estimated | ws-norway, rulers-ruln2 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 2904000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NOR ("Norway"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":5678,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series NOR (1930: 2807 thousand, 1936: 2904 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 6432 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NOR ("Norway"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### NRH: Northern Rhodesia (protectorate)
@@ -2763,6 +2942,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-northern-rhodesia | single source; not cross-checked |
 
@@ -2780,6 +2960,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:AUS | true | estimated | wp-nauru | single source; not cross-checked |
 
@@ -2797,6 +2978,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Province ruled by the Hui Muslim warlord Ma Hongkui of the Ma clique, allied with Chiang Kai-shek. | estimated | wp-ma-hongkui, wp-ningxia | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-ma-hongkui | single source; not cross-checked |
 
@@ -2814,6 +2996,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-nyasaland | single source; not cross-checked |
 
@@ -2831,6 +3014,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | British dominion and Commonwealth realm; the monarch was represented by a governor-general, and the government was led by a prime minister. | estimated | ws-new-zealand, rulers-ruln1, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 1573000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NZL ("New Zealand"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":8737,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series NZL (1930: 1493 thousand, 1936: 1573 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 9309 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series NZL ("New Zealand"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### OMA: Muscat and Oman (sovereign_state, playable)
@@ -2847,6 +3031,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Absolute monarchy under Sultan Said bin Taimur, a de facto British protected state; the interior was in practice run by the Imamate of Oman. | estimated | ws-oman, rulers-ruln2, wp-muscat-and-oman | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for OMN in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for OMN in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for OMN in 1936; not interpolated |
 
 ### PAL: Palestine (mandate)
@@ -2863,6 +3048,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-mandatory-palestine | single source; not cross-checked |
 
@@ -2880,6 +3066,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Harmodio Arias Madrid; the United States held the Panama Canal Zone. | estimated | ws-panama, rulers-rulp1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 608000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PAN ("Panama"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":28054,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series PAN (1930: 515 thousand, 1936: 608 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2507 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PAN ("Panama"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### PAP: Papua (colony)
@@ -2896,6 +3083,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:AUS | true | estimated | wp-territory-of-papua | single source; not cross-checked |
 
@@ -2913,6 +3101,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic governed by the Liberal Party, just after the Chaco War. | estimated | ws-paraguay, rulers-rulp1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 1012000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PRY ("Paraguay"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":23567,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series PRY (1930: 880 thousand, 1936: 1012 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for PRY in 1936; not interpolated |
 
 ### PCZ: Panama Canal Zone (leased_territory)
@@ -2929,6 +3118,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:USA | true | estimated | wp-panama-canal-zone | single source; not cross-checked |
 
@@ -2946,6 +3136,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under General Óscar Benavides, president since 1933. | estimated | ws-peru, rulers-rulp1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 6038000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PER ("Peru"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":16293,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series PER (1930: 5480 thousand, 1936: 6038 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 3078 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PER ("Peru"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### PGU: Portuguese Guinea (colony)
@@ -2962,6 +3153,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-guinea | single source; not cross-checked |
 
@@ -2979,6 +3171,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:USA | true | estimated | wp-commonwealth-of-the-philippines | single source; not cross-checked |
 
@@ -2996,6 +3189,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-india | single source; not cross-checked |
 
@@ -3013,6 +3207,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-pitcairn-islands | single source; not cross-checked |
 
@@ -3030,6 +3225,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Semi-presidential republic under the Sanation (Sanacja) camp, with an authoritarian constitution approved in 1935. | estimated | ws-poland, rulers-rulp2, wp-second-polish-republic | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 30471000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series POL ("Poland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":12969,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series POL (1930: 28204 thousand, 1936: 30471 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2590 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series POL ("Poland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### POR: Portugal (sovereign_state, playable)
@@ -3046,6 +3242,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Corporative single-party state (Estado Novo) under the 1933 constitution, led by Prime Minister António de Oliveira Salazar. | estimated | ws-portugal, rulers-rulp2, wp-estado-novo-portugal | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 7305000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PRT ("Portugal"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":12408,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series PRT (1930: 6784 thousand, 1936: 7305 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2428 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series PRT ("Portugal"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### PRI: Puerto Rico (colony)
@@ -3062,6 +3259,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:USA | true | estimated | wp-puerto-rico | single source; not cross-checked |
 
@@ -3079,6 +3277,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-unfederated-malay-states | single source; not cross-checked |
 
@@ -3096,6 +3295,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-timor | single source; not cross-checked |
 
@@ -3113,6 +3313,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-polynesia | single source; not cross-checked |
 
@@ -3130,6 +3331,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-history-of-qatar | single source; not cross-checked |
 
@@ -3147,6 +3349,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Province ruled by the Hui Muslim Ma family: Ma Lin was governor while his nephew Ma Bufang held military power; its army guarded the Yushu and Kham borderlands against Tibet. | estimated | wp-ma-lin-warlord, wp-ma-bufang, wp-qinghai-tibet-war | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-ma-hongkui, wp-tibet-1912-1951 | single source; not cross-checked |
 
@@ -3164,6 +3367,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-reunion | single source; not cross-checked |
 
@@ -3181,6 +3385,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Constitutional monarchy under King Carol II, with a government led by a prime minister. | estimated | ws-romania, rulers-rulqr, wp-kingdom-of-romania | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 15256000 | estimated | maddison-2023, wp-kingdom-of-romania | single source; not cross-checked; MPD 2023 series ROU ("Romania"), year 1936; population is the mid-year figure. The series appears to be in post-war borders: it gives 14,141k for 1930, while Wikipedia (Kingdom of Romania) gives 18,057,028 for the 1930 census, so the value is probably about 22% below Greater Romania |
+| populationGrowth | {"annualPpm":12729,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ROU (1930: 14141 thousand, 1936: 15256 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1585.2467071691367 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023, wp-kingdom-of-romania | single source; not cross-checked; MPD 2023 series ROU ("Romania"), year 1936; population is the mid-year figure. The series appears to be in post-war borders: it gives 14,141k for 1930, while Wikipedia (Kingdom of Romania) gives 18,057,028 for the 1930 census, so the value is probably about 22% below Greater Romania |
 
 ### RUA: Ruanda-Urundi (mandate)
@@ -3197,6 +3402,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:BEL | true | estimated | wp-ruanda-urundi | single source; not cross-checked |
 
@@ -3214,6 +3420,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | British dominion and Commonwealth realm, independent in law since December 1931; the government was led by a prime minister. | estimated | ws-south-africa, rulers-ruls2, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for ZAF in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for ZAF in 1930; growth not computed, not interpolated |
 | gdpPerCapita | 3048 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series ZAF ("South Africa"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### SAH: Spanish Sahara (colony)
@@ -3230,6 +3437,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ESP | true | estimated | wp-spanish-sahara | single source; not cross-checked |
 
@@ -3247,6 +3455,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Maximiliano Hernández Martínez, a general. | estimated | ws-el-salvador, rulers-rule | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 1550000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series SLV ("El Salvador"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":12344,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series SLV (1930: 1440 thousand, 1936: 1550 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1572 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series SLV ("El Salvador"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### SAR: Sarawak (protectorate)
@@ -3263,6 +3472,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-raj-of-sarawak | single source; not cross-checked |
 
@@ -3280,6 +3490,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King Ibn Saud (Abd al-Aziz), proclaimed as the Kingdom of Saudi Arabia in 1932. | estimated | ws-saudi-arabia, rulers-ruls1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for SAU in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for SAU in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for SAU in 1936; not interpolated |
 
 ### SCH: Sichuan (autonomous_regime, playable)
@@ -3296,6 +3507,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Province shared by five or six warlords, of whom Liu Xiang, chairman of the provincial government with Chiang Kai-shek's support, was the most influential. | estimated | wp-sichuan-clique, wp-liu-xiang-warlord | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-sichuan-clique, wp-liu-xiang-warlord | single source; not cross-checked |
 
@@ -3313,6 +3525,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-crown-colony-of-the-seychelles | single source; not cross-checked |
 
@@ -3330,6 +3543,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-saint-helena | single source; not cross-checked |
 
@@ -3347,6 +3561,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Warlord regime of Yan Xishan over Shanxi province, with Suiyuan governed by his officer Fu Zuoyi; it accepted the nominal authority of the Nationalist government. | estimated | wp-yan-xishan, wp-yanan-soviet, wp-suiyuan, wp-fu-zuoyi | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-yanan-soviet, wp-nationalist-government | single source; not cross-checked |
 
@@ -3364,6 +3579,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Constitutional monarchy since the 1932 revolution, with the government dominated by the military and the People's Party. | estimated | ws-thailand, rulers-rult | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 14379000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series THA ("Thailand"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":25096,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series THA (1930: 12392 thousand, 1936: 14379 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for THA in 1936; not interpolated |
 
 ### SLE: Sierra Leone (colony)
@@ -3380,6 +3596,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-sierra-leone-colony-and-protectorate | single source; not cross-checked |
 
@@ -3397,6 +3614,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ESP | true | estimated | wp-spanish-protectorate-in-morocco | single source; not cross-checked |
 
@@ -3414,6 +3632,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic headed by Captains Regent. | estimated | ws-san-marino, rulers-ruls1 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | other | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 
 ### SOL: Solomon Islands (protectorate)
@@ -3430,6 +3649,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-solomon-islands | single source; not cross-checked |
 
@@ -3447,6 +3667,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:ITA | true | estimated | wp-italian-somaliland | single source; not cross-checked |
 
@@ -3464,6 +3685,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Federal communist state; Joseph Stalin was General Secretary of the Communist Party. | estimated | ws-russia, rulers-rulqr, wp-soviet-union | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | communist | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 181502000 | estimated | maddison-2023, wp-1937-soviet-census, wp-1939-soviet-census | single source; not cross-checked; MPD 2023 series SUN ("Former USSR"), year 1936; population is the mid-year figure. The series appears to be in post-1945 borders: it gives 181,502k for 1936, while Wikipedia gives about 162 million for the 1937 Soviet census and 170,467,186 for the 1939 census, so the value is probably about 11–13% above the 1936 polity |
+| populationGrowth | {"annualPpm":6856,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series SUN (1930: 174212 thousand, 1936: 181502 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 3174 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023, wp-1937-soviet-census, wp-1939-soviet-census | single source; not cross-checked; MPD 2023 series SUN ("Former USSR"), year 1936; population is the mid-year figure. The series appears to be in post-1945 borders: it gives 181,502k for 1936, while Wikipedia gives about 162 million for the 1937 Soviet census and 170,467,186 for the 1939 census, so the value is probably about 11–13% above the 1936 polity |
 
 ### SPM: Saint Pierre and Miquelon (colony)
@@ -3480,6 +3702,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-saint-pierre-and-miquelon | single source; not cross-checked |
 
@@ -3497,6 +3720,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-southern-rhodesia | single source; not cross-checked |
 
@@ -3514,6 +3738,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:JPN | true | estimated | wp-south-seas-mandate | single source; not cross-checked |
 
@@ -3531,6 +3756,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:POR | true | estimated | wp-portuguese-sao-tome-and-principe | single source; not cross-checked |
 
@@ -3548,6 +3774,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-straits-settlements | single source; not cross-checked |
 
@@ -3565,6 +3792,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-anglo-egyptian-sudan | single source; not cross-checked |
 | relationships.overlord:EGY | true | estimated | wp-anglo-egyptian-sudan | single source; not cross-checked |
@@ -3583,6 +3811,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Federal republic governed collectively by the Federal Council. | estimated | ws-switzerland, rulers-ruls3 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 4168000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CHE ("Switzerland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":4757,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CHE (1930: 4051 thousand, 1936: 4168 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 9301.84625825247 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series CHE ("Switzerland"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### SUR: Surinam (colony)
@@ -3599,6 +3828,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:NLD | true | estimated | wp-surinam-dutch-colony | single source; not cross-checked |
 
@@ -3616,6 +3846,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:SAF | true | estimated | wp-south-west-africa | single source; not cross-checked |
 
@@ -3633,6 +3864,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Monarchy under King Gustaf V, with a government led by a prime minister. | estimated | ws-sweden, rulers-ruls3 | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 6259000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series SWE ("Sweden"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":3450,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series SWE (1930: 6131 thousand, 1936: 6259 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 7396 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series SWE ("Sweden"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### SWZ: Swaziland (protectorate)
@@ -3649,6 +3881,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-history-of-eswatini | single source; not cross-checked |
 
@@ -3666,6 +3899,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-mandate-for-syria-and-the-lebanon | single source; not cross-checked |
 
@@ -3683,6 +3917,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-tanganyika-territory | single source; not cross-checked |
 
@@ -3700,6 +3935,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | other | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:MAR | true | estimated | wp-tangier-international-zone | single source; not cross-checked |
 
@@ -3717,6 +3953,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Dual religious and secular government in Lhasa, led by a regent after the 13th Dalai Lama died in 1933. | estimated | ws-china, rulers-rulc2, wp-tibet-1912-1951, wp-jamphel-yeshe-gyaltsen | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | other | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.sovereignty_claimed_by:CHN | true | estimated | wp-tibet-1912-1951 | single source; not cross-checked |
 
@@ -3734,6 +3971,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-tokelau | single source; not cross-checked |
 
@@ -3751,6 +3989,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Constitutional monarchy under Queen Sālote Tupou III, a British protected state. | estimated | ws-tonga, rulers-rult, wp-tonga | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | constitutional_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.external_relations_conducted_by:GBR | true | estimated | wp-tonga | single source; not cross-checked |
 
@@ -3768,6 +4007,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-unfederated-malay-states | single source; not cross-checked |
 
@@ -3785,6 +4025,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-history-of-trinidad-and-tobago | single source; not cross-checked |
 
@@ -3802,6 +4043,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-emirate-of-transjordan | single source; not cross-checked |
 
@@ -3819,6 +4061,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-trucial-states | single source; not cross-checked |
 
@@ -3836,6 +4079,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-french-protectorate-of-tunisia | single source; not cross-checked |
 
@@ -3853,6 +4097,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | One-party republic of the Republican People's Party under President Mustafa Kemal Atatürk. | estimated | ws-turkey, rulers-rult, wp-one-party-period-of-turkey | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 16434000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series TUR ("Turkey"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":16148,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series TUR (1930: 14928 thousand, 1936: 16434 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 2034 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series TUR ("Turkey"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### TUV: Tannu Tuva (partially_recognised_state, playable)
@@ -3869,6 +4114,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Communist state of the Tuvan People's Revolutionary Party, its only party, and a satellite state of the Soviet Union. | estimated | ws-russia, rulers-rulqr, wp-tuvan-people-s-republic, wp-list-of-sovereign-states-in-the-1930s | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | communist | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.client_of:SOV | true | estimated | wp-list-of-sovereign-states-in-the-1930s | single source; not cross-checked |
 
@@ -3886,6 +4132,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:JPN | true | estimated | wp-taiwan-under-japanese-rule | single source; not cross-checked |
 
@@ -3903,6 +4150,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-protectorate-of-uganda | single source; not cross-checked |
 
@@ -3920,6 +4168,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Gabriel Terra, with a constitution adopted in 1934. | estimated | ws-uruguay, rulers-rulu | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 1889000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series URY ("Uruguay"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":16434,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series URY (1930: 1713 thousand, 1936: 1889 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 4790 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series URY ("Uruguay"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### USA: United States (sovereign_state, playable)
@@ -3936,6 +4185,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Franklin D. Roosevelt. | estimated | ws-united-states, rulers-rulu | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | liberal_democracy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 128681000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series USA ("United States"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":6645,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series USA (1930: 123668 thousand, 1936: 128681 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 10568.012351747955 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series USA ("United States"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### VAT: Vatican City (sovereign_state, playable)
@@ -3952,6 +4202,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Sovereign state of the Pope, created by the 1929 Lateran Treaty. | estimated | ws-vatican, rulers-rulvw | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 
 ### VEN: Venezuela (sovereign_state, playable)
@@ -3968,6 +4219,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Republic under President Eleazar López Contreras, in office since Juan Vicente Gómez died in December 1935. | estimated | ws-venezuela, rulers-rulvw | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 3510000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series VEN ("Venezuela (Bolivarian Republic of)"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":10335,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series VEN (1930: 3300 thousand, 1936: 3510 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 3904 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series VEN ("Venezuela (Bolivarian Republic of)"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### VIR: US Virgin Islands (colony)
@@ -3984,6 +4236,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:USA | true | estimated | wp-united-states-virgin-islands | single source; not cross-checked |
 
@@ -4001,6 +4254,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:FRA | true | estimated | wp-wallis-and-futuna | single source; not cross-checked |
 
@@ -4018,6 +4272,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:NZL | true | estimated | wp-territory-of-western-samoa | single source; not cross-checked |
 
@@ -4035,6 +4290,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-british-windward-islands | single source; not cross-checked |
 
@@ -4052,6 +4308,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Personal fiefdom of the warlord Liu Wenhui in eastern Kham (Xikang), the Chinese side of the 1932 partition of Kham with Tibet on the upper Yangtze (Jinsha). | estimated | wp-liu-wenhui, wp-xikang, wp-kham | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-liu-wenhui | single source; not cross-checked |
 
@@ -4069,6 +4326,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Military governorship of Sheng Shicai, dependent on Soviet military help ("Six Great Policies", December 1934); southern Xinjiang around Khotan was held by Ma Hushan's division ("Tunganistan"), which is drawn inside Xinjiang. | estimated | wp-sheng-shicai, wp-tunganistan | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-tunganistan, wp-sheng-shicai | single source; not cross-checked |
 | relationships.client_of:SOV | true | estimated | wp-sheng-shicai | single source; not cross-checked |
@@ -4087,6 +4345,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Islamic absolute monarchy under the Zaydi King-Imam Yahya. | estimated | ws-yemen, rulers-rulyz, wp-kingdom-of-yemen | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | absolute_monarchy | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 value for YEM in 1936; not interpolated |
+| populationGrowth | — | unknown |  | no usable MPD 2023 population for YEM in 1930; growth not computed, not interpolated |
 | gdpPerCapita | — | unknown |  | no MPD 2023 value for YEM in 1936; not interpolated |
 
 ### YUG: Yugoslavia (sovereign_state, playable)
@@ -4103,6 +4362,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Constitutional monarchy under a regency for the minor King Peter II. | estimated | ws-serbia, rulers-ruls2, wp-kingdom-of-yugoslavia | our own summary, not a quotation; every claim is stated in a cited source |
 | regimeCategory | authoritarian | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | 15651000 | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series YUG ("Former Yugoslavia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
+| populationGrowth | {"annualPpm":13899,"fromYear":1930,"toYear":1936} | estimated | maddison-2023 | single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series YUG (1930: 14407 thousand, 1936: 15651 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note) |
 | gdpPerCapita | 1863 2011$ (MPD 2023 real GDP per capita) | estimated | maddison-2023 | single source; not cross-checked; MPD 2023 series YUG ("Former Yugoslavia"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936 |
 
 ### YUN: Yunnan (autonomous_regime, playable)
@@ -4119,6 +4379,7 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | Largely autonomous provincial rule of the warlord Long Yun, loyal to Chiang Kai-shek on condition of non-interference. | estimated | wp-long-yun, wp-yunnan-clique | our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked |
 | regimeCategory | military_regime | gameplay |  | gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.nominal_authority_of:CHN | true | estimated | wp-long-yun | single source; not cross-checked |
 
@@ -4136,5 +4397,6 @@ Value, confidence and sources of every fact; notes give the reason for estimated
 | governmentDescription | — | unknown |  |  |
 | regimeCategory | colonial_administration | gameplay |  | gameplay classification for game rules, not a historical claim |
 | population | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
+| populationGrowth | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | gdpPerCapita | — | unknown |  | no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json) |
 | relationships.overlord:GBR | true | estimated | wp-sultanate-of-zanzibar | single source; not cross-checked |

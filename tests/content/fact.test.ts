@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { factSchema, localizedTextSchema, sourceIdSchema, sourceSchema } from '../../src/content/schema';
+import { factSchema, localizedTextSchema, polityDataSchema, sourceIdSchema, sourceSchema } from '../../src/content/schema';
 import type { Fact, ScenarioBundle } from '../../src/content/schema';
 import { validateBundle } from '../../src/content/validate';
 import { minimalBundle, pol, src } from './fixtures/minimalBundle';
@@ -182,6 +182,7 @@ describe('Fact rules apply to every Fact field', () => {
     'governmentDescription',
     'regimeCategory',
     'population',
+    'populationGrowth',
     'gdpPerCapita',
   ] as const;
 
@@ -245,4 +246,20 @@ describe('Fact rules apply to every Fact field', () => {
 
   it('unknown confidence with null value stays valid for non-status fields', () =>
     expectValid((b) => set(b, 'population', { value: null, confidence: 'unknown', sources: [] })));
+});
+
+describe('populationGrowth shape', () => {
+  const growth = polityDataSchema.shape.populationGrowth;
+  const fact = (value: unknown) => ({ value, confidence: 'estimated', sources: ['s1'], note: 'n' });
+
+  it('takes an integer annualPpm over 1930 to 1936', () => {
+    expect(growth.safeParse(fact({ annualPpm: -1200, fromYear: 1930, toYear: 1936 })).success).toBe(true);
+    expect(growth.safeParse({ value: null, confidence: 'unknown', sources: [] }).success).toBe(true);
+  });
+
+  it('rejects a fractional rate, another window and extra keys', () => {
+    expect(growth.safeParse(fact({ annualPpm: 10.5, fromYear: 1930, toYear: 1936 })).success).toBe(false);
+    expect(growth.safeParse(fact({ annualPpm: 10, fromYear: 1929, toYear: 1936 })).success).toBe(false);
+    expect(growth.safeParse(fact({ annualPpm: 10, fromYear: 1930, toYear: 1936, x: 1 })).success).toBe(false);
+  });
 });

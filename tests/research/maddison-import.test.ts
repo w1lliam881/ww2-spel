@@ -55,6 +55,43 @@ describe('importMaddison', () => {
   });
 });
 
+describe('importMaddison populationGrowth (1930 -> 1936)', () => {
+  const polMap: MaddisonMap = { POL: { code: 'POL', borderNote: 'single source; not cross-checked; MPD series for Poland' } };
+  const pol = (year: number, pop: number | null): MaddisonRow => ({ countrycode: 'POL', country: 'Poland', year, gdppc: 2000, pop });
+
+  it('derives annualPpm = round(((32000 / 30000) ** (1/6) - 1) * 1e6) = 10814', () => {
+    // By hand: 1.010814^6 * 30000 = 31999.91 and 1.010815^6 * 30000 = 32000.10, so the rate is 10814.x ppm.
+    const out = importMaddison([pol(1930, 30000), pol(1936, 32000)], polMap, 1936);
+    const g = out['POL']?.populationGrowth;
+    expect(g?.value).toEqual({ annualPpm: 10814, fromYear: 1930, toYear: 1936 });
+    expect(g?.confidence).toBe('estimated');
+    expect(g?.sources).toEqual(['maddison-2023']);
+    expect(g?.note).toMatch(/^single source; not cross-checked; derived:/);
+    expect(g?.note).toMatch(/border changes between 1930 and 1936 inside the MPD series are not adjusted/);
+  });
+
+  it('a negative change gives a negative rate', () => {
+    const out = importMaddison([pol(1930, 32000), pol(1936, 30000)], polMap, 1936);
+    expect(out['POL']?.populationGrowth.value?.annualPpm).toBe(Math.round(((30000 / 32000) ** (1 / 6) - 1) * 1e6));
+    expect(out['POL']?.populationGrowth.value?.annualPpm).toBeLessThan(0);
+  });
+
+  it('is unknown, never interpolated, when the 1930 row is missing', () => {
+    const out = importMaddison([pol(1929, 29000), pol(1931, 31000), pol(1936, 32000)], polMap, 1936);
+    expect(out['POL']?.populationGrowth).toMatchObject({ value: null, confidence: 'unknown', sources: [] });
+    expect(out['POL']?.populationGrowth.note).toMatch(/1930.*not interpolated/);
+    expect(out['POL']?.population.value).toBe(32_000_000);
+  });
+
+  it('is unknown when either population value is null or the 1936 row is missing', () => {
+    expect(importMaddison([pol(1930, null), pol(1936, 32000)], polMap, 1936)['POL']?.populationGrowth.confidence).toBe('unknown');
+    expect(importMaddison([pol(1930, 30000), pol(1936, null)], polMap, 1936)['POL']?.populationGrowth.confidence).toBe('unknown');
+    const no1936 = importMaddison([pol(1930, 30000)], polMap, 1936)['POL']?.populationGrowth;
+    expect(no1936).toMatchObject({ value: null, confidence: 'unknown' });
+    expect(no1936?.note).toMatch(/1936.*not interpolated/);
+  });
+});
+
 describe('the pinned MPD 2023 file', () => {
   it('has a 1936 row for Germany and every mapped code', async () => {
     const rows = await readMaddisonFile(MADDISON_FILE);
@@ -62,5 +99,6 @@ describe('the pinned MPD 2023 file', () => {
     const codes = new Set(rows.map((r) => r.countrycode));
     const map = JSON.parse(readFileSync(MADDISON_MAP_FILE, 'utf8')) as MaddisonMap;
     expect(Object.values(map).filter((v) => !codes.has(v.code))).toEqual([]);
+    expect(rows.find((r) => r.countrycode === 'DEU' && r.year === 1930)?.pop).toEqual(expect.any(Number));
   }, 60_000);
 });

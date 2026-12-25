@@ -7,6 +7,8 @@ import {
   type GameState,
   type SystemDef,
 } from '../../src/engine';
+import { toScenarioInput } from '../../src/content/toScenarioInput';
+import { loadDataBundle } from '../../tools/data/validate-data';
 import { P, R, input } from './helpers';
 
 const fixture = (seed: number): GameState =>
@@ -45,7 +47,7 @@ function live(seed: number): GameState {
 }
 
 // Golden: changes only when simulated behaviour or the state shape changes on purpose.
-const GOLDEN = 'eb5b7178654e38d1';
+const GOLDEN = 'cc5aec4670e34999';
 
 it('replaying the command log reproduces the live state hash', () => {
   const played = live(42);
@@ -76,4 +78,34 @@ it('rejects log entries outside the replayed range or out of order', () => {
     replay(fixture(42), [{ tick: 5, command: mark }, { tick: 4, command: mark }], 10, SYSTEMS),
   ).toThrow(/order/);
   expect(() => replay(fixture(42), [], -1, SYSTEMS)).toThrow(/ticks/);
+});
+
+describe('the real 1936 bundle with the registered systems', () => {
+  // Golden: changes only when simulated behaviour, the state shape or the scenario data changes on purpose.
+  const REAL_GOLDEN = 'ebc0738df3c6617e';
+  const s0 = createInitialState(toScenarioInput(loadDataBundle()), { playerPolity: null, seed: 1 });
+  let s = s0;
+  for (let t = 1; t <= 365; t++) s = advance(s, []);
+
+  it('matches the golden hash after 365 ticks from seed 1', () => {
+    expect(s.date).toBe('1936-12-31');
+    expect(stateHash(s)).toBe(REAL_GOLDEN);
+  });
+
+  it('changes the polities with known growth and leaves the others null', () => {
+    const simulated = s0.polityIds.filter((id) => s0.polities[id]!.populationGrowthPpm !== null);
+    expect(simulated.length).toBeGreaterThan(0);
+    for (const id of s0.polityIds) {
+      const before = s0.polities[id]!;
+      const after = s.polities[id]!;
+      if (before.populationGrowthPpm === null) {
+        expect(after.population, id).toBeNull();
+      } else {
+        expect(after.population, id).not.toBe(before.population);
+        expect(Number.isSafeInteger(after.population), id).toBe(true);
+      }
+    }
+    // 11 month starts (February to December) in 365 days from 1 January.
+    expect(s.eventLog.filter((e) => e.type === 'population.monthly')).toHaveLength(11 * simulated.length);
+  });
 });

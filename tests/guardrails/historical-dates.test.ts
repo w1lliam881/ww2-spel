@@ -16,6 +16,14 @@ it.each([
   'const y = 1900;',
   'const y = 1999;',
   'if (parseIsoDate(d).y === 1936) x();',
+  'if (year >= 1939.0) war();',
+  'if (year >= 1939e0) war();',
+  'if (year >= 1_939) war();',
+  'if (year >= 19_39) war();',
+  'if (year >= 1.939e3) war();',
+  'if (year >= 1938.5) war();',
+  'if (year >= 0x793) war();',
+  'if (big >= 1939n) war();',
 ])('flags %s', (line) => {
   expect(findHistoricalDates(line), line).toHaveLength(1);
 });
@@ -28,6 +36,11 @@ it.each([
   'const ratio = 0.1936;',
   'const id = R_1936;',
   'const big = 19360;',
+  'const scale = 12e6;',
+  'const DIVISOR = 12_000_000;',
+  'const y = 2000.0;',
+  'const tiny = 1.939;',
+  'const v = randInt(id, 0, -2000, 2000);',
   '// The scenario starts on 1936-01-01, in 1936.',
   '/* 1939-09-01\n   1939 */ const x = 1;',
   "const url = 'https://example.org/a'; // 1936",
@@ -55,4 +68,8 @@ it('exempts only core/calendar.ts', () => {
 
 it('does not take a year inside a string for a numeric literal', () => {
   expect(findHistoricalDates("const s = 'population 1936';")).toEqual([]);
+});
+
+it('reports a normalised year literal with its line and token', () => {
+  expect(findHistoricalDates('const a = 1;\nif (y > 1_939) x();')).toEqual([{ line: 2, rule: 'historical year literal', text: '1_939' }]);
 });

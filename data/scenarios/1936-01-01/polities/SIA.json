@@ -122,5 +122,17 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for THA in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": {
+      "annualPpm": 25096,
+      "fromYear": 1930,
+      "toYear": 1936
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series THA (1930: 12392 thousand, 1936: 14379 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note)"
   }
 }

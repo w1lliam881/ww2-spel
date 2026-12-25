@@ -29,6 +29,7 @@ export const FACT_FIELDS = [
   'governmentDescription',
   'regimeCategory',
   'population',
+  'populationGrowth',
   'gdpPerCapita',
 ] as const satisfies readonly (keyof PolityData)[];
 export type FactField = (typeof FACT_FIELDS)[number];

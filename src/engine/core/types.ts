@@ -7,12 +7,34 @@ export type ScenarioInput = {
   scenarioId: string;
   dataVersion: string;
   startDate: string;
-  /** `overlords` = targets of 'overlord' relationships, in data order (overlords[0] is primary). */
-  polities: { id: string; legalStatus: string | null; overlords: string[]; playable: boolean }[];
+  /**
+   * `overlords` = targets of 'overlord' relationships, in data order (overlords[0] is primary).
+   * `population` (persons) and `populationGrowthPpm` (annual, parts per million) are the baseline
+   * values, `null` when unknown.
+   */
+  polities: {
+    id: string;
+    legalStatus: string | null;
+    overlords: string[];
+    playable: boolean;
+    population: number | null;
+    populationGrowthPpm: number | null;
+  }[];
   regions: { id: string; kind: string; owner: string | null; controller: string | null; claims: string[] }[];
 };
 
-export type PolityState = { id: string; legalStatus: string | null; overlords: string[]; playable: boolean };
+export type PolityState = {
+  id: string;
+  legalStatus: string | null;
+  overlords: string[];
+  playable: boolean;
+  /** Persons, an integer; `null` = not simulated (population or growth unknown). */
+  population: number | null;
+  /** Baseline annual growth in parts per million, an integer; `null` exactly when `population` is. */
+  populationGrowthPpm: number | null;
+  /** Integer carry of the population system, in units of person × ppm / 12 (one month at 1 ppm). */
+  populationRemainder: number;
+};
 export type RegionState = {
   id: string;
   kind: string;

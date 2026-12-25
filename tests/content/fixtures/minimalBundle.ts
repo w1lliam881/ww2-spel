@@ -30,6 +30,7 @@ function polity(id: PolityId, legalStatus: PolityData['legalStatus']['value'], c
     governmentDescription: est({ en: 'A government' }),
     regimeCategory: { value: 'authoritarian', confidence: 'gameplay', sources: [] },
     population: est(1000000),
+    populationGrowth: est({ annualPpm: 8000, fromYear: 1930 as const, toYear: 1936 as const }),
     gdpPerCapita: est({ amount: 3000, unit: '1990 international dollars' }),
   };
 }

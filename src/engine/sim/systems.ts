@@ -1,5 +1,6 @@
 import { dayOfWeek, isFirstOfMonth } from '../core/calendar';
 import type { EventEntry, GameState } from '../core/types';
+import { populationSystem } from '../systems/population/population';
 
 export type Cadence = 'daily' | 'weekly' | 'monthly';
 
@@ -16,7 +17,7 @@ export type SystemContext = {
 export type SystemDef = { id: string; cadence: Cadence; run(state: GameState, ctx: SystemContext): void };
 
 /** The registry, run in this fixed order on each tick a system is due. Stage 2 adds its systems here. */
-export const SYSTEMS: readonly SystemDef[] = [];
+export const SYSTEMS: readonly SystemDef[] = [populationSystem];
 
 /** Cadence check on the new date of a tick: daily always, weekly on Mondays, monthly on the 1st. */
 export function isDue(cadence: Cadence, date: string): boolean {

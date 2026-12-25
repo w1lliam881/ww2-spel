@@ -8,6 +8,8 @@ export const P = (id: string, over: Partial<P> = {}): P => ({
   legalStatus: 'sovereign_state',
   overlords: [],
   playable: true,
+  population: null,
+  populationGrowthPpm: null,
   ...over,
 });
 

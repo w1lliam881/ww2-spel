@@ -10,7 +10,14 @@ it('maps manifest, polities and regions, sorted by id', () => {
   expect(out.dataVersion).toBe('0.1.0');
   expect(out.polities.map((p) => p.id)).toEqual(['AAA', 'BBB', 'CCC']);
   expect(out.regions.map((r) => r.id)).toEqual(['R_A', 'R_B', 'R_C']);
-  expect(out.polities[2]).toEqual({ id: 'CCC', legalStatus: 'colony', overlords: ['AAA'], playable: true });
+  expect(out.polities[2]).toEqual({
+    id: 'CCC',
+    legalStatus: 'colony',
+    overlords: ['AAA'],
+    playable: true,
+    population: 1000000,
+    populationGrowthPpm: 8000,
+  });
   expect(out.regions[0]).toEqual({ id: 'R_A', kind: 'territory', owner: 'AAA', controller: 'AAA', claims: [] });
 });
 
@@ -63,4 +70,14 @@ it('shares no arrays with the bundle', () => {
   pol(b, 'CCC').relationships.push({ type: 'overlord', with: 'BBB', fact: pol(b, 'CCC').legalStatus as never });
   expect(out.regions[0]?.claims).toEqual([]);
   expect(out.polities[2]?.overlords).toEqual(['AAA']);
+});
+
+it('passes population and growth through, and unknown facts as null', () => {
+  const b = minimalBundle();
+  pol(b, 'BBB').population = { value: null, confidence: 'unknown', sources: [] };
+  pol(b, 'CCC').populationGrowth = { value: null, confidence: 'unknown', sources: [] };
+  const out = toScenarioInput(b);
+  expect(out.polities[0]).toMatchObject({ population: 1000000, populationGrowthPpm: 8000 });
+  expect(out.polities[1]).toMatchObject({ population: null, populationGrowthPpm: 8000 });
+  expect(out.polities[2]).toMatchObject({ population: 1000000, populationGrowthPpm: null });
 });

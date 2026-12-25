@@ -29,6 +29,7 @@ function checkPolity(out: Issues, b: ScenarioBundle, key: PolityId, p: PolityDat
     ['governmentDescription', p.governmentDescription],
     ['regimeCategory', p.regimeCategory],
     ['population', p.population],
+    ['populationGrowth', p.populationGrowth],
     ['gdpPerCapita', p.gdpPerCapita],
   ];
   for (const [name, fact] of facts) checkFact(out, `${base}.${name}`, fact, b.sources, name === 'regimeCategory');

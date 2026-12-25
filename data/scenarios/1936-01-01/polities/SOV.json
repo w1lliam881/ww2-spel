@@ -133,5 +133,17 @@
       "wp-1939-soviet-census"
     ],
     "note": "single source; not cross-checked; MPD 2023 series SUN (\"Former USSR\"), year 1936; population is the mid-year figure. The series appears to be in post-1945 borders: it gives 181,502k for 1936, while Wikipedia gives about 162 million for the 1937 Soviet census and 170,467,186 for the 1939 census, so the value is probably about 11–13% above the 1936 polity"
+  },
+  "populationGrowth": {
+    "value": {
+      "annualPpm": 6856,
+      "fromYear": 1930,
+      "toYear": 1936
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series SUN (1930: 174212 thousand, 1936: 181502 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note)"
   }
 }

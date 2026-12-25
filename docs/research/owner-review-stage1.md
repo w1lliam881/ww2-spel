@@ -196,3 +196,12 @@ Other known approximations:
 - **Carve residue (R39)** moved detached strips of R_CHN along modern provincial and national lines to the factions: 232 strips (about 6,250 km²) to R_XIN, 125 (about 1,210 km²) to R_YUN, 19 islands within 24 km (about 280 km²) to R_GDG, and smaller amounts to R_TIB, R_GXI, R_NXA and R_SHX.
 - **Rehe and Kwangchowan** are removed from the Hebei–Chahar, East Hebei and Guangdong carves by `subtract` rules; the checkpoints Chengde, Chifeng and Zhanjiang guard this. Points inside the hand-drawn areas are guarded too: Beihai (coast), Garzê and Ya'an (Xikang), Tongzhou (East Hebei), Guisui/Hohhot (Suiyuan), Wayaobu (CCP base) and the Chahar Province article coordinate (115° E 43° N, Chahar); Kalgan (Zhangjiakou) lies in modern Hebei.
 
+
+## 6. Population growth
+
+Stage 2 (Task 3) adds a `populationGrowth` fact to every polity: the compound annual growth from 1930 to 1936 in parts per million, `annualPpm = round(((pop1936 / pop1930) ** (1/6) − 1) × 1e6)`, derived offline by `npm run research:maddison` from the pinned MPD 2023 file. Every known value is `estimated`, single source (`maddison-2023`), not cross-checked. Border changes between 1930 and 1936 inside an MPD series are not adjusted, and a missing 1930 or 1936 value gives `unknown` (never interpolated). The monthly population system simulates only polities whose population and growth are both known; the others show "not simulated".
+
+- **51 polities** have a known growth rate: exactly the 51 with a known 1936 population. The other 170 are `unknown`.
+- **Range:** min 1 198 ppm (FRA), median 11 937 ppm (COL), max 28 054 ppm (PAN). No rate is negative.
+- **Rates with |annualPpm| > 30 000, for owner review:** none.
+- For reference, the six highest rates are above 20 000 ppm (2 % a year): BRA 20 485, GUA 22 168, PAR 23 567, ECU 24 587, SIA 25 096, PAN 28 054.

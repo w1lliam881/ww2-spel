@@ -118,5 +118,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for LVA in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for LVA in 1930; growth not computed, not interpolated"
   }
 }

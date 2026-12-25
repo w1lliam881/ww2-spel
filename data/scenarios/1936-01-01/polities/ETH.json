@@ -115,5 +115,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for ETH in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for ETH in 1930; growth not computed, not interpolated"
   }
 }
