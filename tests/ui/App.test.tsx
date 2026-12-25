@@ -21,7 +21,7 @@ function ready(screenName: 'select' | 'game' | 'credits'): void {
   useGameStore.setState({
     status: 'ready',
     bundle: b,
-    state: createInitialState(toScenarioInput(b), { playerPolity: screenName === 'game' ? 'AAA' : null }),
+    state: createInitialState(toScenarioInput(b), { playerPolity: screenName === 'game' ? 'AAA' : null, seed: 1 }),
     screen: screenName,
     lang: 'en',
     selectedPolity: null,

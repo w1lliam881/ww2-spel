@@ -27,6 +27,9 @@ export type GameStore = {
 
 let loadSeq = 0;
 
+/** Fixed seed until real seed handling arrives with the sim host. */
+const SEED = 1;
+
 export const useGameStore = create<GameStore>((set, get) => ({
   status: 'idle',
   error: null,
@@ -43,7 +46,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     try {
       const bundle = await loadScenario(`${import.meta.env.BASE_URL}generated`, id);
       if (seq !== loadSeq) return;
-      set({ status: 'ready', bundle, state: createInitialState(toScenarioInput(bundle), { playerPolity: null }) });
+      set({ status: 'ready', bundle, state: createInitialState(toScenarioInput(bundle), { playerPolity: null, seed: SEED }) });
     } catch (e) {
       if (seq !== loadSeq) return;
       set({ status: 'error', bundle: null, state: null, error: e instanceof Error ? e.message : String(e) });
@@ -57,7 +60,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { bundle, status } = get();
     if (status !== 'ready' || !bundle) throw new Error('scenario not loaded');
     // Throws (leaving the store untouched) for an unknown or non-playable polity.
-    const state = createInitialState(toScenarioInput(bundle), { playerPolity: id });
+    const state = createInitialState(toScenarioInput(bundle), { playerPolity: id, seed: SEED });
     set({ state, screen: 'game' });
   },
 
@@ -66,7 +69,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   back() {
     const { bundle, screen } = get();
     if (screen === 'game' && bundle) {
-      set({ screen: 'select', state: createInitialState(toScenarioInput(bundle), { playerPolity: null }) });
+      set({ screen: 'select', state: createInitialState(toScenarioInput(bundle), { playerPolity: null, seed: SEED }) });
     } else {
       set({ screen: 'select' });
     }

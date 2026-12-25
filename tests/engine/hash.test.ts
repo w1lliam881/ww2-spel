@@ -1,4 +1,4 @@
-import { canonicalJson, stateHash } from '../../src/engine/core/hash';
+import { canonicalJson, stateHash, utf8Bytes } from '../../src/engine/core/hash';
 
 it('canonicalJson sorts object keys and keeps array order', () => {
   expect(canonicalJson({ b: [2, 1], a: { d: null, c: 'x"' }, B: true })).toBe('{"B":true,"a":{"c":"x\\"","d":null},"b":[2,1]}');
@@ -43,4 +43,18 @@ it.each<[string, unknown]>([
 // Pinned: a change here invalidates every recorded state hash.
 it('has a pinned value', () => {
   expect(stateHash({ x: [1, 'a', null] })).toBe('cc3be6168c260de4');
+});
+
+it('encodes non-ASCII text as UTF-8 exactly like TextEncoder', () => {
+  for (const text of ['Łódź', '🎖️ 1936 😀', 'å\u0000\u07ff\u0800\uffff', '\u{10000}\u{10ffff}', 'a\ud800b', '\udc00', 'x\ud83d']) {
+    expect(Array.from(utf8Bytes(text)), JSON.stringify(text)).toEqual(Array.from(new TextEncoder().encode(text)));
+  }
+});
+
+it('hashes non-ASCII text from its UTF-8 bytes', () => {
+  // Reference: FNV-1a 64 over TextEncoder bytes, computed here independently of the engine encoder.
+  const text = canonicalJson({ name: 'Łódź 😀' });
+  let h = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(text)) h = BigInt.asUintN(64, (h ^ BigInt(byte)) * 0x100000001b3n);
+  expect(stateHash({ name: 'Łódź 😀' })).toBe(h.toString(16).padStart(16, '0'));
 });

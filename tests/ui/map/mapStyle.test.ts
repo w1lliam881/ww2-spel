@@ -7,7 +7,7 @@ import { minimalBundle, pol } from '../../content/fixtures/minimalBundle';
 import { fillFor, mixTowardWhite, NO_OWNER_FILL } from '../../../src/ui/map/mapStyle';
 
 const bundle = loadDataBundle();
-const state = createInitialState(toScenarioInput(bundle), { playerPolity: null });
+const state = createInitialState(toScenarioInput(bundle), { playerPolity: null, seed: 1 });
 
 function regionOwnedBy(owner: string): RegionState {
   const r = Object.values(state.regions).find((x) => x.owner === owner && x.kind === 'territory');

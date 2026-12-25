@@ -13,7 +13,7 @@ beforeEach(() => {
   useGameStore.setState({
     status: 'ready',
     bundle: b,
-    state: createInitialState(toScenarioInput(b), { playerPolity: 'AAA' }),
+    state: createInitialState(toScenarioInput(b), { playerPolity: 'AAA', seed: 1 }),
     screen: 'game',
     lang: 'en',
     selectedPolity: 'AAA',

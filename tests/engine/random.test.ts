@@ -42,3 +42,27 @@ it('randInt is inclusive, bounded and covers the range', () => {
 it('has a pinned value', () => {
   expect(rand(1, 'population', 31, 'POL', 0)).toBe(0.7557996793184429);
 });
+
+it.each<[string, Args]>([
+  ['a fractional seed', [1.5, 's', 1, 'e', 0]],
+  ['an unsafe seed', [2 ** 53, 's', 1, 'e', 0]],
+  ['a NaN tick', [1, 's', Number.NaN, 'e', 0]],
+  ['a fractional tick', [1, 's', 0.5, 'e', 0]],
+  ['a fractional k', [1, 's', 1, 'e', 1.5]],
+  ['an infinite k', [1, 's', 1, 'e', Number.POSITIVE_INFINITY]],
+])('rand rejects %s', (_name, args) => {
+  expect(() => rand(...args)).toThrow(/safe integer/);
+});
+
+it.each<[string, number, number]>([
+  ['a fractional min', 0.5, 3],
+  ['a fractional max', 0, 2.5],
+  ['a NaN bound', Number.NaN, 3],
+  ['min above max', 4, 3],
+])('randInt rejects %s', (_name, min, max) => {
+  expect(() => randInt(1, 's', 1, 'e', 0, min, max)).toThrow();
+});
+
+it('randInt accepts min equal to max', () => {
+  expect(randInt(1, 's', 1, 'e', 0, 5, 5)).toBe(5);
+});

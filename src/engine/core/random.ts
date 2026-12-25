@@ -19,8 +19,15 @@ function fmix32(value: number): number {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-/** Uniform in [0, 1). `seed`, `tick` and `k` are taken as 32-bit integers. */
+function requireSafeInteger(name: string, value: number): void {
+  if (!Number.isSafeInteger(value)) throw new Error(`${name} must be a safe integer: ${value}`);
+}
+
+/** Uniform in [0, 1). `seed`, `tick` and `k` must be safe integers; they are mixed as 32-bit integers. */
 export function rand(seed: number, systemId: string, tick: number, entityId: string, k: number): number {
+  requireSafeInteger('seed', seed);
+  requireSafeInteger('tick', tick);
+  requireSafeInteger('k', k);
   let h = 0;
   for (const part of [seed, fnv1a32(systemId), tick, fnv1a32(entityId), k]) {
     // The golden-ratio offset keeps all-zero input away from fmix32's fixed point at 0.
@@ -29,7 +36,7 @@ export function rand(seed: number, systemId: string, tick: number, entityId: str
   return h / 2 ** 32;
 }
 
-/** Uniform integer in [min, max], both inclusive. */
+/** Uniform integer in [min, max], both inclusive; throws unless both are integers with min <= max. */
 export function randInt(
   seed: number,
   systemId: string,
@@ -39,5 +46,7 @@ export function randInt(
   min: number,
   max: number,
 ): number {
+  if (!Number.isInteger(min) || !Number.isInteger(max)) throw new Error(`randInt bounds must be integers: ${min}, ${max}`);
+  if (min > max) throw new Error(`randInt min exceeds max: ${min} > ${max}`);
   return min + Math.floor(rand(seed, systemId, tick, entityId, k) * (max - min + 1));
 }

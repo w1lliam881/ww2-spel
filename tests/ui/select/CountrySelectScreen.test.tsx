@@ -18,7 +18,7 @@ function useBundle(b: ScenarioBundle): void {
   useGameStore.setState({
     status: 'ready',
     bundle: b,
-    state: createInitialState(toScenarioInput(b), { playerPolity: null }),
+    state: createInitialState(toScenarioInput(b), { playerPolity: null, seed: 1 }),
     screen: 'select',
     lang: 'en',
     selectedPolity: null,

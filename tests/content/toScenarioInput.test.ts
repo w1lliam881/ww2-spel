@@ -37,9 +37,9 @@ it('passes legalStatus null, playability and region controller/claims through', 
 });
 
 it('feeds createInitialState', () => {
-  const s = createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'AAA' });
+  const s = createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'AAA', seed: 1 });
   expect(s.polityIds).toEqual(['AAA', 'BBB', 'CCC']);
-  expect(() => createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'ZZZ' })).toThrow(/unknown polity/);
+  expect(() => createInitialState(toScenarioInput(minimalBundle()), { playerPolity: 'ZZZ', seed: 1 })).toThrow(/unknown polity/);
 });
 
 it('sorts by code-unit order regardless of record order', () => {
