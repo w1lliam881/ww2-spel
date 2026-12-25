@@ -47,6 +47,7 @@ export default tseslint.config(
         {
           patterns: [
             { group: ['react', 'react/*', 'react-*', 'react-*/*', 'zustand', 'zustand/*'], message: 'Engine must not depend on React or the store library.' },
+            { group: ['node:*'], message: 'Engine must not depend on Node built-ins.' },
             {
               group: ['i18next', 'i18next/*', '**/i18n', '**/i18n/*', '**/ui', '**/ui/*', '**/store', '**/store/*', '**/content', '**/content/*', '**/persistence', '**/persistence/*'],
               message: 'Engine must not import ui, store, content, persistence or i18n.',

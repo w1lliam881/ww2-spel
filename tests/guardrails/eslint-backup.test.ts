@@ -64,6 +64,8 @@ describe('ESLint engine purity (AST, authoritative)', () => {
     'const w = globalThis.window;',
     'const t = typeof window;',
     'self.postMessage(1);',
+    "import { createHash } from 'node:crypto';\nexport const h = createHash;",
+    "export { readFile } from 'node:fs/promises';",
   ];
   for (const code of planted) {
     it(`flags: ${code}`, async () => {

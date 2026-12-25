@@ -20,6 +20,7 @@ export const FORBIDDEN_PATTERNS: readonly Rule[] = [
     pattern: new RegExp(`${SPECIFIER}[^'"]*\\/(?:ui|store|content|persistence)(?:\\/|['"])`),
   },
   { name: 'i18n import', pattern: new RegExp(`${SPECIFIER}(?:i18next|[^'"]*\\/i18n)(?:\\/[^'"]*)?['"]`) },
+  { name: 'node built-in import', pattern: new RegExp(`${SPECIFIER}node:`) },
   { name: 'window', pattern: /\bwindow\s*(?:\?\.|\.|\[)|\btypeof\s+window\b/ },
   { name: 'document', pattern: /\bdocument\s*(?:\?\.|\.|\[)|\btypeof\s+document\b/ },
   { name: 'globalThis', pattern: /\bglobalThis\b/ },

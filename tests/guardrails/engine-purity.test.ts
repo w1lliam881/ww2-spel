@@ -30,6 +30,7 @@ it('detects each forbidden pattern', () => {
     'indexedDB.open("a");',
     'Date.now();',
     'const d = new Date(0);',
+    "import { createHash } from 'node:crypto';",
   ];
   for (const line of planted) {
     expect(findViolations(line), line).toHaveLength(1);
@@ -59,6 +60,9 @@ it('detects spacing, bracket, alias and multi-line variants', () => {
     "import { create } from 'zustand/vanilla';",
     "const m = await import('react');",
     "import 'zustand';",
+    "import 'node:fs';",
+    "const c = await import('node:crypto');",
+    "export { readFile } from 'node:fs/promises';",
     'const w = globalThis.window;',
     'const t = typeof window;',
     'const t = typeof document;',
