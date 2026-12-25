@@ -102,7 +102,7 @@ No Stage 2 system writes or applies modifiers. Stats are still base values only.
 | `effects[].from`, `effects[].to` | number | Value before and after, in the stat's unit. | Integers for population. | D10 |
 
 - **Retention.** Oldest first. `advance` trims to the newest `EVENT_LOG_MAX = 5000` entries at the end of each tick. During a tick the log may be longer.
-- **Sharing.** Entries are frozen when written, and successive states share them: `advance` copies the array, not the entries. Never edit an entry. Freezing is an in-memory guard, not part of the format: entries that have been loaded or sent between threads are not frozen.
+- **Sharing.** Entries are frozen when written, and successive states share them: `advance` copies the array, not the entries. Never edit an entry. Freezing is an in-memory guard, not part of the format: entries sent between threads are not frozen, and `loadSave` deep-freezes the entries of a loaded state again.
 
 ### `CommandLogEntry`
 
@@ -118,6 +118,12 @@ No Stage 2 system writes or applies modifiers. Stats are still base values only.
 
 **Replay.** `replay(initial, log, ticks)` applies each entry on its tick. It rejects an entry at or before `initial.tick`, after `initial.tick + ticks`, or out of order. Replaying a whole game needs the same content (`dataVersion`), `seed`, `playerPolity` and engine code.
 
+## Saves (Task 5)
+
+- A save record is `{ meta, state }` (`src/persistence/saveFormat.ts`). `meta` repeats `formatVersion`, `dataVersion`, `scenarioId`, `date`, `tick` and `playerPolity` of the state, and adds `slot`, `rulesVersion` and the wall-clock `savedAt` given by the caller.
+- `loadSave` reads `meta.formatVersion`, refuses a newer one (`tooNew`), migrates an older one with the chain (key `n` turns version `n` into `n + 1`), then validates the whole record with the strict schema in `src/persistence/gameStateSchema.ts` (`corrupt`). Last it refuses another scenario (`scenarioMismatch`) or `dataVersion` (`dataVersionMismatch`).
+- The schema checks the invariants of this document, but never the key order of `polities` or `regions`: only that their keys are exactly `polityIds` / `regionIds`, which are sorted, unique and free of reserved or integer-like ids. An own `__proto__` key, as `JSON.parse` creates, is rejected.
+
 ## What is deliberately not in the state
 
 - Pause and speed (they belong to the sim host).
@@ -127,7 +133,7 @@ No Stage 2 system writes or applies modifiers. Stats are still base values only.
 ## Known limits of v1
 
 - The `population.monthly` factors do not include the carry, so `to` can differ by one person from what `from` and the factors alone give.
-- There is no engine or rules version. A save loads exactly after an engine or gameplay-constant change, but replaying its command log may then give another result.
+- There is no engine or rules version in the state. Saves carry `RULES_VERSION` in `SaveMeta.rulesVersion` (pinned beside the golden hashes in `tests/engine/rulesVersion.test.ts`). A save from other rules still loads and continues exactly, because the state is self-contained; only replaying its command log may then give another result, so `loadSave` does not refuse it.
 - `dataVersion` is changed by hand. The pin test fails on a changed scenario input, but cannot stop someone updating the hash without bumping the version.
 - `commandLog` grows without limit. This is small while there are no player commands.
 

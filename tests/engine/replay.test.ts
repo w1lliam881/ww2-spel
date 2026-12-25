@@ -9,6 +9,7 @@ import {
 } from '../../src/engine';
 import { toScenarioInput } from '../../src/content/toScenarioInput';
 import { loadDataBundle } from '../../tools/data/validate-data';
+import { FIXTURE_GOLDEN, REAL_GOLDEN } from './goldens';
 import { P, R, input } from './helpers';
 
 const fixture = (seed: number): GameState =>
@@ -46,8 +47,7 @@ function live(seed: number): GameState {
   return s;
 }
 
-// Golden: changes only when simulated behaviour or the state shape changes on purpose.
-const GOLDEN = 'cc5aec4670e34999';
+// Golden (FIXTURE_GOLDEN): changes only when simulated behaviour or the state shape changes on purpose.
 
 it('replaying the command log reproduces the live state hash', () => {
   const played = live(42);
@@ -58,7 +58,7 @@ it('replaying the command log reproduces the live state hash', () => {
 });
 
 it('matches the golden hash', () => {
-  expect(stateHash(live(42))).toBe(GOLDEN);
+  expect(stateHash(live(42))).toBe(FIXTURE_GOLDEN);
 });
 
 it('a different seed gives a different hash', () => {
@@ -81,8 +81,7 @@ it('rejects log entries outside the replayed range or out of order', () => {
 });
 
 describe('the real 1936 bundle with the registered systems', () => {
-  // Golden: changes only when simulated behaviour, the state shape or the scenario data changes on purpose.
-  const REAL_GOLDEN = 'd6af0661b8afc135';
+  // Golden (REAL_GOLDEN): changes only when simulated behaviour, the state shape or the scenario data changes on purpose.
   const s0 = createInitialState(toScenarioInput(loadDataBundle()), { playerPolity: null, seed: 1 });
   let s = s0;
   for (let t = 1; t <= 365; t++) s = advance(s, []);

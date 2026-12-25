@@ -19,5 +19,6 @@ export { canonicalJson, stateHash } from './core/hash';
 export { advance, replay } from './sim/advance';
 export { SYSTEMS, type Cadence, type SystemContext, type SystemDef } from './sim/systems';
 export { EVENT_LOG_MAX } from './sim/eventLog';
+export { RULES_VERSION } from './sim/rulesVersion';
 export { populationSystem } from './systems/population/population';
 export { POPULATION_VARIATION_PPM_GAMEPLAY } from './systems/population/gameplay';
