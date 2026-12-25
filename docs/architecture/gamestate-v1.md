@@ -1,0 +1,157 @@
+# GameState v1
+
+This is the entry checkpoint of Stage 2 (architecture §4). `GameState` v1 is **frozen** from here on: the save format is built on it, and any change to it needs a save migration.
+
+- Types: `src/engine/core/types.ts` (with `formatVersion: 1`).
+- Built by: `createInitialState`. Changed only by: `advance`, on a copy.
+- Shape test: `tests/engine/gamestate-shape.test.ts`.
+- Authority: `docs/proposal-architecture.md` §1.3 and §5.1–5.6 (decisions D9–D15).
+
+## Rules for the whole state
+
+- **Plain data.** Only objects, arrays, strings, finite numbers, booleans and `null`. No `undefined`, `Map`, `Set`, class instances or functions (`canonicalJson` throws on them). It survives a JSON round trip unchanged (§1.3).
+- **Hash.** `stateHash` is FNV-1a 64 over the canonical JSON of the whole state, so every field, logs included, is part of determinism (D14).
+- **Ids.** Entities are reached through `polityIds` and `regionIds`, sorted by UTF-16 code units. Ids are unique, are never `__proto__`, `constructor` or `prototype`, and are not integer-like. Check untrusted ids with `Object.hasOwn`.
+- **Units.** Simulated quantities are integers. Dates are ISO `YYYY-MM-DD`, proleptic Gregorian. Time is counted in ticks of one day.
+- **No fact metadata.** No confidence levels, source lists, notes or names (D15). Sources appear only as string references in the event log and in modifiers.
+- **`null` means unknown, none or not simulated**, never 0.
+- **References.** Polity ids in `overlords`, `owner`, `controller` and `claims` come from validated content. The engine does not re-check them.
+
+## Fields
+
+"Serves" names the decisions a field exists for.
+
+### Top level
+
+| Field | Type | Meaning and unit | Invariants | Serves |
+|---|---|---|---|---|
+| `formatVersion` | `1` | Version of this shape. | Always the number 1 in v1. | D14; save migrations (§1.3) |
+| `scenarioId` | string | The scenario the game started from. | Never changes. | D9, D14 |
+| `dataVersion` | string | Version of the content the baseline was copied from. | Never changes. A save from another version is refused (Task 5). | D14, D15 |
+| `seed` | number | Seed of every random draw. | Integer in [0, 2^32 − 1]. Never changes. There is no other random generator state: draws are `rand(seed, systemId, tick, entityId, k)` (§5.6). | D14 |
+| `tick` | number | Days since the scenario start. | Non-negative integer. Starts at 0; `advance` adds exactly 1. | D14 |
+| `date` | string | The simulated calendar date. | Equals the start date plus `tick` days. Used only for cadences (Mondays, the 1st) and display, never compared with a historical date. | D9 |
+| `playerPolity` | string \| null | The polity the player controls; `null` = none (selection screen). | If set, a member of `polityIds` with `playable: true`. Never changes. The engine treats it like any other polity. | D13 |
+| `polityIds` | string[] | All polities, in iteration order. | Sorted, unique; exactly the keys of `polities`, in the same order. | D14 |
+| `regionIds` | string[] | All regions, in iteration order. | Sorted, unique; exactly the keys of `regions`, in the same order. | D14 |
+| `polities` | record | `PolityState` by id. | Ordinary object. | D12, D13 |
+| `regions` | record | `RegionState` by id. | Ordinary object. | D11, D12 |
+| `modifiers` | `Modifier[]` | Lasting changes on top of base stats (§1.3). | See below. Empty in Stage 2. | D10, D12 |
+| `eventLog` | `EventEntry[]` | What happened and why. | See below. At most 5000 entries after each tick. | D10, D15 |
+| `commandLog` | `CommandLogEntry[]` | Every command ever applied. | See below. Unbounded. | D13, D14 |
+
+### `PolityState`
+
+| Field | Type | Meaning and unit | Invariants | Serves |
+|---|---|---|---|---|
+| `id` | string | Polity id. | Equals its key in `polities`. | D14 |
+| `legalStatus` | string \| null | Formal arrangement (§2.1), copied from the baseline; `null` = unknown. | A content `LegalStatus` value. No Stage 2 system changes it. It seeds the control relations of Stage 4. | D12, D15 |
+| `overlords` | string[] | Targets of `overlord` relationships. | Data order, **not** sorted: `overlords[0]` is primary. May be empty. No cycles (content validator; `topOverlord` throws on one). | D12 |
+| `playable` | boolean | Gameplay: may a player choose it. | Never changes in Stage 2. | D2, D13 |
+| `population` | number \| null | Persons. Starts as the 1 January 1936 value, then simulated. `null` = not simulated. | Non-negative safe integer. `null` if the baseline population or growth is unknown, and stays `null`. | D9, D11, D15 |
+| `populationGrowthPpm` | number \| null | Baseline annual growth, parts per million. | Safe integer, may be negative. `null` exactly when `population` is. Constant in Stage 2; the monthly gameplay variation is logged, not stored here. | D10, D15 |
+| `populationRemainder` | number | Carry of the fraction of a person, in units of 1 / 12 000 000 of a person (person × ppm / 12). | Integer with absolute value below 12 000 000; may be negative. 0 at the start, and 0 when not simulated. | D14 (§5.6 fixed point) |
+
+The population step throws if `population × (growth + variation) + remainder` leaves the safe integer range.
+
+### `RegionState`
+
+| Field | Type | Meaning and unit | Invariants | Serves |
+|---|---|---|---|---|
+| `id` | string | Region id. | Equals its key in `regions`. | D14 |
+| `kind` | string | `territory`, `disputed_zone` or `undefined_zone`. | Never changes in Stage 2. | D12 |
+| `owner` | string \| null | Legal sovereign (polity id). | May be `null`. | D12 |
+| `controller` | string \| null | Who holds it (polity id). | May be `null`; may differ from `owner`. | D12 (occupation, Stage 5) |
+| `claims` | string[] | Polity ids claiming it. | Data order. May be empty. | D9 (claims as initial conditions), D13 |
+
+### `Modifier`
+
+`{target, stat, op, value, source, expires}` of §1.3, plus an `id`.
+
+| Field | Type | Meaning and unit | Invariants | Serves |
+|---|---|---|---|---|
+| `id` | string | Identity of the modifier. | The array is sorted by `id` and ids are unique. Every writer must keep this; `advance` only filters, which preserves order. | D14 |
+| `target` | string | Id of the entity changed. | | D10 |
+| `stat` | string | Name of the changed stat. | | D10 |
+| `op` | `'add'` \| `'mul'` | Add to the base, or multiply it. | | §1.3 |
+| `value` | number | Amount or factor, in the stat's unit. | Finite. v1 fixes no scale for `mul`; the first system that writes modifiers must define an integer or fixed-point rule before using it on an accumulating stat. | §5.6 |
+| `source` | string | What caused it, as a reference. | Same convention as `Factor.source`. | D10, D15 |
+| `expires` | number \| null | Tick at whose start it is removed; `null` = permanent. | After any `advance`, `null` or greater than `tick`. | D10 (lasting effects) |
+
+No Stage 2 system writes or reads modifiers. Stats are still base values only.
+
+### `EventEntry`, `Factor` and `Effect`
+
+| Field | Type | Meaning and unit | Invariants | Serves |
+|---|---|---|---|---|
+| `seq` | number | Running number of the entry. | One more than the previous entry; the first ever is 0. It survives trimming. | D10, D14 |
+| `tick` | number | Tick on which it happened. | From 1 to `tick` of the state; never decreases along the log. | D10 |
+| `type` | string | Kind of event (`debug.mark`, `population.monthly`). | | D10 |
+| `subjects` | string[] | Ids the event is about. | `population.monthly`: one polity id. `debug.mark`: the command's `issuer`, which is not checked. | D10 |
+| `factors` | `Factor[]` | Why it happened. | May be empty (`debug.mark`). | D10 |
+| `factors[].id` | string | Name of the factor (`baseGrowth`, `variation`). | | D10 |
+| `factors[].value` | number | Value in the factor's unit (both population factors: ppm per year). | Integer for population. | D10 |
+| `factors[].source` | string | `fact:<polityId>.<field>`, `gameplay:<constantName>` or `state:<path>`. | A reference, never an embedded fact or citation. | D10, D15 |
+| `effects` | `Effect[]` | What changed. | May be empty. | D10 |
+| `effects[].target` | string | Id of the entity changed. | | D10 |
+| `effects[].stat` | string | Stat changed (`population`). | | D10 |
+| `effects[].from`, `effects[].to` | number | Value before and after, in the stat's unit. | Integers for population. | D10 |
+
+- **Retention.** Oldest first. `advance` trims to the newest `EVENT_LOG_MAX = 5000` entries at the end of each tick. During a tick the log may be longer.
+- **Sharing.** Entries are frozen when written, and successive states share them: `advance` copies the array, not the entries. Never edit an entry. Freezing is an in-memory guard, not part of the format: entries that have been loaded or sent between threads are not frozen.
+
+### `CommandLogEntry`
+
+| Field | Type | Meaning and unit | Invariants | Serves |
+|---|---|---|---|---|
+| `tick` | number | Tick on which the command was applied (the tick `advance` produced). | From 1 to `tick` of the state; never decreases. Entries of one tick are in the order applied. | D14 |
+| `command` | `Command` | The command as applied. | Frozen copy with only the fields of its type. | D13, D14 |
+| `command.type` | `'debug.mark'` | The only v1 command. It changes no simulated value. | | D14 |
+| `command.issuer` | string | Who issued it. Player and AI use the same commands (§1.3). | | D13 |
+| `command.label` | string | Free text. | | |
+
+**Replay.** `replay(initial, log, ticks)` applies each entry on its tick. It rejects an entry at or before `initial.tick`, after `initial.tick + ticks`, or out of order. Replaying a whole game needs the same content (`dataVersion`), `seed`, `playerPolity` and engine code.
+
+## What is deliberately not in the state
+
+- Pause and speed (they belong to the sim host).
+- Names, colours, map geometry, sources, confidence and GDP (content, read from the bundle).
+- Anything derived, such as dependencies or top overlords (`src/engine/queries.ts`), and any UI state.
+
+## Known limits of v1
+
+- The `population.monthly` factors do not include the carry, so `to` can differ by one person from what `from` and the factors alone give.
+- There is no engine or rules version. A save loads exactly after an engine or gameplay-constant change, but replaying its command log may then give another result.
+- `dataVersion` is changed by hand. Nothing checks that it changes when the content does.
+- `commandLog` grows without limit. This is small while there are no player commands.
+
+## The shape test
+
+The test builds states from the real bundle and lists every path with its leaf types. It merges **all** array items and all polities and regions, not only the first, so that a field present on some entries is still seen. A second snapshot covers log entries and modifiers, which are empty at the start.
+
+It sees runtime values only. It does not see a type that is wider than the data: for example, `legalStatus` may be `null` although no 1936 polity has `null`, and `op` shows as `string`. Where they differ, the types and this document decide, and the save schema (Task 5) follows them.
+
+## What Stage 3 is expected to add, and how
+
+| Addition (architecture §5) | Likely place | Value for an old save |
+|---|---|---|
+| Finer regions (3a, D1) | More entries in `regions` and `regionIds` | Not a shape change. It is new content, so a new `dataVersion`. |
+| Population groups, economy, control per territory (§5.3) | New fields on regions | `null` or `[]` (not simulated) |
+| Movements (D11) | New top-level record with a sorted id list | Empty |
+| Government: power blocs, leader, legitimacy, state capacity, policies | New fields on polities | `null` (not simulated) |
+| New polities at runtime (potential polities) | `polities`, with `polityIds` kept sorted | No change |
+| New commands | New variants of `Command` | No data change |
+| Control relations (Stage 4, D12) | New top-level list, seeded from `overlords` and `legalStatus` | Derived from those two fields |
+
+To make any such change:
+
+1. Change the types and `createInitialState`, and raise `formatVersion` to 2.
+2. Add the migration from 1 to 2 to the chain that Task 5 builds (key `n` turns version `n` into `n + 1`). A migration is a pure function of the old state. For a new command variant alone it changes only `formatVersion`, so that an older build answers "too new" rather than "corrupt".
+3. Update the save schema, this document and the shape snapshot.
+4. Update the golden hashes, and say why in the commit message.
+
+A migration gets only the old save, not the content bundle. It can derive values from the state or mark them as not simulated; it must never invent a historical value. A change that also needs new baseline data changes `dataVersion`, and saves from the old version are then refused.
+
+## Entry checkpoint review
+
+Pending independent review.

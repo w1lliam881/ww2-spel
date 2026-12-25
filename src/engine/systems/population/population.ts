@@ -11,8 +11,10 @@ const MONTHLY_DIVISOR = 12_000_000;
  * `remainder = numer − delta × 12e6`, `pop = max(0, pop + delta)`. The remainder carries the
  * fraction of a person, so small or slow polities still change. One event is logged per polity.
  *
- * Range: with pop ≤ 5e8 and |ppm| ≤ 1e5 + variation, |numer| < 2^53, so every step is exact and
- * `numer / 12e6` truncates correctly; `numer` is asserted to be a safe integer all the same.
+ * Range: every step is exact, and `numer / 12e6` truncates correctly, while
+ * `pop × |ppm| + 12e6 < 2^53` (about 9.0e15; `ppm` is growth plus variation, 12e6 bounds the carry).
+ * The largest 1936 polity (China, about 5.1e8 persons at under 1e4 ppm) gives about 4.2e12, some
+ * 2000 times below the limit. `numer` is asserted to be a safe integer all the same.
  */
 export const populationSystem: SystemDef = {
   id: 'population',

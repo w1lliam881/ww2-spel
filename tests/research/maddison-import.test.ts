@@ -68,6 +68,7 @@ describe('importMaddison populationGrowth (1930 -> 1936)', () => {
     expect(g?.sources).toEqual(['maddison-2023']);
     expect(g?.note).toMatch(/^single source; not cross-checked; derived:/);
     expect(g?.note).toMatch(/border changes between 1930 and 1936 inside the MPD series are not adjusted/);
+    expect(g?.note).toMatch(/MPD annual values may themselves be interpolated by the MPD compilers/);
   });
 
   it('a negative change gives a negative rate', () => {
@@ -81,6 +82,13 @@ describe('importMaddison populationGrowth (1930 -> 1936)', () => {
     expect(out['POL']?.populationGrowth).toMatchObject({ value: null, confidence: 'unknown', sources: [] });
     expect(out['POL']?.populationGrowth.note).toMatch(/1930.*not interpolated/);
     expect(out['POL']?.population.value).toBe(32_000_000);
+  });
+
+  it('names every missing year in the unknown note', () => {
+    const note = (rows: MaddisonRow[]) => importMaddison(rows, polMap, 1936)['POL']?.populationGrowth.note;
+    expect(note([pol(1936, 32000)])).toMatch(/for POL in 1930;/);
+    expect(note([pol(1930, 30000)])).toMatch(/for POL in 1936;/);
+    expect(note([pol(1929, 29000)])).toMatch(/for POL in 1930 and 1936;/);
   });
 
   it('is unknown when either population value is null or the 1936 row is missing', () => {

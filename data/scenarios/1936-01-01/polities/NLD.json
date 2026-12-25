@@ -137,6 +137,6 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series NLD (1930: 7884 thousand, 1936: 8516 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note)"
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series NLD (1930: 7884 thousand, 1936: 8516 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note); MPD annual values may themselves be interpolated by the MPD compilers"
   }
 }

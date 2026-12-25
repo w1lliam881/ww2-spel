@@ -53,8 +53,10 @@ export function annualGrowthPpm(pop1930: number, pop1936: number): number {
 function growthFact(code: string, from: MaddisonRow | undefined, to: MaddisonRow | undefined, year: 1936): Fact<PopulationGrowth> {
   const p0 = popOf(from);
   const p1 = popOf(to);
-  if (p0 === null || p0 <= 0) return unknown(`no usable MPD 2023 population for ${code} in ${GROWTH_FROM_YEAR}; growth not computed, not interpolated`);
-  if (p1 === null) return unknown(`no MPD 2023 population for ${code} in ${year}; growth not computed, not interpolated`);
+  if (p0 === null || p0 <= 0 || p1 === null) {
+    const missingYears = [...(p0 === null || p0 <= 0 ? [GROWTH_FROM_YEAR] : []), ...(p1 === null ? [year] : [])];
+    return unknown(`no usable MPD 2023 population for ${code} in ${missingYears.join(' and ')}; growth not computed, not interpolated`);
+  }
   return {
     value: { annualPpm: annualGrowthPpm(p0, p1), fromYear: GROWTH_FROM_YEAR, toYear: year },
     confidence: 'estimated',
@@ -63,7 +65,8 @@ function growthFact(code: string, from: MaddisonRow | undefined, to: MaddisonRow
       `single source; not cross-checked; derived: annualPpm = round(((pop${year} / pop${GROWTH_FROM_YEAR}) ** (1/6) - 1) * 1e6) ` +
       `from the MPD 2023 series ${code} (${GROWTH_FROM_YEAR}: ${p0} thousand, ${year}: ${p1} thousand); ` +
       `border changes between ${GROWTH_FROM_YEAR} and ${year} inside the MPD series are not adjusted, and the series may ` +
-      `differ from the polity's territory (see the population note)`,
+      `differ from the polity's territory (see the population note); MPD annual values may themselves be interpolated by ` +
+      `the MPD compilers`,
   };
 }
 
