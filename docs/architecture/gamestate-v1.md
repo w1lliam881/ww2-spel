@@ -161,4 +161,39 @@ A migration gets only the old save, not the content bundle. It can derive values
 
 ## Entry checkpoint review
 
-Pending independent review.
+An independent reviewer checked commits `eb38888..6b25cb5` against D9–D16, architecture §1.3, §4 and §5, the plan's Global Constraints and Task 5. No tests were re-run.
+
+**Verdicts.**
+
+- Spec compliance: compliant, for everything verifiable from the diff.
+- `stateHash`: platform-independent.
+- Task quality: needs fixes. GameState v1 is fit to freeze once I1 is fixed.
+- Issues: 0 critical, 1 important (I1), 9 minor (M1–M9).
+
+**I1, fixed in `bbeb592`.** `dataVersion` was still `0.1.0` although the scenario input had changed, and nothing enforced a bump. It is now `0.2.0`, and `tests/content/dataVersion.test.ts` pins it next to a hash of the scenario input. The real-bundle golden hash changed only because `dataVersion` is part of the state. The limit of the pin is listed under "Known limits of v1".
+
+**Design points.** Important meant that a later fix would need a breaking save migration, or would break replay or determinism.
+
+| # | Point | Rating | Outcome |
+|---|---|---|---|
+| 1 | No fixed-point rule for `mul` modifiers | Minor | Rule written in this document and on the `Modifier` type (`bbeb592`). The integer check in the save schema is for Task 5. |
+| 2 | No engine or rules version | Minor for GameState | Kept out of `GameState`. For Task 5, see below. |
+| 3 | Population factors omit the carry | Minor | Deferred. Worth doing before the "Why?" view of Task 7. |
+| 4 | Migrations cannot read the content bundle | Minor | No change. The policy depends on `dataVersion` identifying the content (point 5). |
+| 5 | `dataVersion` bump not enforced | Important | I1, fixed. |
+
+**For Task 5.**
+
+- Put `rulesVersion` in `SaveMeta`, not in `GameState`, and pin it next to the golden hashes, so that a golden change without a bump fails.
+- The save schema must not check the key order of `polities` or `regions`.
+
+**Minors.**
+
+- Fixed in `bbeb592`: M1 (record key order), M2 (what `commandLog` holds), M5 (population moving to territories) and the empty "Serves" cell of `command.label`.
+- Still deferred:
+  - M3: the shape test does not freeze value domains or types. Recommended for Task 5: a compile-time equality check between the save schema's type and `GameState`.
+  - M4: the shape snapshot can change from data alone, when a `null` variant appears or disappears.
+  - M6: `Effect.from` and `to` are numbers only, and no `event:<seq>` source prefix is reserved.
+  - M7: the rule for ids of entities created at runtime is not written down.
+  - M8: the unit of `populationRemainder` is tied to the monthly cadence, and its row does not say so.
+  - M9: the `debug.mark` issuer is not validated.
