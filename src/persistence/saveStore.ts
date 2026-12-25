@@ -3,11 +3,24 @@
  * `loadSave`); `list` returns only the small metas, so a save list never loads whole states.
  * The IndexedDB store and the in-memory twin behave the same: both store and return copies.
  */
+import { CURRENT_FORMAT_VERSION } from './migrations';
 import { SAVE_SLOTS, saveMetaSchema, type SaveMeta, type SaveRecord, type SaveSlot } from './saveFormat';
 
+/**
+ * What a save list shows for one occupied slot. A slot whose meta cannot be read is still listed, so
+ * a save from a newer build or a damaged one does not look like an empty slot.
+ */
+export type SaveSlotInfo =
+  | { slot: SaveSlot; status: 'ok'; meta: SaveMeta }
+  | { slot: SaveSlot; status: 'unreadable'; reason: 'tooNew' | 'corrupt' };
+
 export interface SaveStore {
-  /** Metas of the occupied slots in slot order. A stored meta that is not valid is left out. */
-  list(): Promise<SaveMeta[]>;
+  /**
+   * One entry per occupied slot, in slot order (`auto`, `slot1`, `slot2`, `slot3`). A meta of a newer
+   * format version than this build's is `tooNew`; any other invalid meta, including one whose `slot`
+   * is not the slot it is stored in, is `corrupt`.
+   */
+  list(): Promise<SaveSlotInfo[]>;
   /** The stored record of `slot`, or `null` if the slot is empty. */
   read(slot: SaveSlot): Promise<unknown | null>;
   /** Stores `rec` in `rec.meta.slot`, replacing what was there. */
@@ -16,19 +29,27 @@ export interface SaveStore {
   remove(slot: SaveSlot): Promise<void>;
 }
 
-function toMetaList(stored: readonly unknown[]): SaveMeta[] {
-  const metas: SaveMeta[] = [];
-  for (const value of stored) {
-    const parsed = saveMetaSchema.safeParse(value);
-    if (parsed.success) metas.push(parsed.data);
+/** Reads the format version first: a newer format may have changed the rest of the meta. */
+function slotInfo(slot: SaveSlot, value: unknown): SaveSlotInfo {
+  const version = typeof value === 'object' && value !== null && Object.hasOwn(value, 'formatVersion') ? (value as { formatVersion: unknown }).formatVersion : undefined;
+  if (typeof version === 'number' && Number.isSafeInteger(version) && version > CURRENT_FORMAT_VERSION) {
+    return { slot, status: 'unreadable', reason: 'tooNew' };
   }
-  return metas.sort((a, b) => SAVE_SLOTS.indexOf(a.slot) - SAVE_SLOTS.indexOf(b.slot));
+  const parsed = saveMetaSchema.safeParse(value);
+  if (!parsed.success || parsed.data.slot !== slot) return { slot, status: 'unreadable', reason: 'corrupt' };
+  return { slot, status: 'ok', meta: parsed.data };
+}
+
+/** Infos of the stored `[key, meta]` pairs in slot order; a key that is not a slot is left out. */
+function toSlotInfos(stored: Iterable<readonly [unknown, unknown]>): SaveSlotInfo[] {
+  const byKey = new Map(stored);
+  return SAVE_SLOTS.filter((slot) => byKey.has(slot)).map((slot) => slotInfo(slot, byKey.get(slot)));
 }
 
 export function createMemorySaveStore(): SaveStore {
   const records = new Map<SaveSlot, SaveRecord>();
   return {
-    list: async () => toMetaList([...records.values()].map((r) => structuredClone(r.meta))),
+    list: async () => toSlotInfos([...records].map(([slot, r]) => [slot, structuredClone(r.meta)] as const)),
     read: async (slot) => {
       const rec = records.get(slot);
       return rec === undefined ? null : structuredClone(rec);
@@ -86,8 +107,10 @@ export function createIdbSaveStore(dbName = 'ww2-saves'): SaveStore {
 
   return {
     async list() {
-      const tx = (await open()).transaction(META, 'readonly');
-      return toMetaList(await request(tx.objectStore(META).getAll()));
+      const store = (await open()).transaction(META, 'readonly').objectStore(META);
+      // Both requests run in one transaction, and both return in key order.
+      const [keys, metas] = await Promise.all([request(store.getAllKeys()), request(store.getAll())]);
+      return toSlotInfos(keys.map((key, i) => [key, metas[i]] as const));
     },
     async read(slot) {
       const tx = (await open()).transaction(RECORDS, 'readonly');

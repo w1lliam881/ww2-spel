@@ -21,6 +21,8 @@ it('detects each forbidden pattern', () => {
     "import { s } from '../store/game';",
     "import { c } from '../content/data';",
     "import { p } from '../persistence/save';",
+    "import { SimHost } from '../worker/simHost';",
+    "import type { ToWorker } from '../../worker';",
     "import i18n from 'i18next';",
     "import { t } from '../i18n';",
     "import { useTranslation } from 'react-i18next';",

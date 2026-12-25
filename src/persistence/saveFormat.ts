@@ -129,7 +129,12 @@ export function loadSave(raw: unknown, expected: { dataVersion: string; scenario
   return state;
 }
 
-/** Autosave on the first tick of every month: true when `date` is in another month than `prevDate`. */
+/**
+ * Autosave once a month: true when `date` is in another month (or year) than `prevDate`. It compares
+ * months rather than testing for the 1st, because the UI sees coalesced snapshots: one snapshot can
+ * jump from 01-31 to 02-02. The autosaved state is then the first snapshot of the new month, which may
+ * lie a day or two after the 1st.
+ */
 export function shouldAutosave(prevDate: string, date: string): boolean {
   const a = parseIsoDate(prevDate);
   const b = parseIsoDate(date);

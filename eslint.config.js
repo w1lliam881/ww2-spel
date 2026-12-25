@@ -38,6 +38,33 @@ export default tseslint.config(
     },
   },
   {
+    // Worker globals belong to the sim worker only.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/worker/**'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        ...['self', 'postMessage', 'importScripts', 'onmessage'].map((name) => ({ name, message: 'Worker globals are allowed only in src/worker.' })),
+      ],
+    },
+  },
+  {
+    files: ['src/worker/**/*.ts'],
+    languageOptions: { globals: { ...globals.browser, ...globals.worker } },
+  },
+  {
+    // SimHost gets time injected: the wall clock and timers live in sim.worker.ts and the client/store defaults.
+    files: ['src/worker/simHost.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        ...['performance', 'setTimeout', 'setInterval', 'clearTimeout', 'clearInterval', 'requestAnimationFrame', 'Date', 'self', 'postMessage'].map(
+          (name) => ({ name, message: 'SimHost must not read the clock or schedule by itself; use its injected now() and schedule().' }),
+        ),
+      ],
+    },
+  },
+  {
     // Engine purity: pure, deterministic TypeScript with no UI, storage or browser dependencies.
     files: ['src/engine/**/*.{ts,tsx}'],
     languageOptions: { globals: { ...globals.node } },
@@ -49,15 +76,18 @@ export default tseslint.config(
             { group: ['react', 'react/*', 'react-*', 'react-*/*', 'zustand', 'zustand/*'], message: 'Engine must not depend on React or the store library.' },
             { group: ['node:*'], message: 'Engine must not depend on Node built-ins.' },
             {
-              group: ['i18next', 'i18next/*', '**/i18n', '**/i18n/*', '**/ui', '**/ui/*', '**/store', '**/store/*', '**/content', '**/content/*', '**/persistence', '**/persistence/*'],
-              message: 'Engine must not import ui, store, content, persistence or i18n.',
+              group: [
+                'i18next', 'i18next/*', '**/i18n', '**/i18n/*', '**/ui', '**/ui/*', '**/store', '**/store/*',
+                '**/content', '**/content/*', '**/persistence', '**/persistence/*', '**/worker', '**/worker/*',
+              ],
+              message: 'Engine must not import ui, store, content, persistence, worker or i18n.',
             },
           ],
         },
       ],
       'no-restricted-globals': [
         'error',
-        ...['window', 'document', 'localStorage', 'indexedDB', 'navigator', 'self', 'globalThis', 'global'].map((name) => ({
+        ...['window', 'document', 'localStorage', 'indexedDB', 'navigator', 'self', 'postMessage', 'importScripts', 'onmessage', 'globalThis', 'global'].map((name) => ({
           name,
           message: 'Engine must not touch browser globals.',
         })),

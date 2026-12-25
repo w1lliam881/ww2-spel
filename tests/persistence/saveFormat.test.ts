@@ -305,6 +305,13 @@ describe('shouldAutosave', () => {
     expect(shouldAutosave('1936-01-15', '1937-01-15')).toBe(true);
   });
 
+  it('is true when one step jumps past the 1st, as coalesced snapshots do', () => {
+    expect(shouldAutosave('1936-01-31', '1936-02-02')).toBe(true);
+    expect(shouldAutosave('1936-01-30', '1936-03-01')).toBe(true);
+    expect(shouldAutosave('1936-12-30', '1937-01-03')).toBe(true);
+    expect(shouldAutosave('1936-02-02', '1936-02-28')).toBe(false);
+  });
+
   it('throws on an invalid date', () => {
     expect(() => shouldAutosave('1936-01-31', '1936-02-30')).toThrow(/invalid date/);
   });

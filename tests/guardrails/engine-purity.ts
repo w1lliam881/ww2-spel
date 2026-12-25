@@ -16,8 +16,8 @@ const SPECIFIER = String.raw`(?:from|import\s*\(?|require\s*\()\s*['"]`;
 export const FORBIDDEN_PATTERNS: readonly Rule[] = [
   { name: 'react/zustand import', pattern: new RegExp(`${SPECIFIER}(?:react(?:-[^'"/]*)?|zustand)(?=['"/])`) },
   {
-    name: 'ui/store/content/persistence import',
-    pattern: new RegExp(`${SPECIFIER}[^'"]*\\/(?:ui|store|content|persistence)(?:\\/|['"])`),
+    name: 'ui/store/content/persistence/worker import',
+    pattern: new RegExp(`${SPECIFIER}[^'"]*\\/(?:ui|store|content|persistence|worker)(?:\\/|['"])`),
   },
   { name: 'i18n import', pattern: new RegExp(`${SPECIFIER}(?:i18next|[^'"]*\\/i18n)(?:\\/[^'"]*)?['"]`) },
   { name: 'node built-in import', pattern: new RegExp(`${SPECIFIER}node:`) },

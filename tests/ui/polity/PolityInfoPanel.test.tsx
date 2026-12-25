@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { initI18n } from '../../../src/i18n';
-import { useGameStore } from '../../../src/store/gameStore';
+import { configureSim, useGameStore } from '../../../src/store/gameStore';
+import { createMemorySaveStore } from '../../../src/persistence/saveStore';
+import { createInProcessSimClient } from '../../../src/worker/simClient';
+import { fakeTime } from '../../worker/fakeTime';
 import { toScenarioInput } from '../../../src/content/toScenarioInput';
 import { createInitialState } from '../../../src/engine';
 import type { PolityData, ScenarioBundle } from '../../../src/content/schema';
@@ -31,6 +34,12 @@ const statusList = () => screen.getByRole('list', { name: 'Status' });
 const gameSection = () => screen.getByRole('region', { name: 'Game values (design choices)' });
 
 beforeAll(() => initI18n('en'));
+
+// "Play as" starts a sim: run it in-process on a clock that never moves (jsdom has no Worker or IndexedDB).
+beforeEach(() => {
+  const time = fakeTime();
+  configureSim({ createClient: (s) => createInProcessSimClient(s, { now: time.now, schedule: time.schedule }), saveStore: createMemorySaveStore() });
+});
 
 describe('PolityInfoPanel', () => {
   it('renders "Unknown" for every row of a polity whose facts are all unknown, with no NaN, undefined or null text', () => {
