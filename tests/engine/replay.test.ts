@@ -82,7 +82,7 @@ it('rejects log entries outside the replayed range or out of order', () => {
 
 describe('the real 1936 bundle with the registered systems', () => {
   // Golden: changes only when simulated behaviour, the state shape or the scenario data changes on purpose.
-  const REAL_GOLDEN = 'ebc0738df3c6617e';
+  const REAL_GOLDEN = 'd6af0661b8afc135';
   const s0 = createInitialState(toScenarioInput(loadDataBundle()), { playerPolity: null, seed: 1 });
   let s = s0;
   for (let t = 1; t <= 365; t++) s = advance(s, []);

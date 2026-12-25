@@ -44,9 +44,10 @@ export type RegionState = {
 };
 
 /**
- * Serialisable game state. `polities`/`regions` are ordinary objects (normal prototype, key order
- * equal to `polityIds`/`regionIds`): look ids up via those lists or guard with `Object.hasOwn`,
- * never with a bare `in` or an unchecked index on untrusted ids.
+ * Serialisable game state. `polities`/`regions` are ordinary objects (normal prototype) whose keys
+ * are the ids in `polityIds`/`regionIds`; key order carries no meaning. Iterate and look ids up via
+ * those lists or guard with `Object.hasOwn`, never with a bare `in` or an unchecked index on
+ * untrusted ids.
  */
 export type GameState = {
   formatVersion: 1;
@@ -66,14 +67,20 @@ export type GameState = {
   modifiers: Modifier[];
   /** Oldest first, at most `EVENT_LOG_MAX` entries. */
   eventLog: EventEntry[];
-  /** Every command ever applied, in order. */
+  /**
+   * The commands passed into `advance`, in the order applied. A command produced inside a tick (e.g.
+   * by a future AI) must be submitted for the next tick, never logged in the same one.
+   */
   commandLog: CommandLogEntry[];
 };
 
 /**
  * A change to `target`'s `stat` from `source` (§1.3: stats are base plus modifiers).
  * `expires` is a tick: the modifier is removed at the start of that tick (`null` = permanent).
- * No Stage 2 system writes modifiers; `advance` only expires them.
+ * Fixed point: `value` is an integer. For `add` it is in the stat's own integer unit; for `mul` it is
+ * in parts per million (1 000 000 = ×1). All `add`s apply first, then all `mul`s in `id` order, each
+ * result truncated toward zero.
+ * No Stage 2 system writes or applies modifiers; `advance` only expires them.
  */
 export type Modifier = {
   id: string;
