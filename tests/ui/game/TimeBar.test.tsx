@@ -175,15 +175,22 @@ describe('TimeBar', () => {
     el.remove();
   });
 
-  it('shows a translated alert in the time bar when the sim fails or an autosave fails', async () => {
+  it('shows a translated alert in the time bar when the sim fails, saves are unavailable or an autosave fails', async () => {
     render(<GameScreen />);
     expect(within(timeBar()).queryByRole('alert')).toBeNull();
     act(() => useGameStore.setState({ saveError: 'simFailed' }));
     expect(within(timeBar()).getByRole('alert')).toHaveTextContent('The simulation stopped with an error.');
+    act(() => useGameStore.setState({ saveError: 'storageUnavailable' }));
+    expect(within(timeBar()).getByRole('alert')).toHaveTextContent('Saves are unavailable in this browser.');
+    expect(within(timeBar()).getByRole('alert')).not.toHaveTextContent(/saving failed/i);
     act(() => useGameStore.setState({ saveError: 'storageFailed' }));
     expect(within(timeBar()).getByRole('alert')).toHaveTextContent('Saving failed. Open Saves for details.');
     await act(() => initI18n('sv'));
     expect(within(screen.getByRole('group', { name: 'Speltid' })).getByRole('alert')).toHaveTextContent('Det gick inte att spara.');
+    act(() => useGameStore.setState({ saveError: 'storageUnavailable' }));
+    expect(within(screen.getByRole('group', { name: 'Speltid' })).getByRole('alert')).toHaveTextContent(
+      'Sparning är inte tillgänglig i den här webbläsaren.',
+    );
     act(() => useGameStore.setState({ saveError: 'simFailed' }));
     expect(within(screen.getByRole('group', { name: 'Speltid' })).getByRole('alert')).toHaveTextContent('Simuleringen stoppades av ett fel.');
     await act(() => initI18n('en'));

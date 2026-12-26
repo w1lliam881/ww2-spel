@@ -14,7 +14,7 @@ const GLYPH_PAUSE = '❚❚';
 /** Marks the play/pause button (`data-play-toggle`): Space on it is left to the browser, whose click toggles once. */
 const PLAY_TOGGLE_ATTR = 'data-play-toggle';
 /** Save errors that can happen with the dialog closed (a failed tick, a failed autosave), so the time bar shows them too. */
-const BACKGROUND_ERRORS = new Set(['simFailed', 'storageFailed']);
+const BACKGROUND_ERRORS = new Set(['simFailed', 'storageUnavailable', 'storageFailed']);
 
 /**
  * Who Space belongs to when `target` has focus:

@@ -45,6 +45,20 @@ describe('SavesDialog', () => {
     expect(within(slot('Slot 1')).getByRole('button', { name: 'Load Slot 1' })).toBeDisabled();
   });
 
+  it('says the autosave is written once a month, in en and sv', async () => {
+    const view = render(<GameScreen />);
+    await openDialog();
+    expect(slot('Autosave')).toHaveTextContent('Saved automatically once a month.');
+    expect(slot('Autosave')).not.toHaveTextContent('1st');
+    view.unmount();
+    await act(() => initI18n('sv'));
+    render(<GameScreen />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sparade spel' }));
+    await act(settle);
+    const d = screen.getByRole('dialog', { name: 'Sparade spel' });
+    expect(within(d).getByRole('listitem', { name: 'Autosparning' })).toHaveTextContent('Sparas automatiskt en gång i månaden.');
+  });
+
   it('saves to an empty slot at once and then shows its date and country', async () => {
     render(<GameScreen />);
     await openDialog();
@@ -136,8 +150,25 @@ describe('SavesDialog', () => {
     expect(within(d).getByRole('alert')).toHaveTextContent('Sparfilen gjordes med andra speldata och kan inte laddas.');
   });
 
+  it('simFailed asks the player to load a save or start a new game, and storage errors say read from write', async () => {
+    render(<GameScreen />);
+    await openDialog();
+    const alertText = () => within(dialog()).getByRole('alert').textContent;
+    act(() => useGameStore.setState({ saveError: 'simFailed' }));
+    expect(alertText()).toBe('The simulation stopped because of an error. Load a save or start a new game.');
+    act(() => useGameStore.setState({ saveError: 'storageUnavailable' }));
+    expect(alertText()).toMatch(/^Saves are unavailable in this browser\./);
+    act(() => useGameStore.setState({ saveError: 'storageFailed' }));
+    expect(alertText()).toMatch(/^The game could not be saved\./);
+    await act(() => initI18n('sv'));
+    act(() => useGameStore.setState({ saveError: 'simFailed' }));
+    expect(within(screen.getByRole('dialog')).getByRole('alert')).toHaveTextContent(
+      'Simuleringen stoppades på grund av ett fel. Ladda ett sparat spel eller starta ett nytt.',
+    );
+  });
+
   it('has an en and an sv message for every save error code', async () => {
-    const codes = ['corrupt', 'tooNew', 'dataVersionMismatch', 'scenarioMismatch', 'empty', 'storageFailed', 'simFailed'] as const;
+    const codes = ['corrupt', 'tooNew', 'dataVersionMismatch', 'scenarioMismatch', 'empty', 'storageUnavailable', 'storageFailed', 'simFailed'] as const;
     const texts = { en: [] as string[], sv: [] as string[] };
     for (const lang of ['en', 'sv'] as const) {
       await act(() => initI18n(lang));

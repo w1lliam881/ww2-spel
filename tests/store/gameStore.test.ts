@@ -489,6 +489,25 @@ describe('game store with the sim', () => {
     sim.saveStore.write = write;
   });
 
+  it('a store that cannot be listed or read sets storageUnavailable, not storageFailed', async () => {
+    sim.saveStore.list = () => Promise.reject(new Error('IndexedDB blocked'));
+    sim.saveStore.read = () => Promise.reject(new Error('IndexedDB blocked'));
+    useGameStore.getState().startGame('AAA');
+    await settle();
+    expect(useGameStore.getState().saveError).toBe('storageUnavailable');
+    useGameStore.setState({ saveError: null });
+    await useGameStore.getState().loadFrom('slot1');
+    expect(useGameStore.getState().saveError).toBe('storageUnavailable');
+  });
+
+  it('a save that cannot be written sets storageFailed', async () => {
+    useGameStore.getState().startGame('AAA');
+    await settle();
+    sim.saveStore.write = () => Promise.reject(new Error('disk full'));
+    await useGameStore.getState().saveTo('slot1');
+    expect(useGameStore.getState().saveError).toBe('storageFailed');
+  });
+
   it('a failed tick pauses the game and sets saveError to simFailed; saving still works', async () => {
     useGameStore.getState().startGame('AAA');
     useGameStore.getState().togglePause();

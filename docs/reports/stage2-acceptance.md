@@ -79,7 +79,7 @@ Behaviour you might notice:
 
 - Only 51 of 221 polities have the Maddison data needed to be simulated. The others show "Not simulated".
 - Only population changes. There are no player commands yet, and every new game uses seed 1, so two new games develop identically.
-- The autosave is written on the first snapshot of a new month, so it can be a day or two after the 1st. The Saves dialog still says "on the 1st of each month".
+- The autosave is written on the first snapshot of a new month, so it can be a few days after the 1st. The Saves dialog says "Saved automatically once a month".
 - The game keeps running in a hidden tab (browsers may slow it down).
 - The event log keeps the newest 5000 entries, which is about 8 years of population entries. Later systems will share that space.
 

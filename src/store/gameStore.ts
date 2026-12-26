@@ -13,11 +13,11 @@ export type Lang = 'en' | 'sv';
 
 /**
  * Why the last save action failed, for the UI to translate: a `loadSave` code, `empty` for loading an
- * empty slot, `storageFailed` when the save store itself failed (e.g. IndexedDB is unavailable), or
- * `simFailed` when the sim failed: a tick threw (the sim paused) or the worker crashed (saving and
+ * empty slot, `storageUnavailable` when the save store could not be read or listed (e.g. IndexedDB
+ * is unavailable), `storageFailed` when a save could not be written, or `simFailed` when the sim failed: a tick threw (the sim paused) or the worker crashed (saving and
  * loading are then impossible until a new game).
  */
-export type SaveErrorCode = SaveLoadErrorCode | 'empty' | 'storageFailed' | 'simFailed';
+export type SaveErrorCode = SaveLoadErrorCode | 'empty' | 'storageUnavailable' | 'storageFailed' | 'simFailed';
 
 /** Runs `cb` once, at the next frame; returns a function that cancels it. */
 export type FrameScheduler = (cb: () => void) => () => void;
@@ -297,7 +297,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     try {
       raw = await simDeps().saveStore.read(slot);
     } catch {
-      return reportSaveError(sess, 'storageFailed');
+      return reportSaveError(sess, 'storageUnavailable');
     }
     if (session !== sess) return;
     if (sess.dead) return reportSaveError(sess, 'simFailed');
@@ -322,7 +322,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     try {
       set({ saves: await simDeps().saveStore.list() });
     } catch {
-      reportSaveError(sess, 'storageFailed');
+      reportSaveError(sess, 'storageUnavailable');
     }
   },
 }));
