@@ -207,6 +207,12 @@ describe('PolityInfoPanel during a game', () => {
     expect(historical().innerHTML.replace(/:r[0-9a-z]+:|«r[0-9a-z]+»|_r_[0-9a-z]+_/g, 'ID')).toBe(before);
   });
 
+  it('puts "Now (simulated)" above the historical section during a game', () => {
+    playing(bundleWithReal(['GER']), 31);
+    render(<PolityInfoPanel polityId="GER" />);
+    expect(now().compareDocumentPosition(historical()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('follows the sim: a later snapshot updates the simulated population', () => {
     const b = bundleWithReal(['GER']);
     const s = playing(b, 31);

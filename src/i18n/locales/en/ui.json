@@ -129,6 +129,8 @@
   "time.speed": "Speed {{n}}",
   "time.speedHint": "Game days per second: {{days}}",
   "time.saves": "Saves",
+  "time.alert.simFailed": "The simulation stopped with an error.",
+  "time.alert.storageFailed": "Saving failed. Open Saves for details.",
   "saves.title": "Saves",
   "saves.close": "Close",
   "saves.slot.auto": "Autosave",

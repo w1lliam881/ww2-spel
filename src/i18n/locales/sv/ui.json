@@ -9,6 +9,8 @@
   "time.speed": "Hastighet {{n}}",
   "time.speedHint": "Speldagar per sekund: {{days}}",
   "time.saves": "Sparade spel",
+  "time.alert.simFailed": "Simuleringen stoppades av ett fel.",
+  "time.alert.storageFailed": "Det gick inte att spara. Öppna Sparade spel för detaljer.",
   "saves.title": "Sparade spel",
   "saves.close": "Stäng",
   "saves.slot.auto": "Autosparning",

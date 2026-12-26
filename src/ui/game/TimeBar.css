@@ -62,3 +62,14 @@
 .time-bar__saves {
   margin-left: 4px;
 }
+
+.time-bar__alert {
+  margin: 0;
+  max-width: 260px;
+  padding: 3px 8px;
+  border-left: 3px solid var(--oxblood);
+  background: #f4dcd3;
+  color: #5a1f17;
+  font-size: 12px;
+  line-height: 1.3;
+}

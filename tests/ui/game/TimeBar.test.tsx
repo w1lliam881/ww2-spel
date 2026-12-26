@@ -3,14 +3,26 @@ import { initI18n } from '../../../src/i18n';
 import { useGameStore } from '../../../src/store/gameStore';
 import { GameScreen } from '../../../src/ui/game/GameScreen';
 import { minimalBundle } from '../../content/fixtures/minimalBundle';
-import { readyStore, uiSim } from '../simHarness';
+import { readyStore, settle, uiSim } from '../simHarness';
 
 const timeBar = () => screen.getByRole('group', { name: 'Game time' });
 const playButton = () => within(timeBar()).getByRole('button', { name: 'Play' });
 
 let sim: ReturnType<typeof uiSim>;
 
+/**
+ * Space on `el` as a browser does it: keydown, keyup, and, on a button, a click unless either key
+ * event was cancelled. jsdom sends only what is dispatched, so the click is synthesised here.
+ */
+function pressSpace(el: HTMLElement): void {
+  el.focus();
+  const down = fireEvent.keyDown(el, { key: ' ', code: 'Space' });
+  const up = fireEvent.keyUp(el, { key: ' ', code: 'Space' });
+  if (down && up && el instanceof HTMLButtonElement) fireEvent.click(el);
+}
+
 beforeAll(() => initI18n('en'));
+afterAll(() => initI18n('en'));
 
 beforeEach(() => {
   sim = uiSim();
@@ -91,5 +103,91 @@ describe('TimeBar', () => {
     fireEvent.keyDown(document.body, { key: ' ', code: 'Space', ctrlKey: true });
     fireEvent.keyDown(document.body, { key: ' ', code: 'Space', repeat: true });
     expect(useGameStore.getState().running).toBe(false);
+  });
+
+  it('click Speed 3, then Space toggles pause and does not change speed', () => {
+    render(<GameScreen />);
+    const speed3 = within(timeBar()).getByRole('button', { name: 'Speed 3' });
+    // A mouse click focuses the button in real browsers.
+    speed3.focus();
+    fireEvent.click(speed3);
+    expect(useGameStore.getState().speed).toBe(3);
+    useGameStore.getState().setSpeed(2);
+    pressSpace(speed3);
+    expect(useGameStore.getState().running).toBe(true);
+    expect(useGameStore.getState().speed).toBe(2);
+    pressSpace(speed3);
+    expect(useGameStore.getState().running).toBe(false);
+  });
+
+  it('focus Change country, Space toggles pause and the game is still running', () => {
+    render(<GameScreen />);
+    pressSpace(screen.getByRole('button', { name: 'Change country' }));
+    const s = useGameStore.getState();
+    expect(s.running).toBe(true);
+    expect(s.screen).toBe('game');
+    expect(s.state?.playerPolity).toBe('AAA');
+    expect(sim.disposed()).toBe(0);
+  });
+
+  it('open and close Saves, then Space toggles pause and the dialog stays closed', async () => {
+    render(<GameScreen />);
+    fireEvent.click(within(timeBar()).getByRole('button', { name: 'Saves' }));
+    await act(settle);
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+    const saves = within(timeBar()).getByRole('button', { name: 'Saves' });
+    expect(document.activeElement).toBe(saves);
+    pressSpace(saves);
+    expect(useGameStore.getState().running).toBe(true);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('Space while the Saves dialog is open does not toggle pause', async () => {
+    render(<GameScreen />);
+    fireEvent.click(within(timeBar()).getByRole('button', { name: 'Saves' }));
+    await act(settle);
+    const dialog = screen.getByRole('dialog');
+    expect(document.activeElement).toBe(dialog);
+    fireEvent.keyDown(dialog, { key: ' ', code: 'Space' });
+    pressSpace(within(dialog).getByRole('button', { name: 'Save in Slot 1' }));
+    expect(useGameStore.getState().running).toBe(false);
+  });
+
+  it.each([
+    ['textarea', () => document.createElement('textarea')],
+    ['select', () => document.createElement('select')],
+    [
+      'contentEditable',
+      () => {
+        const div = document.createElement('div');
+        div.setAttribute('contenteditable', 'true');
+        return div;
+      },
+    ],
+  ])('Space in a %s does not toggle pause', (_, make) => {
+    render(<GameScreen />);
+    const el = document.body.appendChild(make());
+    el.tabIndex = 0;
+    el.focus();
+    fireEvent.keyDown(el, { key: ' ', code: 'Space' });
+    expect(useGameStore.getState().running).toBe(false);
+    el.remove();
+  });
+
+  it('shows a translated alert in the time bar when the sim fails or an autosave fails', async () => {
+    render(<GameScreen />);
+    expect(within(timeBar()).queryByRole('alert')).toBeNull();
+    act(() => useGameStore.setState({ saveError: 'simFailed' }));
+    expect(within(timeBar()).getByRole('alert')).toHaveTextContent('The simulation stopped with an error.');
+    act(() => useGameStore.setState({ saveError: 'storageFailed' }));
+    expect(within(timeBar()).getByRole('alert')).toHaveTextContent('Saving failed. Open Saves for details.');
+    await act(() => initI18n('sv'));
+    expect(within(screen.getByRole('group', { name: 'Speltid' })).getByRole('alert')).toHaveTextContent('Det gick inte att spara.');
+    act(() => useGameStore.setState({ saveError: 'simFailed' }));
+    expect(within(screen.getByRole('group', { name: 'Speltid' })).getByRole('alert')).toHaveTextContent('Simuleringen stoppades av ett fel.');
+    await act(() => initI18n('en'));
+    // A load error belongs to the dialog only.
+    act(() => useGameStore.setState({ saveError: 'dataVersionMismatch' }));
+    expect(within(timeBar()).queryByRole('alert')).toBeNull();
   });
 });

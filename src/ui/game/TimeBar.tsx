@@ -11,30 +11,49 @@ const SPEED_INDICES: readonly SpeedIndex[] = [1, 2, 3, 4, 5];
 const GLYPH_PLAY = '▶';
 const GLYPH_PAUSE = '❚❚';
 
+/** Marks the play/pause button (`data-play-toggle`): Space on it is left to the browser, whose click toggles once. */
+const PLAY_TOGGLE_ATTR = 'data-play-toggle';
+/** Save errors that can happen with the dialog closed (a failed tick, a failed autosave), so the time bar shows them too. */
+const BACKGROUND_ERRORS = new Set(['simFailed', 'storageFailed']);
+
 /**
- * Whether Space on `target` must be left to the element: typing in a field, or a button's own
- * activation (a browser turns Space on a focused button into a click, so the play button toggles once
- * and any other button does its own job).
+ * Who Space belongs to when `target` has focus:
+ * - `element`: typing in a field, anything inside a dialog (Space must not reach the game behind a
+ *   modal), or the play/pause button (the browser turns Space into its click, which toggles once);
+ * - `game`: everywhere else, focused buttons included, so a button clicked earlier with the mouse
+ *   (a speed, Why?, Saves, Change country) neither swallows Space nor is activated by it.
  */
-function spaceBelongsTo(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  return target.closest('input, textarea, select, button, [contenteditable]:not([contenteditable="false"])') !== null;
+function spaceOwner(target: EventTarget | null): 'element' | 'game' {
+  if (!(target instanceof HTMLElement)) return 'game';
+  if (target.isContentEditable) return 'element';
+  const owned = `input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="dialog"], [${PLAY_TOGGLE_ATTR}]`;
+  return target.closest(owned) !== null ? 'element' : 'game';
 }
+
+const isSpace = (e: KeyboardEvent): boolean => e.key === ' ' || e.code === 'Space';
+const hasModifier = (e: KeyboardEvent): boolean => e.ctrlKey || e.altKey || e.metaKey;
 
 /** Space toggles pause anywhere on the game screen, except where Space belongs to the focused element. */
 function useSpaceTogglesPause(): void {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== ' ' && e.code !== 'Space') return;
-      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
-      if (spaceBelongsTo(e.target)) return;
-      // Space would otherwise scroll the page.
+      if (!isSpace(e) || hasModifier(e) || e.defaultPrevented) return;
+      if (spaceOwner(e.target) === 'element') return;
+      // Stops page scrolling and a focused button's own activation.
       e.preventDefault();
-      useGameStore.getState().togglePause();
+      if (!e.repeat) useGameStore.getState().togglePause();
+    };
+    // Browsers activate a focused button on Space's keyup: suppress that as well.
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (!isSpace(e) || hasModifier(e) || e.defaultPrevented) return;
+      if (spaceOwner(e.target) === 'game') e.preventDefault();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
   }, []);
 }
 
@@ -47,6 +66,7 @@ export function TimeBar() {
   const speed = useGameStore((s) => s.speed);
   const togglePause = useGameStore((s) => s.togglePause);
   const setSpeed = useGameStore((s) => s.setSpeed);
+  const saveError = useGameStore((s) => s.saveError);
   const [savesOpen, setSavesOpen] = useState(false);
   const savesButton = useRef<HTMLButtonElement>(null);
   useSpaceTogglesPause();
@@ -67,6 +87,7 @@ export function TimeBar() {
         className={`time-bar__play${running ? ' is-running' : ''}`}
         aria-label={t('time.play')}
         aria-pressed={running}
+        data-play-toggle
         title={t('time.playHint')}
         onClick={togglePause}
       >
@@ -90,6 +111,11 @@ export function TimeBar() {
       <button ref={savesButton} type="button" className="button button--ghost time-bar__saves" onClick={() => setSavesOpen(true)}>
         {t('time.saves')}
       </button>
+      {!savesOpen && saveError !== null && BACKGROUND_ERRORS.has(saveError) && (
+        <p role="alert" className="time-bar__alert">
+          {t(`time.alert.${saveError}`)}
+        </p>
+      )}
       {savesOpen && <SavesDialog onClose={closeSaves} />}
     </div>
   );

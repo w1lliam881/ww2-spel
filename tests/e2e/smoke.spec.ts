@@ -104,5 +104,26 @@ test.describe('Stage 1 smoke', () => {
     await play.focus();
     await page.keyboard.press('Space');
     await expect(play).toHaveAttribute('aria-pressed', 'true');
+
+    // A mouse click focuses Speed 3; Space then still toggles pause and does not re-activate it.
+    const timeBar = page.getByRole('group', { name: 'Game time' });
+    await timeBar.getByRole('button', { name: 'Speed 3' }).click();
+    await timeBar.getByRole('button', { name: 'Speed 2' }).click();
+    await page.keyboard.press('Space');
+    await expect(play).toHaveAttribute('aria-pressed', 'false');
+    await expect(timeBar.getByRole('button', { name: 'Speed 2' })).toHaveAttribute('aria-pressed', 'true');
+
+    // Closing Saves returns focus to its button; Space toggles pause and does not reopen the dialog.
+    await timeBar.getByRole('button', { name: 'Saves' }).click();
+    await page.getByRole('dialog', { name: 'Saves' }).getByRole('button', { name: 'Close' }).click();
+    await page.keyboard.press('Space');
+    await expect(play).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+
+    // Space on a focused "Change country" toggles pause and keeps the game.
+    await page.getByRole('button', { name: 'Change country' }).focus();
+    await page.keyboard.press('Space');
+    await expect(play).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByText('Playing as')).toBeVisible();
   });
 });

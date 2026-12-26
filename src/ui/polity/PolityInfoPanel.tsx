@@ -117,6 +117,8 @@ export function PolityInfoPanel({ polityId }: { polityId: PolityId }) {
       </header>
 
       <div className="polity-panel__body">
+        {inGame && <SimulatedSection polityId={polityId} population={simulatedPopulation} />}
+
         <section className="polity-panel__section" aria-labelledby={ids.hist}>
           <h3 id={ids.hist} className="polity-panel__heading">
             {t('panel.historical', { date: formatGameDate(bundle.manifest.startDate, lang) })}
@@ -171,8 +173,6 @@ export function PolityInfoPanel({ polityId }: { polityId: PolityId }) {
             </Row>
           </ul>
         </section>
-
-        {inGame && <SimulatedSection polityId={polityId} population={simulatedPopulation} />}
 
         <section className="polity-panel__section polity-panel__section--game" aria-labelledby={ids.game}>
           <h3 id={ids.game} className="polity-panel__heading">

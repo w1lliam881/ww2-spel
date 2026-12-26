@@ -113,13 +113,15 @@ describe('SavesDialog', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('a dataVersionMismatch error renders the en text', async () => {
+  it('a dataVersionMismatch error renders the en text and leaves the running game untouched', async () => {
     await storeOtherDataVersion('slot1');
+    const before = useGameStore.getState().state;
     render(<GameScreen />);
     await openDialog();
     fireEvent.click(within(slot('Slot 1')).getByRole('button', { name: 'Load Slot 1' }));
     await act(settle);
     expect(within(dialog()).getByRole('alert')).toHaveTextContent('This save was made with different game data and cannot be loaded.');
+    expect(useGameStore.getState().state).toBe(before);
   });
 
   it('a dataVersionMismatch error renders the sv text', async () => {
