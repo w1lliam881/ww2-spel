@@ -1,0 +1,64 @@
+.time-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-bar__date {
+  min-width: 10.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-bar__play,
+.time-bar__speed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--brass-light);
+  font: 600 12px/1 var(--sans);
+  cursor: pointer;
+}
+
+.time-bar__play {
+  width: 34px;
+  height: 30px;
+  font-size: 13px;
+}
+
+.time-bar__play.is-running {
+  border-color: var(--brass);
+  background: rgba(184, 145, 58, 0.18);
+  color: #f3e3b5;
+}
+
+.time-bar__speeds {
+  display: inline-flex;
+}
+
+.time-bar__speed {
+  width: 24px;
+  height: 30px;
+}
+
+.time-bar__speed + .time-bar__speed {
+  border-left-width: 0;
+}
+
+.time-bar__speed[aria-pressed='true'] {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.time-bar__play:hover,
+.time-bar__speed:hover {
+  border-color: var(--brass);
+}
+
+.time-bar__saves {
+  margin-left: 4px;
+}

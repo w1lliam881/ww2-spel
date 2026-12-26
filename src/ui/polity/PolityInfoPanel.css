@@ -149,3 +149,24 @@
   font-size: 12px;
   color: var(--muted);
 }
+
+.polity-panel__section--now .polity-panel__heading {
+  color: #2a4f7a;
+}
+
+.fact-row .polity-panel__why {
+  grid-area: badge;
+  align-self: center;
+  padding: 1px 8px;
+  border: 1px solid #8ea4bf;
+  border-radius: 9px;
+  background: transparent;
+  color: #2a4f7a;
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.fact-row .polity-panel__why[aria-expanded='true'] {
+  background: #dfe6ee;
+}

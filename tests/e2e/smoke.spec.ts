@@ -83,6 +83,26 @@ test.describe('Stage 1 smoke', () => {
     await panel(page).getByRole('button', { name: 'Play as Poland' }).click();
     await expect(page.locator('time.top-bar__date')).toHaveText('1 January 1936');
     await expect(page.getByText('Playing as')).toBeVisible();
-    await expect(page.getByRole('status').filter({ hasText: 'Time controls arrive in Stage 2.' })).toBeVisible();
+    // Stage 2 replaced the Stage 1 "Time controls arrive in Stage 2." notice with the time bar.
+    const timeBar = page.getByRole('group', { name: 'Game time' });
+    await expect(timeBar.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByText('Time controls arrive in Stage 2.')).toHaveCount(0);
+  });
+
+  test('Space toggles pause in a real browser, and Space on the focused play button toggles once', async ({ page }) => {
+    await page.getByRole('searchbox', { name: 'Search countries' }).fill('poland');
+    await page.getByRole('navigation', { name: 'Countries' }).getByRole('button', { name: 'Poland', exact: true }).click();
+    await panel(page).getByRole('button', { name: 'Play as Poland' }).click();
+    const play = page.getByRole('group', { name: 'Game time' }).getByRole('button', { name: 'Play' });
+    await expect(play).toHaveAttribute('aria-pressed', 'false');
+    // Focus on no button, then Space on the page.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.keyboard.press('Space');
+    await expect(play).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Space');
+    await expect(play).toHaveAttribute('aria-pressed', 'false');
+    await play.focus();
+    await page.keyboard.press('Space');
+    await expect(play).toHaveAttribute('aria-pressed', 'true');
   });
 });

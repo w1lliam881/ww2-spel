@@ -53,6 +53,12 @@ describe('i18n', () => {
     expect(i18n.t('select.title')).not.toBe('select.title');
   });
 
+  it('every Stage 2 UI key (time bar, saves, Why?, simulated values) exists in sv', () => {
+    const stage2 = Object.keys(en).filter((k) => /^(time|saves|why)\./.test(k) || ['panel.now', 'panel.notSimulated', 'panel.why'].includes(k));
+    expect(stage2.length).toBeGreaterThan(20);
+    for (const key of stage2) expect(sv, key).toHaveProperty([key]);
+  });
+
   it('every sv key exists in en', () => {
     for (const key of Object.keys(sv)) expect(en).toHaveProperty([key]);
   });

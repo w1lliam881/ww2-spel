@@ -37,6 +37,8 @@ export type GameStore = {
   bundle: ScenarioBundle | null;
   state: GameState | null;
   screen: Screen;
+  /** The screen the credits were opened from, where their Back returns to. */
+  creditsFrom: 'select' | 'game';
   lang: Lang;
   selectedPolity: PolityId | null;
   hoveredPolity: PolityId | null;
@@ -50,7 +52,12 @@ export type GameStore = {
   select(id: PolityId | null): void;
   hover(id: PolityId | null): void;
   startGame(id: PolityId): void;
+  /** Shows the credits. From the game it pauses the sim, which keeps running state and stays paused. */
   openCredits(): void;
+  /**
+   * Credits opened from the game: back to the same game, sim intact. Credits opened from the selection
+   * screen: back to it. The game screen: disposes the sim and goes back to the selection screen.
+   */
   back(): void;
   setLang(l: Lang): void;
   togglePause(): void;
@@ -161,6 +168,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   bundle: null,
   state: null,
   screen: 'select',
+  creditsFrom: 'select',
   lang: 'en',
   selectedPolity: null,
   hoveredPolity: null,
@@ -172,7 +180,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   async load(id) {
     const seq = ++loadSeq;
     stopSim();
-    set({ running: false, status: 'loading', error: null, screen: 'select', selectedPolity: null, hoveredPolity: null });
+    set({ running: false, status: 'loading', error: null, screen: 'select', creditsFrom: 'select', selectedPolity: null, hoveredPolity: null });
     try {
       const bundle = await loadScenario(`${import.meta.env.BASE_URL}generated`, id);
       if (seq !== loadSeq) return;
@@ -227,16 +235,27 @@ export const useGameStore = create<GameStore>((set, get) => ({
     void get().refreshSaves();
   },
 
-  openCredits: () => set({ screen: 'credits' }),
+  openCredits() {
+    if (get().screen === 'game' && session) {
+      session.client.pause();
+      set({ screen: 'credits', creditsFrom: 'game', running: false });
+    } else {
+      set({ screen: 'credits', creditsFrom: 'select' });
+    }
+  },
 
   back() {
-    const { bundle, screen } = get();
+    const { bundle, screen, creditsFrom } = get();
+    if (screen === 'credits' && creditsFrom === 'game' && session) {
+      set({ screen: 'game', creditsFrom: 'select' });
+      return;
+    }
     stopSim();
     set({ running: false });
     if (screen === 'game' && bundle) {
-      set({ screen: 'select', state: createInitialState(toScenarioInput(bundle), { playerPolity: null, seed: SEED }) });
+      set({ screen: 'select', creditsFrom: 'select', state: createInitialState(toScenarioInput(bundle), { playerPolity: null, seed: SEED }) });
     } else {
-      set({ screen: 'select' });
+      set({ screen: 'select', creditsFrom: 'select' });
     }
   },
 

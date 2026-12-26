@@ -1,8 +1,9 @@
-import { useId, useMemo, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Fact, PersonRef, PolityData, PolityId, ScenarioBundle, SourceId } from '../../content/schema';
 import { formatGameDate, formatNumber, localize } from '../../i18n/localize';
 import { useGameStore } from '../../store/gameStore';
+import { WhyPanel } from '../game/WhyPanel';
 import { ConfidenceBadge, FactValue, GAMEPLAY } from './FactValue';
 import './PolityInfoPanel.css';
 
@@ -38,11 +39,66 @@ function Row(props: { label: string; children: ReactNode }) {
   );
 }
 
+/**
+ * The polity's simulated population while a game runs: a number, `null` when the polity is not
+ * simulated, `undefined` outside a game. A primitive, so the panel re-renders only when it changes.
+ */
+function useSimulatedPopulation(polityId: PolityId): number | null | undefined {
+  return useGameStore((s) => {
+    if (s.screen !== 'game' || !s.state) return undefined;
+    return Object.hasOwn(s.state.polities, polityId) ? (s.state.polities[polityId]?.population ?? null) : null;
+  });
+}
+
+/** "Now (simulated)": values from `GameState`, with "Why?" for the population. */
+function SimulatedSection(props: { polityId: PolityId; population: number | null }) {
+  const { t } = useTranslation();
+  const lang = useGameStore((s) => s.lang);
+  const [whyOpen, setWhyOpen] = useState(false);
+  const headingId = useId();
+  const whyId = useId();
+  const { polityId, population } = props;
+  return (
+    <section className="polity-panel__section polity-panel__section--now" aria-labelledby={headingId}>
+      <h3 id={headingId} className="polity-panel__heading">
+        {t('panel.now')}
+      </h3>
+      <ul className="fact-list">
+        <Row label={t('panel.population')}>
+          <span className="fact-value">
+            <span className="fact-value__text">
+              {population === null ? <span className="fact-value__unknown">{t('panel.notSimulated')}</span> : formatNumber(population, lang)}
+            </span>
+            {population !== null && (
+              <button
+                type="button"
+                className="polity-panel__why"
+                aria-expanded={whyOpen}
+                aria-controls={whyOpen ? whyId : undefined}
+                onClick={() => setWhyOpen((o) => !o)}
+              >
+                {t('panel.why')}
+              </button>
+            )}
+          </span>
+        </Row>
+      </ul>
+      {population !== null && whyOpen && (
+        <div id={whyId}>
+          <WhyPanel polityId={polityId} />
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function PolityInfoPanel({ polityId }: { polityId: PolityId }) {
   const { t } = useTranslation();
   const bundle = useGameStore((s) => s.bundle);
   const lang = useGameStore((s) => s.lang);
   const startGame = useGameStore((s) => s.startGame);
+  const simulatedPopulation = useSimulatedPopulation(polityId);
+  const inGame = simulatedPopulation !== undefined;
   const ids = { hist: useId(), status: useId(), game: useId(), sources: useId(), reason: useId() };
 
   const polity = bundle && Object.hasOwn(bundle.polities, polityId) ? bundle.polities[polityId] : undefined;
@@ -116,6 +172,8 @@ export function PolityInfoPanel({ polityId }: { polityId: PolityId }) {
           </ul>
         </section>
 
+        {inGame && <SimulatedSection polityId={polityId} population={simulatedPopulation} />}
+
         <section className="polity-panel__section polity-panel__section--game" aria-labelledby={ids.game}>
           <h3 id={ids.game} className="polity-panel__heading">
             {t('panel.game')}
@@ -171,22 +229,24 @@ export function PolityInfoPanel({ polityId }: { polityId: PolityId }) {
         )}
       </div>
 
-      <footer className="polity-panel__footer">
-        <button
-          type="button"
-          className="button button--primary polity-panel__play"
-          disabled={!playable}
-          aria-describedby={playable ? undefined : ids.reason}
-          onClick={() => startGame(polity.id)}
-        >
-          {t('panel.playAs', { name })}
-        </button>
-        {!playable && (
-          <p id={ids.reason} className="polity-panel__reason">
-            {t('panel.cannotPlay', { reason: rationale })}
-          </p>
-        )}
-      </footer>
+      {!inGame && (
+        <footer className="polity-panel__footer">
+          <button
+            type="button"
+            className="button button--primary polity-panel__play"
+            disabled={!playable}
+            aria-describedby={playable ? undefined : ids.reason}
+            onClick={() => startGame(polity.id)}
+          >
+            {t('panel.playAs', { name })}
+          </button>
+          {!playable && (
+            <p id={ids.reason} className="polity-panel__reason">
+              {t('panel.cannotPlay', { reason: rationale })}
+            </p>
+          )}
+        </footer>
+      )}
     </aside>
   );
 }

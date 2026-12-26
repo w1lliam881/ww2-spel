@@ -1,23 +1,28 @@
 import { useTranslation } from 'react-i18next';
-import { formatGameDate, localize } from '../../i18n/localize';
+import { localize } from '../../i18n/localize';
 import { useGameStore } from '../../store/gameStore';
 import { TopBar } from '../layout/TopBar';
 import { WorldMap } from '../map/WorldMap';
+import { PolityInfoPanel } from '../polity/PolityInfoPanel';
+import { TimeBar } from './TimeBar';
 import './GameScreen.css';
 
-/** Stage 1 placeholder: the map with the player's regions outlined; time controls come in Stage 2. */
+/** The running game: the time bar, the map with the player's regions outlined, and the selected polity's panel. */
 export function GameScreen() {
   const { t } = useTranslation();
   const bundle = useGameStore((s) => s.bundle);
-  const state = useGameStore((s) => s.state);
+  // Only what this screen shows itself: a snapshot re-renders the parts that read it, not the whole screen.
+  const hasState = useGameStore((s) => s.state !== null);
+  const player = useGameStore((s) => s.state?.playerPolity ?? null);
   const lang = useGameStore((s) => s.lang);
+  const selected = useGameStore((s) => s.selectedPolity);
   const select = useGameStore((s) => s.select);
   const back = useGameStore((s) => s.back);
   const openCredits = useGameStore((s) => s.openCredits);
-  if (!bundle || !state) return null;
+  if (!bundle || !hasState) return null;
 
-  const player = state.playerPolity;
   const polity = player !== null && Object.hasOwn(bundle.polities, player) ? bundle.polities[player] : undefined;
+  const hasSelection = selected !== null && Object.hasOwn(bundle.polities, selected);
 
   return (
     <div className="screen game-screen">
@@ -32,9 +37,7 @@ export function GameScreen() {
                 <span className="game-screen__sep" aria-hidden />
               </>
             )}
-            <time className="top-bar__date" dateTime={state.date}>
-              {formatGameDate(state.date, lang)}
-            </time>
+            <TimeBar />
           </div>
         }
         actions={
@@ -48,12 +51,15 @@ export function GameScreen() {
           </>
         }
       />
-      <main className="game-screen__body">
-        <WorldMap highlight={player} onSelect={select} />
-        <div role="status" className="game-screen__notice">
-          <p className="game-screen__notice-title">{t('game.notice')}</p>
-          <p className="game-screen__notice-detail">{t('game.noticeDetail')}</p>
+      <main className={`game-screen__body${hasSelection ? ' has-panel' : ''}`}>
+        <div className="game-screen__map">
+          <WorldMap highlight={player} onSelect={select} />
         </div>
+        {hasSelection && (
+          <div className="game-screen__panel">
+            <PolityInfoPanel key={selected} polityId={selected} />
+          </div>
+        )}
       </main>
     </div>
   );

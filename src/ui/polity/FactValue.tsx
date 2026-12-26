@@ -48,15 +48,19 @@ export type FactValueProps<T> = {
   extraNotes?: string[];
 };
 
-/** A fact's value (or "Unknown") with its confidence badge. */
+/** Whether a rendered value shows nothing: an empty or blank string (e.g. a fact whose text is ''). */
+const isBlank = (n: ReactNode): boolean => n === null || n === undefined || n === false || (typeof n === 'string' && n.trim() === '');
+
+/** A fact's value (or "Unknown", also when the value renders as blank) with its confidence badge. */
 export function FactValue<T>({ fact, sources, render, display, extraNotes = [] }: FactValueProps<T>) {
   const { t } = useTranslation();
-  const known = fact.value !== null && fact.value !== undefined;
+  const rendered = display === undefined && fact.value !== null && fact.value !== undefined ? render(fact.value as T) : null;
+  const known = display !== undefined ? fact.value !== null && fact.value !== undefined : !isBlank(rendered);
   const confidence = known ? fact.confidence : UNKNOWN;
   const notes = [...(fact.note ? [fact.note] : []), ...extraNotes];
   let content: ReactNode;
   if (display !== undefined) content = display;
-  else if (known) content = render(fact.value as T);
+  else if (known) content = rendered;
   else content = <span className="fact-value__unknown">{t('fact.unknown')}</span>;
   return (
     <span className="fact-value">

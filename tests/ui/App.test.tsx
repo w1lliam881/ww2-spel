@@ -53,7 +53,7 @@ it('shows a translated error with a retry button when loading fails', async () =
 
 it.each([
   ['select', 'Choose a country on the map or in the list.'],
-  ['game', 'Time controls arrive in Stage 2.'],
+  ['game', 'Playing as'],
   ['credits', 'Credits'],
 ] as const)('switches on the %s screen', (name, text) => {
   const load = vi.fn(() => Promise.resolve());

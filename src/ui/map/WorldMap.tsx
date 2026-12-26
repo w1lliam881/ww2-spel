@@ -39,6 +39,38 @@ function polityName(bundle: ScenarioBundle, id: string, lang: string): string {
   return p ? localize(p.name, lang) : id;
 }
 
+/**
+ * Everything the map reads from a state: each region's owner, controller, kind and claims, and each
+ * polity's playability, overlords and legal status. Population and the logs are not in it.
+ */
+function mapKeyOf(s: GameState): string {
+  const parts: string[] = [];
+  for (const id of s.regionIds) {
+    const r = s.regions[id];
+    if (r) parts.push(`${id}:${r.kind}:${r.owner ?? ''}:${r.controller ?? ''}:${r.claims.join(',')}`);
+  }
+  for (const id of s.polityIds) {
+    const p = s.polities[id];
+    if (p) parts.push(`${id}:${p.playable ? 1 : 0}:${p.legalStatus ?? ''}:${p.overlords.join(',')}`);
+  }
+  return parts.join('|');
+}
+
+/**
+ * The state the map draws: the given one, or the one drawn before if nothing the map reads has changed.
+ * Every sim snapshot is a new state object, so without this each snapshot would recompute every fill,
+ * label and marker (re-projecting the capitals) and re-render all region paths.
+ */
+function useMapState(state: GameState | null): GameState | null {
+  const last = useRef<{ key: string; state: GameState } | null>(null);
+  if (state === null) return null;
+  if (last.current?.state !== state) {
+    const key = mapKeyOf(state);
+    if (last.current?.key !== key) last.current = { key, state };
+  }
+  return last.current!.state;
+}
+
 /** The 222 region paths. Memoised: hover and zoom never re-render it, only fills or labels do. */
 const RegionLayer = memo(function RegionLayer(props: { regions: ProjectedRegion[]; fills: Record<string, string>; labels: Record<string, string> }) {
   return (
@@ -131,7 +163,7 @@ export function WorldMap({ highlight = null, onSelect }: WorldMapProps) {
   const { t } = useTranslation();
   const status = useGameStore((s) => s.status);
   const bundle = useGameStore((s) => s.bundle);
-  const state = useGameStore((s) => s.state);
+  const state = useMapState(useGameStore((s) => s.state));
   const lang = useGameStore((s) => s.lang);
   const hoveredPolity = useGameStore((s) => s.hoveredPolity);
   const hover = useGameStore((s) => s.hover);
