@@ -33,11 +33,19 @@ function spaceOwner(target: EventTarget | null): 'element' | 'game' {
 const isSpace = (e: KeyboardEvent): boolean => e.key === ' ' || e.code === 'Space';
 const hasModifier = (e: KeyboardEvent): boolean => e.ctrlKey || e.altKey || e.metaKey;
 
-/** Space toggles pause anywhere on the game screen, except where Space belongs to the focused element. */
-function useSpaceTogglesPause(): void {
+/**
+ * Space toggles pause anywhere on the game screen, except where Space belongs to the focused element,
+ * and never while `modalOpen` is true: a modal blocks the game behind it wherever focus is (it may
+ * have fallen to `body`, or been tabbed out of the dialog). Space is then left to the browser.
+ */
+function useSpaceTogglesPause(modalOpen: boolean): void {
+  const blocked = useRef(modalOpen);
+  useEffect(() => {
+    blocked.current = modalOpen;
+  }, [modalOpen]);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!isSpace(e) || hasModifier(e) || e.defaultPrevented) return;
+      if (!isSpace(e) || hasModifier(e) || e.defaultPrevented || blocked.current) return;
       if (spaceOwner(e.target) === 'element') return;
       // Stops page scrolling and a focused button's own activation.
       e.preventDefault();
@@ -45,7 +53,7 @@ function useSpaceTogglesPause(): void {
     };
     // Browsers activate a focused button on Space's keyup: suppress that as well.
     const onKeyUp = (e: KeyboardEvent) => {
-      if (!isSpace(e) || hasModifier(e) || e.defaultPrevented) return;
+      if (!isSpace(e) || hasModifier(e) || e.defaultPrevented || blocked.current) return;
       if (spaceOwner(e.target) === 'game') e.preventDefault();
     };
     window.addEventListener('keydown', onKeyDown);
@@ -69,7 +77,7 @@ export function TimeBar() {
   const saveError = useGameStore((s) => s.saveError);
   const [savesOpen, setSavesOpen] = useState(false);
   const savesButton = useRef<HTMLButtonElement>(null);
-  useSpaceTogglesPause();
+  useSpaceTogglesPause(savesOpen);
   if (date === null) return null;
 
   const closeSaves = () => {

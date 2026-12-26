@@ -36,6 +36,16 @@ function SlotRow(props: { slot: SaveSlot; info: SaveSlotInfo | undefined; onLoad
   const loadFrom = useGameStore((s) => s.loadFrom);
   const [confirming, setConfirming] = useState(false);
   const headingId = useId();
+  const saveButton = useRef<HTMLButtonElement>(null);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  const wasConfirming = useRef(false);
+  // The button that had focus is replaced each way, so focus would fall to <body>: move it on purpose,
+  // to Cancel (the safe choice) when the question appears, and back to Save when it goes.
+  useEffect(() => {
+    if (confirming) cancelButton.current?.focus();
+    else if (wasConfirming.current) saveButton.current?.focus();
+    wasConfirming.current = confirming;
+  }, [confirming]);
   const { slot, info } = props;
   const name = t(`saves.slot.${slot}`);
   const occupied = info !== undefined;
@@ -72,7 +82,7 @@ function SlotRow(props: { slot: SaveSlot; info: SaveSlotInfo | undefined; onLoad
             >
               {t('saves.replace')}
             </button>
-            <button type="button" className="button button--quiet" onClick={() => setConfirming(false)}>
+            <button ref={cancelButton} type="button" className="button button--quiet" onClick={() => setConfirming(false)}>
               {t('saves.cancel')}
             </button>
           </div>
@@ -80,7 +90,7 @@ function SlotRow(props: { slot: SaveSlot; info: SaveSlotInfo | undefined; onLoad
       ) : (
         <div className="save-slot__actions">
           {slot !== 'auto' && (
-            <button type="button" className="button button--primary" aria-label={t('saves.saveTo', { slot: name })} onClick={save}>
+            <button ref={saveButton} type="button" className="button button--primary" aria-label={t('saves.saveTo', { slot: name })} onClick={save}>
               {t('saves.save')}
             </button>
           )}

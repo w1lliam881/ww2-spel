@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { initI18n } from '../../../src/i18n';
+import { serializeSave } from '../../../src/persistence/saveFormat';
 import { useGameStore } from '../../../src/store/gameStore';
 import { GameScreen } from '../../../src/ui/game/GameScreen';
 import { minimalBundle } from '../../content/fixtures/minimalBundle';
@@ -189,5 +190,46 @@ describe('TimeBar', () => {
     // A load error belongs to the dialog only.
     act(() => useGameStore.setState({ saveError: 'dataVersionMismatch' }));
     expect(within(timeBar()).queryByRole('alert')).toBeNull();
+  });
+
+  describe('while the Saves dialog is open, wherever focus is', () => {
+    async function openWithOccupiedSlot1(): Promise<HTMLElement> {
+      await sim.saveStore.write(serializeSave(useGameStore.getState().state!, 'slot1', '2026-12-24T09:00:00.000Z'));
+      render(<GameScreen />);
+      fireEvent.click(within(timeBar()).getByRole('button', { name: 'Saves' }));
+      await act(settle);
+      return within(screen.getByRole('dialog')).getByRole('listitem', { name: 'Slot 1' });
+    }
+    const spaceOnBody = () => {
+      fireEvent.keyDown(document.body, { key: ' ', code: 'Space' });
+      fireEvent.keyUp(document.body, { key: ' ', code: 'Space' });
+    };
+
+    it('click Save on an occupied slot, then Space on <body> does not toggle pause', async () => {
+      const slot1 = await openWithOccupiedSlot1();
+      fireEvent.click(within(slot1).getByRole('button', { name: 'Save in Slot 1' }));
+      // Focus moves to Cancel on purpose instead of falling to <body>.
+      expect(document.activeElement).toBe(within(slot1).getByRole('button', { name: 'Cancel' }));
+      spaceOnBody();
+      expect(useGameStore.getState().running).toBe(false);
+    });
+
+    it('the same after Cancel, which returns focus to Save', async () => {
+      const slot1 = await openWithOccupiedSlot1();
+      fireEvent.click(within(slot1).getByRole('button', { name: 'Save in Slot 1' }));
+      fireEvent.click(within(slot1).getByRole('button', { name: 'Cancel' }));
+      expect(document.activeElement).toBe(within(slot1).getByRole('button', { name: 'Save in Slot 1' }));
+      spaceOnBody();
+      expect(useGameStore.getState().running).toBe(false);
+    });
+
+    it('after the dialog closes, Space toggles pause again', async () => {
+      await openWithOccupiedSlot1();
+      spaceOnBody();
+      expect(useGameStore.getState().running).toBe(false);
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+      spaceOnBody();
+      expect(useGameStore.getState().running).toBe(true);
+    });
   });
 });
