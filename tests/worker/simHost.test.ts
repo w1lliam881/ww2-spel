@@ -1,5 +1,6 @@
-import { createInitialState, type Command, type GameState } from '../../src/engine';
-import { MAX_CATCHUP_TICKS, SimHost, SPEEDS } from '../../src/worker/simHost';
+import { advance, createInitialState, stateHash, type Command, type GameState } from '../../src/engine';
+import { shouldAutosave } from '../../src/persistence/saveFormat';
+import { MAX_CATCHUP_TICKS, SimHost, SNAPSHOT_INTERVAL_MS, SPEEDS } from '../../src/worker/simHost';
 import { P, R, input } from '../engine/helpers';
 import { fakeTime, type FakeTime } from './fakeTime';
 
@@ -144,13 +145,13 @@ describe('SimHost', () => {
     expect(host.getState().tick).toBe(1);
   });
 
-  it('replaceState swaps the state, drops queued commands and does not emit', () => {
+  it('replaceState swaps the state, drops queued commands and emits the new state', () => {
     const { host, time, emitted } = setup();
     const other = initial();
     host.submit(mark);
     host.replaceState(other);
     expect(host.getState()).toBe(other);
-    expect(emitted).toEqual([]);
+    expect(emitted).toEqual([other]);
     host.play();
     time.step(1000);
     expect(host.getState().tick).toBe(1);
@@ -200,5 +201,118 @@ describe('SimHost', () => {
     time.step(1000);
     expect(time.pending()).toBe(1);
   });
-});
 
+  describe('snapshot pacing', () => {
+    /** Plays at `speed` for `ms`, in 16 ms loops like the worker. */
+    function playFor(host: SimHost, time: FakeTime, ms: number): void {
+      for (let t = 0; t < ms; t += 16) time.step(Math.min(16, ms - t));
+    }
+
+    it('emits at most one snapshot per 100 ms', () => {
+      expect(SNAPSHOT_INTERVAL_MS).toBe(100);
+      const { host, time, emitted } = setup();
+      host.setSpeed(5);
+      host.play();
+      playFor(host, time, 1000);
+      expect(host.getState().tick).toBeGreaterThanOrEqual(29);
+      expect(emitted.length).toBeLessThanOrEqual(11);
+      expect(emitted.length).toBeGreaterThanOrEqual(9);
+    });
+
+    it('runs the same ticks as without pacing: only reporting is throttled', () => {
+      const { host, time } = setup();
+      host.setSpeed(5);
+      host.play();
+      host.submit(mark);
+      playFor(host, time, 3000);
+      const ticks = host.getState().tick;
+      let reference = advance(initial(), [mark]);
+      for (let i = 1; i < ticks; i++) reference = advance(reference, []);
+      expect(stateHash(host.getState())).toBe(stateHash(reference));
+    });
+
+    it('pause emits the latest state at once, equal to getState', () => {
+      const { host, time, emitted } = setup();
+      host.setSpeed(5);
+      host.play();
+      playFor(host, time, 1000);
+      // Two more loops with ticks, too soon after the last emit to be reported.
+      time.step(1);
+      const before = emitted.length;
+      time.step(40);
+      expect(emitted).toHaveLength(before);
+      expect(emitted.at(-1)!.tick).toBeLessThan(host.getState().tick);
+      host.pause();
+      expect(emitted).toHaveLength(before + 1);
+      expect(emitted.at(-1)).toBe(host.getState());
+      expect(stateHash(emitted.at(-1)!)).toBe(stateHash(host.getState()));
+    });
+
+    it('pause with nothing new to report emits nothing', () => {
+      const { host, time, emitted } = setup();
+      host.pause();
+      host.play();
+      time.step(1000);
+      expect(emitted).toHaveLength(1);
+      host.pause();
+      expect(emitted).toHaveLength(1);
+    });
+
+    it('a speed change emits unreported ticks at once', () => {
+      const { host, time, emitted } = setup();
+      host.setSpeed(5);
+      host.play();
+      time.step(100);
+      time.step(40);
+      const before = emitted.length;
+      expect(emitted.at(-1)).not.toBe(host.getState());
+      host.setSpeed(2);
+      expect(emitted).toHaveLength(before + 1);
+      expect(emitted.at(-1)).toBe(host.getState());
+    });
+
+    it('a tick left unreported is emitted by a later loop once the interval has passed, even with no new tick', () => {
+      const { host, time, emitted } = setup();
+      host.setSpeed(4);
+      host.play();
+      time.step(199);
+      expect(emitted.map((e) => e.tick)).toEqual([1]);
+      time.step(2);
+      expect(host.getState().tick).toBe(2);
+      expect(emitted).toHaveLength(1);
+      time.step(98);
+      expect(host.getState().tick).toBe(2);
+      expect(emitted.map((e) => e.tick)).toEqual([1, 2]);
+    });
+
+    it('at speed 5, every month change of a game year reaches a snapshot', () => {
+      const { host, time, emitted } = setup();
+      host.setSpeed(5);
+      host.play();
+      playFor(host, time, 13_000);
+      host.pause();
+      let prev = '1936-01-01';
+      const autosaves: string[] = [];
+      for (const s of emitted) {
+        if (shouldAutosave(prev, s.date)) autosaves.push(s.date.slice(0, 7));
+        prev = s.date;
+      }
+      expect(autosaves.slice(0, 12)).toEqual([
+        '1936-02', '1936-03', '1936-04', '1936-05', '1936-06', '1936-07',
+        '1936-08', '1936-09', '1936-10', '1936-11', '1936-12', '1937-01',
+      ]);
+    });
+
+    it('after dispose, nothing is emitted, not even unreported ticks', () => {
+      const { host, time, emitted } = setup();
+      host.setSpeed(5);
+      host.play();
+      time.step(100);
+      time.step(40);
+      const before = emitted.length;
+      host.dispose();
+      host.replaceState(initial());
+      expect(emitted).toHaveLength(before);
+    });
+  });
+});

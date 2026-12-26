@@ -233,16 +233,16 @@ describe('game store with the sim', () => {
 
   it('a snapshot of 1936-02-01 triggers one autosave to auto', async () => {
     useGameStore.getState().startGame('AAA');
-    useGameStore.getState().setSpeed(5);
+    useGameStore.getState().setSpeed(4);
     useGameStore.getState().togglePause();
-    sim.step(1000); // 30 days: 1936-01-31
+    sim.step(3000); // 30 days at 10 days/s: 1936-01-31
     expect(useGameStore.getState().state?.date).toBe('1936-01-31');
     await settle();
     expect(await sim.saveStore.list()).toEqual([]);
-    sim.step(34); // one day: 1936-02-01
+    sim.step(100); // one day: 1936-02-01
     expect(useGameStore.getState().state?.date).toBe('1936-02-01');
     await settle();
-    sim.step(34);
+    sim.step(100);
     await settle();
     const saves = await sim.saveStore.list();
     expect(saves).toHaveLength(1);
@@ -250,17 +250,17 @@ describe('game store with the sim', () => {
     expect(useGameStore.getState().saves).toEqual(saves);
   });
 
-  it('autosaves when one snapshot jumps over the 1st (01-31 to 02-02)', async () => {
+  it('autosaves when one snapshot jumps over the 1st (01-31 to 02-03)', async () => {
     useGameStore.getState().startGame('AAA');
     useGameStore.getState().setSpeed(5);
     useGameStore.getState().togglePause();
     sim.step(1000);
     expect(useGameStore.getState().state?.date).toBe('1936-01-31');
-    sim.step(67); // two days in one loop
-    expect(useGameStore.getState().state?.date).toBe('1936-02-02');
+    sim.step(100); // three days in one loop, one snapshot
+    expect(useGameStore.getState().state?.date).toBe('1936-02-03');
     await settle();
     const saves = await sim.saveStore.list();
-    expect(saves).toMatchObject([{ slot: 'auto', status: 'ok', meta: { date: '1936-02-02' } }]);
+    expect(saves).toMatchObject([{ slot: 'auto', status: 'ok', meta: { date: '1936-02-03' } }]);
   });
 
   it('saveTo then loadFrom restores the same stateHash, paused', async () => {

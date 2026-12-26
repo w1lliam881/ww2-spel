@@ -15,13 +15,23 @@ export type SpeedIndex = 1 | 2 | 3 | 4 | 5;
  */
 export const MAX_CATCHUP_TICKS = 30;
 
+/**
+ * Least real time between two snapshots while the game runs. Each snapshot is structured-cloned across
+ * the worker boundary, which costs milliseconds once the state is large, so ticks run at full pace but
+ * are reported at most ten times a second. Pause, a speed change and a replace report at once.
+ */
+export const SNAPSHOT_INTERVAL_MS = 100;
+
 export type SimHostDeps = {
   state: GameState;
   /** Monotonic milliseconds. */
   now(): number;
   /** Runs `cb` once, soon; returns a function that cancels it. */
   schedule(cb: () => void): () => void;
-  /** Receives the latest state after a loop that ran at least one tick. */
+  /**
+   * Receives the latest state: at most once per `SNAPSHOT_INTERVAL_MS` while running, and at once on
+   * pause or a speed change (if ticks ran since the last emit) and on `replaceState`.
+   */
   emit(s: GameState): void;
 };
 
@@ -43,6 +53,10 @@ export class SimHost {
   /** `now()` when `progress` was last brought up to date. */
   private last = 0;
   private cancel: (() => void) | null = null;
+  /** Whether the state changed (ticks ran, or a replace) since the last emit. */
+  private unreported = false;
+  /** `now()` at the last emit. */
+  private lastEmit = Number.NEGATIVE_INFINITY;
 
   constructor(deps: SimHostDeps) {
     this.deps = deps;
@@ -57,10 +71,12 @@ export class SimHost {
     this.cancel = this.deps.schedule(this.loop);
   }
 
+  /** Stops time; ticks not yet reported are emitted at once, so the paused state is exact. */
   pause(): void {
     this.running = false;
     this.cancel?.();
     this.cancel = null;
+    this.flush();
   }
 
   setSpeed(i: SpeedIndex): void {
@@ -68,6 +84,7 @@ export class SimHost {
     // Time already played counts at the old speed.
     if (this.running) this.accrue();
     this.speed = i;
+    this.flush();
   }
 
   /** Queues `c`; it is applied at the start of the next tick. */
@@ -80,19 +97,31 @@ export class SimHost {
     return this.state;
   }
 
-  /** Swaps in `s` (a loaded save). Queued commands belonged to the old state and are dropped. */
+  /** Swaps in `s` (a loaded save) and emits it. Queued commands belonged to the old state and are dropped. */
   replaceState(s: GameState): void {
     this.state = s;
     this.queue = [];
     this.progress = 0;
     this.last = this.deps.now();
+    if (this.disposed) return;
+    this.unreported = true;
+    this.flush();
   }
 
   /** Stops for good: nothing is scheduled or emitted afterwards. */
   dispose(): void {
-    this.pause();
     this.disposed = true;
+    this.pause();
     this.queue = [];
+  }
+
+  /** Emits the state if it changed since the last emit. */
+  private flush(): void {
+    if (this.disposed || !this.unreported) return;
+    // Cleared before `emit`, which may call back into the host.
+    this.unreported = false;
+    this.lastEmit = this.deps.now();
+    this.deps.emit(this.state);
   }
 
   private accrue(): void {
@@ -112,8 +141,11 @@ export class SimHost {
       // The queue is cleared only after `advance` succeeds, so a failed tick keeps its commands.
       this.state = advance(this.state, this.queue);
       this.queue = [];
+      // Set per tick, so a later tick that throws still leaves the good ones to report on pause.
+      this.unreported = true;
     }
-    if (ticks > 0) this.deps.emit(this.state);
+    // Pacing decides only how often ticks are reported, never which ticks run.
+    if (this.deps.now() - this.lastEmit >= SNAPSHOT_INTERVAL_MS) this.flush();
     // `emit` may have paused, disposed, or paused and replayed the host (which already scheduled a loop).
     if (this.running && !this.disposed && this.cancel === null) this.cancel = this.deps.schedule(this.loop);
   };

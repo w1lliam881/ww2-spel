@@ -12,5 +12,8 @@ export type ToWorker =
   | { t: 'getState'; id: number }
   | { t: 'replace'; state: GameState };
 
-/** Worker → UI. A `snapshot` is the latest state after a loop that ran ticks; older ones are never sent. */
+/**
+ * Worker → UI. A `snapshot` is the latest state: at most one per `SNAPSHOT_INTERVAL_MS` while running,
+ * and one at once on pause, a speed change or a replace. Older states are never sent.
+ */
 export type FromWorker = { t: 'snapshot'; state: GameState } | { t: 'state'; id: number; state: GameState } | { t: 'error'; message: string };
