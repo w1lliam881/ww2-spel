@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-estonia",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -68,8 +69,10 @@
     "confidence": "verified",
     "sources": [
       "ws-estonia",
-      "rulers-rule"
-    ]
+      "rulers-rule",
+      "wp-list-of-state-leaders-1901-1950"
+    ],
+    "note": "inference: the Wikipedia list of state leaders (1901–1950) gives \"Prime ministers in Duties of the State Elder (1934–1937)\" and \"Konstantin Päts, Prime minister (1934–1937)\" but does not name Päts as head of state; that list is largely unreferenced and confirms only the years, so the exact dates rest on WorldStatesmen and Rulers.org"
   },
   "headOfGovernment": {
     "value": {
@@ -81,20 +84,22 @@
     "confidence": "verified",
     "sources": [
       "ws-estonia",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "one person held both offices"
   },
   "governmentDescription": {
     "value": {
-      "en": "Authoritarian rule by Konstantin Päts after the 1934 self-coup; parliament was suspended."
+      "en": "Authoritarian rule of Konstantin Päts after the 1934 coup, known as the Era of Silence."
     },
     "confidence": "estimated",
     "sources": [
       "ws-estonia",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-1934-estonian-coup"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -113,5 +118,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for EST in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for EST in 1930 and 1936; growth not computed, not interpolated"
   }
 }

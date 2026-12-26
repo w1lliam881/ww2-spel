@@ -1,0 +1,147 @@
+.world-map {
+  position: relative;
+  width: 100%;
+  font: 13px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2328;
+}
+
+.world-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #9db3bd;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.world-map__svg:active {
+  cursor: grabbing;
+}
+
+.world-map__sea {
+  fill: #9db3bd;
+}
+
+.world-map__regions path {
+  stroke: #3b3b36;
+  stroke-opacity: 0.55;
+  stroke-width: 0.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.world-map__hatch-bg {
+  fill: #e4ddca;
+}
+
+.world-map__hatch-line {
+  stroke: #8a6f4d;
+  stroke-width: 1.2;
+}
+
+.world-map__markers circle {
+  stroke: #26231e;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.world-map__markers circle.is-hovered {
+  stroke: #fff;
+  stroke-width: 2px;
+}
+
+.world-map__markers circle.is-selected {
+  stroke: #f2c230;
+  stroke-width: 2.5px;
+}
+
+.world-map__hover,
+.world-map__selected {
+  pointer-events: none;
+}
+
+.world-map__hover path {
+  fill: #fff;
+  fill-opacity: 0.22;
+  stroke: #fff;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.world-map__selected path {
+  fill: none;
+  stroke: #f2c230;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.world-map__tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 260px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: rgba(24, 26, 29, 0.92);
+  color: #f3f1ea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.world-map__tooltip[hidden] {
+  display: none;
+}
+
+.world-map__tooltip-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.world-map__tooltip-line {
+  color: #cfcabd;
+}
+
+.world-map__attribution {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 4px;
+  padding: 2px 6px;
+  background: rgba(244, 241, 232, 0.85);
+  font-size: 11px;
+  color: #3d3a33;
+}
+
+.world-map__attribution-item + .world-map__attribution-item::before {
+  content: '·';
+  margin-right: 4px;
+}
+
+.world-map__attribution a {
+  color: inherit;
+}
+
+.world-map__credits {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d4f91;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

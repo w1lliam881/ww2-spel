@@ -96,7 +96,7 @@ const ownerReview = readFileSync(join(ROOT, 'docs', 'research', 'owner-review-st
 const sources = readJson<Record<string, unknown>>(join(ROOT, 'data', 'sources.json'));
 
 const bundle = loadDataBundle();
-const state = createInitialState(toScenarioInput(bundle), { playerPolity: null });
+const state = createInitialState(toScenarioInput(bundle), { playerPolity: null, seed: 1 });
 const shapes = feature(topology, topology.objects['regions'] as GeometryCollection).features.map((f) => {
   const g = f.geometry;
   const polygons: Position[][][] = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];

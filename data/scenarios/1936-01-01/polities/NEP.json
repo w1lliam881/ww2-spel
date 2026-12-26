@@ -63,12 +63,14 @@
       "name": "Tribhuvan",
       "title": {
         "en": "King"
-      }
+      },
+      "wikidata": "Q381928"
     },
     "confidence": "verified",
     "sources": [
       "ws-nepal",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -81,7 +83,8 @@
     "confidence": "verified",
     "sources": [
       "ws-nepal",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wp-juddha-shumsher-jung-bahadur-rana"
     ]
   },
   "governmentDescription": {
@@ -91,9 +94,10 @@
     "confidence": "estimated",
     "sources": [
       "ws-nepal",
-      "rulers-ruln1"
+      "rulers-ruln1",
+      "wp-rana-dynasty"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -112,5 +116,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for NPL in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for NPL in 1930 and 1936; growth not computed, not interpolated"
   }
 }

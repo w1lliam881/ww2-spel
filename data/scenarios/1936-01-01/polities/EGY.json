@@ -70,7 +70,8 @@
     "confidence": "verified",
     "sources": [
       "ws-egypt",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -90,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy, nominally independent since 1922, with continuing British military presence and influence."
+      "en": "Parliamentary constitutional monarchy under King Fuad I."
     },
     "confidence": "estimated",
     "sources": [
       "ws-egypt",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-kingdom-of-egypt"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",
@@ -116,5 +118,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for EGY in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for EGY in 1930 and 1936; growth not computed, not interpolated"
   }
 }

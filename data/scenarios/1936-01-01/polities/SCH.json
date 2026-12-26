@@ -1,0 +1,131 @@
+{
+  "id": "SCH",
+  "name": {
+    "en": "Sichuan"
+  },
+  "aliases": [
+    "Sichuan clique"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-sichuan-clique",
+      "wp-liu-xiang-warlord"
+    ],
+    "note": "single source; not cross-checked. Liu Xiang became Chairman of the Government of Sichuan Province with the support of Chiang Kai-shek; the warlord garrisons kept their autonomy until 1938. Low confidence on territory: five or six warlords held parts of Sichuan, and which parts is not stated."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-sichuan-clique",
+      "wp-liu-xiang-warlord"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-sichuan-clique",
+          "wp-liu-xiang-warlord"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "autonomous until the central government arrived in Chongqing in 1938"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#73b851",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Chongqing"
+      },
+      "lon": 106.5504,
+      "lat": 29.5637
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-chongqing",
+      "wp-liu-xiang-warlord"
+    ],
+    "note": "single source; not cross-checked; Liu Xiang's own base (\"controlled Chongqing and its surrounding areas\"); the provincial capital in 1936 is not stated in the sources read"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Liu Xiang",
+      "title": {
+        "en": "Chairman of the Government of Sichuan Province"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-sichuan-clique",
+      "wp-liu-xiang-warlord",
+      "wp-liu-wenhui"
+    ],
+    "note": "single source; not cross-checked; chairman from December 1934 or 1935 (the articles disagree); he was the most influential of five or six Sichuan warlords, not the sole ruler"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Province shared by five or six warlords, of whom Liu Xiang, chairman of the provincial government with Chiang Kai-shek's support, was the most influential."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-sichuan-clique",
+      "wp-liu-xiang-warlord"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

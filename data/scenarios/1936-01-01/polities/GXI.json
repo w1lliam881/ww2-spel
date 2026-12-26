@@ -1,0 +1,132 @@
+{
+  "id": "GXI",
+  "name": {
+    "en": "Guangxi"
+  },
+  "aliases": [
+    "New Guangxi clique"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-bai-chongxi",
+      "wp-new-guangxi-clique"
+    ],
+    "note": "single source; not cross-checked. Li Zongren and Bai Chongxi ruled Guangxi as regional warlords with their own troops and considerable political autonomy; allied with Guangdong in the Southwest Political Council."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-bai-chongxi",
+      "wp-new-guangxi-clique"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-li-zongren",
+          "wp-hu-hanmin"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "autonomous; Li Zongren still held a central rank (general of the first rank, 27 March 1935)"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#51b862",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Nanning"
+      },
+      "lon": 108.3275,
+      "lat": 22.8167
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-guilin",
+      "wp-nanning"
+    ],
+    "note": "single source; not cross-checked; low confidence: Guilin was the capital \"from 1936 to 1949\" but the month of the move is not stated, so the seat on 1 January 1936 was probably still Nanning"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Li Zongren",
+      "title": {
+        "en": "Leader of the New Guangxi clique"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-li-zongren",
+      "wp-bai-chongxi"
+    ],
+    "note": "single source; not cross-checked; he led the clique together with Bai Chongxi (and Huang Shaohong), so a single head of state is a simplification"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read; Bai Chongxi was Li Zongren's co-ruler"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Regional warlord rule of the New Guangxi clique under Li Zongren and Bai Chongxi, allied with Guangdong in the Southwest Political Council against Chiang Kai-shek."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-li-zongren",
+      "wp-bai-chongxi",
+      "wp-new-guangxi-clique",
+      "wp-hu-hanmin"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

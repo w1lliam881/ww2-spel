@@ -80,7 +80,8 @@
     "confidence": "verified",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-jamphel-yeshe-gyaltsen"
     ],
     "note": "regent for the not-yet-identified 14th Dalai Lama"
   },
@@ -93,20 +94,23 @@
     },
     "confidence": "estimated",
     "sources": [
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "ws-china"
     ],
-    "note": "single source; not cross-checked; Rulers.org only"
+    "note": "listed by Rulers.org and by WorldStatesmen (China page, Silön 1926 to Apr 1939), which count as one source group (ruling R46); not cross-checked"
   },
   "governmentDescription": {
     "value": {
-      "en": "Theocratic government of the Dalai Lama's administration in Lhasa, led by a regent after the 13th Dalai Lama died in 1933."
+      "en": "Dual religious and secular government in Lhasa, led by a regent after the 13th Dalai Lama died in 1933."
     },
     "confidence": "estimated",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-tibet-1912-1951",
+      "wp-jamphel-yeshe-gyaltsen"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "other",
@@ -121,6 +125,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

@@ -69,7 +69,8 @@
     "confidence": "verified",
     "sources": [
       "ws-iran",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -82,19 +83,21 @@
     "confidence": "verified",
     "sources": [
       "ws-iran",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-mahmoud-djam"
     ]
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy under Reza Shah, who ruled with near-absolute power despite the 1906 constitution."
+      "en": "Semi-constitutional monarchy under Reza Shah Pahlavi, shah since 1925."
     },
     "confidence": "estimated",
     "sources": [
       "ws-iran",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-pahlavi-iran"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -113,5 +116,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for IRN in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for IRN in 1930 and 1936; growth not computed, not interpolated"
   }
 }

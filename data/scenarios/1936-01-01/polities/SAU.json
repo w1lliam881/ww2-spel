@@ -8,11 +8,12 @@
     "value": {
       "en": "Kingdom of Saudi Arabia"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-saudi-arabia",
       "rulers-ruls1"
-    ]
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -81,23 +82,24 @@
       },
       "wikidata": "Q151509"
     },
-    "confidence": "estimated",
+    "confidence": "verified",
     "sources": [
       "ws-saudi-arabia",
-      "rulers-ruls1"
+      "rulers-ruls1",
+      "wikidata"
     ],
-    "note": "the sources list no separate head of government (the first prime minister was appointed in 1953); the king is recorded here as head of government (our inference)"
+    "note": "Wikidata records him as head of government (P6) from 1932-09-22; WorldStatesmen and Rulers.org list no separate head of government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Absolute monarchy of the Saud dynasty, proclaimed as a unified kingdom in 1932."
+      "en": "Monarchy under King Ibn Saud (Abd al-Aziz), proclaimed as the Kingdom of Saudi Arabia in 1932."
     },
     "confidence": "estimated",
     "sources": [
       "ws-saudi-arabia",
       "rulers-ruls1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",
@@ -116,5 +118,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for SAU in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for SAU in 1930 and 1936; growth not computed, not interpolated"
   }
 }

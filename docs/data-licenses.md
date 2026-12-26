@@ -16,6 +16,7 @@ Verification date for all entries: **2026-12-14**.
   - A relation is included only when it and all of its member ways are accepted.
   - A tag value that no rule matches excludes the relation (fail closed).
   - Rules marked *unverified* are accepted, but they are listed in the snapshot's `provenance.json` under `unverifiedLicenses`. `validate:data` prints a warning for each one, and they block a release until verified.
+  - **Release gate:** `npm run validate:release` (`validate:data --release`) turns each unverified licence into an error. It fails today by design (4 groups), so it is not in the regular CI `verify` job. Any deploy or release workflow must run `npm run validate:release` before publishing.
   - Required attributions are listed in `provenance.json` under `attributions`. Those with `displayOnMap: true` must be shown with the map; the others go on the credits page.
 - Before the policy: of the 197 country-level relations valid on 1936-01-01, 27 had member ways tagged with a license other than CC0/PD. All 27 are now accepted under the policy below.
 
@@ -32,6 +33,8 @@ Verification date for all entries: **2026-12-14**.
 | `cco-4.0-no-source` | `CCO 4.0`, no source | unknown | "OpenHistoricalMap contributors (tagged \"CCO 4.0\"; license not identified)" | no | no | Not verified: "CCO 4.0" names no real license. |
 | `cc0-public-domain-newberry` | `CC0 / public domain`, source Newberry | CC0 (as claimed) | "Atlas of Historical County Boundaries, The Newberry Library" | no | no | Not verified: digital.newberry.org answered 403 (bot wall), and publications.newberry.org was not reachable through the proxy. |
 
+- **IGN `<fecha>` not determinable (Task 4 review N1, checked 2026-12-17).** IGN's format is "Obra derivada de <identificador del producto> <fecha> CC-BY 4.0 <atribución de productores>"; our text has no `<fecha>`. The fetched snapshot keeps no way tags, so the date was looked up on the current OHM ways (Overpass, `source~cnig`): all 31,317 carry only `license=CC-BY-4.0`, `source=https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LILIM`, `source:name=IGN CNIG: Límites municipales, provinciales y autonómicos`, `ign:inspireid`, `import_edge_id` and `note`, with no edition or date tag; they were imported in May 2024. The LILIM edition (and so its date) used by that import is therefore unknown and is not filled in. The text stays as above until the edition is confirmed (e.g. from the OHM importer or CNIG). Changing it requires editing `license-policy.json`, which in turn needs a fresh `map:fetch`, because `map:build` checks the policy's SHA-256 against the snapshot provenance.
+- The map shows a compact attribution line at its foot (Task 11): the map data sources OpenHistoricalMap and Natural Earth, then every attribution with "On map" = yes, from the snapshot provenance's `attributions` (copied into the bundle by `build:data`), with a link to the credits screen.
 - Credit (appreciated, not required): "Map data courtesy of the OpenHistoricalMap project, in the public domain unless otherwise noted."
 
 ### Natural Earth
@@ -41,6 +44,9 @@ Verification date for all entries: **2026-12-14**.
 - Pipeline filters (recorded in `data/raw/naturalearth/provenance.json`):
   - Lakes must be at least 5,000 km², measured as spherical area.
   - Every `featurecla=Reservoir` is dropped, because most large reservoirs were created after 1936.
+
+### Natural Earth admin-0 and admin-1 subsets
+- The country (admin-0) and province (admin-1) boundary subsets come from the same Natural Earth dataset and fall under the same public-domain statement as above (owner ruling R34). Commercial use: **allowed**; no attribution required.
 
 ### Wikidata (structured data)
 - Checked: https://www.wikidata.org/wiki/Wikidata:Licensing

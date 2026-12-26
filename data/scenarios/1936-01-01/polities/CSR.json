@@ -1,0 +1,136 @@
+{
+  "id": "CSR",
+  "name": {
+    "en": "Chinese Soviet Republic"
+  },
+  "aliases": [
+    "CCP base area",
+    "Shaan–Gan–Ning base area",
+    "Chinese Communist Party"
+  ],
+  "officialName": {
+    "value": {
+      "en": "Chinese Soviet Republic"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-chinese-soviet-republic"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "legalStatus": {
+    "value": "unrecognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-chinese-soviet-republic"
+    ],
+    "note": "single source; not cross-checked. A proto-state within the Republic of China, proclaimed on 7 November 1931, which proclaimed independence from it; in northern Shaanxi from October 1935."
+  },
+  "deFactoStatus": {
+    "value": "independent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-chinese-soviet-republic",
+      "wp-nanjing-decade"
+    ],
+    "note": "single source; not cross-checked; an insurgent state at civil war with the Nationalist government until the Second United Front of December 1936"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-chinese-soviet-republic",
+          "wp-nanjing-decade"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "its independence was proclaimed from the Republic of China, which fought it in the civil war"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Insurgent proto-state of the Chinese Communist Party, de facto self-governing on 1 January 1936; approved as a playable polity by the owner at CP-B (docs/research/china-1936-factions.md), under the rule that disputed entities can be playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#b85151",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Wayaobu"
+      },
+      "lon": 109.6656,
+      "lat": 37.1378
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-yanan",
+      "wp-wayaobu-subdistrict"
+    ],
+    "note": "single source; not cross-checked; communist forces established a regional government in Wayaobu in November 1935; Yan'an was entered only in January 1937 and Bao'an was the capital in 1936–1937"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Mao Zedong",
+      "title": {
+        "en": "Chairman of the Central Executive Committee"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-chinese-soviet-republic"
+    ],
+    "note": "single source; not cross-checked; chairman 1931–1937"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Communist proto-state, moved to northern Shaanxi at the end of the Long March (October 1935); it held only a few counties in the countryside while the Kuomintang held the major cities."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-chinese-soviet-republic",
+      "wp-long-march",
+      "wp-yanan-soviet",
+      "wp-liu-zhidan"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "communist",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

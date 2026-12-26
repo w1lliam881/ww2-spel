@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-dominican-republic",
-      "rulers-ruld"
+      "rulers-ruld",
+      "wp-third-dominican-republic"
     ]
   },
   "legalStatus": {
@@ -63,12 +64,14 @@
       "name": "Rafael Trujillo",
       "title": {
         "en": "President"
-      }
+      },
+      "wikidata": "Q152474"
     },
     "confidence": "verified",
     "sources": [
       "ws-dominican-republic",
-      "rulers-ruld"
+      "rulers-ruld",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -76,25 +79,28 @@
       "name": "Rafael Trujillo",
       "title": {
         "en": "President"
-      }
+      },
+      "wikidata": "Q152474"
     },
     "confidence": "verified",
     "sources": [
       "ws-dominican-republic",
-      "rulers-ruld"
+      "rulers-ruld",
+      "wikidata"
     ],
     "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Personal dictatorship of Rafael Trujillo behind the forms of a presidential republic."
+      "en": "Presidential republic; WorldStatesmen lists Rafael Trujillo as de facto ruler from 1930 and the Dominican Party as the de facto only party."
     },
     "confidence": "estimated",
     "sources": [
       "ws-dominican-republic",
-      "rulers-ruld"
+      "rulers-ruld",
+      "wp-third-dominican-republic"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -113,5 +119,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for DOM in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for DOM in 1930 and 1936; growth not computed, not interpolated"
   }
 }

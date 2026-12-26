@@ -109,19 +109,21 @@
     "confidence": "verified",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "governmentDescription": {
     "value": {
-      "en": "Monarchy established by Japan in Manchuria; real power lay with the Japanese Kwantung Army."
+      "en": "Monarchy established by Japan in Manchuria, a puppet state of Japan; WorldStatesmen lists the Kwantung Army commanders alongside its government."
     },
     "confidence": "estimated",
     "sources": [
       "ws-china",
-      "rulers-rulc2"
+      "rulers-rulc2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -136,6 +138,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

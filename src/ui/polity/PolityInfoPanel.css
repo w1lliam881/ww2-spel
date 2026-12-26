@@ -1,0 +1,172 @@
+.polity-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.polity-panel__header {
+  padding: 18px 20px 12px;
+  border-bottom: 1px double var(--paper-edge);
+  border-bottom-width: 3px;
+  background: linear-gradient(var(--paper-2), var(--paper));
+}
+
+.polity-panel__name {
+  margin: 0;
+  font: 400 28px/1.1 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.polity-panel__body {
+  overflow-y: auto;
+  padding: 4px 20px 16px;
+}
+
+.polity-panel__section + .polity-panel__section {
+  margin-top: 8px;
+}
+
+.polity-panel__heading {
+  margin: 14px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--paper-edge);
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6d5520;
+}
+
+.polity-panel__subheading {
+  margin: 12px 0 4px;
+  font: italic 400 15px/1.2 var(--serif);
+  color: var(--muted);
+}
+
+.fact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'label badge' 'value value';
+  column-gap: 10px;
+  row-gap: 1px;
+  padding: 6px 0 7px;
+  border-bottom: 1px dotted #d3c7a6;
+}
+
+/* The value spans the row under its label; the badge sits at the label's right. */
+.fact-row > .fact-value {
+  display: contents;
+}
+
+.fact-row .fact-value__text {
+  grid-area: value;
+}
+
+.fact-row .fact-badge {
+  grid-area: badge;
+  align-self: center;
+}
+
+.fact-row:last-child {
+  border-bottom: 0;
+}
+
+.fact-row__label {
+  grid-area: label;
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.polity-panel__section--game {
+  margin-top: 14px;
+  padding: 0 10px 4px;
+  background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(184, 145, 58, 0.06) 8px 16px);
+  border: 1px dashed #cdb886;
+}
+
+.polity-panel__section--game .polity-panel__heading {
+  margin-top: 10px;
+}
+
+.polity-panel__playable {
+  display: block;
+  font-weight: 600;
+}
+
+.polity-panel__rationale {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.polity-panel__swatch {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+}
+
+.polity-panel__hex {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.polity-panel__sources {
+  margin: 0;
+  padding: 0 0 0 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.polity-panel__footer {
+  padding: 14px 20px 16px;
+  border-top: 1px solid var(--paper-edge);
+  background: var(--paper-2);
+}
+
+.polity-panel__play {
+  width: 100%;
+  min-height: 42px;
+  font-size: 13px;
+}
+
+.polity-panel__reason {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.polity-panel__section--now .polity-panel__heading {
+  color: #2a4f7a;
+}
+
+.fact-row .polity-panel__why {
+  grid-area: badge;
+  align-self: center;
+  padding: 1px 8px;
+  border: 1px solid #8ea4bf;
+  border-radius: 9px;
+  background: transparent;
+  color: #2a4f7a;
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.fact-row .polity-panel__why[aria-expanded='true'] {
+  background: #dfe6ee;
+}

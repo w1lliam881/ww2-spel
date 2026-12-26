@@ -104,6 +104,11 @@ export const polityDataSchema = z.strictObject({
   /** Gameplay classification: its confidence must be 'gameplay' (or 'unknown'). */
   regimeCategory: factSchema(regimeCategorySchema),
   population: factSchema(z.number()),
+  /**
+   * Compound annual growth 1930 → 1936 in parts per million, derived offline from Maddison
+   * (`npm run research:maddison`); unknown when either year is missing, never interpolated.
+   */
+  populationGrowth: factSchema(z.strictObject({ annualPpm: z.number().int(), fromYear: z.literal(1930), toYear: z.literal(1936) })),
   gdpPerCapita: factSchema(z.strictObject({ amount: z.number(), unit: z.string() })),
 });
 export type PolityData = z.infer<typeof polityDataSchema>;

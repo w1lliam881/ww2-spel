@@ -96,7 +96,8 @@
     "confidence": "verified",
     "sources": [
       "ws-iceland",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "personal union with Denmark"
   },
@@ -117,14 +118,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Sovereign kingdom in personal union with Denmark under the 1918 Act of Union, with its own parliamentary government."
+      "en": "Parliamentary constitutional monarchy in personal union with Denmark under the 1918 Act of Union."
     },
     "confidence": "estimated",
     "sources": [
       "ws-iceland",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-kingdom-of-iceland",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",
@@ -147,6 +150,12 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series ISL (\"Iceland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ISL (\"Iceland\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for ISL in 1930 and 1936; growth not computed, not interpolated"
   }
 }

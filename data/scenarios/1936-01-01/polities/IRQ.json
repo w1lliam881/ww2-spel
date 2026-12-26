@@ -8,11 +8,13 @@
     "value": {
       "en": "Kingdom of Iraq"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-iraq",
-      "rulers-ruli"
-    ]
+      "rulers-ruli",
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); Wikipedia (Kingdom of Iraq; list of sovereign states in the 1930s) gives \"Hashemite Kingdom of Iraq\""
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -68,7 +70,8 @@
     "confidence": "verified",
     "sources": [
       "ws-iraq",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -88,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy, independent since 1932, bound to Britain by the 1930 treaty of alliance."
+      "en": "Unitary constitutional monarchy; formal British administration ended in 1932 under the Anglo-Iraqi Treaty of 1930."
     },
     "confidence": "estimated",
     "sources": [
       "ws-iraq",
-      "rulers-ruli"
+      "rulers-ruli",
+      "wp-kingdom-of-iraq"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",
@@ -114,5 +118,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for IRQ in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for IRQ in 1930 and 1936; growth not computed, not interpolated"
   }
 }

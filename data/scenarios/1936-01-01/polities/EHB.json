@@ -1,0 +1,147 @@
+{
+  "id": "EHB",
+  "name": {
+    "en": "East Hebei"
+  },
+  "aliases": [
+    "East Hebei Autonomous Government",
+    "East Hebei Autonomous Council",
+    "Yin Ju-keng"
+  ],
+  "officialName": {
+    "value": {
+      "en": "East Hebei Autonomous Anti-Communist Government"
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-north-china-buffer-state-strategy"
+    ],
+    "note": "single source; not cross-checked; the name organised on 25 December 1935, after the East Hebei Autonomous Council of 25 November"
+  },
+  "legalStatus": {
+    "value": "unrecognised_state",
+    "confidence": "estimated",
+    "sources": [
+      "wp-east-hebei-autonomous-government",
+      "wp-north-china-buffer-state-strategy"
+    ],
+    "note": "single source; not cross-checked. Proclaimed independent (or fully autonomous; the articles differ) by Yin Ju-keng in November–December 1935; no recognising state is sourced, and Chiang Kai-shek did not recognise it."
+  },
+  "deFactoStatus": {
+    "value": "dependent",
+    "confidence": "estimated",
+    "sources": [
+      "wp-east-hebei-autonomous-government"
+    ],
+    "note": "single source; not cross-checked; described by historians as a Japanese puppet state or a buffer state"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "client_of",
+      "with": "JPN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-east-hebei-autonomous-government"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "puppet state of the Empire of Japan; it immediately signed economic and military treaties with Japan"
+    },
+    {
+      "type": "sovereignty_claimed_by",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-north-china-buffer-state-strategy"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Chiang Kai-shek did not recognise Yin's declaration of autonomy"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "Japanese-backed regime, approved as a playable polity by the owner at CP-B (docs/research/china-1936-factions.md), like Manchukuo, under the rule that disputed entities can be playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#b8516b",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Tongzhou"
+      },
+      "lon": 116.6564,
+      "lat": 39.91
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-east-hebei-autonomous-government",
+      "wp-tongzhou-beijing"
+    ],
+    "note": "single source; not cross-checked; proclaimed with \"their capital at Tongzhou\""
+  },
+  "headOfState": {
+    "value": {
+      "name": "Yin Ju-keng",
+      "title": {
+        "en": "Chairman"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-yin-ju-keng"
+    ],
+    "note": "single source; not cross-checked; chairman from 25 November 1935"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Japanese-backed regime of Yin Ju-keng over 22 counties of eastern Hebei, in the demilitarised zone of the Tanggu Truce between Beiping, Tianjin and the Great Wall."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-east-hebei-autonomous-government",
+      "wp-north-china-buffer-state-strategy",
+      "wp-yin-ju-keng"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "authoritarian",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

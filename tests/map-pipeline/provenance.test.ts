@@ -148,8 +148,8 @@ describe('verifyProvenance', () => {
   it('the committed .gz files record the sha256 of their uncompressed content (m9)', () => {
     const raw = join(ROOT, 'data', 'raw');
     for (const dir of findProvenanceDirs(raw)) {
-      const files = (JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, { contentSha256: string }> }).files;
-      for (const [name, entry] of Object.entries(files).filter(([n]) => n.endsWith('.gz'))) {
+      const files = (JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')) as { files: Record<string, { contentSha256?: string }> }).files;
+      for (const [name, entry] of Object.entries(files).filter(([, e]) => 'contentSha256' in e)) {
         expect(entry.contentSha256, name).toBe(digest(gunzipSync(readFileSync(join(dir, name)))).sha256);
       }
     }
@@ -222,6 +222,29 @@ describe('validate:data wiring', () => {
     expect(warnings).toHaveLength(2);
     expect(warnings[0]!.path.replaceAll('\\', '/')).toBe('raw/ohm/1936-01-01/provenance.json');
     expect(warnings[0]!.message).toMatch(/unverified license.*cc-by-4\.0-no-source.*26 way.*Polska/);
+  });
+
+  it('release mode turns each unverified license into an error; normal mode still only warns', () => {
+    const dataDir = dataDirWithRaw();
+    const file = join(dataDir, 'raw', 'ohm', '1936-01-01', 'provenance.json');
+    const prov = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    prov['unverifiedLicenses'] = [
+      { ruleId: 'cc-by-4.0-no-source', licenseId: 'CC-BY-4.0', values: ['CC BY 4.0'], ways: 26, relations: ['Polska'] },
+    ];
+    writeFileSync(file, JSON.stringify(prov));
+    const normal = validateDataDir(dataDir);
+    expect(normal.filter((i) => i.severity === 'error')).toEqual([]);
+    expect(normal.filter((i) => i.severity === 'warning')).toHaveLength(1);
+    const release = validateDataDir(dataDir, { release: true });
+    expect(release.filter((i) => i.severity === 'warning')).toEqual([]);
+    const errors = release.filter((i) => i.severity === 'error');
+    expect(errors).toHaveLength(1);
+    expect(errors[0]!.message).toMatch(/unverified license.*cc-by-4\.0-no-source.*26 way.*Polska/);
+  });
+
+  it('release mode adds no errors when nothing is unverified', () => {
+    const dataDir = dataDirWithRaw();
+    expect(validateDataDir(dataDir, { release: true }).filter((i) => i.severity === 'error')).toEqual(validateDataDir(dataDir).filter((i) => i.severity === 'error'));
   });
 
   it('an unreadable provenance.json is a validate:data error, not a crash', () => {

@@ -119,6 +119,7 @@ The plan's status table is kept unaltered; these are recorded for the owner.
   - **Decision needed:** split off Tawang with controller TIB once a boundary is drawn (A), or keep one zone (B).
   - The Bhutan–Tibet overlap is a disputed zone by the plan default.
   - Source: [McMahon Line](https://en.wikipedia.org/wiki/McMahon_Line).
+- **Tibet redrawn as modern Xizang (CP-B option A, Task 7).** R_TIB is now the part of the OHM Tibet relation and of China inside Natural Earth admin-1 Xizang (CHN-1662), plus Tibet's land outside modern China; its parts in modern Qinghai, Sichuan, Xinjiang, Yunnan and Gansu went to the Qinghai, Xikang/Sichuan, Xinjiang and Yunnan factions and to China. R_TIB is `approximate`. The two disputed zones above came out unchanged (same geometry; 3,243 and 1,276 km² in the build log, guarded by `tests/data/map-output.test.ts`). Known residual error: the Jinsha is not exactly the modern Xizang–Sichuan line, and the Changtang line with Qinghai and Xinjiang is not sourced. [Kham](https://en.wikipedia.org/wiki/Kham), [Qinghai–Tibet War](https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_War)
 - **Paracel and Spratly Islands** stay in R_CHN as in OHM, but France asserted claims to both in 1933 and occupied Spratly islands for Indochina, which China protested. A zone would need a drawn boundary. [Spratly Islands](https://en.wikipedia.org/wiki/Spratly_Islands), [Paracel Islands](https://en.wikipedia.org/wiki/Paracel_Islands)
 - **Concessions in China.** The British concession in Tianjin (about 4 km²) is dropped, so its area falls to China. Concessions are not modelled as polities in Stage 1. [Concessions in Tianjin](https://en.wikipedia.org/wiki/Concessions_in_Tianjin)
 - **Liugong Island** is LIU (`leased_territory`, overlord GBR). Weihaiwei went back to China in 1930, but "the Chinese government leased the island of Liu-kung Tao … to the Royal Navy for ten years"; effective control ended on 1 October 1940. It now cites [British Weihaiwei](https://en.wikipedia.org/wiki/British_Weihaiwei) (data review M7).
@@ -175,3 +176,32 @@ The Torres Strait islands nearer Australia, such as Saibai, Boigu and Erub, stay
 | R_UNDEF_OMAN_INTERIOR, R_UNDEF_OMAN_CENTRAL, R_UNDEF_OMAN_YEMEN_BORDER, Dhofar (in R_OMA) | modern Omani governorates and the modern Oman–Yemen line | The Imamate's 1936 extent, the central zone and Dhofar's edges follow modern admin lines (see section 4). | [Imamate of Oman](https://en.wikipedia.org/wiki/Imamate_of_Oman), [Dhofar](https://en.wikipedia.org/wiki/Dhofar) |
 | R_ETH | the OHM relation | The Italian-occupied areas of northern Ethiopia and the Ogaden are not drawn (ruling R37). | [Second Italo-Ethiopian War](https://en.wikipedia.org/wiki/Second_Italo-Ethiopian_War) |
 | Lesser Tunb (in R_TRU by rule) | not drawn | Natural Earth 10m land has no land at Lesser Tunb, so it does not appear on the map. | [Greater and Lesser Tunbs](https://en.wikipedia.org/wiki/Greater_and_Lesser_Tunbs) |
+
+### Chinese regional regimes (Task 7, approved at CP-B)
+
+Twelve factions are carved out of R_CHN (and, for Tibet option A, out of R_TIB) with Natural Earth admin-1 provinces and hand-drawn polygons; see `docs/research/china-1936-factions.md` for the facts and `tools/map-pipeline/rules/1936-01-01.json` for the rules. Every faction region, R_CHN and R_TIB are `approximate`. Every new fact is `estimated`, single source (Wikipedia).
+
+**Hand-drawn (unsourced) polygons, for later review** (`tools/map-pipeline/rules/areas/`; each file's `basis` property explains it):
+- `suiyuan.geojson` (to SHX): modern Inner Mongolia between 106.8° E and a line from 113.7° E 40.4° N to 111.9° E 43.5° N. Both lines are invented.
+- `chahar.geojson` (to HBC): modern Inner Mongolia east and north of that line, up to Manchukuo. The line is invented; northern Chahar's state on 1 January 1936 is unknown (kept with the council by decision 13).
+- `guangxi-coast.geojson` (to GDG): modern Guangxi south of a line from 107.3° E 22.2° N through 108.7° E 22.45° N to 110.3° E 21.95° N. The line is invented; the prefectures are sourced.
+- `xikang.geojson` (to XIK): modern Garzê prefecture east of the Jinsha plus Ya'an, inside modern Sichuan, with an eastern line drawn from county seats. Xichang is left with Sichuan.
+- `east-hebei.geojson` (to EHB): the area between Beiping, Tianjin and the Great Wall. The 22 counties are not listed in the sources read.
+- `ccp-shaanxi.geojson` (to CSR): a polygon of about 25,000 km² around Wayaobu. **Its extent is not sourced at all** (only "a few counties", "22 counties").
+
+Other known approximations:
+- **Sichuan** is given whole (without Xikang) to Liu Xiang, although five or six warlords shared it (low confidence).
+- **Ningxia** is modern Ningxia; the 1936 province's land now in Inner Mongolia is unknown and stays with China (about 870 km² of modern Inner Mongolia next to Ningxia went to R_NXA as carve residue, because the carves cut it off from the rest of China).
+- **Xinjiang** includes "Tunganistan" around Khotan (decision 8).
+- **Carve residue (R39)** moved detached strips of R_CHN along modern provincial and national lines to the factions: 232 strips (about 6,250 km²) to R_XIN, 125 (about 1,210 km²) to R_YUN, 19 islands within 24 km (about 280 km²) to R_GDG, and smaller amounts to R_TIB, R_GXI, R_NXA and R_SHX.
+- **Rehe and Kwangchowan** are removed from the Hebei–Chahar, East Hebei and Guangdong carves by `subtract` rules; the checkpoints Chengde, Chifeng and Zhanjiang guard this. Points inside the hand-drawn areas are guarded too: Beihai (coast), Garzê and Ya'an (Xikang), Tongzhou (East Hebei), Guisui/Hohhot (Suiyuan), Wayaobu (CCP base) and the Chahar Province article coordinate (115° E 43° N, Chahar); Kalgan (Zhangjiakou) lies in modern Hebei.
+
+
+## 6. Population growth
+
+Stage 2 (Task 3) adds a `populationGrowth` fact to every polity: the compound annual growth from 1930 to 1936 in parts per million, `annualPpm = round(((pop1936 / pop1930) ** (1/6) − 1) × 1e6)`, derived offline by `npm run research:maddison` from the pinned MPD 2023 file. Every known value is `estimated`, single source (`maddison-2023`), not cross-checked. Border changes between 1930 and 1936 inside an MPD series are not adjusted, and a missing 1930 or 1936 value gives `unknown` (never interpolated). The monthly population system simulates only polities whose population and growth are both known; the others show "not simulated".
+
+- **51 polities** have a known growth rate: exactly the 51 with a known 1936 population. The other 170 are `unknown`.
+- **Range:** min 1 198 ppm (FRA), median 11 937 ppm (COL), max 28 054 ppm (PAN). No rate is negative.
+- **Rates with |annualPpm| > 30 000, for owner review:** none.
+- For reference, the six highest rates are above 20 000 ppm (2 % a year): BRA 20 485, GUA 22 168, PAR 23 567, ECU 24 587, SIA 25 096, PAN 28 054.

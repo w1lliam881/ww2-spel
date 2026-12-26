@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-monaco",
-      "rulers-rulm2"
+      "rulers-rulm2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -63,12 +64,14 @@
       "name": "Louis II",
       "title": {
         "en": "Prince"
-      }
+      },
+      "wikidata": "Q316543"
     },
     "confidence": "verified",
     "sources": [
       "ws-monaco",
-      "rulers-rulm2"
+      "rulers-rulm2",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -76,24 +79,26 @@
       "name": "Maurice Bouilloux-Lafont",
       "title": {
         "en": "Minister of State"
-      }
+      },
+      "wikidata": "Q3300465"
     },
     "confidence": "verified",
     "sources": [
       "ws-monaco",
-      "rulers-rulm2"
+      "rulers-rulm2",
+      "wikidata"
     ]
   },
   "governmentDescription": {
     "value": {
-      "en": "Principality under the sovereign prince, closely tied to France by treaty."
+      "en": "Principality under Prince Louis II, with a government led by a minister of state."
     },
     "confidence": "estimated",
     "sources": [
       "ws-monaco",
       "rulers-rulm2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",
@@ -108,6 +113,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

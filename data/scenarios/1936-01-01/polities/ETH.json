@@ -71,7 +71,8 @@
     "confidence": "verified",
     "sources": [
       "ws-ethiopia",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "Italy had invaded Ethiopia in October 1935; the war was in progress on 1 January 1936"
   },
@@ -86,14 +87,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Imperial monarchy under a 1931 constitution that left power with the emperor; at war with Italy since October 1935."
+      "en": "Unitary constitutional monarchy under Emperor Haile Selassie I since 1931; at war with Italy since October 1935."
     },
     "confidence": "estimated",
     "sources": [
       "ws-ethiopia",
-      "rulers-rule"
+      "rulers-rule",
+      "wp-ethiopian-empire",
+      "wp-second-italo-ethiopian-war"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",
@@ -112,5 +115,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for ETH in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for ETH in 1930 and 1936; growth not computed, not interpolated"
   }
 }

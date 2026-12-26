@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-vatican",
-      "rulers-rulvw"
+      "rulers-rulvw",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -83,20 +84,21 @@
     "confidence": "verified",
     "sources": [
       "ws-vatican",
-      "rulers-rulvw"
+      "rulers-rulvw",
+      "wp-pope-pius-xii"
     ],
     "note": "the cardinal secretary of state is recorded here as head of government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Elective absolute monarchy of the Pope, created by the 1929 Lateran Treaty."
+      "en": "Sovereign state of the Pope, created by the 1929 Lateran Treaty."
     },
     "confidence": "estimated",
     "sources": [
       "ws-vatican",
       "rulers-rulvw"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",
@@ -111,6 +113,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

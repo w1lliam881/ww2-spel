@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-san-marino",
-      "rulers-ruls1"
+      "rulers-ruls1",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -63,12 +64,14 @@
       "name": "Pompeo Righi",
       "title": {
         "en": "Captain Regent"
-      }
+      },
+      "wikidata": "Q98105559"
     },
     "confidence": "verified",
     "sources": [
       "ws-san-marino",
-      "rulers-ruls1"
+      "rulers-ruls1",
+      "wikidata"
     ],
     "note": "San Marino had two Captains Regent; the other was Marino Morri. Only one person fits this field."
   },
@@ -83,14 +86,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Republic headed jointly by two Captains Regent elected for six-month terms."
+      "en": "Republic headed by Captains Regent."
     },
     "confidence": "estimated",
     "sources": [
       "ws-san-marino",
       "rulers-ruls1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "other",
@@ -105,6 +108,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

@@ -80,23 +80,23 @@
         "en": "Syndic General"
       }
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-andorra",
       "rulers-rula2"
     ],
-    "note": "the syndic general is recorded here as head of government"
+    "note": "the syndic general is recorded here as head of government; WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "governmentDescription": {
     "value": {
-      "en": "Co-principality under the Bishop of Urgell and the French head of state, with a General Council of the Valleys and a syndic handling local administration."
+      "en": "Co-principality under two co-princes, one of them the Bishop of Urgell, with a General Council of the Valleys and a general syndic."
     },
     "confidence": "estimated",
     "sources": [
       "ws-andorra",
       "rulers-rula2"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "other",
@@ -111,6 +111,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

@@ -2,6 +2,8 @@
 
 Task 7, Step 1 of the Stage 1 plan. This memo recommends; the owner decides at CP-B. Nothing in the rules, polities, map or tests has been changed.
 
+*Later note: the owner approved all 17 recommendations at CP-B; they were implemented in Task 7 Steps 3–6 (commit d4c001b and its review fixes). This memo is kept as the dated record of the research.*
+
 ## Sammanfattning på svenska
 
 Kina var 1936 formellt ett land, men regeringen i Nanjing styrde i praktiken bara en del av det. Flera provinser leddes av lokala generaler (krigsherrar) med egna arméer, som lydde Nanjing mer på pappret än i verkligheten. Den här rapporten går igenom de tio kandidaterna i uppdraget (och några fler som dök upp) och föreslår att de flesta blir egna spelbara länder i spelet: Shanxi, Guangxi, Guangdong, Yunnan, Sichuan, Xinjiang, Qinghai, Ningxia, Xikang, kommunisternas bas i norra Shaanxi, Hebei–Chahar-rådet och det japanstödda Östra Hebei. Alla fakta kommer från Wikipedia, som räknas som en enda källa, så säkerheten är bara "uppskattad" tills en andra källa har kontrollerats. Gränserna blir ungefärliga, eftersom vi ritar dem med dagens provinsgränser och några handritade linjer. En viktig upptäckt är att Tibet på spelets nuvarande karta är för stort: det omfattar nästan hela Qinghai och delar av västra Sichuan, som enligt källorna styrdes av kinesiska generaler 1936. Vi föreslår att Tibet i stället ritas ungefär som dagens tibetanska autonoma region. Längst ner finns ja/nej-frågor som ägaren kan svara på.

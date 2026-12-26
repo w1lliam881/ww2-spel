@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-yemen",
-      "rulers-rulyz"
+      "rulers-rulyz",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -84,14 +85,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Theocratic monarchy of the Zaydi imam."
+      "en": "Islamic absolute monarchy under the Zaydi King-Imam Yahya."
     },
     "confidence": "estimated",
     "sources": [
       "ws-yemen",
-      "rulers-rulyz"
+      "rulers-rulyz",
+      "wp-kingdom-of-yemen"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",
@@ -110,5 +112,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for YEM in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for YEM in 1930 and 1936; growth not computed, not interpolated"
   }
 }

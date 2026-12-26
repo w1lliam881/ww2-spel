@@ -1,0 +1,128 @@
+{
+  "id": "XIK",
+  "name": {
+    "en": "Xikang"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-liu-wenhui",
+      "wp-xikang"
+    ],
+    "note": "single source; not cross-checked. Liu Wenhui controlled the western part of Sichuan, then known as Xikang, as a personal fiefdom and maintained his autonomy from the Nationalist government; Xikang became a province only in 1939."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-liu-wenhui",
+      "wp-xikang"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-liu-wenhui"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Nanjing appointed him chairman of the Xikang provincial establishment committee in December 1934"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#5173b8",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Ya'an"
+      },
+      "lon": 103.017,
+      "lat": 29.979
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-liu-wenhui",
+      "wp-xikang",
+      "wp-yaan"
+    ],
+    "note": "single source; not cross-checked; low confidence: the committee was formed in Ya'an in July 1935 and moved to Kangding in September 1936, and the Xikang infobox lists both Ya'an (1935–1936) and Kangding (1935–1949)"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Liu Wenhui",
+      "title": {
+        "en": "Chairman of the Xikang provincial establishment committee"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-liu-wenhui"
+    ],
+    "note": "single source; not cross-checked; appointed in December 1934"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Personal fiefdom of the warlord Liu Wenhui in eastern Kham (Xikang), the Chinese side of the 1932 partition of Kham with Tibet on the upper Yangtze (Jinsha)."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-liu-wenhui",
+      "wp-xikang",
+      "wp-kham"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

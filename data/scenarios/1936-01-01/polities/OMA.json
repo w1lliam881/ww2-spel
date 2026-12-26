@@ -13,7 +13,8 @@
     "confidence": "verified",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wp-muscat-and-oman"
     ]
   },
   "legalStatus": {
@@ -66,12 +67,14 @@
       "name": "Said bin Taimur",
       "title": {
         "en": "Sultan"
-      }
+      },
+      "wikidata": "Q879869"
     },
     "confidence": "verified",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wikidata"
     ]
   },
   "headOfGovernment": {
@@ -79,25 +82,28 @@
       "name": "Said bin Taimur",
       "title": {
         "en": "Sultan"
-      }
+      },
+      "wikidata": "Q879869"
     },
-    "confidence": "estimated",
+    "confidence": "verified",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wikidata"
     ],
-    "note": "the sources list no separate head of government; the sultan is recorded here as head of government (our inference)"
+    "note": "Wikidata records him as head of government (P6) from 1932-02-10; WorldStatesmen and Rulers.org list no separate head of government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Hereditary sultanate with close treaty ties to Britain; the interior was largely under the autonomous Imamate."
+      "en": "Absolute monarchy under Sultan Said bin Taimur, a de facto British protected state; the interior was in practice run by the Imamate of Oman."
     },
     "confidence": "estimated",
     "sources": [
       "ws-oman",
-      "rulers-ruln2"
+      "rulers-ruln2",
+      "wp-muscat-and-oman"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",
@@ -116,5 +122,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for OMN in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for OMN in 1930 and 1936; growth not computed, not interpolated"
   }
 }

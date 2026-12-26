@@ -8,11 +8,12 @@
     "value": {
       "en": "Kingdom of Bhutan"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-bhutan",
       "rulers-rulb1"
-    ]
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); no dated Wikidata statement or Wikipedia statement for 1 January 1936 was found"
   },
   "legalStatus": {
     "value": "protected_state",
@@ -102,9 +103,10 @@
     "confidence": "estimated",
     "sources": [
       "ws-bhutan",
-      "rulers-rulb1"
+      "rulers-rulb1",
+      "wp-treaty-of-punakha"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "absolute_monarchy",
@@ -119,6 +121,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],

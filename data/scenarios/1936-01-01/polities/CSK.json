@@ -90,14 +90,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Parliamentary republic under the 1920 constitution."
+      "en": "Unitary parliamentary republic."
     },
     "confidence": "estimated",
     "sources": [
       "ws-czech-republic",
-      "rulers-rulc4"
+      "rulers-rulc4",
+      "wp-first-czechoslovak-republic"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "liberal_democracy",
@@ -111,7 +112,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series CSK (\"Czechoslovakia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series CSK (\"Czechoslovakia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -122,6 +123,18 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series CSK (\"Czechoslovakia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series CSK (\"Czechoslovakia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": {
+      "annualPpm": 4986,
+      "fromYear": 1930,
+      "toYear": 1936
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series CSK (1930: 13964 thousand, 1936: 14387 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note); MPD annual values may themselves be interpolated by the MPD compilers"
   }
 }

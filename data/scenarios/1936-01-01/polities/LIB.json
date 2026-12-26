@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-liberia",
-      "rulers-rull"
+      "rulers-rull",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -91,14 +92,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic dominated by the True Whig Party."
+      "en": "Republic under President Edwin Barclay of the True Whig Party."
     },
     "confidence": "estimated",
     "sources": [
       "ws-liberia",
       "rulers-rull"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -121,6 +122,12 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series LBR (\"Liberia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series LBR (\"Liberia\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for LBR in 1930 and 1936; growth not computed, not interpolated"
   }
 }

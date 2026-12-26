@@ -2,7 +2,7 @@ import { createInitialState, dependenciesOf, regionsOwnedBy, topOverlord } from 
 import { P, R, input } from './helpers';
 
 const state = (polities: ReturnType<typeof P>[], regions: ReturnType<typeof R>[] = []) =>
-  createInitialState(input(polities, regions), { playerPolity: null });
+  createInitialState(input(polities, regions), { playerPolity: null, seed: 1 });
 
 it('topOverlord follows the chain mandate -> sovereign', () => {
   const s = state([P('SAF'), P('SWA', { legalStatus: 'mandate', overlords: ['SAF'], playable: false })]);

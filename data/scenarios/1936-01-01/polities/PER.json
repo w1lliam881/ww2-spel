@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-peru",
-      "rulers-rulp1"
+      "rulers-rulp1",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -80,22 +81,24 @@
         "en": "President of the Council of Ministers"
       }
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-peru",
-      "rulers-rulp1"
-    ]
+      "rulers-rulp1",
+      "wikidata"
+    ],
+    "note": "WorldStatesmen and Rulers.org list Manuel Esteban Rodríguez as President of the Council of Ministers; Wikidata instead gives President Óscar R. Benavides as head of government (P6, 1933-04-30 to 1939-12-08). Kept as Rodríguez; the two sources disagree on what the office means"
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under General Óscar Benavides, appointed by congress in 1933."
+      "en": "Republic under General Óscar Benavides, president since 1933."
     },
     "confidence": "estimated",
     "sources": [
       "ws-peru",
       "rulers-rulp1"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "military_regime",
@@ -109,7 +112,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -120,6 +123,18 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series PER (\"Peru\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": {
+      "annualPpm": 16293,
+      "fromYear": 1930,
+      "toYear": 1936
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series PER (1930: 5480 thousand, 1936: 6038 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note); MPD annual values may themselves be interpolated by the MPD compilers"
   }
 }

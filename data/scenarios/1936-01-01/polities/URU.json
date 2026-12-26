@@ -8,11 +8,13 @@
     "value": {
       "en": "Oriental Republic of Uruguay"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-uruguay",
-      "rulers-rulu"
-    ]
+      "rulers-rulu",
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); the Wikipedia list of sovereign states in the 1930s gives \"Eastern Republic of Uruguay\", another rendering of República Oriental del Uruguay"
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -70,7 +72,7 @@
     "sources": [
       "ws-uruguay",
       "rulers-rulu",
-      "wikidata"
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -85,20 +87,20 @@
     "sources": [
       "ws-uruguay",
       "rulers-rulu",
-      "wikidata"
+      "wp-list-of-state-leaders-1901-1950"
     ],
     "note": "presidential system: the president also headed the government"
   },
   "governmentDescription": {
     "value": {
-      "en": "Presidential republic under Gabriel Terra, who dissolved parliament in a 1933 self-coup and ruled under a new 1934 constitution."
+      "en": "Republic under President Gabriel Terra, with a constitution adopted in 1934."
     },
     "confidence": "estimated",
     "sources": [
       "ws-uruguay",
       "rulers-rulu"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -112,7 +114,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series URY (\"Uruguay\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series URY (\"Uruguay\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -123,6 +125,18 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series URY (\"Uruguay\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series URY (\"Uruguay\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": {
+      "annualPpm": 16434,
+      "fromYear": 1930,
+      "toYear": 1936
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series URY (1930: 1713 thousand, 1936: 1889 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note); MPD annual values may themselves be interpolated by the MPD compilers"
   }
 }

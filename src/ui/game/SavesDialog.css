@@ -1,0 +1,147 @@
+.saves-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 17, 14, 0.55);
+}
+
+.saves-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid var(--paper-edge);
+  border-top: 3px solid var(--brass);
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.saves-dialog:focus {
+  outline: none;
+}
+
+.saves-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 10px;
+  border-bottom: 3px double var(--paper-edge);
+  background: linear-gradient(var(--paper-2), var(--paper));
+}
+
+.saves-dialog__title {
+  margin: 0;
+  font: 400 24px/1.1 var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.saves-dialog__error {
+  margin: 12px 20px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--oxblood);
+  background: #f4dcd3;
+  color: #5a1f17;
+}
+
+.saves-dialog__slots {
+  margin: 0;
+  padding: 8px 20px 16px;
+  list-style: none;
+}
+
+.save-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name actions' 'note actions' 'details actions';
+  column-gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dotted #d3c7a6;
+}
+
+.save-slot:last-child {
+  border-bottom: 0;
+}
+
+.save-slot__name {
+  grid-area: name;
+  margin: 0 0 2px;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6d5520;
+}
+
+.save-slot__note {
+  grid-area: note;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.save-slot__details,
+.save-slot__empty,
+.save-slot__unreadable {
+  grid-area: details;
+}
+
+.save-slot__details p,
+.save-slot__empty,
+.save-slot__unreadable {
+  margin: 0;
+}
+
+.save-slot__date {
+  font: 15px/1.35 var(--serif);
+}
+
+.save-slot__country,
+.save-slot__saved {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.save-slot__empty {
+  font: italic 15px/1.35 var(--serif);
+  color: #8b836e;
+}
+
+.save-slot__unreadable {
+  font: 15px/1.35 var(--serif);
+  color: var(--oxblood);
+}
+
+.save-slot__actions,
+.save-slot__confirm {
+  grid-area: actions;
+  align-self: center;
+}
+
+.save-slot__actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.save-slot__question {
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.saves-dialog .button--quiet {
+  background: transparent;
+  border-color: var(--paper-edge);
+  color: var(--text);
+}
+
+.saves-dialog .button--quiet:hover:not(:disabled) {
+  border-color: var(--brass);
+}
+
+.saves-dialog .button--quiet:disabled {
+  color: #a59d8a;
+  cursor: not-allowed;
+}

@@ -1,0 +1,139 @@
+{
+  "id": "XIN",
+  "name": {
+    "en": "Xinjiang"
+  },
+  "aliases": [],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-sheng-shicai",
+      "wp-tunganistan"
+    ],
+    "note": "single source; not cross-checked. Sheng Shicai became duban (military governor) in April 1933; his government was nominally allegiant to the Republic of China but regularly defied Nanjing."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-sheng-shicai",
+      "wp-tunganistan"
+    ],
+    "note": "single source; not cross-checked; autonomous of Nanjing; the Soviet tie is recorded as client_of SOV"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-tunganistan",
+          "wp-sheng-shicai"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "nominal only: between 1934 and 1942 there were no significant relations between Sheng's government and the Nationalist government"
+    },
+    {
+      "type": "client_of",
+      "with": "SOV",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-sheng-shicai"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "Sheng subordinated himself to the Soviets, who in return gained wide political, economic and military control over Xinjiang"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#b87351",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Dihua (Ürümqi)"
+      },
+      "lon": 87.6125,
+      "lat": 43.8225
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-urumqi"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Sheng Shicai",
+      "title": {
+        "en": "Duban (Military Governor)"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-sheng-shicai"
+    ],
+    "note": "single source; not cross-checked; duban from 12 or 14 April 1933"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Military governorship of Sheng Shicai, dependent on Soviet military help (\"Six Great Policies\", December 1934); southern Xinjiang around Khotan was held by Ma Hushan's division (\"Tunganistan\"), which is drawn inside Xinjiang."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-sheng-shicai",
+      "wp-tunganistan"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

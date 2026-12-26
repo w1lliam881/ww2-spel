@@ -21,12 +21,18 @@ it('detects each forbidden pattern', () => {
     "import { s } from '../store/game';",
     "import { c } from '../content/data';",
     "import { p } from '../persistence/save';",
+    "import { SimHost } from '../worker/simHost';",
+    "import type { ToWorker } from '../../worker';",
+    "import i18n from 'i18next';",
+    "import { t } from '../i18n';",
+    "import { useTranslation } from 'react-i18next';",
     'window.alert(1);',
     'document.body;',
     'localStorage.getItem("a");',
     'indexedDB.open("a");',
     'Date.now();',
     'const d = new Date(0);',
+    "import { createHash } from 'node:crypto';",
   ];
   for (const line of planted) {
     expect(findViolations(line), line).toHaveLength(1);
@@ -56,6 +62,9 @@ it('detects spacing, bracket, alias and multi-line variants', () => {
     "import { create } from 'zustand/vanilla';",
     "const m = await import('react');",
     "import 'zustand';",
+    "import 'node:fs';",
+    "const c = await import('node:crypto');",
+    "export { readFile } from 'node:fs/promises';",
     'const w = globalThis.window;',
     'const t = typeof window;',
     'const t = typeof document;',

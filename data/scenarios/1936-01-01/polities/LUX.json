@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-luxembourg",
-      "rulers-rull"
+      "rulers-rull",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -68,7 +69,8 @@
     "confidence": "verified",
     "sources": [
       "ws-luxembourg",
-      "rulers-rull"
+      "rulers-rull",
+      "wp-list-of-state-leaders-1901-1950"
     ]
   },
   "headOfGovernment": {
@@ -88,14 +90,14 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Constitutional monarchy with a parliamentary government."
+      "en": "Grand duchy under Grand Duchess Charlotte, with a government led by a prime minister."
     },
     "confidence": "estimated",
     "sources": [
       "ws-luxembourg",
       "rulers-rull"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "constitutional_monarchy",
@@ -114,5 +116,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for LUX in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for LUX in 1930 and 1936; growth not computed, not interpolated"
   }
 }

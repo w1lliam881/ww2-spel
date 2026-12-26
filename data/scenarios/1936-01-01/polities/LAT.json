@@ -11,7 +11,8 @@
     "confidence": "verified",
     "sources": [
       "ws-latvia",
-      "rulers-rull"
+      "rulers-rull",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ]
   },
   "legalStatus": {
@@ -90,14 +91,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Authoritarian rule by Kārlis Ulmanis after the 1934 coup; parliament and parties were dissolved."
+      "en": "Authoritarian rule of Prime Minister Kārlis Ulmanis after his 1934 self-coup, which dissolved the Saeima and all political parties."
     },
     "confidence": "estimated",
     "sources": [
       "ws-latvia",
-      "rulers-rull"
+      "rulers-rull",
+      "wp-1934-latvian-coup"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -116,5 +118,11 @@
     "confidence": "unknown",
     "sources": [],
     "note": "no MPD 2023 value for LVA in 1936; not interpolated"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no usable MPD 2023 population for LVA in 1930 and 1936; growth not computed, not interpolated"
   }
 }

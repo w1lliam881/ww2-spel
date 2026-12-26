@@ -1,0 +1,89 @@
+.fact-value {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fact-value__text {
+  min-width: 0;
+  font: 15px/1.35 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.fact-value__unknown {
+  font-style: italic;
+  color: #8b836e;
+}
+
+.fact-badge {
+  position: relative;
+  flex: none;
+}
+
+.fact-badge__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid;
+  border-radius: 9px;
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.fact-badge__chip--verified {
+  color: #2f5a2a;
+  border-color: #8fb085;
+  background: #e2ecd8;
+}
+
+.fact-badge__chip--estimated {
+  color: #6b4a12;
+  border-color: #d2b06b;
+  background: #f3e6c3;
+}
+
+.fact-badge__chip--gameplay {
+  color: #3f3a6b;
+  border-color: #a8a3cf;
+  background: #e6e3f3;
+}
+
+.fact-badge__chip--unknown {
+  color: #6a6458;
+  border-color: #bdb5a2;
+  background: #e9e3d4;
+}
+
+.fact-badge__tip {
+  position: absolute;
+  /* To the left of the badge, vertically centred, so it never covers a neighbouring row's badge. */
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: rgba(24, 26, 23, 0.96);
+  color: #f1ebda;
+  font: 12px/1.4 var(--sans);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.fact-badge:hover .fact-badge__tip,
+.fact-badge:focus-within .fact-badge__tip {
+  display: flex;
+}
+
+.fact-badge__tip-note {
+  color: #cbc3ab;
+}

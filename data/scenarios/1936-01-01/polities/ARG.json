@@ -8,11 +8,13 @@
     "value": {
       "en": "Argentine Nation"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-argentina",
-      "rulers-rula2"
-    ]
+      "rulers-rula2",
+      "wp-list-of-sovereign-states-in-the-1930s"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); the Wikipedia list of sovereign states in the 1930s gives \"Argentine Republic\""
   },
   "legalStatus": {
     "value": "sovereign_state",
@@ -90,14 +92,15 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "Federal presidential republic governed by the conservative coalition known as the Concordancia, whose elections were widely marked by fraud."
+      "en": "Federal republic under President Agustín P. Justo."
     },
     "confidence": "estimated",
     "sources": [
       "ws-argentina",
-      "rulers-rula2"
+      "rulers-rula2",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "authoritarian",
@@ -111,7 +114,7 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
   },
   "gdpPerCapita": {
     "value": {
@@ -122,6 +125,18 @@
     "sources": [
       "maddison-2023"
     ],
-    "note": "MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+    "note": "single source; not cross-checked; MPD 2023 series ARG (\"Argentina\"), year 1936; population is the mid-year figure. The file does not state the territory behind the 1936 value, so it may differ from the polity on 1 January 1936"
+  },
+  "populationGrowth": {
+    "value": {
+      "annualPpm": 18256,
+      "fromYear": 1930,
+      "toYear": 1936
+    },
+    "confidence": "estimated",
+    "sources": [
+      "maddison-2023"
+    ],
+    "note": "single source; not cross-checked; derived: annualPpm = round(((pop1936 / pop1930) ** (1/6) - 1) * 1e6) from the MPD 2023 series ARG (1930: 11896 thousand, 1936: 13260 thousand); border changes between 1930 and 1936 inside the MPD series are not adjusted, and the series may differ from the polity's territory (see the population note); MPD annual values may themselves be interpolated by the MPD compilers"
   }
 }

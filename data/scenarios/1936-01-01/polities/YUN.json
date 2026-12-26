@@ -1,0 +1,127 @@
+{
+  "id": "YUN",
+  "name": {
+    "en": "Yunnan"
+  },
+  "aliases": [
+    "Yunnan clique"
+  ],
+  "officialName": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no formal name valid on 1 January 1936 was found in the sources read; the common name is used for display"
+  },
+  "legalStatus": {
+    "value": "autonomous_regime",
+    "confidence": "estimated",
+    "sources": [
+      "wp-long-yun",
+      "wp-yunnan-clique"
+    ],
+    "note": "single source; not cross-checked. Long Yun ruled Yunnan as a largely autonomous province from 1927."
+  },
+  "deFactoStatus": {
+    "value": "autonomous",
+    "confidence": "estimated",
+    "sources": [
+      "wp-long-yun",
+      "wp-yunnan-clique"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "recognition": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": []
+  },
+  "relationships": [
+    {
+      "type": "nominal_authority_of",
+      "with": "CHN",
+      "fact": {
+        "value": true,
+        "confidence": "estimated",
+        "sources": [
+          "wp-long-yun"
+        ],
+        "note": "single source; not cross-checked"
+      },
+      "note": "he pledged loyalty to Chiang Kai-shek on condition that the central government did not interfere in Yunnan's affairs"
+    }
+  ],
+  "playability": {
+    "playable": true,
+    "rationale": "De facto self-governing regional regime on 1 January 1936, approved as a separate playable polity by the owner at CP-B (docs/research/china-1936-factions.md); playable (gameplay choice)."
+  },
+  "area": "asia",
+  "color": "#b85184",
+  "capital": {
+    "value": {
+      "name": {
+        "en": "Kunming"
+      },
+      "lon": 102.7094,
+      "lat": 25.0464
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-kunming"
+    ],
+    "note": "single source; not cross-checked"
+  },
+  "headOfState": {
+    "value": {
+      "name": "Long Yun",
+      "title": {
+        "en": "Chairman of the provincial government"
+      }
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-long-yun"
+    ],
+    "note": "single source; not cross-checked; chairman from 1928, in power since a coup in February 1927"
+  },
+  "headOfGovernment": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no head of government is named in the sources read"
+  },
+  "governmentDescription": {
+    "value": {
+      "en": "Largely autonomous provincial rule of the warlord Long Yun, loyal to Chiang Kai-shek on condition of non-interference."
+    },
+    "confidence": "estimated",
+    "sources": [
+      "wp-long-yun",
+      "wp-yunnan-clique"
+    ],
+    "note": "our own summary, not a quotation; every claim is stated in a cited source; single source; not cross-checked"
+  },
+  "regimeCategory": {
+    "value": "military_regime",
+    "confidence": "gameplay",
+    "sources": [],
+    "note": "gameplay classification for game rules, not a historical claim; the sourced description is governmentDescription"
+  },
+  "population": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  }
+}

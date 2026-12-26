@@ -11,11 +11,13 @@
     "value": {
       "en": "Tuvinian People's Republic"
     },
-    "confidence": "verified",
+    "confidence": "estimated",
     "sources": [
       "ws-russia",
-      "rulers-rulqr"
-    ]
+      "rulers-rulqr",
+      "wp-tuvan-people-s-republic"
+    ],
+    "note": "WorldStatesmen and Rulers.org agree, but they count as one source group (ruling R46); Wikipedia gives the spelling \"Tuvan People's Republic\""
   },
   "legalStatus": {
     "value": "partially_recognised_state",
@@ -95,14 +97,16 @@
   },
   "governmentDescription": {
     "value": {
-      "en": "One-party communist state of the Tuvan People's Revolutionary Party, closely controlled by the Soviet Union."
+      "en": "Communist state of the Tuvan People's Revolutionary Party, its only party, and a satellite state of the Soviet Union."
     },
     "confidence": "estimated",
     "sources": [
       "ws-russia",
-      "rulers-rulqr"
+      "rulers-rulqr",
+      "wp-tuvan-people-s-republic",
+      "wp-list-of-sovereign-states-in-the-1930s"
     ],
-    "note": "our own summary of the cited references, not a quotation"
+    "note": "our own summary, not a quotation; every claim is stated in a cited source"
   },
   "regimeCategory": {
     "value": "communist",
@@ -117,6 +121,12 @@
     "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
   },
   "gdpPerCapita": {
+    "value": null,
+    "confidence": "unknown",
+    "sources": [],
+    "note": "no MPD 2023 series is mapped to this polity (tools/research/maddison-map.json)"
+  },
+  "populationGrowth": {
     "value": null,
     "confidence": "unknown",
     "sources": [],
