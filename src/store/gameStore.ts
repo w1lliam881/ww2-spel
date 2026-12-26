@@ -67,14 +67,37 @@ let loadSeq = 0;
 /** Fixed seed: every new game, and the selection-screen preview, uses seed 1. */
 const SEED = 1;
 
-/** `requestAnimationFrame` in a browser; a 16 ms timer where there is none (Node, jsdom). */
-const defaultFrame: FrameScheduler = (cb) => {
-  if (typeof requestAnimationFrame === 'function') {
-    const id = requestAnimationFrame(() => cb());
-    return () => cancelAnimationFrame(id);
-  }
-  const id = setTimeout(cb, 16);
-  return () => clearTimeout(id);
+/** The backup timer of the default frame scheduler. */
+export const FRAME_BACKUP_MS = 250;
+
+/**
+ * The default frame scheduler: `requestAnimationFrame` raced against a `FRAME_BACKUP_MS` timer;
+ * whichever fires first runs `cb` and cancels the other, and the returned cancel stops both.
+ *
+ * Hidden tabs: browsers do not run rAF while a tab is hidden, but the worker keeps ticking. Without
+ * the timer no snapshot would be applied and no autosave check would run until the tab is shown
+ * again, so several months would give one autosave at most and closing the hidden tab would lose
+ * them all. The timer keeps applying the latest snapshot (and autosaving each new month) about four
+ * times a second; browsers may throttle it further in background tabs, but do not stop it. Where
+ * there is no rAF at all (Node, jsdom), the timer alone schedules the flush.
+ */
+export const defaultFrame: FrameScheduler = (cb) => {
+  let done = false;
+  const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : null;
+  let frameId: number | null = null;
+  const cancel = () => {
+    done = true;
+    clearTimeout(timer);
+    if (frameId !== null && raf) cancelAnimationFrame(frameId);
+  };
+  const fire = () => {
+    if (done) return;
+    cancel();
+    cb();
+  };
+  const timer = setTimeout(fire, FRAME_BACKUP_MS);
+  if (raf) frameId = raf(fire);
+  return cancel;
 };
 
 const defaultDeps = (): SimDeps => ({

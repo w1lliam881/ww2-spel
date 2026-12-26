@@ -1,7 +1,7 @@
 import { advance, stateHash, type GameState } from '../../src/engine';
 import { loadSave, serializeSave, type SaveRecord } from '../../src/persistence/saveFormat';
 import { createMemorySaveStore } from '../../src/persistence/saveStore';
-import { configureSim, useGameStore } from '../../src/store/gameStore';
+import { configureSim, defaultFrame, FRAME_BACKUP_MS, useGameStore } from '../../src/store/gameStore';
 import { createInProcessSimClient, type SimClient, type SimError } from '../../src/worker/simClient';
 import { minimalBundle } from '../content/fixtures/minimalBundle';
 import { fakeTime, manualFrames } from '../worker/fakeTime';
@@ -522,3 +522,88 @@ describe('game store with the sim', () => {
   });
 });
 
+
+describe('the default frame scheduler (rAF raced against a backup timer)', () => {
+  type Raf = { cb: FrameRequestCallback; id: number };
+  let rafs: Raf[];
+  let cancelled: number[];
+  beforeEach(() => {
+    vi.useFakeTimers();
+    rafs = [];
+    cancelled = [];
+    let nextId = 1;
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      const id = nextId++;
+      rafs.push({ cb, id });
+      return id;
+    });
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => void cancelled.push(id));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('runs on the timer when rAF never fires, once', () => {
+    const cb = vi.fn();
+    defaultFrame(cb);
+    vi.advanceTimersByTime(FRAME_BACKUP_MS - 1);
+    expect(cb).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(cb).toHaveBeenCalledTimes(1);
+    expect(cancelled).toEqual([rafs[0]!.id]);
+    rafs[0]!.cb(0); // a late frame does nothing
+    expect(cb).toHaveBeenCalledTimes(1);
+  });
+
+  it('rAF firing first cancels the timer, so nothing runs twice', () => {
+    const cb = vi.fn();
+    defaultFrame(cb);
+    rafs[0]!.cb(0);
+    expect(cb).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
+    vi.advanceTimersByTime(10 * FRAME_BACKUP_MS);
+    expect(cb).toHaveBeenCalledTimes(1);
+  });
+
+  it('its cancel stops both', () => {
+    const cb = vi.fn();
+    const cancel = defaultFrame(cb);
+    cancel();
+    expect(cancelled).toEqual([rafs[0]!.id]);
+    expect(vi.getTimerCount()).toBe(0);
+    rafs[0]!.cb(0);
+    vi.advanceTimersByTime(10 * FRAME_BACKUP_MS);
+    expect(cb).not.toHaveBeenCalled();
+  });
+
+  it('in a hidden tab (rAF never fires) the store still applies snapshots and autosaves every month', async () => {
+    const time = fakeTime();
+    const saveStore = createMemorySaveStore();
+    // The default frame scheduler: `frame` is not given.
+    configureSim({
+      createClient: (s) => createInProcessSimClient(s, { now: time.now, schedule: time.schedule }),
+      saveStore,
+      clock: () => '2026-12-25T10:00:00.000Z',
+    });
+    useGameStore.setState(initial, true);
+    await useGameStore.getState().load('1936-01-01');
+    useGameStore.getState().startGame('AAA');
+    useGameStore.getState().setSpeed(5);
+    useGameStore.getState().togglePause();
+    const autosaved: string[] = [];
+    const write = saveStore.write.bind(saveStore);
+    saveStore.write = async (rec) => {
+      autosaved.push(rec.meta.date);
+      return write(rec);
+    };
+    // About 70 days, one sim loop per 250 ms of the backup timer.
+    for (let i = 0; i < 9; i++) {
+      time.step(250);
+      await vi.advanceTimersByTimeAsync(FRAME_BACKUP_MS);
+    }
+    expect(useGameStore.getState().state?.tick).toBeGreaterThan(60);
+    // One autosave per new month, each from the first snapshot the timer applied in it (7–8 days a step).
+    expect(autosaved).toEqual(['1936-02-07', '1936-03-01']);
+    expect(rafs.length).toBeGreaterThan(0); // rAF was asked, and never answered
+  });
+});
