@@ -17,11 +17,34 @@ export interface SimClient {
   replace(s: GameState): void;
   /** Calls `cb` with each snapshot; returns an unsubscribe function. */
   onSnapshot(cb: (s: GameState) => void): () => void;
+  /**
+   * Calls `cb` when the sim fails. A failed tick (`fatal: false`) pauses the sim and keeps its last
+   * good state. A crashed worker (`fatal: true`) is dead: `getState` rejects from then on and the other
+   * calls do nothing.
+   */
+  onError(cb: (e: SimError) => void): () => void;
   /** Stops the sim for good: no snapshot is delivered afterwards. */
   dispose(): void;
 }
 
+export type SimError = { message: string; fatal: boolean };
+
 const LOOP_MS = 16;
+
+/** A tiny listener set; every call sees a copy, so a listener may unsubscribe while it runs. */
+function listenerSet<T>() {
+  const listeners = new Set<(v: T) => void>();
+  return {
+    add(cb: (v: T) => void): () => void {
+      listeners.add(cb);
+      return () => void listeners.delete(cb);
+    },
+    call(v: T): void {
+      for (const cb of [...listeners]) cb(v);
+    },
+    clear: () => listeners.clear(),
+  };
+}
 
 export type InProcessDeps = { now(): number; schedule(cb: () => void): () => void };
 
@@ -34,15 +57,23 @@ const defaultInProcessDeps: InProcessDeps = {
 };
 
 export function createInProcessSimClient(initial: GameState, deps: InProcessDeps = defaultInProcessDeps): SimClient {
-  const listeners = new Set<(s: GameState) => void>();
+  const snapshots = listenerSet<GameState>();
+  const errors = listenerSet<SimError>();
   let disposed = false;
-  const host = new SimHost({
+  const host: SimHost = new SimHost({
     state: initial,
     now: deps.now,
-    schedule: deps.schedule,
-    emit: (s) => {
-      for (const cb of [...listeners]) cb(s);
-    },
+    // Like the worker: a failed tick pauses the sim and is reported, the state stays as it was.
+    schedule: (cb) =>
+      deps.schedule(() => {
+        try {
+          cb();
+        } catch (e) {
+          host.pause();
+          errors.call({ message: e instanceof Error ? e.message : String(e), fatal: false });
+        }
+      }),
+    emit: (s) => snapshots.call(s),
   });
   return {
     play: () => host.play(),
@@ -51,14 +82,12 @@ export function createInProcessSimClient(initial: GameState, deps: InProcessDeps
     submit: (c) => host.submit(c),
     getState: () => (disposed ? Promise.reject(new Error('sim client disposed')) : Promise.resolve(host.getState())),
     replace: (s) => host.replaceState(s),
-    onSnapshot(cb) {
-      if (disposed) return () => {};
-      listeners.add(cb);
-      return () => void listeners.delete(cb);
-    },
+    onSnapshot: (cb) => (disposed ? () => {} : snapshots.add(cb)),
+    onError: (cb) => (disposed ? () => {} : errors.add(cb)),
     dispose() {
       disposed = true;
-      listeners.clear();
+      snapshots.clear();
+      errors.clear();
       host.dispose();
     },
   };
@@ -66,12 +95,18 @@ export function createInProcessSimClient(initial: GameState, deps: InProcessDeps
 
 type Pending = { resolve(s: GameState): void; reject(e: Error): void };
 
-export function createWorkerSimClient(initial: GameState): SimClient {
-  const worker = new Worker(new URL('./sim.worker.ts', import.meta.url), { type: 'module' });
-  const listeners = new Set<(s: GameState) => void>();
+/** The production worker. Vite finds and bundles `sim.worker.ts` from this exact `new Worker(new URL(...))` form. */
+const startWorker = (): Worker => new Worker(new URL('./sim.worker.ts', import.meta.url), { type: 'module' });
+
+/** `makeWorker` is injectable so tests can drive the message races with a fake worker. */
+export function createWorkerSimClient(initial: GameState, makeWorker: () => Worker = startWorker): SimClient {
+  const worker = makeWorker();
+  const snapshots = listenerSet<GameState>();
+  const errors = listenerSet<SimError>();
   const pending = new Map<number, Pending>();
   let nextId = 1;
   let disposed = false;
+  let crashed = false;
   /**
    * After `replace`, the id of a `getState` sent right behind it. Snapshots are dropped until its
    * answer comes: messages keep their order, so every snapshot before that answer predates the replace.
@@ -79,7 +114,7 @@ export function createWorkerSimClient(initial: GameState): SimClient {
   let barrier: number | null = null;
 
   const send = (m: ToWorker): void => {
-    if (!disposed) worker.postMessage(m);
+    if (!disposed && !crashed) worker.postMessage(m);
   };
   const request = (p: Pending): number => {
     const id = nextId++;
@@ -93,11 +128,11 @@ export function createWorkerSimClient(initial: GameState): SimClient {
   };
 
   worker.onmessage = (e: MessageEvent<FromWorker>) => {
-    if (disposed) return;
+    if (disposed || crashed) return;
     const m = e.data;
     switch (m.t) {
       case 'snapshot':
-        if (barrier === null) for (const cb of [...listeners]) cb(m.state);
+        if (barrier === null) snapshots.call(m.state);
         return;
       case 'state': {
         if (m.id === barrier) barrier = null;
@@ -108,12 +143,17 @@ export function createWorkerSimClient(initial: GameState): SimClient {
       }
       case 'error':
         console.error(`sim worker: ${m.message}`);
+        errors.call({ message: m.message, fatal: false });
         return;
     }
   };
   worker.onerror = (e: ErrorEvent) => {
-    console.error(`sim worker failed: ${e.message}`);
-    rejectAll(new Error(`sim worker failed: ${e.message}`));
+    if (disposed || crashed) return;
+    crashed = true;
+    const message = `sim worker failed: ${e.message}`;
+    console.error(message);
+    rejectAll(new Error(message));
+    errors.call({ message, fatal: true });
   };
 
   send({ t: 'init', state: initial });
@@ -123,21 +163,23 @@ export function createWorkerSimClient(initial: GameState): SimClient {
     pause: () => send({ t: 'pause' }),
     setSpeed: (i) => send({ t: 'speed', i }),
     submit: (c) => send({ t: 'command', c }),
-    getState: () =>
-      disposed ? Promise.reject(new Error('sim client disposed')) : new Promise<GameState>((resolve, reject) => void request({ resolve, reject })),
+    getState() {
+      if (disposed) return Promise.reject(new Error('sim client disposed'));
+      if (crashed) return Promise.reject(new Error('sim worker failed'));
+      return new Promise<GameState>((resolve, reject) => void request({ resolve, reject }));
+    },
     replace(s) {
+      if (disposed || crashed) return;
       send({ t: 'replace', state: s });
       barrier = request({ resolve: () => {}, reject: () => {} });
     },
-    onSnapshot(cb) {
-      if (disposed) return () => {};
-      listeners.add(cb);
-      return () => void listeners.delete(cb);
-    },
+    onSnapshot: (cb) => (disposed ? () => {} : snapshots.add(cb)),
+    onError: (cb) => (disposed ? () => {} : errors.add(cb)),
     dispose() {
       if (disposed) return;
       disposed = true;
-      listeners.clear();
+      snapshots.clear();
+      errors.clear();
       worker.terminate();
       rejectAll(new Error('sim client disposed'));
     },

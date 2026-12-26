@@ -109,12 +109,12 @@ export class SimHost {
     const ticks = Math.min(due, MAX_CATCHUP_TICKS);
     this.progress = due > MAX_CATCHUP_TICKS ? 0 : this.progress - ticks;
     for (let i = 0; i < ticks; i++) {
-      const commands = this.queue;
+      // The queue is cleared only after `advance` succeeds, so a failed tick keeps its commands.
+      this.state = advance(this.state, this.queue);
       this.queue = [];
-      this.state = advance(this.state, commands);
     }
     if (ticks > 0) this.deps.emit(this.state);
-    // `emit` may have paused or disposed the host.
-    if (this.running && !this.disposed) this.cancel = this.deps.schedule(this.loop);
+    // `emit` may have paused, disposed, or paused and replayed the host (which already scheduled a loop).
+    if (this.running && !this.disposed && this.cancel === null) this.cancel = this.deps.schedule(this.loop);
   };
 }

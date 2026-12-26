@@ -1,10 +1,10 @@
-import { stateHash, type GameState } from '../../src/engine';
+import { advance, stateHash, type GameState } from '../../src/engine';
 import { loadSave, serializeSave, type SaveRecord } from '../../src/persistence/saveFormat';
 import { createMemorySaveStore } from '../../src/persistence/saveStore';
 import { configureSim, useGameStore } from '../../src/store/gameStore';
-import { createInProcessSimClient, type SimClient } from '../../src/worker/simClient';
+import { createInProcessSimClient, type SimClient, type SimError } from '../../src/worker/simClient';
 import { minimalBundle } from '../content/fixtures/minimalBundle';
-import { fakeTime } from '../worker/fakeTime';
+import { fakeTime, manualFrames } from '../worker/fakeTime';
 
 function stubFetch(): void {
   vi.stubGlobal('fetch', (async (input: RequestInfo | URL) => {
@@ -23,6 +23,7 @@ beforeEach(() => {
     createClient: (s) => createInProcessSimClient(s, { now: time.now, schedule: time.schedule }),
     saveStore: createMemorySaveStore(),
     clock: () => '2026-12-25T10:00:00.000Z',
+    frame: manualFrames().schedule,
   });
   useGameStore.setState(initial, true);
   stubFetch();
@@ -147,30 +148,43 @@ describe('game store', () => {
   });
 });
 
-type Recorded = { client: SimClient; listeners: ((s: GameState) => void)[] };
+type Recorded = { client: SimClient; listeners: ((s: GameState) => void)[]; errorListeners: ((e: SimError) => void)[] };
 
 /** In-process clients on one fake clock; each records the snapshot listeners the store registers. */
-function simSetup() {
+function simSetup(opts: { cancellableFrames?: boolean } = {}) {
   const time = fakeTime();
+  const frames = manualFrames({ cancellable: opts.cancellableFrames ?? true });
   const saveStore = createMemorySaveStore();
   const clients: Recorded[] = [];
   configureSim({
     createClient(initial) {
       const client = createInProcessSimClient(initial, { now: time.now, schedule: time.schedule });
-      const rec: Recorded = { client, listeners: [] };
+      const rec: Recorded = { client, listeners: [], errorListeners: [] };
       clients.push(rec);
       return {
         ...client,
+        // Late-bound, so a test can swap the client's getState.
+        getState: () => rec.client.getState(),
         onSnapshot(cb) {
           rec.listeners.push(cb);
           return client.onSnapshot(cb);
+        },
+        onError(cb) {
+          rec.errorListeners.push(cb);
+          return client.onError(cb);
         },
       };
     },
     saveStore,
     clock: () => '2026-12-25T10:00:00.000Z',
+    frame: frames.schedule,
   });
-  return { time, saveStore, clients };
+  /** Moves sim time on, then lets the store apply what it has coalesced (one frame). */
+  const step = (ms: number) => {
+    time.step(ms);
+    frames.flush();
+  };
+  return { time, frames, step, saveStore, clients };
 }
 
 /** Lets pending promise callbacks (store writes, `refreshSaves`) run. */
@@ -189,10 +203,10 @@ describe('game store with the sim', () => {
     expect(s.state?.date).toBe('1936-01-01');
     expect(s.running).toBe(false);
     expect(s.speed).toBe(1);
-    sim.time.step(5000);
+    sim.step(5000);
     expect(useGameStore.getState().state?.date).toBe('1936-01-01');
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     s = useGameStore.getState();
     expect(s.running).toBe(true);
     expect(s.state?.date).toBe('1936-01-02');
@@ -204,7 +218,7 @@ describe('game store with the sim', () => {
     expect(useGameStore.getState().running).toBe(true);
     useGameStore.getState().togglePause();
     expect(useGameStore.getState().running).toBe(false);
-    sim.time.step(5000);
+    sim.step(5000);
     expect(useGameStore.getState().state?.tick).toBe(0);
   });
 
@@ -213,7 +227,7 @@ describe('game store with the sim', () => {
     useGameStore.getState().setSpeed(3);
     expect(useGameStore.getState().speed).toBe(3);
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     expect(useGameStore.getState().state?.tick).toBe(5);
   });
 
@@ -221,14 +235,14 @@ describe('game store with the sim', () => {
     useGameStore.getState().startGame('AAA');
     useGameStore.getState().setSpeed(5);
     useGameStore.getState().togglePause();
-    sim.time.step(1000); // 30 days: 1936-01-31
+    sim.step(1000); // 30 days: 1936-01-31
     expect(useGameStore.getState().state?.date).toBe('1936-01-31');
     await settle();
     expect(await sim.saveStore.list()).toEqual([]);
-    sim.time.step(34); // one day: 1936-02-01
+    sim.step(34); // one day: 1936-02-01
     expect(useGameStore.getState().state?.date).toBe('1936-02-01');
     await settle();
-    sim.time.step(34);
+    sim.step(34);
     await settle();
     const saves = await sim.saveStore.list();
     expect(saves).toHaveLength(1);
@@ -240,9 +254,9 @@ describe('game store with the sim', () => {
     useGameStore.getState().startGame('AAA');
     useGameStore.getState().setSpeed(5);
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     expect(useGameStore.getState().state?.date).toBe('1936-01-31');
-    sim.time.step(67); // two days in one loop
+    sim.step(67); // two days in one loop
     expect(useGameStore.getState().state?.date).toBe('1936-02-02');
     await settle();
     const saves = await sim.saveStore.list();
@@ -253,10 +267,10 @@ describe('game store with the sim', () => {
     useGameStore.getState().startGame('AAA');
     useGameStore.getState().setSpeed(4);
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     await useGameStore.getState().saveTo('slot1');
     const saved = stateHash(useGameStore.getState().state!);
-    sim.time.step(1000);
+    sim.step(1000);
     expect(stateHash(useGameStore.getState().state!)).not.toBe(saved);
     expect(useGameStore.getState().saves.map((i) => i.slot)).toContain('slot1');
 
@@ -266,7 +280,7 @@ describe('game store with the sim', () => {
     expect(s.running).toBe(false);
     expect(s.saveError).toBeNull();
     expect(stateHash(await sim.clients[0]!.client.getState())).toBe(saved);
-    sim.time.step(5000);
+    sim.step(5000);
     expect(stateHash(useGameStore.getState().state!)).toBe(saved);
   });
 
@@ -274,7 +288,7 @@ describe('game store with the sim', () => {
     useGameStore.getState().startGame('AAA');
     const shown = useGameStore.getState().state!;
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     useGameStore.getState().togglePause();
     // The store shows an older state than the sim holds.
     useGameStore.setState({ state: shown });
@@ -315,7 +329,7 @@ describe('game store with the sim', () => {
     useGameStore.getState().startGame('AAA');
     const old = sim.clients[0]!;
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     const late = useGameStore.getState().state!;
     useGameStore.getState().back();
     expect(sim.time.pending()).toBe(0);
@@ -335,11 +349,11 @@ describe('game store with the sim', () => {
     useGameStore.getState().startGame('BBB');
     expect(useGameStore.getState().running).toBe(false);
     useGameStore.getState().togglePause();
-    sim.time.step(1000);
+    sim.step(1000);
     const seen: (string | null)[] = [];
     const unsub = useGameStore.subscribe((s) => seen.push(s.state?.playerPolity ?? null));
     for (const cb of first.listeners) cb({ ...useGameStore.getState().state!, playerPolity: 'AAA' });
-    sim.time.step(1000);
+    sim.step(1000);
     unsub();
     expect(useGameStore.getState().state?.playerPolity).toBe('BBB');
     expect(useGameStore.getState().state?.tick).toBe(2);
@@ -362,4 +376,149 @@ describe('game store with the sim', () => {
     await useGameStore.getState().refreshSaves();
     expect(useGameStore.getState().saves).toEqual([{ slot: 'slot2', status: 'unreadable', reason: 'tooNew' }]);
   });
+
+  /** States 1..n days after `from`, as the sim would emit them. */
+  function daysAfter(from: GameState, n: number): GameState[] {
+    const out: GameState[] = [];
+    let s = from;
+    for (let i = 0; i < n; i++) out.push((s = advance(s, [])));
+    return out;
+  }
+
+  it('coalesces snapshots: five before one flush give one state update, with the last state', () => {
+    useGameStore.getState().startGame('AAA');
+    const [rec] = sim.clients;
+    const snaps = daysAfter(useGameStore.getState().state!, 5);
+    let updates = 0;
+    const unsub = useGameStore.subscribe((s, prev) => {
+      if (s.state !== prev.state) updates++;
+    });
+    for (const snap of snaps) for (const cb of rec!.listeners) cb(snap);
+    expect(updates).toBe(0);
+    expect(sim.frames.pending()).toBe(1);
+    sim.frames.flush();
+    unsub();
+    expect(updates).toBe(1);
+    expect(useGameStore.getState().state).toBe(snaps[4]);
+  });
+
+  for (const cancellable of [true, false]) {
+    it(`a flush already scheduled applies nothing after back() or a new game (frame cancel ${cancellable ? 'works' : 'is a no-op'})`, () => {
+      sim = simSetup({ cancellableFrames: cancellable });
+      useGameStore.getState().startGame('AAA');
+      const first = sim.clients[0]!;
+      const late = daysAfter(useGameStore.getState().state!, 3)[2]!;
+      for (const cb of first.listeners) cb(late);
+      useGameStore.getState().back();
+      const preview = useGameStore.getState().state;
+      sim.frames.flush();
+      expect(useGameStore.getState().state).toBe(preview);
+
+      useGameStore.getState().startGame('AAA');
+      const second = sim.clients[1]!;
+      for (const cb of first.listeners) cb(late);
+      for (const cb of second.listeners) cb(daysAfter(useGameStore.getState().state!, 1)[0]!);
+      useGameStore.getState().startGame('BBB');
+      const fresh = useGameStore.getState().state;
+      sim.frames.flush();
+      expect(useGameStore.getState().state).toBe(fresh);
+      expect(useGameStore.getState().state?.playerPolity).toBe('BBB');
+    });
+  }
+
+  it('a month change inside coalesced snapshots still autosaves once', async () => {
+    useGameStore.getState().startGame('AAA');
+    const [rec] = sim.clients;
+    const snaps = daysAfter(useGameStore.getState().state!, 33); // 01-02 .. 02-03
+    for (const snap of snaps.slice(0, 29)) for (const cb of rec!.listeners) cb(snap);
+    sim.frames.flush(); // applies 01-30
+    expect(useGameStore.getState().state?.date).toBe('1936-01-30');
+    for (const snap of snaps.slice(29, 32)) for (const cb of rec!.listeners) cb(snap); // 01-31, 02-01, 02-02
+    sim.frames.flush();
+    expect(useGameStore.getState().state?.date).toBe('1936-02-02');
+    for (const cb of rec!.listeners) cb(snaps[32]!);
+    sim.frames.flush();
+    await settle();
+    expect(await sim.saveStore.list()).toMatchObject([{ slot: 'auto', status: 'ok', meta: { date: '1936-02-02' } }]);
+  });
+
+  it('loadFrom drops a snapshot still waiting for its frame', async () => {
+    useGameStore.getState().startGame('AAA');
+    await useGameStore.getState().saveTo('slot1');
+    const saved = useGameStore.getState().state!;
+    for (const cb of sim.clients[0]!.listeners) cb(daysAfter(saved, 4)[3]!);
+    await useGameStore.getState().loadFrom('slot1');
+    sim.frames.flush();
+    expect(stateHash(useGameStore.getState().state!)).toBe(stateHash(saved));
+  });
+
+  it('a save error of an operation from the previous game does not reach the next game', async () => {
+    useGameStore.getState().startGame('AAA');
+    const before = useGameStore.getState().state!;
+    const good = serializeSave(before, 'slot3', '2026-12-25T10:00:00.000Z');
+    await sim.saveStore.write({ ...good, state: { ...good.state, tick: -1 } } as SaveRecord);
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const read = sim.saveStore.read.bind(sim.saveStore);
+    sim.saveStore.read = async (slot) => {
+      await gate;
+      return read(slot);
+    };
+    const loading = useGameStore.getState().loadFrom('slot3');
+    useGameStore.getState().startGame('BBB');
+    release();
+    await loading;
+    expect(useGameStore.getState().saveError).toBeNull();
+    expect(useGameStore.getState().state?.playerPolity).toBe('BBB');
+
+    // A failing write of a save from the previous game is not reported either.
+    const write = sim.saveStore.write.bind(sim.saveStore);
+    let releaseWrite!: () => void;
+    const writeGate = new Promise<void>((r) => (releaseWrite = r));
+    sim.saveStore.write = async () => {
+      await writeGate;
+      throw new Error('disk full');
+    };
+    const saving = useGameStore.getState().saveTo('slot1');
+    await settle();
+    useGameStore.getState().back();
+    useGameStore.getState().startGame('AAA');
+    releaseWrite();
+    await saving;
+    expect(useGameStore.getState().saveError).toBeNull();
+    sim.saveStore.write = write;
+  });
+
+  it('a failed tick pauses the game and sets saveError to simFailed; saving still works', async () => {
+    useGameStore.getState().startGame('AAA');
+    useGameStore.getState().togglePause();
+    for (const cb of sim.clients[0]!.errorListeners) cb({ message: 'boom', fatal: false });
+    expect(useGameStore.getState().running).toBe(false);
+    expect(useGameStore.getState().saveError).toBe('simFailed');
+    await useGameStore.getState().saveTo('slot1');
+    expect(useGameStore.getState().saveError).toBeNull();
+  });
+
+  it('after a worker crash, saveTo and loadFrom settle with simFailed and play does nothing', async () => {
+    useGameStore.getState().startGame('AAA');
+    await useGameStore.getState().saveTo('slot1');
+    for (const cb of sim.clients[0]!.errorListeners) cb({ message: 'worker died', fatal: true });
+    useGameStore.setState({ saveError: null });
+    await useGameStore.getState().saveTo('slot2');
+    expect(useGameStore.getState().saveError).toBe('simFailed');
+    useGameStore.setState({ saveError: null });
+    await useGameStore.getState().loadFrom('slot1');
+    expect(useGameStore.getState().saveError).toBe('simFailed');
+    useGameStore.getState().togglePause();
+    expect(useGameStore.getState().running).toBe(false);
+    expect(await sim.saveStore.read('slot2')).toBeNull();
+  });
+
+  it('saveTo sets simFailed when the sim rejects getState while the game runs', async () => {
+    useGameStore.getState().startGame('AAA');
+    sim.clients[0]!.client.getState = () => Promise.reject(new Error('sim worker failed'));
+    await useGameStore.getState().saveTo('slot1');
+    expect(useGameStore.getState().saveError).toBe('simFailed');
+  });
 });
+

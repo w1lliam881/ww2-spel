@@ -181,4 +181,24 @@ describe('SimHost', () => {
     expect(emitted).toEqual([]);
     expect(host.getState().tick).toBe(0);
   });
+
+  it('pause then play from inside emit keeps a single loop', () => {
+    const time = fakeTime();
+    let calls = 0;
+    const host: SimHost = new SimHost({
+      state: initial(),
+      now: time.now,
+      schedule: time.schedule,
+      emit: () => {
+        if (calls++ === 0) {
+          host.pause();
+          host.play();
+        }
+      },
+    });
+    host.play();
+    time.step(1000);
+    expect(time.pending()).toBe(1);
+  });
 });
+

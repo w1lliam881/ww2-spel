@@ -58,7 +58,10 @@ export default tseslint.config(
     rules: {
       'no-restricted-globals': [
         'error',
-        ...['performance', 'setTimeout', 'setInterval', 'clearTimeout', 'clearInterval', 'requestAnimationFrame', 'Date', 'self', 'postMessage'].map(
+        ...[
+          'performance', 'setTimeout', 'setInterval', 'clearTimeout', 'clearInterval', 'setImmediate', 'queueMicrotask',
+          'requestAnimationFrame', 'MessageChannel', 'Date', 'self', 'postMessage',
+        ].map(
           (name) => ({ name, message: 'SimHost must not read the clock or schedule by itself; use its injected now() and schedule().' }),
         ),
       ],

@@ -117,7 +117,7 @@ describe('ESLint worker globals and the SimHost clock (AST, authoritative)', () 
     expect(await ruleIds('self.postMessage(1);\npostMessage(2);', 'src/worker/sample.worker.ts')).toEqual([]);
   }, LINT_TIMEOUT);
 
-  for (const code of ['performance.now();', 'setTimeout(() => {}, 16);', 'Date.now();', 'requestAnimationFrame(() => {});']) {
+  for (const code of ['performance.now();', 'setTimeout(() => {}, 16);', 'Date.now();', 'requestAnimationFrame(() => {});', 'queueMicrotask(() => {});', 'new MessageChannel();']) {
     it(`flags ${code} in SimHost`, async () => {
       expect(await ruleIds(code, 'src/worker/simHost.ts')).toContain('no-restricted-globals');
     }, LINT_TIMEOUT);

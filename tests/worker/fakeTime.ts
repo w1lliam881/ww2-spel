@@ -31,3 +31,23 @@ export function fakeTime(): FakeTime {
     pending: () => queue.length,
   };
 }
+
+/** A frame scheduler that runs only when a test calls `flush`; `cancellable: false` ignores cancels. */
+export function manualFrames({ cancellable = true } = {}): { schedule(cb: () => void): () => void; flush(): void; pending(): number } {
+  let queue: (() => void)[] = [];
+  return {
+    schedule(cb) {
+      queue.push(cb);
+      return () => {
+        // A no-op cancel models a frame callback that was already on its way.
+        if (cancellable) queue = queue.filter((c) => c !== cb);
+      };
+    },
+    flush() {
+      const due = queue;
+      queue = [];
+      for (const cb of due) cb();
+    },
+    pending: () => queue.length,
+  };
+}
