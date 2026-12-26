@@ -21,13 +21,13 @@ Nästa steg är Stage 3: territorier och samhälle.
 | FAIL | 0 |
 | PENDING | 1 (goal 4: the golden hash has not been checked in CI yet) |
 
-Gate run for this package (2026-12-26, local, Node 22.23.5): `npm run lint && npm run typecheck && npx vitest run && npm run check:licenses && npm run validate:data && npm run build`, then `npm run e2e`, all green.
+Gate run for this package (2026-12-26, local, Node 22.23.5; re-run after the final-review fixes): `npm run lint && npm run typecheck && npx vitest run && npm run check:licenses && npm run validate:data && npm run build`, then `npm run e2e`, all green.
 
-- Vitest: 73 files, 1199 tests passed.
-- Playwright: 9 tests passed against `vite preview`, twice (6 from Stage 1, 1 for Space, 2 new in `tests/e2e/time.spec.ts`). The two new tests also passed 10 times each in a row (`--repeat-each=10`).
+- Vitest: 73 files, 1211 tests passed (1199 before the final-review fixes).
+- Playwright: 9 tests passed against `vite preview` (6 from Stage 1, 1 for Space, 2 new in `tests/e2e/time.spec.ts`). Before the final-review fixes they passed twice, and the two new tests 10 times each in a row (`--repeat-each=10`).
 - `check:licenses`: all production dependency licences are on the allow-list.
 - `validate:data`: 0 errors, 4 warnings (the unverified OHM licences of the Stage 1 release gate, which is still open).
-- Build: OK, with the chunk-size warning listed under "Known limits".
+- Build: OK, no chunk-size warning (vendor code is split into its own chunks; see "Build" under "Known limits").
 
 ## Spec goals
 
@@ -35,7 +35,7 @@ Gate run for this package (2026-12-26, local, Node 22.23.5): `npm run lint && np
 |---|---|---|---|
 | 1 | Time: one tick is one day, pure calendar, fixed system order and cadences | PASS | `tests/engine/calendar.test.ts` (`addDays`, `matches n single-day steps for n = 0..800`, `dayOfWeek counts from Monday = 0`, `isFirstOfMonth`); `tests/engine/advance.test.ts` `moves exactly one day`, `runs a daily system on every tick`, `runs a weekly system on Mondays only`, `runs a monthly system on the 1st only`, `runs due systems in registry order and passes the new date`. |
 | 2 | Controls: time bar, pause/play, 5 speeds, Space, starts paused | PASS | `tests/ui/game/TimeBar.test.tsx` `shows the game date, a play button that is not pressed, five speed buttons and a Saves button`, `clicking "Speed 4" calls setSpeed(4) and marks it pressed`, `Space toggles pause`; e2e `Space toggles pause in a real browser, …`, `time runs past 1 February 1936, …`; screenshot `stage2-game.png`. |
-| 3 | Web Worker: engine off the UI thread, at most one snapshot per frame, headless in Node | PASS | e2e `time runs past 1 February 1936, …` (real worker); `tests/store/gameStore.test.ts` `coalesces snapshots: five before one flush give one state update, with the last state`; `tests/worker/simHost.test.ts` `emits at most once per loop, with the latest state only`; `tests/worker/simClient.test.ts` (worker client with a fake worker, and the in-process client). |
+| 3 | Web Worker: engine off the UI thread, at most one snapshot per frame, headless in Node | PASS | e2e `time runs past 1 February 1936, …` (real worker); `tests/store/gameStore.test.ts` `coalesces snapshots: five before one flush give one state update, with the last state`; `tests/worker/simHost.test.ts` `emits at most once per loop, with the latest state only`, `emits at most one snapshot per 100 ms`, `pause emits the latest state at once, equal to getState`, `runs the same ticks as without pacing: only reporting is throttled`; `tests/worker/simClient.test.ts` (worker client with a fake worker, and the in-process client). |
 | 4 | Determinism: seed and tick, counter-based random, replay, golden hash in CI | **PENDING** | Locally all pass: `tests/engine/random.test.ts`, `hash.test.ts`; `replay.test.ts` `replaying the command log reproduces the live state hash`, `matches the golden hash`, `matches the golden hash after 365 ticks from seed 1`; `rulesVersion.test.ts` `pins RULES_VERSION together with the golden hashes`; `tests/guardrails/engine-purity.test.ts`. The CI job `verify` runs these through `npm test`, but it has not run on these commits, because nothing is pushed without your approval. |
 | 5 | Commands: queued, applied at tick start, logged | PASS | `advance.test.ts` `applies commands before systems run`, `applies commands in the given order`, `copies commands into the log`, `rejects an unknown command type`; `simHost.test.ts` `a submitted command is applied at the next tick`, `commands submitted while paused wait for the next tick`. There is one command pipeline. There is no AI yet and the only command is the test command `debug.mark`. |
 | 6 | Saves: IndexedDB, versions and migration chain, 3 slots and autosave, exact restore, other data refused | PASS | `tests/persistence/saveFormat.test.ts` `40 ticks, save, JSON, load, 60 more ticks gives the hash of 100 straight ticks`, `applies key n to a version n record, then validates the result`, `another dataVersion as dataVersionMismatch`; `saveStore.test.ts` `the IndexedDB store keeps its slots across store instances of the same database`; `gameStore.test.ts` `a snapshot of 1936-02-01 triggers one autosave to auto`; `tests/ui/game/SavesDialog.test.tsx` `lists the four slots, …`, `a dataVersionMismatch error renders the en text and leaves the running game untouched`; e2e `… slot 1 brings the date back after a reload`. |
@@ -83,7 +83,9 @@ Behaviour you might notice:
 - The game keeps running in a hidden tab (browsers may slow it down).
 - The event log keeps the newest 5000 entries, which is about 8 years of population entries. Later systems will share that space.
 
-Build (ruling R13): Vite warns that the main chunk is over 500 kB. It is 516.77 kB now (161.71 kB gzipped); it was about 502 kB when the ruling was made. It is not a gate failure; the final review decides between lazy loading and a higher limit.
+Build (ruling R13): the main chunk was 517.16 kB (161.79 kB gzipped), over Vite's 500 kB warning. Vendor code now has its own chunks (`codeSplitting.groups` in `vite.config.ts`), and the warning is gone: `index` 72.64 kB (22.66 kB gzipped), `vendor-react` 218.78 kB (68.42 kB), `vendor-data-i18n` (zod, i18next) 147.37 kB (43.68 kB), `vendor-map` (d3, topojson) 77.29 kB (27.28 kB), Rolldown runtime 0.59 kB, worker 5.82 kB (unchanged). The total is the same; only the split changed.
+
+Snapshot rate: the sim worker reports at most one snapshot per 100 ms while running, and at once on pause, a speed change or a load. Measured in Chromium at speed 5 against `vite preview`, the UI thread now receives 8.6 snapshot messages a second, down from 30.0. The game date reached after the same play time was the same (late June 1936 after 6 s).
 
 Deferred minors from the task reviews:
 
