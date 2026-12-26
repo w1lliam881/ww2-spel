@@ -41,7 +41,7 @@ The core must be solid enough for Stages 3–6 to add systems without rewrites.
    - Pause and speed belong to the host, not the engine.
 6. **Saves.**
    - Saves go to IndexedDB with `formatVersion`, `dataVersion` and a migration chain. The chain is tested with at least one fixture migration.
-   - There are 3 manual slots and 1 autosave, written on the 1st of every month.
+   - There are 3 manual slots and 1 autosave. The autosave is written on the first snapshot of each new month. Snapshots are coalesced, so it can be a day or two after the 1st.
    - Load restores the exact state. A loaded game continues identically to the unsaved one, and a test checks this by hash.
    - A save whose `dataVersion` does not match the current data is refused with a clear message. The game does not crash.
 7. **Event-and-cause log (D10).**

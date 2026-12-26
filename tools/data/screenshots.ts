@@ -1,6 +1,7 @@
 /**
- * Writes the Stage 1 map screenshots for the owner review (docs/reports/stage1-map-*.png):
- * the whole world and four regional close-ups, at deviceScaleFactor 2.
+ * Writes the screenshots for the owner review, at deviceScaleFactor 2:
+ * the Stage 1 maps (docs/reports/stage1-map-*.png: the whole world and four regional close-ups) and
+ * the Stage 2 game in progress (docs/reports/stage2-game.png).
  *
  * Serves the built app (`npm run build` first) with `vite preview` and drives it with Playwright.
  * Run: `npx tsx tools/data/screenshots.ts`. Set PW_CHROMIUM_PATH to use a preinstalled Chromium.
@@ -78,6 +79,31 @@ async function frame(page: Page, regions: string[]): Promise<void> {
   }
 }
 
+/**
+ * Poland about a month into a game at speed 5, paused, with the info panel and "Why?" open.
+ * The exact day varies from run to run, since it depends on when the pause lands.
+ */
+async function gameShot(page: Page): Promise<void> {
+  await page.goto(`http://localhost:${PORT}/`);
+  await page.getByRole('searchbox', { name: 'Search countries' }).fill('poland');
+  await page.getByRole('navigation', { name: 'Countries' }).getByRole('button', { name: 'Poland', exact: true }).click();
+  await page.getByRole('button', { name: 'Play as Poland' }).click();
+  await page.locator('path[data-region]').nth(179).waitFor();
+  const timeBar = page.getByRole('group', { name: 'Game time' });
+  await timeBar.getByRole('button', { name: 'Speed 5' }).click();
+  await page.keyboard.press('Space');
+  await page.waitForFunction(() => (document.querySelector('.time-bar time')?.getAttribute('datetime') ?? '') >= '1936-02-01');
+  await page.keyboard.press('Space');
+  await page.getByRole('button', { name: 'Why?' }).click();
+  // No focus ring or tooltip in the picture.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.mouse.move(1, 1);
+  await page.waitForTimeout(250);
+  const file = join(OUT_DIR, 'stage2-game.png');
+  await page.screenshot({ path: file });
+  console.log(`wrote ${file}`);
+}
+
 async function main(): Promise<void> {
   if (!existsSync(join(ROOT, 'dist', 'index.html'))) throw new Error('dist/ missing: run `npm run build` first');
   mkdirSync(OUT_DIR, { recursive: true });
@@ -118,6 +144,9 @@ async function main(): Promise<void> {
       console.log(`wrote ${file}`);
       await page.close();
     }
+    const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: 2 });
+    await gameShot(page);
+    await page.close();
   } finally {
     await browser.close();
     await server.close();

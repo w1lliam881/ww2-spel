@@ -1,20 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-
-/** Collects console errors and uncaught page errors for the whole test. */
-function trackErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(`${msg.text()} [${msg.location().url}]`);
-  });
-  page.on('pageerror', (err) => errors.push(err.message));
-  page.on('response', (res) => {
-    if (res.status() >= 400) errors.push(`HTTP ${res.status()} ${res.url()}`);
-  });
-  return errors;
-}
+import { panel, trackErrors } from './helpers';
 
 const map = (page: Page) => page.getByRole('group', { name: 'World map' });
-const panel = (page: Page) => page.getByRole('complementary', { name: 'Country information' });
 
 test.describe('Stage 1 smoke', () => {
   let errors: string[];
